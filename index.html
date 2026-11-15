@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>聞くトレ 読み上げアプリ（20×20マス）</title>
+<meta name="theme-color" content="#1f2a37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="聞くトレ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root{
+    --ink:#1f2a37; --sub:#5b6675; --line:#d5dbe3; --bg:#f6f7f9; --card:#fff;
+    --accent:#1f6feb; --accent2:#e8590c; --ok:#2f9e44; --kata:#fff1d6; --hi:#cfe3ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  header{background:var(--ink);color:#fff;padding:14px 18px}
+  header h1{margin:0;font-size:20px;letter-spacing:.05em}
+  header p{margin:2px 0 0;font-size:13px;opacity:.8}
+  main{max-width:980px;margin:0 auto;padding:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--sub);font-weight:700}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .row:last-child{margin-bottom:0}
+  label.lbl{font-size:13px;color:var(--sub);min-width:84px}
+  select,input[type=text],input[type=number]{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  button{font:inherit;font-size:15px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button:active{transform:translateY(1px)}
+  button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  button.warn{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
+  button.big{font-size:18px;padding:12px 20px}
+  button:disabled{opacity:.4;cursor:default}
+  .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;width:100%}
+  .modes button{text-align:left;font-size:14px;padding:10px 12px}
+  .modes button small{display:block;font-size:11.5px;opacity:.8}
+  .speedval{font-weight:700;min-width:70px;text-align:center}
+  .status{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .now{font-size:64px;font-weight:800;min-width:110px;height:96px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-radius:14px;background:#fff}
+  .now.hidden{color:transparent;text-shadow:none}
+  .pos{font-size:20px;font-weight:700}
+  .state{display:inline-block;padding:3px 10px;border-radius:99px;background:#eef2f7;font-size:14px;font-weight:700}
+  .note{font-size:12.5px;color:var(--sub)}
+  .warnbox{background:#fff4e5;border:1px solid #ffd8a8;border-radius:8px;padding:8px 10px;font-size:13px;display:none}
+  /* 答え表 */
+  table.grid{border-collapse:collapse;margin:0 auto}
+  table.grid td,table.grid th{border:1px solid #9aa4b1;text-align:center;padding:0}
+  table.grid th{font-size:10px;color:var(--sub);font-weight:400;border-color:transparent}
+  #screenKey td{width:30px;height:30px;font-size:17px;font-weight:700}
+  #screenKey td.k{background:var(--kata)}
+  #screenKey td.cur{background:var(--hi);outline:2px solid var(--accent);outline-offset:-2px}
+  #screenKey td.done{color:#9aa4b1}
+  td.sig{position:relative}
+  td.sig::before{content:"▼";position:absolute;top:-1px;left:1px;font-size:8px;color:var(--accent2);line-height:1}
+  #screenKey td.sk{background:#f1f3f5}
+  #screenKey td.ws{border-left:2px solid #1f2a37} #screenKey td.we{border-right:2px solid #1f2a37}
+  .legend{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
+  .keywrap{overflow-x:auto}
+  details summary{cursor:pointer;font-weight:700;color:var(--sub)}
+  .print-area{display:none}
+
+  /* ===== 印刷 ===== */
+  @page{size:A4 portrait;margin:10mm}
+  @media print{
+    body{background:#fff}
+    header,main{display:none!important}
+    body.p-answer #printAnswer{display:block}
+    body.p-blank #printBlank{display:block}
+    .sheet{width:190mm;margin:0 auto;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+    .sheet h1{font-size:15pt;margin:0 0 2mm;text-align:center;letter-spacing:.1em}
+    .sheet .meta{display:flex;justify-content:space-between;font-size:9.5pt;margin-bottom:2mm;gap:4mm}
+    .sheet .meta span{border-bottom:0.3mm solid #333;padding:0 2mm 0.5mm;flex:1;white-space:nowrap}
+    .sheet table.grid th{font-size:7pt;color:#555}
+    .sheet table.grid td{border:0.3mm solid #444;width:8.6mm;height:8.6mm;font-size:13pt;font-weight:700}
+    .sheet table.grid tr td:nth-child(6n){border-right:0.6mm solid #000}
+    .sheet table.grid tr td:nth-child(11){border-right:0.6mm solid #000}
+    .sheet table.grid tr:nth-child(6) td,.sheet table.grid tr:nth-child(11) td,.sheet table.grid tr:nth-child(16) td{border-bottom:0.6mm solid #000}
+    .sheet td.k{background:#e9e9e9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .sheet td.ws{border-left:0.7mm solid #000!important}.sheet td.we{border-right:0.7mm solid #000!important}
+    .sheet td.sig::before{color:#000;font-size:6pt}
+    .sheet+.sheet{break-before:page}
+    .sheet .foot{font-size:8.5pt;margin-top:2mm;color:#333}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>聞くトレ 読み上げアプリ</h1>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 1.0.0</span></p>
+</header>
+
+<main>
+  <div class="warnbox" id="voiceWarn"></div>
+
+  <section class="card">
+    <h2>① トレーニングの種類</h2>
+    <div class="modes" id="modes"></div>
+    <div class="row" id="wordRow" style="margin-top:10px">
+      <label class="lbl">ことばの長さ</label>
+      <select id="wordLen">
+        <option value="2">2文字（そら・くも…）</option>
+        <option value="3">3文字（さかな・たまご…）</option>
+        <option value="4">4文字（たんぽぽ・えんぴつ…）</option>
+        <option value="5">5文字（かたつむり・ゆきだるま…）</option>
+        <option value="mix">2〜5文字をまぜる</option>
+      </select>
+    </div>
+    <div class="row" id="picRow" style="margin-top:10px">
+      <label class="lbl">絵</label>
+      <select id="picSel"></select>
+      <label class="lbl" style="min-width:auto">とばし方</label>
+      <select id="skipStyle">
+        <option value="each">1マスずつ「とばす」</option>
+        <option value="group">まとめて「みっつ とばす」</option>
+      </select>
+      <input type="text" id="skipWord" value="とばす" size="6" aria-label="とばす合図の言葉">
+    </div>
+    <div class="row" id="kanaRow" style="margin-top:10px">
+      <label class="lbl">ひらがなの範囲</label>
+      <select id="kanaRange">
+        <option value="basic">清音のみ（45字・「を」は除く）</option>
+        <option value="daku">清音＋濁音・半濁音</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>② 読み上げスピード</h2>
+    <div class="row">
+      <button data-preset="0">ゆっくり</button>
+      <button data-preset="1">ふつう</button>
+      <button data-preset="2">はやい</button>
+      <button data-preset="3">とてもはやい</button>
+    </div>
+    <div class="row">
+      <label class="lbl">文字と文字の間</label>
+      <button id="gapMinus">− 0.1秒</button>
+      <span class="speedval" id="gapVal"></span>
+      <button id="gapPlus">＋ 0.1秒</button>
+    </div>
+    <div class="row">
+      <label class="lbl">声の速さ</label>
+      <button id="rateMinus">− 遅く</button>
+      <span class="speedval" id="rateVal"></span>
+      <button id="ratePlus">＋ 速く</button>
+    </div>
+    <p class="note">読み上げ中でもボタンで変更できます（次の文字から反映）。「はじめます」「チェンジ」などの案内は、いつもふつうの速さで話します。</p>
+  </section>
+
+  <section class="card">
+    <h2>③ 合図（切り替え）の設定</h2>
+    <div class="row">
+      <label class="lbl">合図の出し方</label>
+      <select id="sigMode">
+        <option value="auto">自動（ランダムに出る）</option>
+        <option value="manual">手動（「合図」ボタンで出す）</option>
+        <option value="none">合図なし</option>
+      </select>
+      <select id="sigFreq">
+        <option value="rare">少なめ（15〜30字ごと）</option>
+        <option value="mid" selected>ふつう（8〜16字ごと）</option>
+        <option value="often">多め（4〜9字ごと）</option>
+      </select>
+    </div>
+    <div class="row">
+      <label class="lbl">合図の音</label>
+      <select id="sigSound">
+        <option value="chime">チャイム音</option>
+        <option value="voice">声で言う</option>
+        <option value="both" selected>チャイム＋声</option>
+      </select>
+      <input type="text" id="sigWord" value="チェンジ" size="10" aria-label="合図の言葉">
+      <button id="sigTest">合図を試す</button>
+    </div>
+    <p class="note">合図が鳴るたびに「ひらがな⇔カタカナ」「大文字⇔小文字」「数字⇔漢数字」が切り替わります。切り替えのない種類では合図は使いません。</p>
+  </section>
+
+  <section class="card">
+    <h2>④ 問題と読み上げ</h2>
+    <div class="row">
+      <label class="lbl">問題番号</label>
+      <input type="number" id="seed" min="1" max="99999" style="width:100px">
+      <button id="newSeed">新しい問題</button>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="showNow"> 読んでいる文字を画面に出す</label>
+    </div>
+    <div class="row">
+      <label class="lbl">声</label>
+      <select id="voice" style="max-width:100%"></select>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button class="primary big" id="start">▶ スタート</button>
+      <button class="big" id="pause" disabled>❚❚ 一時停止</button>
+      <button class="big" id="again" disabled>↻ もう一度</button>
+      <button class="big" id="stop" disabled>■ 終了</button>
+      <button class="warn big" id="sigBtn" disabled>🔔 合図</button>
+    </div>
+    <div class="status" style="margin-top:8px">
+      <div class="now hidden" id="now">・</div>
+      <div>
+        <div class="pos" id="pos">待機中</div>
+        <div style="margin-top:4px">いま書く文字：<span class="state" id="stateTag">—</span></div>
+        <div class="note" id="info"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⑤ 印刷</h2>
+    <div class="row">
+      <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
+      <button id="printAnswerBtn">🖨 読み上げ表（答え）を印刷</button>
+      <button id="printBlankBtn">🖨 受講者用の白紙マス目を印刷</button>
+    </div>
+    <p class="note">A4縦で印刷されます。読み上げ表は「問題番号」ごとに同じ内容です。止めるまで読み続けるので、何枚目まで使いそうかを選んで印刷してください（読み上げ後に印刷すると、読んだところまでの枚数が自動で入ります）。手動の合図を使った場合は、終了後に印刷すると合図の位置（▼）が入ります。</p>
+  </section>
+
+  <section class="card">
+    <details id="keyDetails">
+      <summary>答え表を画面で見る（指導者用）<span id="keyTitle" style="margin-left:8px"></span></summary>
+      <div class="keywrap" style="margin-top:10px"><table class="grid" id="screenKey"></table></div>
+      <div class="legend">▼＝その文字の直前に合図／色つき＝切り替え後の書き方（カタカナ・小文字・漢数字）</div>
+    </details>
+  </section>
+</main>
+
+<div class="print-area" id="printAnswer"></div>
+<div class="print-area" id="printBlank"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+
+  /* ---------- 文字データ ---------- */
+  const DIGIT_READ = ["ゼロ","いち","に","さん","よん","ご","ろく","なな","はち","きゅう"];
+  const KANJI_NUM  = ["〇","一","二","三","四","五","六","七","八","九"];
+  const KANA_BASIC = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわん".split("");
+  const KANA_DAKU  = "がぎぐげござじずぜぞだでどばびぶべぼぱぴぷぺぽ".split("");
+  const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  const ALPHA_READ = ["エー","ビー","シー","ディー","イー","エフ","ジー","エイチ","アイ","ジェー","ケー","エル","エム","エヌ","オー","ピー","キュー","アール","エス","ティー","ユー","ブイ","ダブリュー","エックス","ワイ","ゼット"];
+  const WORDS = {"2": ["そら", "くも", "たこ", "はね", "まめ", "みつ", "いぬ", "ねこ", "うし", "うま", "さる", "とり", "かに", "えび", "いか", "あめ", "ゆき", "かぜ", "やま", "かわ", "うみ", "しま", "はな", "くさ", "たけ", "もり", "いし", "すな", "ほし", "つき", "ひる", "よる", "あさ", "はし", "ふね", "くつ", "かさ", "いす", "つめ", "はこ", "かお", "くち", "みみ", "あし", "ゆび", "むね", "せみ", "はち", "あり", "かめ", "さけ", "なし", "もも", "かき", "くり", "こめ", "みそ", "のり", "すし", "えき", "まど", "いえ", "にわ", "ゆめ", "たま", "ふえ", "うた", "ねぎ", "なべ", "にじ", "そば", "かみ", "いと", "ぬの"], "3": ["さかな", "たまご", "りんご", "みかん", "いちご", "すいか", "めがね", "かばん", "くるま", "でんわ", "つくえ", "からす", "つばめ", "すずめ", "うさぎ", "きつね", "たぬき", "いるか", "くじら", "かえる", "めだか", "とんぼ", "あひる", "さくら", "あたま", "おなか", "せなか", "からだ", "てがみ", "はがき", "えほん", "とけい", "まくら", "ふとん", "たたみ", "まつり", "はなび", "ゆうひ", "こおり", "つらら", "だんご", "うどん", "ごはん", "おかし", "きのこ", "のはら", "はたけ", "たんぼ", "ことり", "ぼうし", "はさみ", "かがみ", "ほうき", "こたつ", "ろうか", "やかん", "おわん", "こども", "おとな", "みなと", "おしろ", "にもつ", "ことば", "なまえ", "おもち", "やさい", "ひよこ", "かもめ", "らくだ", "ぶどう", "もみじ", "すすき", "あさひ", "よぞら", "いなか", "ねずみ", "とかげ", "とうふ", "かるた", "すなば"], "4": ["たんぽぽ", "ひまわり", "にんじん", "だいこん", "たけのこ", "おにぎり", "あめだま", "えんぴつ", "みずうみ", "ほんだな", "かいだん", "かみなり", "ちりとり", "ぞうきん", "ふうせん", "くつした", "くだもの", "しまうま", "どんぐり", "ゆうやけ", "かまきり", "くわがた", "すいとう", "はみがき", "なわとび", "たけうま", "ぶらんこ", "てつぼう", "ひこうき", "ふみきり", "ゆうびん", "はなたば", "いのしし", "おおかみ", "みつばち", "あさがお", "おひさま", "おりがみ", "あやとり", "けんだま", "すごろく", "ともだち", "せんせい", "こくばん", "ろうそく", "ものさし", "けしごむ", "のりまき", "いちじく", "はくさい", "みそしる", "たまねぎ", "うみがめ", "あおむし", "こうもり", "ふくろう", "にわとり", "たなばた", "すずむし", "こおろぎ", "おてだま", "わたがし", "いもほり", "えんそく", "ふでばこ", "おみやげ", "みかづき"], "5": ["かたつむり", "かぶとむし", "かたぐるま", "おべんとう", "すべりだい", "ゆきだるま", "たからもの", "さくらんぼ", "さつまいも", "ほけんしつ", "つくしんぼ", "かくれんぼ", "おにいさん", "おねえさん", "おじいさん", "おばあさん", "おとうさん", "おかあさん", "あかとんぼ", "ひなまつり", "こいのぼり", "なつやすみ", "ふゆやすみ", "はるやすみ", "あまのがわ", "ながれぼし", "あまやどり", "たまごやき", "かきごおり", "ところてん", "すいかわり", "ほたるがり", "もみじがり", "たけとんぼ", "かみしばい", "すなあそび", "みずあそび", "あさごはん", "ひるごはん", "ばんごはん", "おおそうじ", "きりぎりす", "あまがえる", "はりねずみ", "あらいぐま", "かものはし", "やまあらし", "こうのとり"]};
+  const PICS = [{"id": "oni", "name": "節分の鬼", "bitmap": ["....#..........#....", "....##........##....", ".....##......##.....", ".....###....###.....", "...##############...", "..################..", ".##################.", ".##..##########..##.", ".####..######..####.", ".##################.", ".###...######...###.", ".###...######...###.", ".##################.", ".########..########.", ".##################.", ".##.#..........#.##.", ".##..............##.", "..################..", "...##############...", "....############...."], "text": "せつぶんのよるやまからおにがおりてきましたあかいかおにつのがにほんおおきなきばもみえますこどもたちはてにますとまめおにはそとふくはうちおおきなこえでまめまきですおにはあわててにげだしましたいえのなかにはふくのかみがきましたみんなでとしのかずだけまめたべますおにのめんはあかくてこわいかおですでもほんとうはやさしいおにでしたらいねんもまたあそびにきてよねまめまきのあとはみんなでえほうまきことしのえほうにむいてしずかにたべますことしもげんきですごせますようにおにはそとふくはうち"}, {"id": "kagami", "name": "鏡もち", "bitmap": ["............##......", ".........###.#......", "........#####.......", ".........###........", "..........#.........", ".....###########....", "....#############...", "....#############...", "......#########.....", "....#############...", "..#################.", "..#################.", "...###############..", ".##################.", ".##################.", "...##############...", "...######..######...", "...#####....#####...", "...#####....#####...", "...##############..."], "text": "しんねんあけましておめでとうございますとこのまにかがみもちがありますまるいもちがふたつかさなりますまるいかたちはえんまんのしるしふたつかさなるのはしあわせがかさなるようにうえにはだいだいがのりますだいだいはいえがだいだいつづくようにしたにはしろいかみとさんぽうとしがみさまのいるところですいちがつにはかがみびらきですもちはかなづちでわりますきるとはいわずひらくといいますおしるこやおぞうにでいただきますことしもみなげんきにすごせますように"}, {"id": "hitsuji", "name": "ひつじ（干支）", "bitmap": ["....................", "....................", "....................", "......#..#..#..#....", "#....############...", ".####.###########...", "##################..", "##.################.", "###################.", ".####.#############.", "..##..#############.", "......############..", "......###########...", "......###.###.###...", ".......#.#....#.#...", ".......#.#....#.#...", ".......#.#....#.#...", "......####...####...", "....................", "...................."], "text": "あたらしいとしがきましたことしのえとはひつじですまきばにしろいひつじがいますけはもこもこでふわふわですひつじはみんなとなかよしくさのうえでのんびりねむりますはるになるとけがりですそのけでてぶくろやくつしたができますおばあさんはあたたかいてぶくろでにこにこことしもへいわでおだやかないちねんになりますようにひつじのようにやさしいきもちでいたいね"}, {"id": "yukidaruma", "name": "雪だるま", "bitmap": [".......######.......", ".......######.......", "......########......", "........####........", ".......######.......", ".......#.##.#.......", ".......######.......", "#.#....##..##....#.#", ".#......####......#.", "..#...########...#..", "...#.##########.#...", "....#####.######....", "....############....", "....#####.######....", "....############....", "....#####.######....", "....############....", ".....##########.....", "......########......", "...................."], "text": "ゆきがたくさんふりましたこどもたちはそとであそびますちいさなゆきだまがころころころがすとどんどんおおきくなりますふたつかさねてゆきだるまめはまるいいしでくちはえだはなはにんじんえだのてでばんざいあたまにはばけつのぼうしてぶくろのてがつめたいけれどみんなでわらいあうとたのしいねよるはおつきさまとおはなししますあしたもあそぼうね"}, {"id": "ehomaki", "name": "恵方巻き", "bitmap": ["....................", "......########......", "....############....", "...####......####...", "..####........####..", "..###..........###..", ".###....####....###.", ".##....#.####....##.", ".##...######.#...##.", ".##...###.####...##.", ".##...####.###...##.", ".##...#.######...##.", ".##....####.#....##.", ".###....####....###.", "..###..........###..", "..####........####..", "...####......####...", "....############....", "......########......", "...................."], "text": "せつぶんのよるはえほうまきのりとごはんでくるくるまきますなかにはたまごやしいたけかにかまやさくらでんぶななつのぐでしちふくじんふくがまきこまれているのですきらずにまるごとたべますことしのえほうはどちらかなそのほうにむいてしずかにたべますねがいごとはこころのなかでさいごまでたべたらおねがいがかなうかもかぞくみんなでたべるとおいしいね"}, {"id": "momo", "name": "桃太郎の桃", "bitmap": [".........##.........", "........####........", "......########......", "....#####.######....", "...#####.########...", "..#####.##########..", ".######.###########.", ".#####.############.", "######.#############", "######.#############", "######.#############", "######.#############", ".#####.############.", ".######.###########.", "..#####.##########..", "#.######.#########.#", "##.#####.########.##", ".###.####.#####.###.", "..###.####.###.###..", "....#####..#####...."], "text": "むかしむかしあるところにおじいさんとおばあさんがいましたおじいさんはやまへしばかりにおばあさんはかわへせんたくにかわからおおきなももがどんぶらこどんぶらこももがぱかりとわれてなかからげんきなおとこのこなまえはももたろうももたろうはすくすくそだちましたももたろうはおにたいじへでかけますおばあさんのきびだんごがおべんとうみちでいぬにであいましたいぬがなかまになりましたつぎにさるときじもなかまですみんなでふねにのりおにがしまへいぬはがぶりとかみつきさるはつめでばりばりきじはくちばしでつつきますおにはまいりましたとあやまりましたたからものはむらのみんなへめでたしめでたし"}];
+  const COUNT_READ = ["","ひとつ","ふたつ","みっつ","よっつ","いつつ","むっつ","ななつ","やっつ","ここのつ","とお"];
+  const toKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
+
+  const MODES = [
+    {id:"num",      name:"数字（0〜9）",               sub:"基本。聞こえた数字を書く",              toggle:false, a:"数字",     b:null},
+    {id:"numkan",   name:"数字 ⇔ 漢数字",              sub:"合図で 3 ⇔ 三 を切り替え",              toggle:true,  a:"数字",     b:"漢数字"},
+    {id:"kana",     name:"ひらがな",                    sub:"聞こえたひらがなを書く",               toggle:false, a:"ひらがな", b:null},
+    {id:"kanakata", name:"ひらがな ⇔ カタカナ",         sub:"合図で あ ⇔ ア を切り替え",             toggle:true,  a:"ひらがな", b:"カタカナ"},
+    {id:"word",     name:"ことば（2〜5文字）",          sub:"そら・さかな などを1マス1字で書く",     toggle:false, a:"ひらがな", b:null},
+    {id:"wordkata", name:"ことば ⇔ カタカナ",           sub:"合図で そら ⇔ ソラ を切り替え",         toggle:true,  a:"ひらがな", b:"カタカナ"},
+    {id:"pic",      name:"絵が浮かぶ（とばし書き）",    sub:"「とばす」は空けて書く。最後に絵が出る", toggle:false, a:"ひらがな", b:null},
+    {id:"pickata",  name:"絵が浮かぶ ⇔ カタカナ",       sub:"とばし書き＋合図でカタカナ",           toggle:true,  a:"ひらがな", b:"カタカナ"},
+    {id:"abc",      name:"ローマ字（大文字）",          sub:"聞こえたアルファベットを書く",         toggle:false, a:"大文字",   b:null},
+    {id:"abcab",    name:"ローマ字 大文字 ⇔ 小文字",    sub:"合図で A ⇔ a を切り替え",               toggle:true,  a:"大文字",   b:"小文字"},
+  ];
+
+  /* ---------- 設定 ---------- */
+  const PRESETS = [ {gap:2.5, rate:0.8}, {gap:1.5, rate:1.0}, {gap:0.9, rate:1.2}, {gap:0.4, rate:1.4} ];
+  const S = { mode:"num", gap:1.5, rate:1.0, seed: 1 + Math.floor(Math.random()*9999) };
+  try { const saved = JSON.parse(localStorage.getItem("kikutore") || "{}"); Object.assign(S, saved); } catch(e){}
+  const save = () => { try { localStorage.setItem("kikutore", JSON.stringify({mode:S.mode,gap:S.gap,rate:S.rate})); } catch(e){} };
+
+  /* ---------- 乱数（問題番号で再現） ---------- */
+  function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function shuffle(a, r){ for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+  // items: [{v:値, cells:[マス番号…]}]  マス番号＝行*20+列
+  let items = [], signals = new Set();
+  const modeObj = () => MODES.find(m => m.id === S.mode) || MODES[0];
+  const isWord = () => S.mode.startsWith("word");
+  const isPic = () => S.mode.startsWith("pic");
+  const unit = () => isWord() ? "語" : "字";
+  const pic = () => PICS.find(p => p.id === $("picSel").value) || PICS[0];
+
+  let G = null, shownSheet = 0;
+  function sigGap(){
+    let [lo,hi] = {rare:[15,30], mid:[8,16], often:[4,9]}[$("sigFreq").value];
+    if (isWord()){ lo = Math.max(2, Math.ceil(lo/3)); hi = Math.max(lo+1, Math.ceil(hi/3)); }
+    return lo + Math.floor(G.r()*(hi-lo+1));
+  }
+  function build(){
+    G = {r: rng(+$("seed").value || 1), bag: [], prev: null, cell: 0, nextSig: null};
+    items = []; signals = new Set(); shownSheet = 0;
+    if (isPic()) buildPic(); else extend();
+    renderKey();
+  }
+  // 1枚（400マス）ぶん問題を追加する。止めるまで読み続けるので必要に応じて何枚でも足す
+  function extend(){
+    if (isPic()) return;
+    const m = modeObj(), r = G.r, target = (Math.floor(G.cell/400)+1)*400;
+    while (G.cell < target){
+      let v, L = 1;
+      if (isWord()){
+        const len = $("wordLen").value;
+        const pool = len === "mix" ? [2,3,4,5].flatMap(k => WORDS[k]) : WORDS[len];
+        if (!G.bag.length){ G.bag = shuffle(pool.slice(), r); if (G.bag[G.bag.length-1] === G.prev) G.bag.reverse(); }
+        v = G.bag.pop(); L = [...v].length;
+      } else {
+        const pool = S.mode.startsWith("num") ? DIGIT_READ.map((_,i)=>i)
+                   : S.mode.startsWith("kana") ? ($("kanaRange").value==="daku" ? KANA_BASIC.concat(KANA_DAKU) : KANA_BASIC)
+                   : ALPHA.map((_,i)=>i);
+        do { v = pool[Math.floor(r()*pool.length)]; } while (v === G.prev && r() < 0.7);
+      }
+      G.prev = v;
+      items.push({v, cells:[...Array(L)].map((_,j)=>G.cell+j)});   // ことばも行をまたいで続けて書く
+      G.cell += L;
+    }
+    if (m.toggle && $("sigMode").value === "auto"){
+      if (G.nextSig === null) G.nextSig = sigGap();
+      while (G.nextSig < items.length){ signals.add(G.nextSig); G.nextSig += sigGap(); }
+    }
+  }
+  // 絵モード：■のマスに文章を1字ずつ、空きマスは「とばす」
+  function buildPic(){
+    const P = pic(), chars = [...P.text], group = $("skipStyle").value === "group";
+    let k = 0, last = -1;
+    P.bitmap.forEach((row,r)=>[...row].forEach((c,col)=>{ if (c==="#") last = r*20+col; }));
+    let run = [];
+    const flush = () => {
+      if (!run.length) return;
+      if (group){ for (let a=0; a<run.length; a+=10) items.push({skip: Math.min(10, run.length-a), cells: run.slice(a, a+10)}); }
+      else run.forEach(c => items.push({skip:1, cells:[c]}));
+      run = [];
+    };
+    for (let n=0; n<=last; n++){
+      const ch = P.bitmap[Math.floor(n/20)][n%20];
+      if (ch === "#"){ flush(); items.push({v: chars[k++] || "あ", cells:[n]}); }
+      else run.push(n);
+    }
+    G.cell = 400;
+    if (modeObj().toggle && $("sigMode").value === "auto"){
+      const ci = items.map((it,i)=>it.skip?-1:i).filter(i=>i>=0);
+      let p = sigGap(); while (p < ci.length){ signals.add(ci[p]); p += sigGap(); }
+    }
+  }
+  const sheetOf = i => Math.floor(items[i].cells[0]/400);
+
+  function flippedAt(i){ let c=0; for (const s of signals) if (s<=i) c++; return c%2===1; }
+  function display(i){
+    if (items[i].skip) return "";
+    const v = items[i].v, f = flippedAt(i);
+    switch(S.mode){
+      case "num": return String(v);
+      case "numkan": return f ? KANJI_NUM[v] : String(v);
+      case "kana": case "word": case "pic": return v;
+      case "kanakata": case "wordkata": case "pickata": return f ? toKata(v) : v;
+      case "abc": return ALPHA[v];
+      case "abcab": return f ? ALPHA[v].toLowerCase() : ALPHA[v];
+    }
+  }
+  function reading(i){
+    const v = items[i].v;
+    if (S.mode.startsWith("num")) return DIGIT_READ[v];
+    if (items[i].skip){ const w = $("skipWord").value || "とばす"; return $("skipStyle").value==="group" ? COUNT_READ[items[i].skip] + " " + w : w; }
+    if (S.mode.startsWith("kana") || isWord() || isPic()) return v;
+    return ALPHA_READ[v];
+  }
+
+  /* ---------- 表の描画 ---------- */
+  function gridHTML(withAnswers, idPrefix, sheet){
+    const rows = 20, base = (sheet||0)*400;
+    const map = {};
+    if (withAnswers){
+      const tg = modeObj().toggle;
+      items.forEach((it,i) => {
+        if (it.skip){ it.cells.forEach(c => map[c] = {ch:"", sk:true}); return; }
+        const ch = [...display(i)], k = tg && flippedAt(i);
+        it.cells.forEach((c,j) => map[c] = {ch:ch[j], k, sig: j===0 && signals.has(i), first: j===0, last: j===it.cells.length-1});
+      });
+    }
+    let h = "<tr><th></th>"; for (let c=1;c<=20;c++) h += `<th>${c}</th>`; h += "</tr>";
+    for (let r=0;r<rows;r++){
+      h += `<tr><th>${r+1}</th>`;
+      for (let c=0;c<20;c++){
+        const n = base+r*20+c, d = map[n];
+        if (d){
+          const cls = [d.sk?"sk":"", d.k?"k":"", d.sig?"sig":"", isWord()&&d.first?"ws":"", isWord()&&d.last?"we":""].join(" ");
+          h += `<td class="${cls}" ${idPrefix?`id="${idPrefix}${n}"`:""}>${d.ch}</td>`;
+        } else h += `<td ${idPrefix?`id="${idPrefix}${n}"`:""}></td>`;
+      }
+      h += "</tr>";
+    }
+    return h;
+  }
+  function renderKey(){ $("screenKey").innerHTML = gridHTML(true, "k", shownSheet); $("keyTitle").textContent = `${shownSheet+1}枚目`; markCur(); }
+  function markCur(){
+    document.querySelectorAll("#screenKey td").forEach(td=>td.classList.remove("cur","done"));
+    if (!running) return;
+    for (let i=0;i<pos && i<items.length;i++) items[i].cells.forEach(c=>{ const e=$("k"+c); if(e) e.classList.add("done"); });
+    if (cur>=0 && items[cur]) items[cur].cells.forEach(c=>{ const e=$("k"+c); if(e) e.classList.add("cur"); });
+  }
+
+  function printSheet(kind){
+    const m = modeObj();
+    const lenTxt = isWord() ? `（${$("wordLen").selectedOptions[0].text.replace(/（.*$/,"")}）` : "";
+    if (kind === "answer"){
+      const reached = items.length && pos>0 ? sheetOf(Math.min(pos, items.length)-1) + 1 : 0;
+      const count = isPic() ? 1 : Math.max(+$("printN").value, reached);
+      while (G.cell < count*400) extend();
+      let html = "";
+      for (let sh=0; sh<count; sh++){
+        html += `<div class="sheet">
+        <h1>読み上げ表（指導者用）${isPic() ? "　" + pic().name : ""}</h1>
+        <div class="meta"><span>種類：${m.name.replace(/（.*）/,"")}${lenTxt}</span><span>問題番号：${$("seed").value}</span><span>${sh+1}枚目</span></div>
+        <table class="grid">${gridHTML(true,"",sh)}</table>
+        <div class="foot">${isPic() ? "空白のマス＝「とばす」。書いた字だけで絵が浮かび上がります。" : "左上から右へ、止めるまで続けて読み上げます。"}${m.toggle ? `▼＝その${isWord()?"ことば":"文字"}の直前に合図。灰色のマス＝「${m.b}」で書く（白いマス＝「${m.a}」）。` : ""}${isWord()?"ことばは行をまたいで続けて書きます（太線＝ことばの区切り）。":""}</div>
+      </div>`;
+      }
+      $("printAnswer").innerHTML = html;
+    } else {
+      $("printBlank").innerHTML = `<div class="sheet">
+        <h1>聞いて書こう</h1>
+        <div class="meta"><span>名前：</span><span>日付：</span><span>種類：</span><span>正解　　／</span></div>
+        <table class="grid">${gridHTML(false)}</table>
+        <div class="foot">左上のマスから右へ順に書きます。行の終わりまで書いたら、次の行の左はしへ。</div>
+      </div>`;
+    }
+    document.body.className = kind === "answer" ? "p-answer" : "p-blank";
+    setTimeout(()=>{ window.print(); }, 50);
+  }
+  window.addEventListener("afterprint", ()=>{ document.body.className=""; });
+
+  /* ---------- 音声 ---------- */
+  const synth = window.speechSynthesis;
+  let voices = [];
+  function loadVoices(){
+    if (!synth) { $("voiceWarn").style.display="block"; $("voiceWarn").textContent="このブラウザは音声読み上げに対応していません。Chrome・Edge・Safari などで開いてください。"; return; }
+    voices = synth.getVoices().filter(v => /^ja/i.test(v.lang));
+    const sel = $("voice"), keep = sel.value;
+    sel.innerHTML = voices.map((v,i)=>`<option value="${i}">${v.name}${v.localService?"（端末内）":"（ネット必要）"}</option>`).join("");
+    const local = voices.findIndex(v=>v.localService);
+    if (keep && voices[+keep]) sel.value = keep; else if (local>=0) sel.value = local;
+    const w = $("voiceWarn");
+    if (!voices.length){ w.style.display="block"; w.textContent="日本語の音声が見つかりません。端末の設定で日本語の読み上げ音声を追加してください（Windows：設定→時刻と言語→音声、Android：テキスト読み上げの設定、iPhone/iPad：設定→アクセシビリティ→読み上げコンテンツ→声）。"; }
+    else if (local<0){ w.style.display="block"; w.textContent="端末内の日本語音声がありません。オフラインで使う場合は、端末に日本語音声をダウンロードしてください。"; }
+    else w.style.display="none";
+  }
+  if (synth){ loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  function speak(text, rate){
+    return new Promise(res => {
+      if (!synth) return res();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = voices[+$("voice").value]; if (v){ u.voice = v; u.lang = v.lang; } else u.lang = "ja-JP";
+      u.rate = rate || S.rate;
+      let done = false; const fin = () => { if(!done){ done=true; res(); } };
+      u.onend = fin; u.onerror = fin;
+      setTimeout(fin, 4000 + text.length*600);
+      synth.speak(u);
+    });
+  }
+  let actx = null;
+  function chime(){
+    try{
+      actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+      const t0 = actx.currentTime;
+      [[988,0],[1319,0.18]].forEach(([f,d])=>{
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type="sine"; o.frequency.value=f; o.connect(g); g.connect(actx.destination);
+        g.gain.setValueAtTime(0.0001,t0+d); g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.55);
+        o.start(t0+d); o.stop(t0+d+0.6);
+      });
+    }catch(e){}
+    return sleepRaw(750);
+  }
+  async function playSignal(){
+    const s = $("sigSound").value;
+    if (s==="chime"||s==="both") await chime();
+    if (s==="voice"||s==="both") await speak($("sigWord").value || "チェンジ", 1.0);
+  }
+
+  /* ---------- 読み上げループ ---------- */
+  let running=false, paused=false, pos=0, cur=-1, token=0, wakeLock=null;
+  const sleepRaw = ms => new Promise(r=>setTimeout(r,ms));
+  async function sleep(ms, tk){ const end = Date.now()+ms; while(Date.now()<end){ if(tk!==token) return; while(paused && tk===token) await sleepRaw(100); await sleepRaw(Math.min(50, end-Date.now())); } }
+  async function waitPause(tk){ while(paused && tk===token) await sleepRaw(100); }
+
+  function updateStatus(){
+    const m = modeObj();
+    if (!running){ $("pos").textContent = pos>0 ? (isPic() ? "おわり（答え表と見くらべてみましょう）" : `おわり（${pos}${unit()}読みました）`) : "待機中"; $("stateTag").textContent = m.a; return; }
+    const i = Math.max(cur,0), c = items[i].cells[0] % 400, sh = sheetOf(i);
+    if (sh !== shownSheet){ shownSheet = sh; renderKey(); }
+    $("pos").textContent = `${sh+1}枚目 ${Math.floor(c/20)+1}行目 ${c%20+1}マス目${isPic() ? "" : `（${i+1}${unit()}目）`}`;
+    $("stateTag").textContent = m.toggle && flippedAt(i) ? m.b : m.a;
+    $("now").textContent = cur>=0 ? (items[cur].skip ? "とばす" : display(cur)) : "・";
+    $("now").style.fontSize = (isWord() || (cur>=0 && items[cur].skip)) ? "40px" : "64px";
+    $("now").classList.toggle("hidden", !$("showNow").checked);
+    markCur();
+  }
+
+  async function run(){
+    const tk = ++token;
+    running = true; paused = false; pos = 0; cur = -1; setButtons();
+    try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch(e){}
+    if (synth) synth.cancel();
+    await speak("はじめます", 1.0); await sleep(1200, tk);
+    while (tk===token){
+      await waitPause(tk); if (tk!==token) break;
+      if (pos >= items.length){
+        if (isPic()){ await sleep(800, tk); if (tk===token){ await speak("おわりです。えが できましたか", 1.0); finish(); } break; }
+        extend();
+      }
+      if (signals.has(pos) && modeObj().toggle){ await playSignal(); await sleep(400, tk); if (tk!==token) break; }
+      cur = pos; updateStatus();
+      await speak(reading(pos), items[pos].skip ? Math.min(S.rate, 1.0) : undefined);
+      pos++;
+      await sleep(S.gap*1000, tk);
+    }
+  }
+  function finish(){ running=false; paused=false; cur=-1; token++; if (synth) synth.cancel(); if (wakeLock){ wakeLock.release().catch(()=>{}); wakeLock=null; } setButtons(); updateStatus(); markCur(); }
+
+  function setButtons(){
+    const m = modeObj();
+    $("start").disabled = running;
+    $("pause").disabled = !running; $("pause").textContent = paused ? "▶ 再開" : "❚❚ 一時停止";
+    $("again").disabled = !running || cur<0;
+    $("stop").disabled = !running;
+    $("sigBtn").disabled = !(running && m.toggle && $("sigMode").value==="manual");
+    ["seed","newSeed","kanaRange","wordLen","picSel","skipStyle","sigMode","sigFreq"].forEach(id=>$(id).disabled = running);
+    document.querySelectorAll("#modes button").forEach(b=>b.disabled = running);
+    $("sigFreq").style.display = $("sigMode").value==="auto" ? "" : "none";
+    $("wordRow").style.display = isWord() ? "" : "none";
+    $("picRow").style.display = isPic() ? "" : "none";
+    $("kanaRow").style.display = S.mode.startsWith("kana") ? "" : "none";
+  }
+
+  /* ---------- UI ---------- */
+  $("picSel").innerHTML = PICS.map(p=>`<option value="${p.id}">${p.name}（${[...p.text].length}字）</option>`).join("");
+  $("modes").innerHTML = MODES.map(m=>`<button data-mode="${m.id}">${m.name}<small>${m.sub}</small></button>`).join("");
+  function refreshModeUI(){ document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on", b.dataset.mode===S.mode)); }
+  document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{ S.mode=b.dataset.mode; save(); refreshModeUI(); build(); setButtons(); updateStatus(); });
+
+  function refreshSpeed(){
+    $("gapVal").textContent = S.gap.toFixed(1)+"秒";
+    $("rateVal").textContent = S.rate.toFixed(1)+"倍";
+    document.querySelectorAll("[data-preset]").forEach(b=>{ const p=PRESETS[+b.dataset.preset]; b.classList.toggle("on", Math.abs(p.gap-S.gap)<.01 && Math.abs(p.rate-S.rate)<.01); });
+    save();
+  }
+  document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{ Object.assign(S, PRESETS[+b.dataset.preset]); refreshSpeed(); });
+  $("gapMinus").onclick=()=>{ S.gap=Math.max(0.1, Math.round((S.gap-0.1)*10)/10); refreshSpeed(); };
+  $("gapPlus").onclick =()=>{ S.gap=Math.min(6, Math.round((S.gap+0.1)*10)/10); refreshSpeed(); };
+  $("rateMinus").onclick=()=>{ S.rate=Math.max(0.5, Math.round((S.rate-0.1)*10)/10); refreshSpeed(); };
+  $("ratePlus").onclick =()=>{ S.rate=Math.min(2.0, Math.round((S.rate+0.1)*10)/10); refreshSpeed(); };
+
+  $("seed").value = S.seed;
+  $("newSeed").onclick=()=>{ $("seed").value = 1+Math.floor(Math.random()*9999); build(); };
+  ["seed","kanaRange","wordLen","picSel","skipStyle","sigMode","sigFreq"].forEach(id=>$(id).addEventListener("change",()=>{ build(); setButtons(); }));
+  $("showNow").onchange = updateStatus;
+
+  $("start").onclick = ()=>{ build(); run(); };
+  $("pause").onclick = ()=>{ paused=!paused; if (paused && synth) synth.cancel(); setButtons(); };
+  $("again").onclick = async ()=>{ if (cur<0) return; const wasPaused = paused; paused = true; if (synth) synth.cancel(); await sleepRaw(150); await speak(reading(cur)); paused = wasPaused; setButtons(); };
+  $("stop").onclick = ()=>{ finish(); speak("おわりです", 1.0); };
+  $("sigBtn").onclick = ()=>{ const at = (cur===pos) ? pos+1 : pos; if (at >= items.length) extend(); signals.add(at); renderKey(); };
+  $("sigTest").onclick = ()=>playSignal();
+  $("printAnswerBtn").onclick = ()=>printSheet("answer");
+  $("printBlankBtn").onclick = ()=>printSheet("blank");
+
+  refreshModeUI(); refreshSpeed(); build(); setButtons(); updateStatus();
+})();
+</script>
+<script>
+// ホーム画面アプリ（PWA）として公開したときだけ、オフライン用のしくみを登録する
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
