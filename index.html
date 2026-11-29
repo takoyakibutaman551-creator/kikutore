@@ -149,6 +149,9 @@
   .ks.ans .bx:not(.pre){border-color:#d01818}
   .pdfbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fafbfc}
   .pdfh{font-weight:800;margin-bottom:4px}
+  .pdfv{position:fixed;inset:0;z-index:210;background:#525659;flex-direction:column}
+  .pdfv iframe{flex:1;width:100%;border:0;background:#fff}
+  @media print{.pdfv{display:none!important}}
   .pv{position:fixed;inset:0;z-index:200;background:#dfe3e8;overflow:auto;-webkit-overflow-scrolling:touch}
   html.pv-open,html.pv-open body{overflow:hidden}
   .pvbar{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -172,7 +175,7 @@
 <body>
 <header>
   <h1>聞くトレ 読み上げアプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.1.0</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.1.1</span></p>
 </header>
 
 <main>
@@ -361,6 +364,11 @@
   </section>
 </main>
 
+<div class="pdfv" id="pdfv" style="display:none">
+  <div class="pvbar"><b id="pdfvTitle">PDF</b><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvClose">✕ 閉じる</button></div>
+  <div class="pvnote">全部のページが表示されないときや、ここから印刷できないときは「📤 アプリに送る」を押して、送り先で「プリント」かプリンターのアプリを選んでください。</div>
+  <iframe id="pdfvFrame" title="PDF" src="about:blank"></iframe>
+</div>
 <div class="pv" id="pv" style="display:none">
   <div class="pvbar"><b>印刷プレビュー</b><button class="primary" id="pvPrint">🖨 印刷する</button><button id="pvClose">✕ 閉じる</button></div>
   <div class="pvnote" id="pvNote" style="display:none">iPhone・iPadのホーム画面アプリでは「印刷する」を押しても印刷画面が出ないことがあります。そのときは、この画面で中身を確認し、印刷はパソコンか、Safariでこのページを開いて行ってください。</div>
@@ -2649,12 +2657,24 @@
     }
     if (!file){ await prefetchPdf(); file = pdfCache[f];
       if (file && navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; } } }
-    window.open(f, "_blank");
+    openPdfViewer(f);
   }
+  // PDFはアプリの中の画面で開く（ホーム画面アプリでも「閉じる」で戻れる）
+  function openPdfViewer(f){
+    $("pdfvTitle").textContent = (PDFS.find(x=>x.f===f) || {t:f}).t;
+    $("pdfvFrame").src = f;
+    $("pdfv").style.display = "flex"; document.documentElement.classList.add("pv-open");
+  }
+  function closePdfViewer(){
+    $("pdfv").style.display = "none"; $("pdfvFrame").src = "about:blank";
+    document.documentElement.classList.remove("pv-open");
+  }
+  $("pdfvClose").onclick = closePdfViewer;
+  $("pdfvShare").onclick = sharePdf;
   fillPdfSel();
   $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
   $("pdfShare").onclick = sharePdf;
-  $("pdfOpen").onclick = ()=>window.open($("pdfSel").value, "_blank");
+  $("pdfOpen").onclick = ()=>openPdfViewer($("pdfSel").value);
   ["ksKind","ksStep"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
 
   // 印刷プレビュー（印刷画面が出ない端末でも中身を確認できる）
