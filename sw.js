@@ -1,6 +1,6 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "1.9.0";
+const VERSION = "1.9.1";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
@@ -20,7 +20,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, {cache: "no-cache"}).then(res => {
       if (res.ok && new URL(e.request.url).origin === location.origin) {
         const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy));
       }
