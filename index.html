@@ -147,6 +147,8 @@
   .ks .mental{font-size:9pt;color:#777;margin-top:4mm}
   .ks .redsmall{color:#d01818;font-size:11.5pt;margin-top:3mm;line-height:1.8}
   .ks.ans .bx:not(.pre){border-color:#d01818}
+  .pdfbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fafbfc}
+  .pdfh{font-weight:800;margin-bottom:4px}
   .pv{position:fixed;inset:0;z-index:200;background:#dfe3e8;overflow:auto;-webkit-overflow-scrolling:touch}
   html.pv-open,html.pv-open body{overflow:hidden}
   .pvbar{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -170,7 +172,7 @@
 <body>
 <header>
   <h1>聞くトレ 読み上げアプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.0.0</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.1.0</span></p>
 </header>
 
 <main>
@@ -339,6 +341,13 @@
       <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
       <button id="printAnswerBtn">🖨 読み上げ表（答え）を印刷</button>
       <button id="printBlankBtn">🖨 受講者用の白紙マス目を印刷</button>
+    </div>
+    <div class="pdfbox">
+      <div class="pdfh">📤 コピー機・プリンターのアプリで印刷する</div>
+      <p class="note">印刷用のPDFを、エプソン・キヤノン・ブラザー・シャープなどのプリンター／コピー機のアプリや、コンビニ印刷のアプリに送れます。「アプリに送る」を押すと、送り先のアプリを選ぶ画面が出ます。</p>
+      <div class="row"><select id="pdfSel" style="max-width:100%;flex:1"></select></div>
+      <div class="row"><button class="primary" id="pdfShare">📤 アプリに送る</button><button id="pdfOpen">📄 PDFを開く</button></div>
+      <p class="note" id="pdfState"></p>
     </div>
     <p class="note">A4縦で印刷されます。読み上げ表は「問題番号」ごとに同じ内容です。止めるまで読み続けるので、何枚目まで使いそうかを選んで印刷してください（読み上げ後に印刷すると、読んだところまでの枚数が自動で入ります）。手動の合図を使った場合は、終了後に印刷すると合図の位置（▼）が入ります。</p>
   </section>
@@ -2600,6 +2609,54 @@
     document.body.className = kind === "answer" ? "p-answer" : "p-blank";
     showPreview();
   }
+  /* ---------- コピー機・プリンターのアプリにPDFを送る ---------- */
+  const PDFS = [];
+  KUMON.ORDER.forEach(K => KUMON.S[K].forEach(st => {
+    PDFS.push({f:`ks_${K}${st.step}_mondai.pdf`, t:`段階別 ${K}-${st.step} 問題（5枚）：${KUMON.NAMES[K]}／${st.title}`, g:"段階別プリント"});
+    PDFS.push({f:`ks_${K}${st.step}_kotae.pdf`,  t:`段階別 ${K}-${st.step} 解答（5枚）：${KUMON.NAMES[K]}／${st.title}`, g:"段階別プリント"});
+  }));
+  PDFS.push({f:"series_mondai_all.pdf", t:"段階別 問題プリント 100枚すべて", g:"まとめ"},
+            {f:"series_kotae_all.pdf",  t:"段階別 解答プリント 100枚すべて", g:"まとめ"},
+            {f:"series_guide.pdf",      t:"段階別プリント 指導の手引き", g:"まとめ"},
+            {f:"calc_print.pdf",        t:"計算プリント（種類別・15枚）", g:"まとめ"},
+            {f:"sheets_blank.pdf",      t:"受講者用紙（白紙マス目・区切り入り・左右）", g:"まとめ"},
+            {f:"teacher_text.pdf",      t:"講師用テキスト（全教材）", g:"まとめ"});
+  const pdfCache = {};
+  function fillPdfSel(){
+    const groups = [...new Set(PDFS.map(x=>x.g))];
+    $("pdfSel").innerHTML = groups.map(g=>`<optgroup label="${g}">${PDFS.filter(x=>x.g===g).map(x=>`<option value="${x.f}">${x.t}</option>`).join("")}</optgroup>`).join("");
+  }
+  function pdfAutoSelect(){
+    if (isSer()) $("pdfSel").value = `ks_${$("ksKind").value}${$("ksStep").value}_mondai.pdf`;
+    else if (isCalc()) $("pdfSel").value = "calc_print.pdf";
+    else if (isCre() || S.mode==="num" || !isBody()) { if (!$("pdfSel").value) $("pdfSel").value = "sheets_blank.pdf"; }
+    prefetchPdf();
+  }
+  async function prefetchPdf(){
+    const f = $("pdfSel").value; if (!f || pdfCache[f]) return;
+    try { const r = await fetch(f); if (r.ok){ const b = await r.blob(); pdfCache[f] = new File([b], f, {type:"application/pdf"}); } } catch(e){}
+    pdfStatus();
+  }
+  function pdfStatus(){
+    const f = $("pdfSel").value;
+    $("pdfState").textContent = pdfCache[f] ? "準備できました。「アプリに送る」で、使いたいコピー機・プリンターのアプリを選べます。" : (navigator.onLine === false ? "インターネットにつながると準備できます（一度使ったPDFは、次からオフラインでも使えます）。" : "PDFを準備しています…");
+  }
+  async function sharePdf(){
+    const f = $("pdfSel").value, t = $("pdfSel").selectedOptions[0].text;
+    let file = pdfCache[f];
+    if (file && navigator.canShare && navigator.canShare({files:[file]})){
+      try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; }
+    }
+    if (!file){ await prefetchPdf(); file = pdfCache[f];
+      if (file && navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; } } }
+    window.open(f, "_blank");
+  }
+  fillPdfSel();
+  $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
+  $("pdfShare").onclick = sharePdf;
+  $("pdfOpen").onclick = ()=>window.open($("pdfSel").value, "_blank");
+  ["ksKind","ksStep"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
+
   // 印刷プレビュー（印刷画面が出ない端末でも中身を確認できる）
   function showPreview(){
     const el = document.body.classList.contains("p-answer") ? $("printAnswer") : $("printBlank");
@@ -2804,7 +2861,7 @@
     S.mode = id; save(); refreshModeUI(); fillCre();
     if (isBody() && S.gap < 2.5){ S.gap = 3.0; refreshSpeed(); }
     if (isCre()) $("creRep").value = (S.mode==="w_kiki" || S.mode==="w_ai" || S.mode==="h_sayonara") ? "1" : "2";
-    build(); setButtons(); updateStatus();
+    build(); setButtons(); updateStatus(); pdfAutoSelect();
   }
   function refreshModeUI(){
     document.querySelectorAll("#modesAll button").forEach(b=>b.classList.toggle("on", b.dataset.mode===S.mode));
@@ -2848,6 +2905,7 @@
   $("ksRange").addEventListener("change", setButtons);
   curCat = (CATS.find(c=>c.f(modeObj())) || CATS[0]).id;
   renderCats(); renderModes(); refreshSpeed();
+  pdfAutoSelect();
   new MutationObserver(()=>{ $("barPos").textContent = $("pos").textContent; }).observe($("pos"), {childList:true, characterData:true, subtree:true}); fillCre(); build(); setButtons(); updateStatus();
 })();
 </script>
