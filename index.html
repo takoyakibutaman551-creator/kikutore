@@ -202,7 +202,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.4.1</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.4.2</span></p>
 </header>
 
 <main>
@@ -2995,22 +2995,30 @@
 // ── iPhone/iPad：アイコン変更のお知らせ（以前から使っている人に1回だけ） ──
 (function(){
   try {
-    const KEY = "iconNotice240";
+    const KEY = "iconNotice242";
     if (localStorage.getItem(KEY)) return;
     const hadOld = !!localStorage.getItem("kikutore");
     localStorage.setItem(KEY, "1");
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const standalone = window.navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
     if (!(ios && standalone && hadOld)) return;
+    const URL = "https://takoyakibutaman551-creator.github.io/kikutore/";
     const box = document.createElement("div");
     box.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px";
     box.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:360px;padding:22px 20px;text-align:center;font-size:16px;line-height:1.7;color:#222">'
       + '<img src="icon-192.png" alt="" style="width:84px;height:84px;border-radius:20px;margin-bottom:8px">'
       + '<div style="font-weight:bold;font-size:18px;margin-bottom:6px">アイコンが新しくなりました</div>'
       + '<div style="text-align:left">名前も「脳力開発アプリ」に変わりました。iPhone・iPad では、ホーム画面のアイコンは自動では変わりません。<br>'
-      + '① ホーム画面の古いアイコンを長押しして削除<br>② Safari でこのアプリのページを開く<br>③ 共有ボタン →「ホーム画面に追加」<br>で新しいアイコンになります。</div>'
-      + '<button style="margin-top:14px;font-size:16px;padding:10px 28px;border:0;border-radius:10px;background:#e2668f;color:#fff">OK</button></div>';
-    box.querySelector("button").onclick = () => box.remove();
+      + '① 下の「アドレスをコピー」を押す<br>② ホーム画面の古いアイコンを長押しして削除<br>③ Safari を開き、上のアドレス欄を長押しして「ペースト」<br>④ 共有ボタン →「ホーム画面に追加」<br>で新しいアイコンになります。</div>'
+      + '<div style="margin-top:10px;padding:8px;background:#fff4c8;border-radius:8px;font-size:13px;word-break:break-all">' + URL + '</div>'
+      + '<button id="icCopy" style="margin-top:10px;font-size:16px;padding:10px 18px;border:0;border-radius:10px;background:#4caf50;color:#fff">アドレスをコピー</button> '
+      + '<button id="icOk" style="margin-top:10px;font-size:16px;padding:10px 24px;border:0;border-radius:10px;background:#e2668f;color:#fff">OK</button></div>';
+    box.querySelector("#icOk").onclick = () => box.remove();
+    box.querySelector("#icCopy").onclick = (ev) => {
+      const done = () => { ev.target.textContent = "コピーしました ✓"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(URL).then(done, () => prompt("このアドレスをコピーしてください", URL));
+      else prompt("このアドレスをコピーしてください", URL);
+    };
     document.body.appendChild(box);
   } catch(e){}
 })();
