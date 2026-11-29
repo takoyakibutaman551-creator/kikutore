@@ -202,7 +202,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.4.2</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.4.3</span></p>
 </header>
 
 <main>
@@ -2667,22 +2667,32 @@
     PDFS.push({f:`ks_${K}${st.step}_mondai.pdf`, t:`段階別 ${K}-${st.step} 問題（5枚）：${KUMON.NAMES[K]}／${st.title}`, g:"段階別プリント"});
     PDFS.push({f:`ks_${K}${st.step}_kotae.pdf`,  t:`段階別 ${K}-${st.step} 解答（5枚）：${KUMON.NAMES[K]}／${st.title}`, g:"段階別プリント"});
   }));
-  PDFS.push({f:"series_mondai_all.pdf", t:"段階別 問題プリント 180枚すべて", g:"まとめ"},
-            {f:"series_kotae_all.pdf",  t:"段階別 解答プリント 180枚すべて", g:"まとめ"},
-            {f:"series_guide.pdf",      t:"段階別プリント 指導の手引き", g:"まとめ"},
-            {f:"calc_print.pdf",        t:"計算プリント（種類別・27枚）", g:"まとめ"},
-            {f:"sheets_blank.pdf",      t:"受講者用紙（白紙マス目・区切り入り・左右）", g:"まとめ"},
-            {f:"teacher_text.pdf",      t:"講師用テキスト（全教材）", g:"まとめ"});
+  PDFS.push({f:"series_mondai_all.pdf", t:"段階別 問題プリント 180枚すべて", g:"段階別プリント まとめ"},
+            {f:"series_kotae_all.pdf",  t:"段階別 解答プリント 180枚すべて", g:"段階別プリント まとめ"},
+            {f:"series_guide.pdf",      t:"段階別プリント 指導の手引き", g:"段階別プリント まとめ"},
+            {f:"calc_print.pdf",        t:"計算プリント（種類別・27枚）", g:"計算問題"},
+            {f:"sheets_blank.pdf",      t:"受講者用紙（白紙マス目・区切り入り・左右）", g:"聞いて書く・ワーク"},
+            {f:"teacher_text.pdf",      t:"講師用テキスト（全教材）", g:"聞いて書く・ワーク"});
   const pdfCache = {};
+  // いま選んでいる教材に合うPDFを上に並べ、自動で選ぶ
+  function pdfOrder(){
+    if (isSer()) return ["段階別プリント","段階別プリント まとめ","計算問題","聞いて書く・ワーク"];
+    if (isCalc()) return ["計算問題","段階別プリント まとめ","段階別プリント","聞いて書く・ワーク"];
+    return ["聞いて書く・ワーク","計算問題","段階別プリント まとめ","段階別プリント"];
+  }
+  let pdfOrderKey = "";
   function fillPdfSel(){
-    const groups = [...new Set(PDFS.map(x=>x.g))];
-    $("pdfSel").innerHTML = groups.map(g=>`<optgroup label="${g}">${PDFS.filter(x=>x.g===g).map(x=>`<option value="${x.f}">${x.t}</option>`).join("")}</optgroup>`).join("");
+    const order = pdfOrder(), key = order.join();
+    if (key === pdfOrderKey) return; pdfOrderKey = key;
+    $("pdfSel").innerHTML = order.map(g=>`<optgroup label="${g}">${PDFS.filter(x=>x.g===g).map(x=>`<option value="${x.f}">${x.t}</option>`).join("")}</optgroup>`).join("");
   }
   function pdfAutoSelect(){
+    fillPdfSel();
     if (isSer()) $("pdfSel").value = `ks_${$("ksKind").value}${$("ksStep").value}_mondai.pdf`;
     else if (isCalc()) $("pdfSel").value = "calc_print.pdf";
-    else if (isCre() || S.mode==="num" || !isBody()) { if (!$("pdfSel").value) $("pdfSel").value = "sheets_blank.pdf"; }
-    prefetchPdf();
+    else if (isBody()) $("pdfSel").value = "teacher_text.pdf";
+    else $("pdfSel").value = "sheets_blank.pdf";
+    prefetchPdf(); pdfStatus();
   }
   async function prefetchPdf(){
     const f = $("pdfSel").value; if (!f || pdfCache[f]) return;
