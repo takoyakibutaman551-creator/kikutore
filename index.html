@@ -202,7 +202,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.5.0</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.5.1</span></p>
 </header>
 
 <main>
@@ -2672,6 +2672,8 @@
             {f:"series_guide.pdf",      t:"段階別プリント 指導の手引き", g:"段階別プリント まとめ"},
             {f:"calc_print.pdf",        t:"計算プリント（種類別・27枚）", g:"計算問題"},
             {f:"sheets_blank.pdf",      t:"受講者用紙（白紙マス目・区切り入り・左右）", g:"聞いて書く・ワーク"},
+            {f:"pics_kantan.pdf",       t:"絵が浮かぶ 読み上げ表（答え）かんたん版 6枚", g:"聞いて書く・ワーク"},
+            {f:"pics_jikkuri.pdf",      t:"絵が浮かぶ 読み上げ表（答え）じっくり版 6枚", g:"聞いて書く・ワーク"},
             {f:"teacher_text.pdf",      t:"講師用テキスト（全教材）", g:"聞いて書く・ワーク"});
   const pdfCache = {};
   // いま選んでいる教材に合うPDFを上に並べ、自動で選ぶ
@@ -2690,6 +2692,7 @@
     fillPdfSel();
     if (isSer()) $("pdfSel").value = `ks_${$("ksKind").value}${$("ksStep").value}_mondai.pdf`;
     else if (isCalc()) $("pdfSel").value = "calc_print.pdf";
+    else if (isPic()) $("pdfSel").value = pic().lv === "かんたん" ? "pics_kantan.pdf" : "pics_jikkuri.pdf";
     else if (isBody()) $("pdfSel").value = "teacher_text.pdf";
     else $("pdfSel").value = "sheets_blank.pdf";
     prefetchPdf(); pdfStatus();
@@ -2729,7 +2732,7 @@
   $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
   $("pdfShare").onclick = sharePdf;
   $("pdfOpen").onclick = ()=>openPdfViewer($("pdfSel").value);
-  ["ksKind","ksStep"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
+  ["ksKind","ksStep","picSel"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
 
   /* ---------- 計算問題の指導書（アプリ内で読む） ---------- */
   function showGuide(id){
