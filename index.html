@@ -35,6 +35,30 @@
   button.warn{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
   button.big{font-size:18px;padding:12px 20px}
   button:disabled{opacity:.4;cursor:default}
+  .kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .kinds button{text-align:left;padding:12px 12px;border-radius:14px;line-height:1.35}
+  .kinds button b{display:block;font-size:17px}
+  .kinds button small{display:block;font-size:12px;opacity:.8;margin-top:3px}
+  .kinds button.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+  h2.sub{font-size:15px;margin:12px 0 6px;color:var(--sub)}
+  #modesAll.grouped{display:block}
+  details.mg{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#fff}
+  details.mg summary{padding:9px 12px;font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}
+  details.mg summary::-webkit-details-marker{display:none}
+  details.mg summary::before{content:"▶";display:inline-block;font-size:11px;margin-right:6px;transition:transform .15s}
+  details.mg[open] summary::before{transform:rotate(90deg)}
+  details.mg .mgn{font-size:11.5px;font-weight:400;color:var(--sub);margin-left:6px}
+  details.mg .modes{padding:0 8px 8px}
+  .mgrp{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--sub);margin:8px 0 0;padding-bottom:2px;border-bottom:1px dashed var(--line)}
+  .doclist .doc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fafbfc}
+  .doclist .doc b{font-size:15.5px}
+  .doclist .doc p{margin:4px 0 8px;font-size:13px;color:var(--sub)}
+  .doclist .doc .row{margin:0}
+  body.kind-print .lo{display:none!important}
+  body.docmode .nodoc{display:none!important}
+  .pdfpages{flex:1;overflow:auto;background:#555;padding:8px;-webkit-overflow-scrolling:touch}
+  .pdfpages canvas,.pdfpages img{display:block;width:100%;max-width:900px;margin:0 auto 10px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pdfpages .pmsg{color:#fff;text-align:center;padding:20px;font-size:15px}
   .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-bottom:10px}
   .cats button{display:flex;align-items:center;gap:6px;font-size:13px;padding:8px 8px;border-radius:99px;text-align:left;line-height:1.25}
   .cats button .ci{font-size:16px}
@@ -148,6 +172,12 @@
   .ks .zero{font-size:10pt;color:#1f4f9e;margin-top:2mm}.ks .zero.red{color:#d01818}.ks .zero+.hint{margin-top:1mm;line-height:2.3}
   .ks .hint{font-size:12.5pt;margin-top:4mm;line-height:2.5}
   .ks .work{margin-top:3mm}
+  .sheet.work h3{font-size:15pt;margin:3mm 0 2mm}
+  .sheet.work .wtext{border:0.3mm solid #999;border-radius:2mm;padding:2mm 4mm;margin:2mm 0}
+  .sheet.work .wtext p{font-size:13pt;margin:1.2mm 0;line-height:1.6}
+  .sheet.work .wprompt{font-size:12.5pt;font-weight:700;margin:4mm 0 2mm;line-height:1.6}
+  .sheet.work .wex{font-size:11pt;color:#444;margin:1mm 0 2mm}
+  .sheet.work .wlines div{border-bottom:0.3mm solid #999;height:12mm}
   .ks .wl{font-size:9pt;color:#555}
   .ks .line{border-bottom:.3mm dashed #999;height:12mm;font-size:12pt;line-height:14mm}
   .ks .mental{font-size:9pt;color:#777;margin-top:4mm}
@@ -205,17 +235,21 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.7.2</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.8.0</span></p>
 </header>
 
 <main>
   <div class="warnbox" id="voiceWarn"></div>
 
   <section class="card">
-    <h2>① トレーニングの種類</h2>
+    <h2>① どう取り組む？</h2>
+    <div class="kinds" id="kinds"></div>
+    <h2 class="sub">② ジャンル</h2>
     <div class="cats" id="cats"></div>
+    <h2 class="sub">③ 教材をえらぶ</h2>
     <div class="modes" id="modesAll"></div>
-    <div class="curmode" id="curMode"></div>
+    <div class="doclist" id="docList"></div>
+    <div class="curmode nodoc" id="curMode"></div>
     <div class="row" id="wordRow" style="margin-top:10px">
       <label class="lbl">ことばの長さ</label>
       <select id="wordLen">
@@ -279,8 +313,8 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>② 読み上げスピード</h2>
+  <section class="card lo nodoc">
+    <h2>読み上げスピード</h2>
     <div class="row">
       <button data-preset="0">ゆっくり</button>
       <button data-preset="1">ふつう</button>
@@ -302,8 +336,8 @@
     <p class="note">読み上げ中でもボタンで変更できます（次の文字から反映）。「はじめます」「チェンジ」などの案内は、いつもふつうの速さで話します。</p>
   </section>
 
-  <section class="card" id="sigCard">
-    <h2>③ 合図（切り替え）の設定</h2>
+  <section class="card lo nodoc" id="sigCard">
+    <h2>合図（切り替え）の設定</h2>
     <div class="row">
       <label class="lbl">合図の出し方</label>
       <select id="sigMode">
@@ -330,21 +364,21 @@
     <p class="note">合図が鳴るたびに「ひらがな⇔カタカナ」「大文字⇔小文字」「数字⇔漢数字」が切り替わります。切り替えのない種類では合図は使いません。</p>
   </section>
 
-  <section class="card">
-    <h2>④ 問題と読み上げ</h2>
+  <section class="card nodoc">
+    <h2 id="runHead">読み上げる</h2>
     <div class="row" id="seedRow">
       <label class="lbl">問題番号</label>
       <input type="number" id="seed" min="1" max="99999" style="width:100px">
       <button id="newSeed">新しい問題</button>
     </div>
-    <div class="row">
+    <div class="row lo">
       <label><input type="checkbox" id="showNow"> 読んでいる文字を画面に出す</label>
     </div>
-    <div class="row">
+    <div class="row lo">
       <label class="lbl">声</label>
       <select id="voice" style="max-width:100%"></select>
     </div>
-    <div class="ctrl" id="ctrlBar">
+    <div class="ctrl lo" id="ctrlBar">
       <div class="barpos" id="barPos">待機中</div>
       <div class="ctrlbtns">
       <button class="primary big" id="start">▶ スタート</button>
@@ -357,8 +391,8 @@
       </div>
     </div>
     <div id="ruleBox" class="rulebox" style="display:none"></div>
-    <div id="calcBox" class="calcbox" style="display:none"></div>
-    <div class="status" style="margin-top:8px">
+    <div class="lo"><div id="calcBox" class="calcbox" style="display:none"></div></div>
+    <div class="status lo" style="margin-top:8px">
       <div id="nowWrap"><div class="now hidden" id="now">・</div></div>
       <div>
         <div class="pos" id="pos">待機中</div>
@@ -368,18 +402,13 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>⑤ 印刷</h2>
+  <section class="card nodoc">
+    <h2>印刷</h2>
     <div class="row">
       <span id="ksRangeWrap"><select id="ksRange"><option value="one">この1枚</option><option value="step">このステップの5枚まとめて</option></select></span>
       <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
       <button id="printAnswerBtn">🖨 読み上げ表（答え）を印刷</button>
       <button id="printBlankBtn">🖨 受講者用の白紙マス目を印刷</button>
-    </div>
-    <div class="pdfbox" style="background:#fff8e6">
-      <div class="pdfh">📚 そのまま使えるプリント</div>
-      <div class="row"><button class="primary" id="quickTenbyo">🧊 立体の点つなぎ（左右を見くらべてうつす・40問）</button></div>
-      <p class="note">押すとPDFが開きます。そこから「📤 アプリに送る」でプリンターのアプリに送れます。印刷は「実際のサイズ（100%）」で。</p>
     </div>
     <div class="pdfbox">
       <div class="pdfh">📤 コピー機・プリンターのアプリで印刷する</div>
@@ -408,7 +437,7 @@
 <div class="pdfv" id="pdfv" style="display:none">
   <div class="pvbar"><b id="pdfvTitle">PDF</b><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvClose">✕ 閉じる</button></div>
   <div class="pvnote">全部のページが表示されないときや、ここから印刷できないときは「📤 アプリに送る」を押して、送り先で「プリント」かプリンターのアプリを選んでください。</div>
-  <iframe id="pdfvFrame" title="PDF" src="about:blank"></iframe>
+  <div id="pdfvPages" class="pdfpages"></div>
 </div>
 <div class="pv" id="pv" style="display:none">
   <div class="pvbar"><b>印刷プレビュー</b><button class="primary" id="pvPrint">🖨 印刷する</button><button id="pvClose">✕ 閉じる</button></div>
@@ -2290,9 +2319,9 @@
 
   /* ---------- 設定 ---------- */
   const PRESETS = [ {gap:2.5, rate:0.8}, {gap:1.5, rate:1.0}, {gap:0.9, rate:1.2}, {gap:0.4, rate:1.4} ];
-  const S = { mode:"num", gap:1.5, rate:1.0, seed: 1 + Math.floor(Math.random()*9999) };
+  const S = { mode:"num", gap:1.5, rate:1.0, kind:"listen", cat:"", seed: 1 + Math.floor(Math.random()*9999) };
   try { const saved = JSON.parse(localStorage.getItem("kikutore") || "{}"); Object.assign(S, saved); } catch(e){}
-  const save = () => { try { localStorage.setItem("kikutore", JSON.stringify({mode:S.mode,gap:S.gap,rate:S.rate})); } catch(e){} };
+  const save = () => { try { localStorage.setItem("kikutore", JSON.stringify({mode:S.mode,gap:S.gap,rate:S.rate,kind:S.kind,cat:S.cat})); } catch(e){} };
 
   /* ---------- 乱数（問題番号で再現） ---------- */
   function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -2770,11 +2799,12 @@
     if (cur>=0 && items[cur]) items[cur].cells.forEach(c=>{ const e=$("k"+c); if(e) e.classList.add("cur"); });
   }
 
+  function setPC(c){ document.body.classList.remove("p-answer","p-blank"); if (c) document.body.classList.add(c); }
   function printSheet(kind){
     const m = modeObj();
     if (isSer()){
-      if (kind === "answer"){ $("printAnswer").innerHTML = ksPrintHTML(true); document.body.className = "p-answer"; }
-      else { $("printBlank").innerHTML = ksPrintHTML(false); document.body.className = "p-blank"; }
+      if (kind === "answer"){ $("printAnswer").innerHTML = ksPrintHTML(true); setPC("p-answer"); }
+      else { $("printBlank").innerHTML = ksPrintHTML(false); setPC("p-blank"); }
       showPreview(); return;
     }
     if (isCalc()){
@@ -2782,24 +2812,35 @@
       if (kind === "answer"){
         $("printAnswer").innerHTML = `<div class="sheet cre"><h1>計算問題　こたえと解き方（指導者用）</h1>
           <div class="meta"><span>種類：${m.name}</span><span>${lvName}</span><span>問題番号：${$("seed").value}</span></div>${calcHTML(items)}</div>`;
-        document.body.className = "p-answer";
+        setPC("p-answer");
       } else {
         $("printBlank").innerHTML = `<div class="sheet cre"><h1>くふうして計算しよう</h1>
           <div class="meta"><span>名前：</span><span>日付：</span><span>${m.name}（${lvName}）</span></div>
           <div class="cprint">${items.map(it=>`<div class="cp"><div class="cpq"><span class="cpid">${it.id}</span>${it.q} ＝ ＿＿＿＿</div><div class="cpw">くふう：</div></div>`).join("")}</div></div>`;
-        document.body.className = "p-blank";
+        setPC("p-blank");
       }
       showPreview(); return;
     }
     if (kind === "answer" && isBody()){
       $("printAnswer").innerHTML = `<div class="sheet cre"><h1>読み上げる問題と答え（指導者用）</h1>
         <div class="meta"><span>種類：${m.name}</span><span>問題番号：${$("seed").value}</span></div>${bodyHTML(+$("bodyN").value || 30)}</div>`;
-      document.body.className = "p-answer"; showPreview(); return;
+      setPC("p-answer"); showPreview(); return;
+    }
+    if (kind === "work" && isCre()){
+      const c = creItem();
+      $("printBlank").innerHTML = `<div class="sheet cre work"><h1>${m.name}</h1>
+        <div class="meta"><span>名前：</span><span>日付：</span></div>
+        <h3>${c.title}</h3>
+        ${c.show.length ? `<div class="wtext">${c.show.map(l=>`<p>${l}</p>`).join("")}</div>` : ""}
+        <p class="wprompt">✏️ ${c.prompt.replace(/マスに/g,"下の線に")}</p>
+        ${c.example.length ? `<p class="wex">れい：${c.example.join("　")}</p>` : ""}
+        <div class="wlines">${"<div></div>".repeat(c.show.length > 6 ? 9 : 13)}</div></div>`;
+      setPC("p-blank"); showPreview(); return;
     }
     if (kind === "answer" && isCre()){
       $("printAnswer").innerHTML = `<div class="sheet cre"><h1>読み上げる文（指導者用）</h1>
         <div class="meta"><span>種類：${m.name}</span><span>題材：${creItem().title}</span></div>${creHTML()}</div>`;
-      document.body.className = "p-answer"; showPreview(); return;
+      setPC("p-answer"); showPreview(); return;
     }
     const lenTxt = isWord() ? `（${$("wordLen").selectedOptions[0].text.replace(/（.*$/,"")}）` : "";
     if (kind === "answer"){
@@ -2845,7 +2886,7 @@
         <div class="foot">左上のマスから右へ順に書きます。行の終わりまで書いたら、次の行の左はしへ。</div>
       </div>`;
     }
-    document.body.className = kind === "answer" ? "p-answer" : "p-blank";
+    setPC(kind === "answer" ? "p-answer" : "p-blank");
     showPreview();
   }
   /* ---------- コピー機・プリンターのアプリにPDFを送る ---------- */
@@ -2895,33 +2936,58 @@
     const f = $("pdfSel").value;
     $("pdfState").textContent = pdfCache[f] ? "準備できました。「アプリに送る」で、使いたいコピー機・プリンターのアプリを選べます。" : (navigator.onLine === false ? "インターネットにつながると準備できます（一度使ったPDFは、次からオフラインでも使えます）。" : "PDFを準備しています…");
   }
-  async function sharePdf(){
-    const f = $("pdfSel").value, t = $("pdfSel").selectedOptions[0].text;
+  let viewing = "";
+  async function sharePdf(){ return sharePdfFile($("pdfSel").value); }
+  async function sharePdfFile(f){
+    const t = (PDFS.find(x=>x.f===f) || DOCS.find(x=>x.f===f) || {t:f}).t;
+    if (!pdfCache[f]){ try { const r = await fetch(f); if (r.ok){ const b = await r.blob(); pdfCache[f] = new File([b], f, {type:"application/pdf"}); } } catch(e){} }
     let file = pdfCache[f];
     if (file && navigator.canShare && navigator.canShare({files:[file]})){
       try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; }
     }
-    if (!file){ await prefetchPdf(); file = pdfCache[f];
+    if (!file){ file = pdfCache[f];
       if (file && navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; } } }
     openPdfViewer(f);
   }
-  // PDFはアプリの中の画面で開く（ホーム画面アプリでも「閉じる」で戻れる）
-  function openPdfViewer(f){
-    $("pdfvTitle").textContent = (PDFS.find(x=>x.f===f) || {t:f}).t;
-    $("pdfvFrame").src = f;
+  // PDFはアプリの中の画面で開く（全ページを並べて表示。ホーム画面アプリでも「閉じる」で戻れる）
+  let pdfjsP = null, viewTok = 0;
+  function loadPdfjs(){
+    if (!pdfjsP) pdfjsP = import("./pdf.min.mjs").then(m=>{ m.GlobalWorkerOptions.workerSrc = "./pdf.worker.min.mjs"; return m; });
+    return pdfjsP;
+  }
+  async function openPdfViewer(f){
+    viewing = f; const tok = ++viewTok;
+    $("pdfvTitle").textContent = (PDFS.find(x=>x.f===f) || DOCS.find(x=>x.f===f) || {t:f}).t;
+    const box = $("pdfvPages"); box.innerHTML = '<div class="pmsg">ひらいています…</div>'; box.scrollTop = 0;
     $("pdfv").style.display = "flex"; document.documentElement.classList.add("pv-open");
+    try {
+      const lib = await loadPdfjs();
+      const doc = await lib.getDocument({url: f}).promise;
+      if (tok!==viewTok) return;
+      box.innerHTML = `<div class="pmsg">全 ${doc.numPages} ページ（下へスクロール）</div>`;
+      const w = Math.min(box.clientWidth - 16, 900), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let i=1; i<=doc.numPages && tok===viewTok; i++){
+        const pg = await doc.getPage(i), v0 = pg.getViewport({scale:1}), sc = w / v0.width * dpr;
+        const vp = pg.getViewport({scale:sc}), cv = document.createElement("canvas");
+        cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+        box.appendChild(cv);
+        await pg.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise;
+      }
+    } catch(e){
+      if (tok!==viewTok) return;
+      box.innerHTML = '<div class="pmsg">この画面では表示できませんでした。<br>「📤 アプリに送る」から、ファイルやプリンターのアプリで開いてください。</div>';
+    }
   }
   function closePdfViewer(){
-    $("pdfv").style.display = "none"; $("pdfvFrame").src = "about:blank";
+    viewTok++; $("pdfv").style.display = "none"; $("pdfvPages").innerHTML = "";
     document.documentElement.classList.remove("pv-open");
   }
   $("pdfvClose").onclick = closePdfViewer;
-  $("pdfvShare").onclick = sharePdf;
+  $("pdfvShare").onclick = ()=>sharePdfFile(viewing);
   fillPdfSel();
   $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
   $("pdfShare").onclick = sharePdf;
   $("pdfOpen").onclick = ()=>openPdfViewer($("pdfSel").value);
-  $("quickTenbyo").onclick = ()=>{ $("pdfSel").value = "tenbyo_rittai.pdf"; pdfStatus(); prefetchPdf(); openPdfViewer("tenbyo_rittai.pdf"); };
   ["ksKind","ksStep","picSel"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
 
   /* ---------- 計算問題の指導書（アプリ内で読む） ---------- */
@@ -2952,7 +3018,7 @@
   }
   function closePreview(){
     $("pv").style.display = "none"; $("pvBody").innerHTML = "";
-    document.documentElement.classList.remove("pv-open"); document.body.className = "";
+    document.documentElement.classList.remove("pv-open"); setPC("");
   }
   $("pvPrint").onclick = ()=>{ try { window.print(); } catch(e){} };
   $("pvClose").onclick = closePreview;
@@ -3082,7 +3148,7 @@
     $("stop").disabled = !running;
     $("sigBtn").disabled = !(running && m.toggle && $("sigMode").value==="manual");
     ["seed","newSeed","kanaRange","wordLen","picSel","skipStyle","sigMode","sigFreq","creSel","creRep","creGap","creTime","bodyLv","bodyN","calcLv","calcN","calcShow","ksKind","ksStep","ksSheet","ksRange"].forEach(id=>$(id).disabled = running);
-    document.querySelectorAll("#modesAll button, #cats button").forEach(b=>b.disabled = running);
+    document.querySelectorAll("#modesAll button, #cats button, #kinds button").forEach(b=>b.disabled = running);
     $("barPos").textContent = $("pos").textContent;
     $("sigFreq").style.display = $("sigMode").value==="auto" ? "" : "none";
     $("wordRow").style.display = isWord() ? "" : "none";
@@ -3114,6 +3180,8 @@
     $("printN").style.display = (cre || isPic() || bd || kc) ? "none" : "";
     $("printAnswerBtn").textContent = cre ? "🖨 読み上げる文（指導者用）を印刷" : kc ? "🖨 こたえと解き方（指導者用）を印刷" : "🖨 読み上げ表（答え）を印刷";
     if (kc) $("printBlankBtn").textContent = isSer() ? "🖨 問題プリントを印刷" : "🖨 受講者用（計算プリント）を印刷";
+    if (cre && S.kind==="print") $("printBlankBtn").textContent = "🖨 ワークシート（受講者用）を印刷";
+    if (cre && S.kind==="print") $("printAnswerBtn").textContent = "🖨 文と問いかけ（指導者用）を印刷";
     if (isSer()) $("printAnswerBtn").textContent = "🖨 解答プリント（同じ形・赤字）を印刷";
     $("ksRangeWrap").style.display = isSer() ? "" : "none";
     $("kanaRow").style.display = S.mode.startsWith("kana") ? "" : "none";
@@ -3121,28 +3189,91 @@
 
   /* ---------- UI ---------- */
   $("picSel").innerHTML = [["はじめて","（小さいマス目・49〜100マス）"],["かんたん","（20×20の上半分・約70〜100字）"],["じっくり","（20×20いっぱい）"]].map(([lv,d])=>`<optgroup label="${lv}${d}">${PICS.filter(p=>p.lv===lv).map(p=>`<option value="${p.id}">${lv}：${p.name}（${p.w?p.w+"×"+p.h+"マス・":""}${[...p.text].length}字）</option>`).join("")}</optgroup>`).join("");
-  const CATS = [
-    {id:"listen",  icon:"✍️", name:"聞いて書く",     f:m=>!m.creative && !m.body && !m.calc},
-    {id:"create",  icon:"🌱", name:"書いて作る",     f:m=>m.creative && !m.reflect && !m.own && !m.lang && !m.let && !m.gaku},
-    {id:"reflect", icon:"🪞", name:"じぶんを見つめる", f:m=>m.reflect},
-    {id:"own",     icon:"💎", name:"わたしにしか書けない", f:m=>m.own},
-    {id:"lang",    icon:"💬", name:"言葉にする",     f:m=>m.lang},
-    {id:"let",     icon:"🎈", name:"手放す・今日",   f:m=>m.let},
-    {id:"gaku",    icon:"📖", name:"学問のすゝめ",   f:m=>m.gaku},
-    {id:"body",    icon:"👏", name:"からだで答える", f:m=>m.body},
-    {id:"calc",    icon:"🧮", name:"計算問題",       f:m=>m.calc},
+  /* ---------- 教材のえらび方：①どう取り組む → ②ジャンル → ③教材 ----------
+     教材を増やすときは、MODES に追加し、下の CATS の f（ふりわけ）か grp（小見出し）に当てはまるようにします。
+     PDFだけの教材は DOCS に追加します（cat にジャンルの id を書く）。 */
+  const KINDS = [
+    {id:"listen", icon:"🎧", name:"聞いて取り組む", sub:"読み上げを聞いて、書く・答える・考える"},
+    {id:"print",  icon:"📝", name:"プリントに取り組む", sub:"読み上げなし。プリントを見て、解く・書く・うつす"},
   ];
-  let curCat = "listen";
+  const isCreM = m => !!m.creative;
+  const WRITE_GRP = [
+    ["🌱 書いて作る",          m=>!m.reflect && !m.own && !m.lang && !m.let && !m.gaku],
+    ["🪞 じぶんを見つめる",      m=>m.reflect],
+    ["💎 わたしにしか書けない",  m=>m.own],
+    ["💬 言葉にする",          m=>m.lang],
+    ["🎈 手放す・今日",        m=>m.let],
+    ["📖 学問のすゝめ",        m=>m.gaku],
+  ];
+  const CATS = [
+    {id:"listen",  kind:"listen", icon:"✍️", name:"聞いて書き写す",   f:m=>!m.creative && !m.body && !m.calc,
+       grp:[["数字・文字・ことば", m=>!m.id.startsWith("pic")], ["絵が浮かぶ（とばし書き）", m=>m.id.startsWith("pic")]]},
+    {id:"write",   kind:"listen", icon:"🌱", name:"文をつくる・書く", f:isCreM, grp:WRITE_GRP},
+    {id:"body",    kind:"listen", icon:"👏", name:"からだで答える",   f:m=>m.body},
+    {id:"calc",    kind:"listen", icon:"🧮", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
+    {id:"calcP",   kind:"print",  icon:"🧮", name:"計算プリント",     f:m=>m.calc,
+       grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
+    {id:"writeP",  kind:"print",  icon:"🌱", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
+    {id:"tenbyo",  kind:"print",  icon:"📐", name:"見てうつす・点つなぎ", doc:true},
+    {id:"sheets",  kind:"print",  icon:"🗂", name:"用紙・答え・講師用", doc:true},
+  ];
+  const DOCS = [
+    {cat:"tenbyo", f:"tenbyo_rittai.pdf", t:"立体の点つなぎ（左右を見くらべてうつす）", d:"左のお手本を見ながら、右の点をつないで同じ立体をかきます。眼球運動のトレーニングにも。5レベル40問（A4よこ・20枚）。印刷は「実際のサイズ（100%）」で。"},
+    {cat:"sheets", f:"sheets_blank.pdf",  t:"受講者用紙（白紙マス目）", d:"聞いて書くトレーニング用の20×20マス。区切り入り・左右に分かれた形も入っています。"},
+    {cat:"sheets", f:"pics_hajime.pdf",   t:"絵が浮かぶ はじめて版（答え8枚＋小さいマス目）", d:"7×7〜10×10の小さいマス目で始める版。"},
+    {cat:"sheets", f:"pics_kantan.pdf",   t:"絵が浮かぶ かんたん版（答え6枚）", d:"20×20の上半分におさまる絵。"},
+    {cat:"sheets", f:"pics_jikkuri.pdf",  t:"絵が浮かぶ じっくり版（答え6枚）", d:"20×20いっぱいの絵。"},
+    {cat:"sheets", f:"teacher_text.pdf",  t:"講師用テキスト（全教材）", d:"映像や音声が使えないときも、見ながら指示ができる講師用の本。"},
+    {cat:"sheets", f:"series_guide.pdf",  t:"段階別プリント 指導の手引き", d:"計算の段階別プリント（180枚）の進め方・まるつけ・解説。"},
+  ];
+  const catOf = id => CATS.find(c=>c.id===id);
+  function modesOf(c){ return c.doc ? [] : MODES.filter(c.f); }
+  function setKindClass(){
+    const c = catOf(S.cat);
+    document.body.classList.toggle("kind-print", S.kind==="print");
+    document.body.classList.toggle("docmode", !!(c && c.doc));
+  }
+  function renderKinds(){
+    $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${k.icon} ${k.name}</b><small>${k.sub}</small></button>`).join("");
+    document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
+  }
+  function chooseKind(k){
+    S.kind = k;
+    const cats = CATS.filter(c=>c.kind===k);
+    let c = cats.find(c=>!c.doc && c.f(modeObj())) || cats[0];
+    chooseCat(c.id);
+  }
+  function chooseCat(id){
+    S.cat = id; const c = catOf(id);
+    if (!c.doc && !c.f(modeObj())) selectMode(modesOf(c)[0].id);
+    save(); renderKinds(); renderCats(); renderModes(); setKindClass(); setButtons();
+  }
   function renderCats(){
-    $("cats").innerHTML = CATS.map(c=>`<button data-cat="${c.id}" class="${c.id===curCat?"on":""}"><span class="ci">${c.icon}</span><span class="cn">${c.name}</span></button>`).join("");
-    document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; curCat = b.dataset.cat; renderCats(); renderModes(); });
+    $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${c.icon}</span><span class="cn">${c.name}</span></button>`).join("");
+    document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; chooseCat(b.dataset.cat); });
   }
   function renderModes(){
-    const c = CATS.find(c=>c.id===curCat);
-    $("modesAll").innerHTML = MODES.filter(c.f).map(m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`).join("");
-    document.querySelectorAll("#modesAll button").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+    const c = catOf(S.cat);
+    const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
+    if (c.doc){
+      $("modesAll").innerHTML = "";
+      $("docList").innerHTML = DOCS.filter(d=>d.cat===c.id).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
+        <div class="row"><button class="primary" data-view="${d.f}">📖 見る</button><button data-send="${d.f}">📤 アプリに送る（印刷）</button></div></div>`).join("");
+      document.querySelectorAll("#docList [data-view]").forEach(b=>b.onclick=()=>openPdfViewer(b.dataset.view));
+      document.querySelectorAll("#docList [data-send]").forEach(b=>b.onclick=()=>sharePdfFile(b.dataset.send));
+    } else {
+      $("docList").innerHTML = "";
+      const ms = modesOf(c);
+      $("modesAll").classList.toggle("grouped", !!c.grp);
+      $("modesAll").innerHTML = c.grp
+        ? c.grp.map(([g,f])=>{ const l = ms.filter(f); if (!l.length) return "";
+            const open = l.some(m=>m.id===S.mode) || c.grp.length <= 2;
+            return `<details class="mg"${open?" open":""}><summary>${g}<span class="mgn">${l.length}</span></summary><div class="modes">${l.map(btn).join("")}</div></details>`; }).join("")
+        : ms.map(btn).join("");
+      document.querySelectorAll("#modesAll button").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+    }
     refreshModeUI();
-    document.querySelectorAll("#modesAll button, #cats button").forEach(b=>b.disabled = running);
+    document.querySelectorAll("#modesAll button, #cats button, #kinds button").forEach(b=>b.disabled = running);
   }
   function selectMode(id){
     S.mode = id; save(); refreshModeUI(); fillCre();
@@ -3152,8 +3283,9 @@
   }
   function refreshModeUI(){
     document.querySelectorAll("#modesAll button").forEach(b=>b.classList.toggle("on", b.dataset.mode===S.mode));
-    const m = modeObj(), c = CATS.find(c=>c.f(m));
-    $("curMode").innerHTML = `<span class="cm-cat">${c ? c.icon+" "+c.name : ""}</span><b>${m.name}</b><small>${m.sub}</small>`;
+    const m = modeObj(), c = catOf(S.cat) || CATS[0], k = KINDS.find(k=>k.id===S.kind);
+    $("curMode").innerHTML = `<span class="cm-cat">${k.icon} ${k.name} ＞ ${c.icon} ${c.name}</span><b>${m.name}</b><small>${m.sub}</small>`;
+    $("runHead").textContent = S.kind==="print" ? "問題番号" : "読み上げる";
   }
 
   function refreshSpeed(){
@@ -3183,15 +3315,16 @@
   $("closeBtn").onclick = ()=>{ if (synth) synth.cancel(); speak(creItem().closing, 1.0); };
   $("sigTest").onclick = ()=>playSignal();
   $("printAnswerBtn").onclick = ()=>printSheet("answer");
-  $("printBlankBtn").onclick = ()=>printSheet("blank");
+  $("printBlankBtn").onclick = ()=>printSheet(S.kind==="print" && isCre() ? "work" : "blank");
 
   if (!MODES.find(m=>m.id===S.mode)) S.mode = "num";
   $("ksKind").innerHTML = KUMON.ORDER.map(K=>`<option value="${K}">${K}　${KUMON.NAMES[K]}</option>`).join("");
   ksFillSteps();
   $("ksKind").addEventListener("change", ()=>{ ksFillSteps(); build(); setButtons(); });
   $("ksRange").addEventListener("change", setButtons);
-  curCat = (CATS.find(c=>c.f(modeObj())) || CATS[0]).id;
-  renderCats(); renderModes(); refreshSpeed();
+  if (!KINDS.find(k=>k.id===S.kind)) S.kind = "listen";
+  if (!catOf(S.cat) || catOf(S.cat).kind!==S.kind || (!catOf(S.cat).doc && !catOf(S.cat).f(modeObj()))) S.cat = (CATS.find(c=>c.kind===S.kind && !c.doc && c.f(modeObj())) || CATS.find(c=>c.kind===S.kind)).id;
+  renderKinds(); renderCats(); renderModes(); setKindClass(); refreshSpeed();
   pdfAutoSelect();
   new MutationObserver(()=>{ $("barPos").textContent = $("pos").textContent; }).observe($("pos"), {childList:true, characterData:true, subtree:true}); fillCre(); build(); setButtons(); updateStatus();
 })();

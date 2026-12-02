@@ -1,10 +1,11 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "2.7.2";
+const VERSION = "2.8.0";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
-  "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"
+  "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
+  "./pdf.min.mjs", "./pdf.worker.min.mjs"
 ];
 
 self.addEventListener("install", e => {
