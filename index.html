@@ -205,7 +205,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.7.1</span></p>
+  <p>20×20マス／聞いた文字を書き写すトレーニング（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.7.2</span></p>
 </header>
 
 <main>
@@ -375,6 +375,11 @@
       <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
       <button id="printAnswerBtn">🖨 読み上げ表（答え）を印刷</button>
       <button id="printBlankBtn">🖨 受講者用の白紙マス目を印刷</button>
+    </div>
+    <div class="pdfbox" style="background:#fff8e6">
+      <div class="pdfh">📚 そのまま使えるプリント</div>
+      <div class="row"><button class="primary" id="quickTenbyo">🧊 立体の点つなぎ（左右を見くらべてうつす・40問）</button></div>
+      <p class="note">押すとPDFが開きます。そこから「📤 アプリに送る」でプリンターのアプリに送れます。印刷は「実際のサイズ（100%）」で。</p>
     </div>
     <div class="pdfbox">
       <div class="pdfh">📤 コピー機・プリンターのアプリで印刷する</div>
@@ -2854,7 +2859,7 @@
             {f:"series_guide.pdf",      t:"段階別プリント 指導の手引き", g:"段階別プリント まとめ"},
             {f:"calc_print.pdf",        t:"計算プリント（種類別・27枚）", g:"計算問題"},
             {f:"sheets_blank.pdf",      t:"受講者用紙（白紙マス目・区切り入り・左右）", g:"聞いて書く・ワーク"},
-            {f:"tenbyo_rittai.pdf",     t:"立体の点つなぎ（左右を見くらべてうつす）5レベル40問", g:"聞いて書く・ワーク"},
+            {f:"tenbyo_rittai.pdf",     t:"立体の点つなぎ（左右を見くらべてうつす）5レベル40問", g:"見てうつす・点つなぎ"},
             {f:"pics_hajime.pdf",       t:"絵が浮かぶ はじめて版（小さいマス目）答え8枚＋受講者用マス目", g:"聞いて書く・ワーク"},
             {f:"pics_kantan.pdf",       t:"絵が浮かぶ 読み上げ表（答え）かんたん版 6枚", g:"聞いて書く・ワーク"},
             {f:"pics_jikkuri.pdf",      t:"絵が浮かぶ 読み上げ表（答え）じっくり版 6枚", g:"聞いて書く・ワーク"},
@@ -2862,9 +2867,9 @@
   const pdfCache = {};
   // いま選んでいる教材に合うPDFを上に並べ、自動で選ぶ
   function pdfOrder(){
-    if (isSer()) return ["段階別プリント","段階別プリント まとめ","計算問題","聞いて書く・ワーク"];
-    if (isCalc()) return ["計算問題","段階別プリント まとめ","段階別プリント","聞いて書く・ワーク"];
-    return ["聞いて書く・ワーク","計算問題","段階別プリント まとめ","段階別プリント"];
+    if (isSer()) return ["段階別プリント","段階別プリント まとめ","計算問題","聞いて書く・ワーク","見てうつす・点つなぎ"];
+    if (isCalc()) return ["計算問題","段階別プリント まとめ","段階別プリント","聞いて書く・ワーク","見てうつす・点つなぎ"];
+    return ["聞いて書く・ワーク","見てうつす・点つなぎ","計算問題","段階別プリント まとめ","段階別プリント"];
   }
   let pdfOrderKey = "";
   function fillPdfSel(){
@@ -2916,6 +2921,7 @@
   $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
   $("pdfShare").onclick = sharePdf;
   $("pdfOpen").onclick = ()=>openPdfViewer($("pdfSel").value);
+  $("quickTenbyo").onclick = ()=>{ $("pdfSel").value = "tenbyo_rittai.pdf"; pdfStatus(); prefetchPdf(); openPdfViewer("tenbyo_rittai.pdf"); };
   ["ksKind","ksStep","picSel"].forEach(id=>$(id).addEventListener("change", pdfAutoSelect));
 
   /* ---------- 計算問題の指導書（アプリ内で読む） ---------- */
