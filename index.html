@@ -35,6 +35,9 @@
   button.warn{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:700}
   button.big{font-size:18px;padding:12px 20px}
   button:disabled{opacity:.4;cursor:default}
+  svg.ico{vertical-align:middle;flex:none}
+  .kinds button b{display:flex!important;align-items:center;gap:6px}
+  .cm-cat svg.ico{vertical-align:-4px}
   .kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
   .kinds button{text-align:left;padding:12px 12px;border-radius:14px;line-height:1.35}
   .kinds button b{display:block;font-size:17px}
@@ -235,7 +238,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.8.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.8.1</span></p>
 </header>
 
 <main>
@@ -448,6 +451,45 @@
 <div class="print-area" id="printBlank"></div>
 
 <script>
+// オリジナルアイコン（48×48）。共通：パステルの丸い背景＋こげ茶の線＋小さな顔
+const ICON_INK = "#4a3a48";
+const face = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-3.2" cy="0" r="1.25" fill="${ICON_INK}"/><circle cx="3.2" cy="0" r="1.25" fill="${ICON_INK}"/><path d="M-2 2.6 Q0 4.4 2 2.6" fill="none" stroke="${ICON_INK}" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="-5.6" cy="2.4" rx="1.6" ry="1" fill="#ff8fb1" opacity=".7"/><ellipse cx="5.6" cy="2.4" rx="1.6" ry="1" fill="#ff8fb1" opacity=".7"/></g>`;
+const bg = c => `<circle cx="24" cy="24" r="23" fill="${c}"/>`;
+const L = `stroke="${ICON_INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+const ICONS = {
+  // 聞いて取り組む：ヘッドホンをつけた脳くん
+  listen: bg("#ffe3ec")+`<path d="M13 25 a11 11 0 0 1 22 0" fill="none" ${L}/><circle cx="24" cy="27" r="9" fill="#ffb3cb" ${L}/><path d="M19 22 q2.5 -2 5 0 q2.5 -2 5 0" fill="none" stroke="#e06d98" stroke-width="1.6" stroke-linecap="round"/>${face(24,28,.85)}<rect x="10" y="23" width="5.5" height="10" rx="2.5" fill="#7cc6ff" ${L}/><rect x="32.5" y="23" width="5.5" height="10" rx="2.5" fill="#7cc6ff" ${L}/>`,
+  // プリントに取り組む：顔のある紙とえんぴつ
+  print: bg("#e3f1ff")+`<path d="M14 10 h15 l6 6 v22 h-21 z" fill="#fff" ${L}/><path d="M29 10 v6 h6" fill="none" ${L}/>${face(24.5,27,.9)}<path d="M18 18 h8 M18 21.5 h5" ${L} stroke-width="1.8"/><g transform="rotate(35 37 31)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#ffd25e" ${L}/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L}/></g>`,
+  // 聞いて書き写す：耳＋えんぴつ
+  copy: bg("#fff1cc")+`<path d="M19 13 a9 9 0 0 1 15 7 c0 5 -5 6 -5 10 a4 4 0 0 1 -7 2" fill="#ffd0b0" ${L}/><path d="M24 20 a3.5 3.5 0 0 1 6 1.5" fill="none" ${L} stroke-width="2"/><g transform="rotate(-40 16 32)"><rect x="13" y="22" width="6" height="16" rx="1" fill="#7fd28b" ${L}/><path d="M13 38 l3 5 l3 -5" fill="#ffe7c2" ${L}/></g><path d="M37 14 q3 3 0 6 M40 11 q5 6 0 12" fill="none" ${L} stroke-width="1.8"/>`,
+  // 文をつくる・書く：ノートから出る双葉
+  write: bg("#e2f6e4")+`<rect x="12" y="20" width="24" height="18" rx="3" fill="#fff" ${L}/><path d="M16 26 h16 M16 31 h11" ${L} stroke-width="1.8"/><path d="M24 20 v-5" ${L}/><path d="M24 15 c-1 -5 -8 -6 -10 -3 c3 3 7 4 10 3z" fill="#8bd77d" ${L} stroke-width="2"/><path d="M24 15 c1 -5 8 -6 10 -3 c-3 3 -7 4 -10 3z" fill="#8bd77d" ${L} stroke-width="2"/>`,
+  // からだで答える：手を挙げるにこにこ
+  body: bg("#fff0d9")+`<path d="M12 40 q9 -8 18 0" fill="#ffd7a8" ${L}/><circle cx="21" cy="25" r="8" fill="#ffd7a8" ${L}/>${face(21,25,.85)}<path d="M28 35 q5 -9 6 -19" fill="none" ${L}/><circle cx="34" cy="13" r="3.8" fill="#ffd7a8" ${L} stroke-width="2"/><path d="M38 7 l1.5 -2 M40.5 11 l2.2 -.6 M35 6 l.2 -2.4" ${L} stroke-width="1.6"/>`,
+  // 計算（読み上げ）：ふきだしに＋−
+  calc: bg("#ece6ff")+`<path d="M10 13 h28 a3 3 0 0 1 3 3 v14 a3 3 0 0 1 -3 3 h-15 l-7 6 v-6 h-6 a3 3 0 0 1 -3 -3 v-14 a3 3 0 0 1 3 -3z" fill="#fff" ${L}/><path d="M15 23 h6 M18 20 v6 M27 23 h6" ${L} stroke="#7b61ff"/><circle cx="36" cy="10" r="2" fill="#ffd25e"/>`,
+  // 計算プリント：そろばんくん
+  calcP: bg("#ece6ff")+`<rect x="9" y="13" width="30" height="22" rx="4" fill="#ffe0b8" ${L}/><path d="M13 19 h22 M13 24 h22 M13 29 h22" stroke="${ICON_INK}" stroke-width="1.5"/><g fill="#a68bff" ${L} stroke-width="1.6"><circle cx="16" cy="19" r="2.2"/><circle cx="21" cy="19" r="2.2"/><circle cx="29" cy="24" r="2.2"/><circle cx="18" cy="29" r="2.2"/><circle cx="32" cy="29" r="2.2"/></g>${face(24,39,.7)}`,
+  // 見てうつす・点つなぎ：点の上の立方体
+  tenbyo: bg("#dff5f4")+`<g fill="${ICON_INK}"><circle cx="10" cy="38" r="1.4"/><circle cx="38" cy="38" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="38" cy="10" r="1.4"/></g><path d="M14 20 h14 v14 h-14 z" fill="#fff" ${L}/><path d="M14 20 l6 -6 h14 l-6 6 z" fill="#bff0ea" ${L}/><path d="M28 20 l6 -6 v14 l-6 6 z" fill="#7fd6cc" ${L}/>${face(21,28,.75)}`,
+  // 用紙・答え・講師用：にこにこファイル
+  sheets: bg("#ffeccf")+`<path d="M9 15 h11 l3 3 h16 v19 h-30 z" fill="#ffc46b" ${L}/><path d="M12 13 h22 v8 h-22z" fill="#fff" ${L} stroke-width="1.8"/><path d="M9 21 h30 v16 h-30 z" fill="#ffd88f" ${L}/>${face(24,29,.85)}`,
+  // 書いて作る：双葉
+  sprout: bg("#e2f6e4")+`<path d="M24 38 v-14" ${L}/><path d="M24 24 c-2 -8 -12 -9 -15 -4 c4 5 10 6 15 4z" fill="#8bd77d" ${L}/><path d="M24 24 c2 -8 12 -9 15 -4 c-4 5 -10 6 -15 4z" fill="#8bd77d" ${L}/><path d="M16 38 h16" ${L}/><circle cx="21.5" cy="31" r="1" fill="#4a3a48"/><circle cx="26.5" cy="31" r="1" fill="#4a3a48"/><path d="M22.5 33.5 q1.5 1.3 3 0" fill="none" stroke="#4a3a48" stroke-width="1.1" stroke-linecap="round"/>`,
+  // じぶんを見つめる：手かがみ
+  mirror: bg("#e8f0ff")+`<ellipse cx="22" cy="20" rx="11" ry="12" fill="#cfe6ff" ${L}/><ellipse cx="22" cy="20" rx="7.5" ry="8.5" fill="#fff" ${L} stroke-width="1.8"/>${face(22,20,.75)}<path d="M28 30 l8 8" ${L} stroke-width="5"/><path d="M28 30 l8 8" stroke="#ffb3cb" stroke-width="2.4" stroke-linecap="round"/><path d="M30 10 l2 -2" ${L} stroke-width="1.6"/>`,
+  // わたしにしか書けない：宝石
+  gem: bg("#e9f9ff")+`<path d="M12 19 l6 -7 h12 l6 7 l-12 18 z" fill="#8fdcff" ${L}/><path d="M12 19 h24 M18 12 l6 7 l6 -7 M24 19 v18" fill="none" ${L} stroke-width="1.6"/>${face(24,24,.7)}<path d="M38 9 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1z" fill="#ffd25e"/>`,
+  // 言葉にする：ふきだしくん
+  speech: bg("#fff1cc")+`<path d="M24 11 c9 0 15 5 15 11 s-6 11 -15 11 c-2 0 -4 0 -5 -1 l-7 4 l2 -6 c-3 -2 -5 -5 -5 -8 c0 -6 6 -11 15 -11z" fill="#fff" ${L}/>${face(24,22,.9)}`,
+  // 手放す・今日：ふうせん
+  balloon: bg("#ffe3ec")+`<ellipse cx="24" cy="19" rx="10" ry="11.5" fill="#ff9dbb" ${L}/>${face(24,19,.85)}<path d="M22 30.5 h4 l-2 2.5z" fill="#ff9dbb" ${L} stroke-width="1.6"/><path d="M24 33 q-3 4 0 7 q3 3 -1 6" fill="none" ${L} stroke-width="1.6"/><ellipse cx="20" cy="13" rx="2" ry="3" fill="#fff" opacity=".7"/>`,
+  // 学問のすゝめ：ひらいた本
+  book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
+};
+const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||""}</svg>`;
+
 (() => {
   const $ = id => document.getElementById(id);
 
@@ -3193,29 +3235,29 @@
      教材を増やすときは、MODES に追加し、下の CATS の f（ふりわけ）か grp（小見出し）に当てはまるようにします。
      PDFだけの教材は DOCS に追加します（cat にジャンルの id を書く）。 */
   const KINDS = [
-    {id:"listen", icon:"🎧", name:"聞いて取り組む", sub:"読み上げを聞いて、書く・答える・考える"},
-    {id:"print",  icon:"📝", name:"プリントに取り組む", sub:"読み上げなし。プリントを見て、解く・書く・うつす"},
+    {id:"listen", icon:"listen", name:"聞いて取り組む", sub:"読み上げを聞いて、書く・答える・考える"},
+    {id:"print",  icon:"print", name:"プリントに取り組む", sub:"読み上げなし。プリントを見て、解く・書く・うつす"},
   ];
   const isCreM = m => !!m.creative;
   const WRITE_GRP = [
-    ["🌱 書いて作る",          m=>!m.reflect && !m.own && !m.lang && !m.let && !m.gaku],
-    ["🪞 じぶんを見つめる",      m=>m.reflect],
-    ["💎 わたしにしか書けない",  m=>m.own],
-    ["💬 言葉にする",          m=>m.lang],
-    ["🎈 手放す・今日",        m=>m.let],
-    ["📖 学問のすゝめ",        m=>m.gaku],
+    [icon("sprout",22)+" 書いて作る",          m=>!m.reflect && !m.own && !m.lang && !m.let && !m.gaku],
+    [icon("mirror",22)+" じぶんを見つめる",      m=>m.reflect],
+    [icon("gem",22)+" わたしにしか書けない",  m=>m.own],
+    [icon("speech",22)+" 言葉にする",          m=>m.lang],
+    [icon("balloon",22)+" 手放す・今日",        m=>m.let],
+    [icon("book",22)+" 学問のすゝめ",        m=>m.gaku],
   ];
   const CATS = [
-    {id:"listen",  kind:"listen", icon:"✍️", name:"聞いて書き写す",   f:m=>!m.creative && !m.body && !m.calc,
+    {id:"listen",  kind:"listen", icon:"copy", name:"聞いて書き写す",   f:m=>!m.creative && !m.body && !m.calc,
        grp:[["数字・文字・ことば", m=>!m.id.startsWith("pic")], ["絵が浮かぶ（とばし書き）", m=>m.id.startsWith("pic")]]},
-    {id:"write",   kind:"listen", icon:"🌱", name:"文をつくる・書く", f:isCreM, grp:WRITE_GRP},
-    {id:"body",    kind:"listen", icon:"👏", name:"からだで答える",   f:m=>m.body},
-    {id:"calc",    kind:"listen", icon:"🧮", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
-    {id:"calcP",   kind:"print",  icon:"🧮", name:"計算プリント",     f:m=>m.calc,
+    {id:"write",   kind:"listen", icon:"write", name:"文をつくる・書く", f:isCreM, grp:WRITE_GRP},
+    {id:"body",    kind:"listen", icon:"body", name:"からだで答える",   f:m=>m.body},
+    {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
+    {id:"calcP",   kind:"print",  icon:"calcP", name:"計算プリント",     f:m=>m.calc,
        grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
-    {id:"writeP",  kind:"print",  icon:"🌱", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
-    {id:"tenbyo",  kind:"print",  icon:"📐", name:"見てうつす・点つなぎ", doc:true},
-    {id:"sheets",  kind:"print",  icon:"🗂", name:"用紙・答え・講師用", doc:true},
+    {id:"writeP",  kind:"print",  icon:"write", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
+    {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
+    {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
     {cat:"tenbyo", f:"tenbyo_rittai.pdf", t:"立体の点つなぎ（左右を見くらべてうつす）", d:"左のお手本を見ながら、右の点をつないで同じ立体をかきます。眼球運動のトレーニングにも。5レベル40問（A4よこ・20枚）。印刷は「実際のサイズ（100%）」で。"},
@@ -3234,7 +3276,7 @@
     document.body.classList.toggle("docmode", !!(c && c.doc));
   }
   function renderKinds(){
-    $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${k.icon} ${k.name}</b><small>${k.sub}</small></button>`).join("");
+    $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
   }
   function chooseKind(k){
@@ -3249,7 +3291,7 @@
     save(); renderKinds(); renderCats(); renderModes(); setKindClass(); setButtons();
   }
   function renderCats(){
-    $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${c.icon}</span><span class="cn">${c.name}</span></button>`).join("");
+    $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${icon(c.icon,30)}</span><span class="cn">${c.name}</span></button>`).join("");
     document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; chooseCat(b.dataset.cat); });
   }
   function renderModes(){
@@ -3284,7 +3326,7 @@
   function refreshModeUI(){
     document.querySelectorAll("#modesAll button").forEach(b=>b.classList.toggle("on", b.dataset.mode===S.mode));
     const m = modeObj(), c = catOf(S.cat) || CATS[0], k = KINDS.find(k=>k.id===S.kind);
-    $("curMode").innerHTML = `<span class="cm-cat">${k.icon} ${k.name} ＞ ${c.icon} ${c.name}</span><b>${m.name}</b><small>${m.sub}</small>`;
+    $("curMode").innerHTML = `<span class="cm-cat">${icon(k.icon,18)} ${k.name} ＞ ${icon(c.icon,18)} ${c.name}</span><b>${m.name}</b><small>${m.sub}</small>`;
     $("runHead").textContent = S.kind==="print" ? "問題番号" : "読み上げる";
   }
 
