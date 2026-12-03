@@ -238,7 +238,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.8.1</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 2.9.0</span></p>
 </header>
 
 <main>
@@ -486,6 +486,7 @@ const ICONS = {
   // 手放す・今日：ふうせん
   balloon: bg("#ffe3ec")+`<ellipse cx="24" cy="19" rx="10" ry="11.5" fill="#ff9dbb" ${L}/>${face(24,19,.85)}<path d="M22 30.5 h4 l-2 2.5z" fill="#ff9dbb" ${L} stroke-width="1.6"/><path d="M24 33 q-3 4 0 7 q3 3 -1 6" fill="none" ${L} stroke-width="1.6"/><ellipse cx="20" cy="13" rx="2" ry="3" fill="#fff" opacity=".7"/>`,
   // 学問のすゝめ：ひらいた本
+  kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
 const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||""}</svg>`;
@@ -3256,11 +3257,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"calcP",   kind:"print",  icon:"calcP", name:"計算プリント",     f:m=>m.calc,
        grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
     {id:"writeP",  kind:"print",  icon:"write", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
+    {id:"kokugo",  kind:"print",  icon:"kokugo", name:"国語プリント", doc:true},
     {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
     {cat:"tenbyo", f:"tenbyo_rittai.pdf", t:"立体の点つなぎ（左右を見くらべてうつす）", d:"左のお手本を見ながら、右の点をつないで同じ立体をかきます。眼球運動のトレーニングにも。5レベル40問（A4よこ・20枚）。印刷は「実際のサイズ（100%）」で。"},
+    {cat:"kokugo", f:"setsuzoku_mondai.pdf", t:"接続語（つなぎことば）を入れよう　問題", d:"縦書き。（　）に入る接続語を選択肢からえらぶ問題。1ページ5問・3レベル45問（だから・しかし・そして → たとえば・つまり・それとも → なぜなら・ところで）。文はすべてオリジナル。"},
+    {cat:"kokugo", f:"setsuzoku_kotae.pdf",  t:"接続語（つなぎことば）を入れよう　こたえ", d:"問題と同じ形で、こたえを赤字で入れています。自分でまるつけできます。"},
     {cat:"sheets", f:"sheets_blank.pdf",  t:"受講者用紙（白紙マス目）", d:"聞いて書くトレーニング用の20×20マス。区切り入り・左右に分かれた形も入っています。"},
     {cat:"sheets", f:"pics_hajime.pdf",   t:"絵が浮かぶ はじめて版（答え8枚＋小さいマス目）", d:"7×7〜10×10の小さいマス目で始める版。"},
     {cat:"sheets", f:"pics_kantan.pdf",   t:"絵が浮かぶ かんたん版（答え6枚）", d:"20×20の上半分におさまる絵。"},
