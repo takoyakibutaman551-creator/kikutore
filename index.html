@@ -161,6 +161,12 @@
   .duomid{text-align:center;font-weight:700;color:#c2185b;padding:8px 0;font-size:15px}
   .duoend{align-items:center;text-align:center}
   .duoend h3{font-size:28px;margin:0;color:#e0567f}
+  .quiz .qzbody{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .quiz input,.quiz select{-webkit-user-select:text;user-select:text}
+  .bttime{height:10px;background:#f3d9e3;border-radius:6px;overflow:hidden;margin:10px 0 0}
+  .bttime span{display:block;height:100%;width:100%;background:#ff8fb1;transition:width .2s linear}
+  .pledge{background:#fff;border:2px solid #ffb300;border-radius:12px;padding:10px!important;font-weight:700}
+  .pledge input{width:auto!important;margin-right:6px;transform:scale(1.3)}
   .qzgh{grid-column:1/-1;font-weight:700;font-size:14px;color:#c2185b;margin-top:6px}
   .qzclear{text-align:center}
   .qzclear h3{font-size:30px;margin:4px 0;color:#e0567f}
@@ -349,7 +355,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.6.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.7.0</span></p>
 </header>
 
 <main>
@@ -3717,10 +3723,21 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = closeQuiz;
   }
   $("qzClose").onclick = closeQuiz;
+  /* AIなどに聞かないために：問題の文字はコピーできない／アプリからはなれたらその問題は無効 */
+  ["copy","cut","contextmenu","selectstart"].forEach(ev=>$("quiz").addEventListener(ev, e=>{ if (!(e.target.closest && e.target.closest("input,textarea,select"))) e.preventDefault(); }));
+  document.addEventListener("visibilitychange", ()=>{
+    if (document.visibilityState !== "hidden" || $("quiz").style.display === "none") return;
+    if (bt && !bt.answered && bt.i < bt.qs.length && $("btBar")){ bt.leave++; btAnswer(null, "アプリからはなれたので、この問題はまちがいになりました"); }
+    else if (qz && !qz.done && $("qzBody").querySelector(".qzq")){ qz.miss = true; qz.anyMiss = true; qz.left = true;
+      const say = $("qzBody").querySelector(".qzsay"); if (say) say.textContent = "アプリからはなれたので、この問題はカウントしないよ。自分の頭で考えよう！";
+      const ex = loadEx(); ex.streak = 0; ex.leave = (ex.leave||0) + 1; saveEx(ex); }
+    else if (duo && !duo.done){ duoDraw("アプリからはなれたので、この問題はやりなおし！"); }
+  });
 
 
   /* ---------- 対戦（あいことば対戦・ふたりで対戦） ---------- */
   const BT_N = 5;
+  const BT_SEC = 20;   // あいことば対戦の1問の時間制限（秒）
   const STEPLIST = []; QSETS.forEach((S_,si)=>S_.steps.forEach((t,ti)=>STEPLIST.push({si,ti,label:S_.title.replace(/（.*$/,"")+"　"+(S_.genre==="calc"?"レベル":"ステップ")+(ti+1)})));
   function rng(seed){ let a = seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function shuffled(arr, r){ const a=arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -3765,16 +3782,19 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     openQuizShell("🔑 あいことばで参加");
     $("qzBody").innerHTML = `<div class="qzgift"><label>あいことば（6けた）<br><input id="btCode" inputmode="numeric" maxlength="7" value="${pre}" placeholder="例：123 456"></label>
       <label>名前（ニックネームでOK）<br><input id="btName" maxlength="12" value="${curName()}"></label>
+      <label class="pledge"><input type="checkbox" id="btPledge"> 🧠 自分の頭だけで考えます（AI・インターネット・人に聞きません）</label>
+      <p class="qznote">対戦中は、1問${BT_SEC}秒の時間制限があります。アプリから出たり、別の画面を開いたりすると、その問題はまちがいになり、結果に記録されます。</p>
       <div class="row"><button class="primary" id="btStart">よーい、スタート！</button></div><p id="btErr" class="qznote"></p></div>
       <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
     $("qzMenu").onclick = closeQuiz;
     $("btStart").onclick = ()=>{ const c = $("btCode").value.replace(/\D/g,""); const gi = +c.slice(0,2), seed = +c.slice(2);
       if (c.length!==6 || !STEPLIST[gi]){ $("btErr").textContent = "あいことばは6けたの数字です。もう一度たしかめてね。"; return; }
+      if (!$("btPledge").checked){ $("btErr").textContent = "「自分の頭だけで考えます」にチェックしてからスタートしてね。"; return; }
       btPlay(c, gi, seed, $("btName").value.trim() || "なまえなし"); };
   }
   let bt = null;
   function btPlay(code, gi, seed, name){
-    bt = {code, gi, name, qs:battleQs(gi, seed), i:0, ok:0, t0:Date.now()};
+    bt = {code, gi, name, qs:battleQs(gi, seed), i:0, ok:0, t0:Date.now(), leave:0, timer:null};
     openQuizShell("🔑 " + STEPLIST[gi].label);
     btDraw("normal","");
   }
@@ -3784,20 +3804,31 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="qzdots">${bt.qs.map((_,k)=>`<span class="${k<bt.i?"on":""}"></span>`).join("")}</div>
       <div class="qzq">${q.q.replace("（　）",`<span class="bk" id="qzBk">　</span>`)}</div>
       <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
-      <p class="qznote" style="text-align:center">${bt.i+1} / ${bt.qs.length} 問目　（1回だけ答えられます）</p>`;
-    $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
-      $("qzBody").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);
-      const ok = b.dataset.c === q.a; if (ok) bt.ok++;
-      b.classList.add(ok?"ok":"ng"); $("qzBk").textContent = q.a;
-      qzTone(ok ? [[660,0,.12],[880,.1,.2]] : [[300,0,.2]]);
-      setTimeout(()=>{ bt.i++; if (bt.i >= bt.qs.length) return btEnd(); btDraw(ok?"happy":"oops", ok?"せいかい！":"ざんねん、つぎ！"); }, 900);
-    });
+      <div class="bttime"><span id="btBar"></span></div>
+      <p class="qznote" style="text-align:center">${bt.i+1} / ${bt.qs.length} 問目　（1回だけ・${BT_SEC}秒以内）</p>`;
+    bt.answered = false; const qt0 = Date.now();
+    clearInterval(bt.timer);
+    bt.timer = setInterval(()=>{ if (!bt || bt.answered) return; const r = 1 - (Date.now()-qt0)/(BT_SEC*1000);
+      const bar = $("btBar"); if (bar){ bar.style.width = Math.max(0,r*100)+"%"; bar.style.background = r<.3 ? "#e53935" : "#ff8fb1"; }
+      if (r <= 0) btAnswer(null, "時間ぎれ！ つぎ！"); }, 200);
+    $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>btAnswer(b));
+  }
+  function btAnswer(b, why){
+    if (!bt || bt.answered) return; bt.answered = true; clearInterval(bt.timer);
+    const q = bt.qs[bt.i];
+    $("qzBody").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);
+    const ok = !!b && b.dataset.c === q.a; if (ok) bt.ok++;
+    if (b) b.classList.add(ok?"ok":"ng"); const bk = $("qzBk"); if (bk) bk.textContent = q.a;
+    qzTone(ok ? [[660,0,.12],[880,.1,.2]] : [[300,0,.2]]);
+    setTimeout(()=>{ if (!bt) return; bt.i++; if (bt.i >= bt.qs.length) return btEnd(); btDraw(ok?"happy":"oops", why || (ok?"せいかい！":"ざんねん、つぎ！")); }, 900);
   }
   function btEnd(){
-    const sec = ((Date.now()-bt.t0)/1000).toFixed(1), rc = `${bt.ok}-${sec}`;
+    clearInterval(bt.timer);
+    const sec = ((Date.now()-bt.t0)/1000).toFixed(1), rc = `${bt.ok}-${sec}` + (bt.leave ? `-L${bt.leave}` : "");
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot dance">${mascotSVG(bt.ok>=bt.qs.length?"dance":"happy")}</div><h3>おわり！</h3>
       <p><b>${bt.name}</b> さん　${bt.qs.length}問中 <b>${bt.ok}</b>問せいかい　⏱ ${sec}秒</p>
       <p>先生に見せる結果コード</p><div class="btcode">${rc}</div>
+      ${bt.leave ? `<p class="qznote" style="color:#c62828">⚠ とちゅうでアプリから ${bt.leave} 回はなれました（結果コードの「L${bt.leave}」）。その問題はまちがいになっています。</p>` : `<p class="qznote">🧠 さいごまで自分の頭で考えたね！</p>`}
       <div class="row" style="justify-content:center"><button id="btAgain">もう一度（同じあいことば）</button><button id="qzMenu">とじる</button></div></div>`;
     if (bt.ok>=bt.qs.length) confetti();
     const c = bt.code, n = bt.name; $("btAgain").onclick = ()=>btPlay(c, +c.slice(0,2), +c.slice(2), n); $("qzMenu").onclick = closeQuiz;
@@ -3805,15 +3836,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function btTally(){
     openQuizShell("🏁 結果をくらべる");
     const rows = Array.from({length:8},(_,k)=>`<div class="btrow"><input placeholder="名前" class="tN"><input placeholder="結果コード 例 4-38.5" class="tC" inputmode="decimal"></div>`).join("");
-    $("qzBody").innerHTML = `<div class="qzgift"><p class="qznote">みんなの「名前」と「結果コード（正解数-秒）」を入れて、じゅんいを出します。正解数が多い人が上、同じなら早い人が上です。</p>
+    $("qzBody").innerHTML = `<div class="qzgift"><p class="qznote">みんなの「名前」と「結果コード（正解数-秒。はなれた回数があれば -L1 など）」を入れて、じゅんいを出します。正解数が多い人が上、同じなら早い人が上です。</p>
       <div id="btRows">${rows}</div><div class="row"><button id="btMore">＋ 行をふやす</button><button class="primary" id="btRank">じゅんいを出す</button></div><div id="btRes"></div></div>
       <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
     $("qzMenu").onclick = closeQuiz;
     $("btMore").onclick = ()=>$("btRows").insertAdjacentHTML("beforeend", rows);
     $("btRank").onclick = ()=>{
-      const l = [...document.querySelectorAll(".btrow")].map(r=>{ const m = r.querySelector(".tC").value.replace(/[－ー−]/g,"-").match(/(\d+)\s*-\s*(\d+(?:\.\d+)?)/); return m ? {n:r.querySelector(".tN").value||"？", ok:+m[1], t:+m[2]} : null; }).filter(Boolean);
-      l.sort((a,b)=>b.ok-a.ok || a.t-b.t);
-      $("btRes").innerHTML = l.length ? `<div class="qzrank"><table>${l.map((x,i)=>`<tr${i===0?' class="me"':""}><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${x.n.replace(/[<>&]/g,"")}</td><td>${x.ok}問・${x.t}秒</td></tr>`).join("")}</table></div>` : `<p class="qznote">結果コードが入っていません。</p>`;
+      const l = [...document.querySelectorAll(".btrow")].map(r=>{ const v = r.querySelector(".tC").value.replace(/[－ー−]/g,"-").toUpperCase(); const m = v.match(/(\d+)\s*-\s*(\d+(?:\.\d+)?)/); const L = (v.match(/L(\d+)/)||[])[1]; return m ? {n:r.querySelector(".tN").value||"？", ok:+m[1], t:+m[2], L:L?+L:0} : null; }).filter(Boolean);
+      l.sort((a,b)=>(a.L>0)-(b.L>0) || b.ok-a.ok || a.t-b.t);
+      $("btRes").innerHTML = l.length ? `<div class="qzrank"><table>${l.map((x,i)=>`<tr${i===0?' class="me"':""}><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${x.n.replace(/[<>&]/g,"")}</td><td>${x.ok}問・${x.t}秒${x.L?`<br><small style="color:#c62828">⚠ アプリから${x.L}回はなれた（参考記録）</small>`:""}</td></tr>`).join("")}</table><p class="qznote">⚠ のついた人は、とちゅうでアプリからはなれたので、順位のさいごに参考として並べています。</p></div>` : `<p class="qznote">結果コードが入っていません。</p>`;
       if (l.length) { confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]]); }
     };
   }
