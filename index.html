@@ -349,7 +349,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.5.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.6.0</span></p>
 </header>
 
 <main>
@@ -603,6 +603,7 @@ const ICONS = {
   // 学問のすゝめ：ひらいた本
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
+  nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
@@ -3376,6 +3377,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
        grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
     {id:"writeP",  kind:"print",  icon:"write", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
     {id:"kokugo",  kind:"print",  icon:"kokugo", name:"国語プリント", doc:true},
+    {id:"nurie",   kind:"print",  icon:"nurie",  name:"計算ぬりえ（50ます・100ます）", doc:true},
     {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
     {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:"kokugo"},
     {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
@@ -3384,6 +3386,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   ];
   const DOCS = [
     {cat:"tenbyo", f:"tenbyo_rittai.pdf", t:"立体の点つなぎ（左右を見くらべてうつす）", d:"左のお手本を見ながら、右の点をつないで同じ立体をかきます。眼球運動のトレーニングにも。5レベル40問（A4よこ・20枚）。印刷は「実際のサイズ（100%）」で。"},
+    {cat:"nurie", f:"nurie_mondai.pdf", t:"計算ぬりえ　問題（50ます3枚・100ます6枚）", d:"マスの計算をして、きまりに合う答えのマスをぬると絵がうかび上がります。50ます（たし算）→ 100ます（たし算・ひき算・かけ算九九）。かかった時間も書けます。"},
+    {cat:"nurie", f:"nurie_kotae.pdf",  t:"計算ぬりえ　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。まるつけと、絵の答え合わせに。"},
+    {cat:"nurie", f:"nurieone_mondai.pdf", t:"計算ぬりえ（1けたのたし算・ひき算）　問題12枚", d:"1けたどうしのたし算・ひき算だけ。きまりは「10より大きい」「ちょうど10」「3より大きい」「偶数」「奇数」「たし算とひき算まぜ」など。36ます〜100ます。"},
+    {cat:"nurie", f:"nurieone_kotae.pdf",  t:"計算ぬりえ（1けたのたし算・ひき算）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
+    {cat:"nurie", f:"nuriekuri_mondai.pdf", t:"計算ぬりえ（くり上がり・くり下がり）　問題6枚", d:"「くり上がりがあるマス」「くり下がりがあるマス」をぬると絵が出ます。2けた＋1けた → 2けた＋2けた、2けた−1けた → 2けた−2けた。くり上がり・くり下がりのしくみも書いてあります。"},
+    {cat:"nurie", f:"nuriekuri_kotae.pdf",  t:"計算ぬりえ（くり上がり・くり下がり）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
+    {cat:"nurie", f:"nuriesize_mondai.pdf", t:"計算ぬりえ（マスの数がかわる）　問題6枚", d:"4×4＝16ます → 5×5 → 6×6 → 8×8 → たて10×よこ12 → 12×12＝144ます。マスの数が少しずつふえていきます。"},
+    {cat:"nurie", f:"nuriesize_kotae.pdf",  t:"計算ぬりえ（マスの数がかわる）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
     {cat:"kokugo", f:"setsuzoku_mondai.pdf", t:"接続語（つなぎことば）を入れよう　問題", d:"縦書き。（　）に入る接続語を選択肢からえらぶ問題。1ページ5問・3レベル45問（だから・しかし・そして → たとえば・つまり・それとも → なぜなら・ところで）。文はすべてオリジナル。"},
     {cat:"kokugo", f:"setsuzoku_kotae.pdf",  t:"接続語（つなぎことば）を入れよう　こたえ", d:"問題と同じ形で、こたえを赤字で入れています。自分でまるつけできます。"},
     {cat:"kokugo", f:"gutai_mondai.pdf", t:"具体と抽象（たとえば・つまり）　問題", d:"縦書き。（　）に入る接続語をえらぶ問題（こたえは一つ）をステップ1〜4、ステップ5は接続語を使って文を作る作文。1ページ5問。文はすべてオリジナル。"},
