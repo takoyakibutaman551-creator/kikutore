@@ -87,6 +87,14 @@
   .qzlist .qzset .row{display:flex;flex-wrap:wrap;gap:6px;margin:0}
   .qzlist .qzset button{font-size:13.5px;padding:7px 10px}
   .qzlist .qzset button .st{margin-left:4px}
+  .qzcalc{font-size:28px;text-align:center;font-weight:700;letter-spacing:.02em}
+  .qzcalc .bk{min-width:3.2em}
+  .qzpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:0 auto}
+  .qzpad button{font-size:24px;padding:12px 0;border-radius:14px;background:#fff;border:2px solid #f1c4d4}
+  .qzpad button.primary{font-size:17px;background:#ff8fb1;color:#fff;border-color:#ff8fb1}
+  .qzhint #qzHintBtn{font-size:14px;padding:6px 10px;margin-bottom:6px}
+  .qzhint #qzSteps div{font-size:15px;color:#4a3a48;margin:3px 0}
+  .qzgh{grid-column:1/-1;font-weight:700;font-size:14px;color:#c2185b;margin-top:6px}
   .qzclear{text-align:center}
   .qzclear h3{font-size:30px;margin:4px 0;color:#e0567f}
   .qzstamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}
@@ -274,7 +282,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.0.1</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.1.0</span></p>
 </header>
 
 <main>
@@ -3301,7 +3309,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"writeP",  kind:"print",  icon:"write", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
     {id:"kokugo",  kind:"print",  icon:"kokugo", name:"国語プリント", doc:true},
     {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
-    {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:true},
+    {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:"kokugo"},
+    {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
@@ -3334,12 +3343,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ---------- 国語クイズ（1問ずつ・5問せいかいでクリア） ---------- */
   const KOKUGO = [{"id": "setsuzoku", "title": "接続語（つなぎことば）", "hint": "だから＝理由→結果　しかし＝反対のことが起こる　そして＝つけ足す　たとえば＝例　つまり＝まとめ", "steps": [{"title": "だから・しかし・そして", "choices": ["だから", "しかし", "そして"], "qs": [{"q": "雨がふってきました。（　）、かさをさしました。", "a": "だから"}, {"q": "一生けんめい走りました。（　）、バスに間に合いませんでした。", "a": "しかし"}, {"q": "顔をあらいました。（　）、朝ごはんを食べました。", "a": "そして"}, {"q": "外はとても寒かった。（　）、子どもたちは元気に遊んでいた。", "a": "しかし"}, {"q": "毎日ピアノを練習しました。（　）、上手にひけるようになりました。", "a": "だから"}, {"q": "公園でブランコに乗りました。（　）、すべり台ですべりました。", "a": "そして"}, {"q": "かぜをひいてしまいました。（　）、今日は学校を休みます。", "a": "だから"}, {"q": "母はやさしい。（　）、料理がとても上手だ。", "a": "そして"}, {"q": "このりんごは見た目が悪い。（　）、味はとてもあまい。", "a": "しかし"}, {"q": "おなかがすいていました。（　）、おにぎりを三つも食べました。", "a": "だから"}, {"q": "駅まで歩きました。（　）、電車に乗りました。", "a": "そして"}, {"q": "宿題を早く終わらせるつもりだった。（　）、テレビを見てしまった。", "a": "しかし"}, {"q": "道がとてもこんでいました。（　）、約束の時間におくれました。", "a": "だから"}, {"q": "姉は本を読むのが好きです。（　）、絵をかくのも好きです。", "a": "そして"}, {"q": "天気予報は晴れだった。（　）、昼から雨がふり出した。", "a": "しかし"}]}, {"title": "たとえば・つまり・それとも も使う", "choices": ["だから", "しかし", "たとえば", "つまり", "それとも"], "qs": [{"q": "わたしは果物が好きです。（　）、りんごやみかんです。", "a": "たとえば"}, {"q": "けんたくんは、母の妹の子どもです。（　）、わたしのいとこです。", "a": "つまり"}, {"q": "夕ごはんはカレーにしますか。（　）、ハンバーグにしますか。", "a": "それとも"}, {"q": "明日は朝五時に起きます。（　）、今夜は早くねます。", "a": "だから"}, {"q": "練習では一度も勝てなかった。（　）、本番の試合では勝つことができた。", "a": "しかし"}, {"q": "冬に楽しめる遊びはたくさんあります。（　）、雪合戦やスキーです。", "a": "たとえば"}, {"q": "兄は朝六時に家を出て、夜十時に帰ってきます。（　）、一日のほとんどを外ですごしています。", "a": "つまり"}, {"q": "歩いて行きますか。（　）、自転車で行きますか。", "a": "それとも"}, {"q": "いつもより三十分早く家を出た。（　）、一番に学校に着いた。", "a": "だから"}, {"q": "弟は体が小さい。（　）、力はとても強い。", "a": "しかし"}, {"q": "体によい食べ物を食べましょう。（　）、野菜や魚、豆などです。", "a": "たとえば"}, {"q": "祖母は、父の母です。（　）、わたしのおばあちゃんです。", "a": "つまり"}, {"q": "紅茶にしますか。（　）、コーヒーにしますか。", "a": "それとも"}, {"q": "何度も説明書を読んだ。（　）、使い方がわからなかった。", "a": "しかし"}, {"q": "毎朝、犬の散歩をしています。（　）、早起きが得意になりました。", "a": "だから"}]}, {"title": "なぜなら・ところで も使う", "choices": ["だから", "しかし", "たとえば", "つまり", "それとも", "なぜなら", "ところで"], "qs": [{"q": "今日は早くねます。（　）、明日は遠足だからです。", "a": "なぜなら"}, {"q": "宿題はこれで全部終わりました。（　）、夏休みはどこへ行きましたか。", "a": "ところで"}, {"q": "わたしは毎朝走っています。（　）、体をきたえたいからです。", "a": "なぜなら"}, {"q": "春になると、たくさんの花がさきます。（　）、さくらやチューリップです。", "a": "たとえば"}, {"q": "水をやるのをわすれていた。（　）、花がかれてしまった。", "a": "だから"}, {"q": "地図を見ながら歩いた。（　）、道にまよってしまった。", "a": "しかし"}, {"q": "ペットを飼うなら、犬にしますか。（　）、ねこにしますか。", "a": "それとも"}, {"q": "この本は、五年前にも去年にも読みました。今年も読みました。（　）、三回読んだことになります。", "a": "つまり"}, {"q": "かさを持っていきなさい。（　）、午後から雨がふるからです。", "a": "なぜなら"}, {"q": "会のお知らせは以上です。（　）、お昼ごはんはもう食べましたか。", "a": "ところで"}, {"q": "みんなで力を合わせてがんばった。（　）、あと一点で負けてしまった。", "a": "しかし"}, {"q": "野菜にはいろいろな色があります。（　）、トマトは赤、ピーマンは緑です。", "a": "たとえば"}, {"q": "学校まで歩くと二十分、自転車だと十分です。（　）、自転車のほうが十分早く着きます。", "a": "つまり"}, {"q": "毎日日記を書いてきた。（　）、文を書くのが楽になった。", "a": "だから"}, {"q": "大きな声であいさつをしましょう。（　）、気持ちがよく伝わるからです。", "a": "なぜなら"}]}]}, {"id": "gutai", "title": "具体と抽象（たとえば・つまり）", "hint": "まとめ→例は「たとえば」　例→まとめは「つまり」", "steps": [{"title": "「たとえば」と「だから」", "choices": ["たとえば", "だから"], "qs": [{"q": "わたしはあまいものが好きだ。（　）、ケーキやだんごだ。", "a": "たとえば"}, {"q": "毎朝ラジオ体操をしている。（　）、体の調子がよい。", "a": "だから"}, {"q": "公園にはいろいろな遊具がある。（　）、すべり台やブランコだ。", "a": "たとえば"}, {"q": "きのうはよくねむれた。（　）、今朝はすっきりしている。", "a": "だから"}, {"q": "祖父は野菜を育てている。（　）、トマトやなすだ。", "a": "たとえば"}]}, {"title": "「つまり」と「しかし」", "choices": ["つまり", "しかし"], "qs": [{"q": "けんたくんは、父の姉の子どもだ。（　）、わたしのいとこだ。", "a": "つまり"}, {"q": "たくさん練習した。（　）、うまくいかなかった。", "a": "しかし"}, {"q": "この店は朝七時から夜十一時まで開いている。（　）、一日に十六時間開いている。", "a": "つまり"}, {"q": "空は晴れていた。（　）、風はとても冷たかった。", "a": "しかし"}, {"q": "月曜日から金曜日まで、毎日通っている。（　）、平日は毎日通っている。", "a": "つまり"}]}, {"title": "「たとえば」と「つまり」", "choices": ["たとえば", "つまり"], "qs": [{"q": "冬にはいろいろな行事がある。（　）、もちつきや節分だ。", "a": "たとえば"}, {"q": "りんごもみかんもぶどうも好きだ。（　）、くだものが好きなのだ。", "a": "つまり"}, {"q": "姉は料理が得意だ。（　）、カレーや肉じゃがが上手だ。", "a": "たとえば"}, {"q": "弟は、朝は六時に起き、夜は九時にねる。（　）、早ね早起きだ。", "a": "つまり"}, {"q": "海にはいろいろな生き物がいる。（　）、タコやクラゲだ。", "a": "たとえば"}]}, {"title": "四つの中からえらぶ", "choices": ["たとえば", "つまり", "だから", "しかし"], "qs": [{"q": "外は雨がふっている。（　）、家の中で遊ぼう。", "a": "だから"}, {"q": "母は花が好きだ。（　）、バラやコスモスだ。", "a": "たとえば"}, {"q": "九時に家を出る予定だった。（　）、出たのは十時だった。", "a": "しかし"}, {"q": "わたしの家族は、父と母と兄とわたしだ。（　）、四人家族だ。", "a": "つまり"}, {"q": "毎日ノートに日記を書いた。（　）、字を書くのが速くなった。", "a": "だから"}]}]}, {"id": "tairitsu", "title": "対立関係（しかし・一方）", "hint": "しかし＝反対のことが起こる　一方＝二つをくらべる　そして＝続ける", "steps": [{"title": "「しかし」と「だから」", "choices": ["しかし", "だから"], "qs": [{"q": "一生けんめい走った。（　）、間に合わなかった。", "a": "しかし"}, {"q": "雨がふってきた。（　）、急いで家に帰った。", "a": "だから"}, {"q": "このケーキは見た目は地味だ。（　）、とてもおいしい。", "a": "しかし"}, {"q": "たくさん歩いた。（　）、足がつかれた。", "a": "だから"}, {"q": "薬を飲んだ。（　）、熱は下がらなかった。", "a": "しかし"}]}, {"title": "「しかし」と「そして」", "choices": ["しかし", "そして"], "qs": [{"q": "朝早く起きた。（　）、顔をあらった。", "a": "そして"}, {"q": "朝早く起きた。（　）、二度ねしてしまった。", "a": "しかし"}, {"q": "兄はやさしい。（　）、とても力持ちだ。", "a": "そして"}, {"q": "兄は体が大きい。（　）、こわがりだ。", "a": "しかし"}, {"q": "駅に着いた。（　）、電車に乗った。", "a": "そして"}]}, {"title": "「一方」と「そして」", "choices": ["一方", "そして"], "qs": [{"q": "姉は犬が好きだ。（　）、妹はねこが好きだ。", "a": "一方"}, {"q": "姉は犬が好きだ。（　）、毎日散歩に連れて行く。", "a": "そして"}, {"q": "北海道の冬は寒い。（　）、沖縄の冬はあたたかい。", "a": "一方"}, {"q": "図書館で本を借りた。（　）、家で読んだ。", "a": "そして"}, {"q": "父は朝型だ。（　）、母は夜型だ。", "a": "一方"}]}, {"title": "三つの中からえらぶ", "choices": ["しかし", "だから", "そして"], "qs": [{"q": "宿題を終わらせた。（　）、安心して遊べた。", "a": "だから"}, {"q": "天気予報は雨だった。（　）、一日中晴れていた。", "a": "しかし"}, {"q": "ごはんを食べた。（　）、歯をみがいた。", "a": "そして"}, {"q": "熱が出た。（　）、学校を休んだ。", "a": "だから"}, {"q": "毎日練習した。（　）、試合に負けてしまった。", "a": "しかし"}]}]}, {"id": "inga", "title": "因果関係（だから・なぜなら）", "hint": "原因→結果は「だから」　結果→原因は「なぜなら〜からだ」", "steps": [{"title": "「だから」と「しかし」", "choices": ["だから", "しかし"], "qs": [{"q": "のどがかわいた。（　）、水を飲んだ。", "a": "だから"}, {"q": "早くねた。（　）、朝ねぼうしてしまった。", "a": "しかし"}, {"q": "毎日練習した。（　）、さか上がりができるようになった。", "a": "だから"}, {"q": "地図を持っていた。（　）、道にまよった。", "a": "しかし"}, {"q": "寒くなってきた。（　）、コートを着た。", "a": "だから"}]}, {"title": "「だから」と「なぜなら」", "choices": ["だから", "なぜなら"], "qs": [{"q": "かさを持っていく。（　）、雨がふりそうだからだ。", "a": "なぜなら"}, {"q": "雨がふりそうだ。（　）、かさを持っていく。", "a": "だから"}, {"q": "今日は早くねる。（　）、明日は遠足だからだ。", "a": "なぜなら"}, {"q": "明日は遠足だ。（　）、今日は早くねる。", "a": "だから"}, {"q": "窓をあけた。（　）、部屋が暑かったからだ。", "a": "なぜなら"}]}, {"title": "三つの中からえらぶ", "choices": ["だから", "なぜなら", "しかし"], "qs": [{"q": "ストーブをつけた。（　）、部屋が寒かったからだ。", "a": "なぜなら"}, {"q": "部屋が寒かった。（　）、ストーブをつけた。", "a": "だから"}, {"q": "ストーブをつけた。（　）、なかなかあたたまらなかった。", "a": "しかし"}, {"q": "花に毎日水をやった。（　）、きれいにさいた。", "a": "だから"}, {"q": "花がかれてしまった。（　）、水をやるのをわすれたからだ。", "a": "なぜなら"}]}, {"title": "四つの中からえらぶ", "choices": ["だから", "なぜなら", "しかし", "たとえば"], "qs": [{"q": "野菜を食べよう。（　）、体によいからだ。", "a": "なぜなら"}, {"q": "体によい野菜はたくさんある。（　）、にんじんやほうれん草だ。", "a": "たとえば"}, {"q": "にんじんは体によい。（　）、弟はにんじんが苦手だ。", "a": "しかし"}, {"q": "弟はにんじんが苦手だ。（　）、小さく切ってカレーに入れた。", "a": "だから"}, {"q": "カレーをおかわりした。（　）、とてもおいしかったからだ。", "a": "なぜなら"}]}]}, {"id": "shiji", "title": "指示語（こ・そ・あ・ど）", "hint": "こ＝話す人の近く　そ＝聞く人の近く・前に出たこと　あ＝遠く　ど＝たずねる", "steps": [{"title": "「この」「その」「あの」", "choices": ["この", "その", "あの"], "qs": [{"q": "〔自分が持っているかばんを見せて〕「（　）かばんは、とても重いんだ。」", "a": "この"}, {"q": "〔相手が持っている本を見て〕「（　）本、おもしろい？」", "a": "その"}, {"q": "〔遠くの山を指さして〕「いつか（　）山に登ろう。」", "a": "あの"}, {"q": "〔相手のすぐそばのいすを見て〕「（　）いすを取ってくれる？」", "a": "その"}, {"q": "〔自分が手にしている写真を見せて〕「（　）写真は、去年とったものです。」", "a": "この"}]}, {"title": "「ここ」「そこ」「あそこ」", "choices": ["ここ", "そこ", "あそこ"], "qs": [{"q": "〔自分が立っている場所で〕「（　）で待っていてね。」", "a": "ここ"}, {"q": "〔相手の足もとを指さして〕「（　）に、さいふが落ちているよ。」", "a": "そこ"}, {"q": "〔遠くに見える公園を指さして〕「（　）で遊ぼう。」", "a": "あそこ"}, {"q": "〔電話で、自分のいる町のことを〕「（　）は、朝から雨がふっているよ。」", "a": "ここ"}, {"q": "〔電話で、相手のいる町のことを〕「（　）は、寒くない？」", "a": "そこ"}]}, {"title": "文章の中の指示語", "choices": ["それ", "その", "そこ"], "qs": [{"q": "駅前に新しいパン屋ができた。（　）のパンは、とてもおいしい。", "a": "そこ"}, {"q": "祖母から手紙がとどいた。（　）を何度も読み返した。", "a": "それ"}, {"q": "青いかさを買った。（　）かさは、軽くて使いやすい。", "a": "その"}, {"q": "夏休みに海へ行った。（　）は人でいっぱいだった。", "a": "そこ"}, {"q": "友だちが手作りのクッキーをくれた。（　）は、とてもあまかった。", "a": "それ"}]}, {"title": "四つの中からえらぶ", "choices": ["この", "その", "どの", "どこ"], "qs": [{"q": "（　）色が、いちばん好きですか。", "a": "どの"}, {"q": "すみません、駅は（　）にありますか。", "a": "どこ"}, {"q": "〔自分が書いた手紙を見せて〕「（　）手紙を、母にわたしたいのです。」", "a": "この"}, {"q": "〔となりの人が使っているペンを見て〕「（　）ペン、書きやすそうだね。」", "a": "その"}, {"q": "あしたは（　）で待ち合わせようか。", "a": "どこ"}]}]}];
   const QZ_GOAL = 5;
+  const CALCQ = KUMON.ORDER.map(k=>({id:"calc_"+k, genre:"calc", title:KUMON.NAMES[k], hint:"",
+    steps:["1","2","3"].filter(l=>CALC[k][l]).map(l=>({title:"レベル"+l, num:true, qs:CALC[k][l].map(p=>({q:p.q, a:String(p.ans), steps:p.steps}))}))}));
+  const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ);
   const STAMP_ICONS = ["sprout","balloon","gem","book","speech","mirror","write","copy","body","calc","tenbyo","kokugo","listen","print","sheets","calcP","tap"];
   let qz = null;
   function loadStamps(){ try { return JSON.parse(localStorage.getItem("kikutore_stamps")||"{}"); } catch(e){ return {}; } }
   function saveStamps(o){ try { localStorage.setItem("kikutore_stamps", JSON.stringify(o)); } catch(e){} }
-  const stampKey = (si,ti) => KOKUGO[si].id + "-" + ti;
-  function stampIcon(si,ti){ let n=0; for (let i=0;i<si;i++) n+=KOKUGO[i].steps.length; return STAMP_ICONS[(n+ti) % STAMP_ICONS.length]; }
+  const stampKey = (si,ti) => QSETS[si].id + "-" + ti;
+  function stampIcon(si,ti){ let n=0; for (let i=0;i<si;i++) n+=QSETS[i].steps.length; return STAMP_ICONS[(n+ti) % STAMP_ICONS.length]; }
   function mascotSVG(mood){
     const lobes=[[70,82,25],[102,70,28],[134,82,25],[56,110,23],[148,110,23],[76,125,26],[129,125,26],[102,118,33]];
     let g=""; lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r+3.4}" fill="#e2668f"/>`); lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb0cb"/>`);
@@ -3363,10 +3375,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   let qzAC = null;
   function qzTone(notes){ try { qzAC = qzAC || new (window.AudioContext||window.webkitAudioContext)(); const t0=qzAC.currentTime;
       notes.forEach(([f,t,d])=>{ const o=qzAC.createOscillator(), gn=qzAC.createGain(); o.type="sine"; o.frequency.value=f; gn.gain.setValueAtTime(0.0001,t0+t); gn.gain.exponentialRampToValueAtTime(0.18,t0+t+0.02); gn.gain.exponentialRampToValueAtTime(0.0001,t0+t+d); o.connect(gn).connect(qzAC.destination); o.start(t0+t); o.stop(t0+t+d+0.05); }); } catch(e){} }
-  function quizMenuHTML(){
-    if (!KOKUGO) return "";
+  function quizMenuHTML(genre){
     const st = loadStamps();
-    return `<div class="qzlist">` + KOKUGO.map((S,si)=>`<div class="qzset"><b>${S.title}</b><div class="row">` +
+    return `<div class="qzlist">` + QSETS.map((S,si)=>S.genre!==genre ? "" : `<div class="qzset"><b>${S.title}</b><div class="row">` +
       S.steps.map((t,ti)=>`<button data-si="${si}" data-ti="${ti}">${S.steps.length>3?"ステップ"+(ti+1):"レベル"+(ti+1)}${st[stampKey(si,ti)] ? `<span class="st">${icon(stampIcon(si,ti),18)}</span>` : ""}</button>`).join("") + `</div></div>`).join("") +
       `<div class="row"><button class="primary" id="qzBook">📒 シール帳を見る</button></div></div>`;
   }
@@ -3375,11 +3386,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const bk = root.querySelector("#qzBook"); if (bk) bk.onclick = showStampBook;
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ qz = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (S.cat==="kokugoQ") renderModes(); }
+  function closeQuiz(){ qz = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
-    const S_ = KOKUGO[si], T = S_.steps[ti];
+    const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.slice(); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-    qz = {si, ti, S:S_, T, pool, i:0, ok:0, miss:false, done:false};
+    qz = {si, ti, S:S_, T, pool, i:0, ok:0, miss:false, done:false, inp:"", hint:0};
     openQuizShell(S_.title + "　" + (S_.steps.length>3?"ステップ":"レベル") + (ti+1));
     drawQuiz("normal", "がんばろう！");
   }
@@ -3387,10 +3398,23 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const q = qz.pool[qz.i % qz.pool.length];
     $("qzBody").innerHTML = `<div class="qzmascot ${anim||""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
       <div class="qzdots">${Array.from({length:QZ_GOAL},(_,k)=>`<span class="${k<qz.ok?"on":""}"></span>`).join("")}</div>
-      <div class="qzq">${q.q.replace("（　）", `<span class="bk" id="qzBk">${qz.done?q.a:"　"}</span>`)}</div>
-      <div class="qzch">${qz.T.choices.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
-      <div class="qzhint">ヒント：${qz.S.hint}</div>`;
+      ${qz.T.num ? `<div class="qzq qzcalc">${q.q} ＝ <span class="bk" id="qzBk">${qz.done?q.a:(qz.inp||"　")}</span></div>
+        <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-k="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>
+        <div class="qzhint"><button id="qzHintBtn">💡 ヒント（工夫のしかた）</button><div id="qzSteps">${(q.steps||[]).slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join("")}</div></div>`
+      : `<div class="qzq">${q.q.replace("（　）", `<span class="bk" id="qzBk">${qz.done?q.a:"　"}</span>`)}</div>
+        <div class="qzch">${qz.T.choices.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
+        <div class="qzhint">ヒント：${qz.S.hint}</div>`}`;
     $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answerQuiz(b, q));
+    $("qzBody").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+      if (qz.done) return; const k=b.dataset.k;
+      if (k==="⌫") qz.inp = qz.inp.slice(0,-1);
+      else if (k==="OK"){ if (qz.inp) answerQuiz({dataset:{c:qz.inp}, classList:{add(){}}, set disabled(v){}}, q); return; }
+      else if (qz.inp.length < 6) qz.inp += k;
+      $("qzBk").textContent = qz.inp || "　";
+    });
+    const hb = $("qzBody").querySelector("#qzHintBtn");
+    if (hb){ if (!(q.steps||[]).length || qz.hint >= q.steps.length) hb.style.display="none";
+      hb.onclick = ()=>{ qz.hint++; qz.miss = true; $("qzSteps").innerHTML = q.steps.slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join(""); if (qz.hint>=q.steps.length) hb.style.display="none"; }; }
   }
   function answerQuiz(btn, q){
     if (qz.done) return;
@@ -3401,11 +3425,12 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       $("qzBody").querySelector(".qzsay").textContent = qz.miss ? "そう！ それだね" : ["せいかい！","すごい！","いいね！","ばっちり！"][qz.ok % 4];
       $("qzBody").querySelectorAll(".qzdots span").forEach((d,k)=>d.classList.toggle("on", k<qz.ok));
       qzTone([[660,0,.15],[880,.12,.25]]);
-      setTimeout(()=>{ if (!qz) return; if (qz.ok >= QZ_GOAL) return clearQuiz(); qz.i++; qz.done=false; qz.miss=false; drawQuiz("normal", qz.ok ? `あと ${QZ_GOAL-qz.ok} 問！` : ""); }, 1300);
+      setTimeout(()=>{ if (!qz) return; if (qz.ok >= QZ_GOAL) return clearQuiz(); qz.i++; qz.done=false; qz.miss=false; qz.inp=""; qz.hint=0; drawQuiz("normal", qz.ok ? `あと ${QZ_GOAL-qz.ok} 問！` : ""); }, 1300);
     } else {
       qz.miss = true; btn.classList.add("ng"); btn.disabled = true;
+      if (qz.T.num){ qz.inp = ""; $("qzBk").textContent = "　"; }
       const m = $("qzBody").querySelector(".qzmascot"); m.innerHTML = mascotSVG("oops"); m.className = "qzmascot shake";
-      $("qzBody").querySelector(".qzsay").textContent = "おしい！ もう一回えらんでみよう";
+      $("qzBody").querySelector(".qzsay").textContent = qz.T.num ? "おしい！ ヒントを見てもいいよ" : "おしい！ もう一回えらんでみよう";
       qzTone([[300,0,.2]]);
     }
   }
@@ -3433,8 +3458,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function showStampBook(){
     const st = loadStamps(); let got=0, all=0;
-    const cells = KOKUGO.map((S_,si)=>S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
-      return `<button class="${n?"":"no"}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
+    let lastG = "";
+    const cells = QSETS.map((S_,si)=>(S_.genre!==lastG ? `<div class="qzgh">${(lastG=S_.genre)==="calc"?"計算クイズ":"国語クイズ"}</div>` : "") + S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
+      return `<button class="${n?"":"no"}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre==="calc"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
     openQuizShell("📒 シール帳");
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG(got?"happy":"normal")}</div><p><b>${got} / ${all}</b> まい あつめたよ</p></div>
       <p style="text-align:center;font-size:13px;color:#6b5b62">シールを押すと、そのステップの問題が始まります。</p>
@@ -3467,7 +3493,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
     if (c.quiz){
-      $("modesAll").innerHTML = ""; $("docList").innerHTML = quizMenuHTML();
+      $("modesAll").innerHTML = ""; $("docList").innerHTML = quizMenuHTML(c.quiz);
       bindQuizMenu($("docList"));
     } else if (c.doc){
       $("modesAll").innerHTML = "";
