@@ -110,6 +110,57 @@
   .qzbonus.hid{background:#e3f2fd;color:#0d47a1}
   .qzbonus small{font-weight:400;font-size:12px}
   @keyframes qzpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+  .super-s{display:inline-block;vertical-align:middle;border-radius:50%;padding:3px;background:conic-gradient(#ff5252,#ffd740,#69f0ae,#40c4ff,#e040fb,#ff5252);animation:spin 3s linear infinite}
+  .super-s>span{display:block;width:100%;height:100%;border-radius:50%;background:#fff;animation:spin 3s linear infinite reverse}
+  .super-s svg{width:100%;height:100%}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .qzbonus.sup{background:linear-gradient(90deg,#ffe0f0,#e0f7ff,#fff9c4);color:#6a1b9a}
+  .qzbonus.aw{background:#fff3e0;color:#bf360c}
+  .qztime{font-size:15px;color:#555;margin:2px 0}
+  .qzplayer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:10px;font-size:14px}
+  .qzplayer select{font-size:15px;padding:5px}
+  .qzplayer button{font-size:12.5px;padding:5px 8px}
+  .qzrank h4{margin:12px 0 4px;font-size:15px}
+  .qzrank table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
+  .qzrank td{padding:7px 8px;border-bottom:1px solid #f3e3ea;font-size:15px}
+  .qzrank tr.me td{background:#fff0f5;font-weight:700}
+  .qznote{font-size:12px;color:#6b5b62;line-height:1.6}
+  button.mini{font-size:11px;padding:3px 6px;margin-top:3px}
+  #pv{z-index:240}
+  .sheet.cert{padding:0}
+  .cert .cframe{border:3mm double #c99700;margin:4mm;padding:14mm 14mm 10mm;text-align:center;position:relative;min-height:150mm}
+  .cert h1{font-size:44pt;letter-spacing:.4em;margin:0 0 4mm;font-family:"Noto Serif CJK JP",serif}
+  .cert h2{font-size:22pt;margin:0 0 8mm;color:#b8860b}
+  .cert .cname{font-size:24pt;margin:0 0 8mm;text-align:left}
+  .cert .ctext{font-size:16pt;line-height:2;text-align:left;margin:0 0 10mm}
+  .cert .cdate{font-size:13pt;margin:0;text-align:left}
+  .cert .cfrom{font-size:16pt;text-align:right;margin:4mm 0 0}
+  .cert .cmascot{width:28mm;margin:4mm auto 0}
+  .cert .cmascot svg{width:100%}
+  .qzgift label{display:block;margin:10px 0;font-size:14px}
+  .qzgift select,.qzgift input{font-size:16px;padding:8px;width:100%;box-sizing:border-box;margin-top:4px;border-radius:10px;border:1px solid #ddd}
+  .gfch{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gfch button{background:#fff;border:2px solid #f1c4d4;border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .gfch button svg{width:90px;height:76px}
+  .gfch button b{font-size:18px}
+  .gfch button small{font-size:11.5px;color:#666}
+  .giftrow{grid-column:1/-1;margin-top:10px}
+  .giftrow button{width:100%;background:#fff8e1;border:2px dashed #ffb300;font-size:14px;padding:10px}
+  .cert .cnote{font-size:13pt;text-align:left;margin:-6mm 0 8mm;color:#555}
+  .btcode{font-size:40px;font-weight:800;letter-spacing:.12em;text-align:center;background:#fff;border-radius:16px;padding:10px;margin:8px auto;max-width:300px;color:#c2185b;border:3px dashed #ff8fb1}
+  .btrow{display:grid;grid-template-columns:1fr 1.3fr;gap:6px;margin:5px 0}
+  .btrow input{font-size:15px;padding:7px;border:1px solid #ddd;border-radius:8px;min-width:0}
+  .qzset select{font-size:14px;padding:6px;max-width:100%}
+  .duo{display:flex;flex-direction:column;height:100%;min-height:calc(100vh - 80px)}
+  .duoh{flex:1;padding:8px;display:flex;flex-direction:column;justify-content:center}
+  .duoh.p1{transform:rotate(180deg);background:#e3f2fd;border-radius:16px}
+  .duoh.p0{background:#fde4ee;border-radius:16px}
+  .duoh .qzq{font-size:18px;padding:12px;margin-bottom:8px}
+  .duoh .qzch button{font-size:18px;padding:12px 6px}
+  .duosc{font-weight:800;font-size:16px;margin-bottom:6px}
+  .duomid{text-align:center;font-weight:700;color:#c2185b;padding:8px 0;font-size:15px}
+  .duoend{align-items:center;text-align:center}
+  .duoend h3{font-size:28px;margin:0;color:#e0567f}
   .qzgh{grid-column:1/-1;font-weight:700;font-size:14px;color:#c2185b;margin-top:6px}
   .qzclear{text-align:center}
   .qzclear h3{font-size:30px;margin:4px 0;color:#e0567f}
@@ -287,7 +338,7 @@
   @media print{
     body{background:#fff;padding-bottom:0}
     .ctrl{display:none!important}
-    header,main,.pv{display:none!important}
+    header,main,.pv,.quiz{display:none!important}
     html.pv-open,html.pv-open body{overflow:visible!important}
     body.p-answer #printAnswer{display:block}
     body.p-blank #printBlank{display:block}
@@ -298,7 +349,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.2.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.5.0</span></p>
 </header>
 
 <main>
@@ -551,6 +602,7 @@ const ICONS = {
   balloon: bg("#ffe3ec")+`<ellipse cx="24" cy="19" rx="10" ry="11.5" fill="#ff9dbb" ${L}/>${face(24,19,.85)}<path d="M22 30.5 h4 l-2 2.5z" fill="#ff9dbb" ${L} stroke-width="1.6"/><path d="M24 33 q-3 4 0 7 q3 3 -1 6" fill="none" ${L} stroke-width="1.6"/><ellipse cx="20" cy="13" rx="2" ry="3" fill="#fff" opacity=".7"/>`,
   // 学問のすゝめ：ひらいた本
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
+  vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
@@ -3327,6 +3379,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
     {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:"kokugo"},
     {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
+    {id:"battle",  kind:"app",    icon:"vs",     name:"対戦する", doc:true, quiz:"battle"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
@@ -3364,8 +3417,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ);
   const STAMP_ICONS = ["sprout","balloon","gem","book","speech","mirror","write","copy","body","calc","tenbyo","kokugo","listen","print","sheets","calcP","tap"];
   let qz = null;
-  function loadStamps(){ try { return JSON.parse(localStorage.getItem("kikutore_stamps")||"{}"); } catch(e){ return {}; } }
-  function saveStamps(o){ try { localStorage.setItem("kikutore_stamps", JSON.stringify(o)); } catch(e){} }
+  /* この端末で使う人（プレイヤー）ごとに記録を分ける。最初の人は "p0"（前からの記録） */
+  function loadPlayers(){ try { const a = JSON.parse(localStorage.getItem("kikutore_players")||"null"); if (a && a.length) return a; } catch(e){} return [{id:"p0", name:"わたし"}]; }
+  function savePlayers(a){ try { localStorage.setItem("kikutore_players", JSON.stringify(a)); } catch(e){} }
+  function curPid(){ try { const id = localStorage.getItem("kikutore_player"); if (id && loadPlayers().some(p=>p.id===id)) return id; } catch(e){} return loadPlayers()[0].id; }
+  const sfx = pid => (pid||curPid())==="p0" ? "" : "__" + (pid||curPid());
+  const curName = () => (loadPlayers().find(p=>p.id===curPid())||{name:"わたし"}).name;
+  function loadStamps(pid){ try { return JSON.parse(localStorage.getItem("kikutore_stamps"+sfx(pid))||"{}"); } catch(e){ return {}; } }
+  function saveStamps(o){ try { localStorage.setItem("kikutore_stamps"+sfx(), JSON.stringify(o)); } catch(e){} }
   const stampKey = (si,ti) => QSETS[si].id + "-" + ti;
   function stampIcon(si,ti){ let n=0; for (let i=0;i<si;i++) n+=QSETS[i].steps.length; return STAMP_ICONS[(n+ti) % STAMP_ICONS.length]; }
   function mascotSVG(mood, skin){
@@ -3388,6 +3447,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     g+=`<ellipse cx="72" cy="122" rx="8" ry="5" fill="#ff7aa2" opacity=".55"/><ellipse cx="132" cy="122" rx="8" ry="5" fill="#ff7aa2" opacity=".55"/>`;
     if (mood==="dance") g+=`<path d="M30 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z M172 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#ffc400"/>`;
     if (skin && skin.crown) g+=`<path d="M82 30 l8 -18 l12 12 l12 -12 l8 18 z" fill="#ffc400" stroke="#b8860b" stroke-width="2"/><circle cx="102" cy="22" r="3" fill="#e53935"/>`;
+    if (skin && skin.pen) g+=`<g transform="rotate(35 170 70)"><rect x="164" y="30" width="12" height="58" rx="3" fill="#5c6bc0" stroke="#283593" stroke-width="2"/><path d="M164 88 l6 14 l6 -14z" fill="#ffe0b2" stroke="#283593" stroke-width="2"/><path d="M168 98 l2 4 l2 -4z" fill="#283593"/></g><path d="M20 140 q20 -14 40 0 t40 0" fill="none" stroke="#5c6bc0" stroke-width="3" stroke-linecap="round"/>`;
+    if (skin && skin.bulb) g+=`<g><path d="M150 14 a16 16 0 0 1 16 28 v7 h-14 v-7 a16 16 0 0 1 -2 -28z" fill="#fff176" stroke="#f9a825" stroke-width="2.5"/><rect x="152" y="50" width="14" height="6" rx="2" fill="#bdbdbd"/><path d="M140 10 l-6 -6 M172 4 l3 -8 M180 22 l8 -3 M136 30 l-8 0" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/></g>`;
     if (skin && skin.star) g+=`<path d="M170 24 l5 11 l12 2 l-9 8 l2 12 l-10 -6 l-10 6 l2 -12 l-9 -8 l12 -2z" fill="#ffd54f" stroke="#f9a825" stroke-width="1.5"/><path d="M160 40 q-30 20 -50 15" fill="none" stroke="#ffe082" stroke-width="4" stroke-linecap="round"/>`;
     return `<svg viewBox="0 0 204 170" aria-hidden="true">${g}</svg>`;
   }
@@ -3398,10 +3459,38 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"king",    name:"王さま脳くん", skin:{o:"#e2668f", b:"#ffb0cb", w:"#ec80a8", crown:true}},
     {id:"star",    name:"流れ星脳くん", skin:{o:"#3949ab", b:"#c5cae9", w:"#9fa8da", star:true}},
   ];
-  const RARE_RATE = 0.12;   // クリアしたときにレアシールが出る確率
+  const RARE_RATE = 0.12;
+  const QUICK_MS = {kokugo:6000, calc:5000};   // これより早く、一度で正解したら「即答」
+  const SPEED_MS = 30000;                       // 5問を30秒以内・パーフェクトでクリアしたら超レア
+  const RANK_MIN = 30;                          // ランキングに入る最少の解答数
+  const SUPERS = [
+    {id:"diamond", name:"ダイヤ脳くん",     how:"国語クイズも計算クイズも、全部クリアした", skin:{o:"#00838f", b:"#b2ebf2", w:"#4dd0e1", crown:true}},
+    {id:"thunder", name:"いなずま脳くん",   how:"30秒以内にパーフェクトでクリアした",     skin:{o:"#f9a825", b:"#fff59d", w:"#fbc02d", star:true}},
+    {id:"champ",   name:"チャンピオン脳くん", how:"この端末のランキングで1位になった",       skin:{o:"#c62828", b:"#ffcdd2", w:"#ef9a9a", crown:true}},
+    {id:"phantom", name:"まぼろし脳くん",   how:"クリアしたとき、ごくまれに出る（1%）",     skin:{o:"#5e35b1", b:"#ede7f6", w:"#b39ddb", star:true}},
+  ];
+  const GIFT_RARES = {
+    meibun:{id:"meibun", name:"名文の脳くん",   skin:{o:"#3949ab", b:"#e8eaf6", w:"#9fa8da", pen:true}},
+    hakken:{id:"hakken", name:"大発見の脳くん", skin:{o:"#ef6c00", b:"#ffe0b2", w:"#ffb74d", bulb:true}},
+  };
+  const superSVG = (r, size) => `<span class="super-s" style="width:${size}px;height:${size}px"><span>${mascotSVG("dance", r.skin)}</span></span>`;
+  const AWARDS = {
+    complete:{title:"コンプリート賞", text:"あなたは 脳力開発アプリの 国語クイズと計算クイズを すべてクリアしました。こつこつと最後までやりとげた力を たたえ ここに表彰します。"},
+    speed:   {title:"はやわざ賞",     text:"あなたは 5問を30秒以内に 一度もまちがえずに解きました。すばやく正確に考える力を たたえ ここに表彰します。"},
+    rate:    {title:"正答率ナンバーワン賞", text:"あなたは この端末で取り組んだ人の中で いちばん高い正答率を記録しました。ていねいに考える力を たたえ ここに表彰します。"},
+    meibun:  {title:"名文賞",   gift:true, text:"あなたの書いた文は 読む人の心にのこる すてきな文でした。ことばをえらび みがきあげた力を たたえ ここに表彰します。"},
+    hakken:  {title:"大発見賞", gift:true, text:"あなたは 言いたいことを ぴったりのことばで 見つけ出しました。自分の中にある大切なものに気づいた その発見を たたえ ここに表彰します。"},
+    quick:   {title:"即答王賞",       text:"あなたは この端末で取り組んだ人の中で いちばん多く 即答で正解しました。すばやくひらめく力を たたえ ここに表彰します。"},
+  };
+  function rankStats(){
+    return loadPlayers().map(p=>{ const e = loadEx(p.id);
+      return {id:p.id, name:p.name, n:e.answered, rate: e.answered ? e.firstOk/e.answered : 0, quick: e.answered ? e.quick/e.answered : 0, avg: e.firstOk ? e.timeSum/e.firstOk : 0}; });
+  }
+  function topOf(field){ const r = rankStats().filter(x=>x.n>=RANK_MIN); if (!r.length) return null; r.sort((a,b)=>b[field]-a[field]); return r[0].id; }   // クリアしたときにレアシールが出る確率
   const today = () => { const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
-  function loadEx(){ try { return Object.assign({kira:{}, rare:{}, hidden:{}, days:[], streak:0, best:0, clears:0}, JSON.parse(localStorage.getItem("kikutore_ex")||"{}")); } catch(e){ return {kira:{}, rare:{}, hidden:{}, days:[], streak:0, best:0, clears:0}; } }
-  function saveEx(o){ try { localStorage.setItem("kikutore_ex", JSON.stringify(o)); } catch(e){} }
+  const EX0 = () => ({kira:{}, rare:{}, hidden:{}, sup:{}, awards:{}, days:[], streak:0, best:0, clears:0, answered:0, firstOk:0, quick:0, timeSum:0, bestRun:{}});
+  function loadEx(pid){ try { return Object.assign(EX0(), JSON.parse(localStorage.getItem("kikutore_ex"+sfx(pid))||"{}")); } catch(e){ return EX0(); } }
+  function saveEx(o){ try { localStorage.setItem("kikutore_ex"+sfx(), JSON.stringify(o)); } catch(e){} }
   const allCleared = (st,g) => QSETS.every((S_,si)=>S_.genre!==g || S_.steps.every((t,ti)=>st[stampKey(si,ti)]));
   function dayRun(days){ // きょうまで何日つづけているか
     const set=new Set(days); let n=0; const d=new Date();
@@ -3429,25 +3518,33 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       notes.forEach(([f,t,d])=>{ const o=qzAC.createOscillator(), gn=qzAC.createGain(); o.type="sine"; o.frequency.value=f; gn.gain.setValueAtTime(0.0001,t0+t); gn.gain.exponentialRampToValueAtTime(0.18,t0+t+0.02); gn.gain.exponentialRampToValueAtTime(0.0001,t0+t+d); o.connect(gn).connect(qzAC.destination); o.start(t0+t); o.stop(t0+t+d+0.05); }); } catch(e){} }
   function quizMenuHTML(genre){
     const st = loadStamps();
-    return `<div class="qzlist">` + QSETS.map((S,si)=>S.genre!==genre ? "" : `<div class="qzset"><b>${S.title}</b><div class="row">` +
+    const pl = loadPlayers(), cur = curPid();
+    return `<div class="qzlist"><div class="qzplayer">あそぶ人：<select id="qzPl">${pl.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${p.name}</option>`).join("")}</select>
+      <button id="qzPlAdd">＋ 名前を登録</button><button id="qzPlRen">✎ 名前をかえる</button></div>` + QSETS.map((S,si)=>S.genre!==genre ? "" : `<div class="qzset"><b>${S.title}</b><div class="row">` +
       S.steps.map((t,ti)=>`<button data-si="${si}" data-ti="${ti}">${S.steps.length>3?"ステップ"+(ti+1):"レベル"+(ti+1)}${st[stampKey(si,ti)] ? `<span class="st">${icon(stampIcon(si,ti),18)}</span>` : ""}</button>`).join("") + `</div></div>`).join("") +
-      `<div class="row"><button class="primary" id="qzBook">📒 シール帳を見る</button></div></div>`;
+      `<div class="row"><button class="primary" id="qzBook">📒 シール帳を見る</button><button id="qzRank">🏆 ランキング</button><button id="qzGift">🎓 先生から賞をおくる</button></div></div>`;
   }
   function bindQuizMenu(root){
     root.querySelectorAll("[data-si]").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.si, +b.dataset.ti));
     const bk = root.querySelector("#qzBook"); if (bk) bk.onclick = showStampBook;
+    const rk = root.querySelector("#qzRank"); if (rk) rk.onclick = showRanking;
+    const gf = root.querySelector("#qzGift"); if (gf) gf.onclick = openGift;
+    const sel = root.querySelector("#qzPl"); if (sel) sel.onchange = ()=>{ try { localStorage.setItem("kikutore_player", sel.value); } catch(e){} renderModes(); };
+    const add = root.querySelector("#qzPlAdd"); if (add) add.onclick = ()=>{ const n = (prompt("あそぶ人の名前（ニックネームでOK）")||"").trim().slice(0,12); if (!n) return;
+      const pl = loadPlayers(); const id = "p" + Date.now(); pl.push({id, name:n}); savePlayers(pl); try { localStorage.setItem("kikutore_player", id); } catch(e){} renderModes(); };
+    const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ qz = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ qz = null; bt = null; duo = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.slice(); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
-    qz = {si, ti, S:S_, T, pool, i:0, ok:0, miss:false, done:false, inp:"", hint:0};
+    qz = {si, ti, S:S_, T, pool, i:0, ok:0, miss:false, done:false, inp:"", hint:0, start:Date.now(), t0:Date.now()};
     openQuizShell(S_.title + "　" + (S_.steps.length>3?"ステップ":"レベル") + (ti+1));
     drawQuiz("normal", "がんばろう！");
   }
   function drawQuiz(mood, say, anim){
-    const q = qz.pool[qz.i % qz.pool.length];
+    const q = qz.pool[qz.i % qz.pool.length]; qz.t0 = Date.now();
     $("qzBody").innerHTML = `<div class="qzmascot ${anim||""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
       <div class="qzdots">${Array.from({length:QZ_GOAL},(_,k)=>`<span class="${k<qz.ok?"on":""}"></span>`).join("")}</div>
       ${qz.T.num ? `<div class="qzq qzcalc">${q.q} ＝ <span class="bk" id="qzBk">${qz.done?q.a:(qz.inp||"　")}</span></div>
@@ -3472,9 +3569,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (qz.done) return;
     if (btn.dataset.c === q.a){
       qz.done = true; btn.classList.add("ok"); $("qzBk").textContent = q.a;
-      if (!qz.miss){ qz.ok++; const ex=loadEx(); ex.streak++; ex.best=Math.max(ex.best,ex.streak); saveEx(ex); }
+      { const ex=loadEx(), dt=Date.now()-qz.t0; ex.answered++;
+        if (!qz.miss){ qz.ok++; ex.firstOk++; ex.timeSum+=dt; if (dt < QUICK_MS[qz.S.genre]) { ex.quick++; qz.quickNow = true; } else qz.quickNow = false; ex.streak++; ex.best=Math.max(ex.best,ex.streak); }
+        saveEx(ex); }
       const m = $("qzBody").querySelector(".qzmascot"); m.innerHTML = mascotSVG("happy"); m.className = "qzmascot nod";
-      $("qzBody").querySelector(".qzsay").textContent = qz.miss ? "そう！ それだね" : ["せいかい！","すごい！","いいね！","ばっちり！"][qz.ok % 4];
+      $("qzBody").querySelector(".qzsay").textContent = qz.miss ? "そう！ それだね" : qz.quickNow ? "⚡ 即答！ はやい！" : ["せいかい！","すごい！","いいね！","ばっちり！"][qz.ok % 4];
       $("qzBody").querySelectorAll(".qzdots span").forEach((d,k)=>d.classList.toggle("on", k<qz.ok));
       qzTone([[660,0,.15],[880,.12,.25]]);
       setTimeout(()=>{ if (!qz) return; if (qz.ok >= QZ_GOAL) return clearQuiz(); qz.i++; qz.done=false; qz.miss=false; qz.inp=""; qz.hint=0; drawQuiz("normal", qz.ok ? `あと ${QZ_GOAL-qz.ok} 問！` : ""); }, 1300);
@@ -3499,14 +3598,31 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ex = loadEx(); ex.clears++; if (!ex.days.includes(today())) ex.days = ex.days.concat(today()).slice(-60);
     const perfect = !qz.anyMiss, newKira = perfect && !ex.kira[key]; if (perfect) ex.kira[key] = true;
     let rare = null; if (Math.random() < RARE_RATE){ rare = RARES[Math.floor(Math.random()*RARES.length)]; ex.rare[rare.id] = (ex.rare[rare.id]||0) + 1; }
+    const runMs = Date.now() - qz.start;
     const ctx = {perfect, count: st[key]}, got = HIDDEN.filter(h=>!ex.hidden[h.id] && h.test(ex, st, ctx));
-    got.forEach(h=>ex.hidden[h.id] = today()); saveEx(ex);
+    got.forEach(h=>ex.hidden[h.id] = today());
+    if (!ex.bestRun[key] || runMs < ex.bestRun[key]) ex.bestRun[key] = runMs;
+    const sup = [], aw = [];
+    const giveSup = id => { ex.sup[id] = (ex.sup[id]||0) + 1; sup.push(SUPERS.find(x=>x.id===id)); };
+    const giveAw = id => { if (!ex.awards[id]) { ex.awards[id] = today(); aw.push(id); } };
+    if (perfect && runMs <= SPEED_MS){ giveSup("thunder"); giveAw("speed"); }
+    if (allCleared(st,"kokugo") && allCleared(st,"calc") && !ex.sup.diamond){ giveSup("diamond"); giveAw("complete"); }
+    if (Math.random() < 0.01) giveSup("phantom");
+    saveEx(ex);
+    const me = curPid(), rTop = topOf("rate"), qTop = topOf("quick");
+    { const e2 = loadEx(); let ch = false;
+      if (rTop===me && !e2.awards.rate){ e2.awards.rate = today(); aw.push("rate"); ch = true; }
+      if (qTop===me && !e2.awards.quick){ e2.awards.quick = today(); aw.push("quick"); ch = true; }
+      if ((rTop===me || qTop===me) && !e2.sup.champ){ e2.sup.champ = 1; sup.push(SUPERS.find(x=>x.id==="champ")); ch = true; }
+      if (ch) saveEx(e2); }
     const extra = (perfect ? `<div class="qzbonus kira">✨ パーフェクト！ キラキラシールになったよ${newKira?"（はじめて！）":""}</div>` : "")
       + (rare ? `<div class="qzbonus rare">🎉 レアシール「${rare.name}」が出た！<br>${rareSVG(rare,96)}</div>` : "")
-      + got.map(h=>`<div class="qzbonus hid">🔓 かくしシール「${h.name}」を見つけた！<br>${badgeSVG(h.mark,true,72)}<br><small>${h.desc}</small></div>`).join("");
+      + got.map(h=>`<div class="qzbonus hid">🔓 かくしシール「${h.name}」を見つけた！<br>${badgeSVG(h.mark,true,72)}<br><small>${h.desc}</small></div>`).join("")
+      + sup.map(r=>`<div class="qzbonus sup">🌈 超レアシール「${r.name}」！！<br>${superSVG(r,110)}<br><small>${r.how}</small></div>`).join("")
+      + aw.map(id=>`<div class="qzbonus aw">🏆 「${AWARDS[id].title}」を受賞！<br><button class="primary" data-cert="${id}">📜 表彰状を見る・印刷</button></div>`).join("");
     const nextTi = qz.ti + 1 < qz.S.steps.length ? qz.ti + 1 : null;
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot dance">${mascotSVG("dance")}</div><h3>クリア！</h3>
-      <p>5問せいかい。脳くんもおどってよろこんでいるよ！</p>
+      <p>5問せいかい。脳くんもおどってよろこんでいるよ！</p><p class="qztime">⏱ ${(runMs/1000).toFixed(1)} 秒${ex.bestRun[key]===runMs?"（自己ベスト！）":""}</p>
       <p>${first ? "新しいシールをもらったよ" : "シールがもう1まいふえたよ"}</p>
       <div style="margin:6px 0" class="${perfect?"kirab":""}">${icon(stampIcon(qz.si,qz.ti),84)}</div>${extra}
       <div class="row" style="justify-content:center">${nextTi!==null?`<button class="primary" id="qzNext">つぎのステップへ ▶</button>`:""}<button id="qzAgain">もう一度</button><button id="qzBook2">📒 シール帳</button><button id="qzMenu">えらびなおす</button></div></div>`;
@@ -3514,7 +3630,54 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const si=qz.si, ti=qz.ti;
     if (nextTi!==null) $("qzNext").onclick = ()=>startQuiz(si, nextTi);
     $("qzAgain").onclick = ()=>startQuiz(si, ti);
+    $("qzBody").querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>showCert(b.dataset.cert));
     $("qzBook2").onclick = showStampBook;
+    $("qzMenu").onclick = closeQuiz;
+  }
+  function showCert(id, gi){
+    const a = AWARDS[id], ex = loadEx(), g = (gi!=null && ex.gifts) ? ex.gifts[gi] : null, d = (g && g.date) || ex.awards[id] || today(), [y,m,dd] = d.split("-");
+    $("printBlank").innerHTML = `<div class="sheet cert"><div class="cframe"><h1>表彰状</h1><h2>${a.title}</h2>
+      <p class="cname">${curName()} さま</p><p class="ctext">${a.text}</p>${g && g.note ? `<p class="cnote">（${g.note.replace(/[<>&]/g,"")}）</p>` : ""}
+      <p class="cdate">${y}年${m}月${dd}日</p><p class="cfrom">脳力開発アプリ</p><div class="cmascot">${mascotSVG("dance", {o:"#c99700", b:"#ffd54f", w:"#e6b800", crown:true})}</div></div></div>`;
+    setPC("p-blank"); showPreview();
+  }
+  function openGift(){
+    const pl = loadPlayers(), cur = curPid();
+    openQuizShell("🎓 先生から賞をおくる");
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG("happy",GIFT_RARES.hakken.skin)}</div></div>
+      <div class="qzgift"><p class="qznote">書いた作品やことばを先生が読んで、ぴったりの賞をおくります（講師の方が操作してください）。</p>
+      <label>おくる人<br><select id="gfPl">${pl.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${p.name}</option>`).join("")}</select></label>
+      <div class="gfch"><button data-g="meibun">${mascotSVG("happy",GIFT_RARES.meibun.skin)}<b>名文賞</b><small>心にのこる、すてきな文が書けた</small></button>
+      <button data-g="hakken">${mascotSVG("happy",GIFT_RARES.hakken.skin)}<b>大発見賞</b><small>言いたいことに、ぴったりのことばを見つけた</small></button></div>
+      <label>作品名やひとこと（表彰状にのります・なくてもOK）<br><input id="gfNote" maxlength="40" placeholder="例：「わたしを天気にたとえると」"></label></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
+    $("qzMenu").onclick = closeQuiz;
+    $("qzBody").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+      const pid = $("gfPl").value, note = $("gfNote").value.trim();
+      try { localStorage.setItem("kikutore_player", pid); } catch(e){}
+      const ex = loadEx(), id = b.dataset.g;
+      ex.gifts = (ex.gifts||[]).concat({id, date:today(), note}); if (!ex.awards[id]) ex.awards[id] = today();
+      ex.giftRare = ex.giftRare || {}; ex.giftRare[id] = (ex.giftRare[id]||0) + 1; saveEx(ex);
+      const gi = ex.gifts.length - 1, r = GIFT_RARES[id];
+      $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot dance">${mascotSVG("dance", r.skin)}</div><h3>${AWARDS[id].title}！</h3>
+        <p>${curName()} さん、おめでとう！</p>${note?`<p>（${note.replace(/[<>&]/g,"")}）</p>`:""}
+        <div class="qzbonus rare">🎉 レアシール「${r.name}」をもらったよ！<br>${rareSVG(r,110)}</div>
+        <div class="row" style="justify-content:center"><button class="primary" id="gfCert">📜 表彰状を見る・印刷</button><button id="qzBook2">📒 シール帳</button><button id="qzMenu">とじる</button></div></div>`;
+      confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45],[1319,.95,.2],[1568,1.1,.5]]);
+      $("gfCert").onclick = ()=>showCert(id, gi); $("qzBook2").onclick = showStampBook; $("qzMenu").onclick = closeQuiz;
+    });
+  }
+  function showRanking(){
+    const r = rankStats(), me = curPid();
+    const row = (field, fmt) => { const l = r.filter(x=>x.n>=RANK_MIN).sort((a,b)=>field==="avg" ? a.avg-b.avg : b[field]-a[field]);
+      return l.length ? l.map((x,i)=>`<tr class="${x.id===me?"me":""}"><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${x.name}</td><td>${fmt(x)}</td></tr>`).join("") : `<tr><td colspan="3">まだランキングに入る人がいません（${RANK_MIN}問以上で入ります）</td></tr>`; };
+    openQuizShell("🏆 ランキング（この端末）");
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG("happy",{o:"#c99700", b:"#ffd54f", w:"#e6b800", crown:true})}</div></div>
+      <div class="qzrank"><h4>正答率（一度で正解した割合）</h4><table>${row("rate",x=>Math.round(x.rate*100)+"%（"+x.n+"問）")}</table>
+      <h4>即答率（すばやく一度で正解した割合）</h4><table>${row("quick",x=>Math.round(x.quick*100)+"%")}</table>
+      <h4>スピード（1問の平均時間）</h4><table>${row("avg",x=>(x.avg/1000).toFixed(1)+"秒")}</table>
+      <p class="qznote">この端末で、名前を登録して取り組んだ人どうしのランキングです。正答率・即答率で1位になると、表彰状と超レアシールがもらえます。</p></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
     $("qzMenu").onclick = closeQuiz;
   }
   function showStampBook(){
@@ -3522,19 +3685,160 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     let lastG = "";
     const cells = QSETS.map((S_,si)=>(S_.genre!==lastG ? `<div class="qzgh">${(lastG=S_.genre)==="calc"?"計算クイズ":"国語クイズ"}</div>` : "") + S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
       return `<button class="${n?"":"no"}${ex.kira[stampKey(si,ti)]?" kirab":""}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre==="calc"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
-    openQuizShell("📒 シール帳");
+    openQuizShell("📒 シール帳（" + curName() + "）");
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG(got?"happy":"normal")}</div><p><b>${got} / ${all}</b> まい あつめたよ</p></div>
       <p style="text-align:center;font-size:13px;color:#6b5b62">シールを押すと、そのステップの問題が始まります。</p>
       <div class="qzstamps">${cells}
         <div class="qzgh">レアシール（クリアしたとき、ときどき出る）</div>
         ${RARES.map(r=>`<div class="sp ${ex.rare[r.id]?"":"no"}">${ex.rare[r.id] ? rareSVG(r,52) : `<span class="rare-s q">？</span>`}<br>${ex.rare[r.id] ? r.name + (ex.rare[r.id]>1?` ×${ex.rare[r.id]}`:"") : "？？？"}</div>`).join("")}
+        <div class="qzgh">超レアシール（とくべつなことをしたときだけ）</div>
+        ${SUPERS.map(r=>`<div class="sp ${ex.sup[r.id]?"":"no"}">${ex.sup[r.id] ? superSVG(r,52) : `<span class="rare-s q">？</span>`}<br>${ex.sup[r.id] ? r.name+"<br><small>"+r.how+"</small>" : "？？？"}</div>`).join("")}
+        <div class="qzgh">先生からの賞のレアシール</div>
+        ${Object.values(GIFT_RARES).map(r=>{ const n=(ex.giftRare||{})[r.id]||0; return `<div class="sp ${n?"":"no"}">${n ? rareSVG(r,52) : `<span class="rare-s q">？</span>`}<br>${n ? r.name+(n>1?` ×${n}`:"") : "？？？"}</div>`; }).join("")}
+        ${(ex.gifts||[]).map((g,gi)=>`<div class="sp">${badgeSVG(g.id==="meibun"?"名":"発",true,48)}<br>${AWARDS[g.id].title}<br><small>${g.date}${g.note?"<br>"+g.note.replace(/[<>&]/g,""):""}</small><br><button class="mini" data-gcert="${gi}" data-gid="${g.id}">📜 見る</button></div>`).join("")}
+        <div class="qzgh">表彰状</div>
+        ${Object.keys(AWARDS).filter(id=>!AWARDS[id].gift).map(id=>`<div class="sp ${ex.awards[id]?"":"no"}">${badgeSVG("賞",!!ex.awards[id],48)}<br>${ex.awards[id] ? AWARDS[id].title+`<br><button class="mini" data-cert="${id}">📜 見る</button>` : "？？？"}</div>`).join("")}
         <div class="qzgh">かくしシール（ひみつの条件で出る）</div>
         ${HIDDEN.map(h=>`<div class="sp ${ex.hidden[h.id]?"":"no"}">${badgeSVG(h.mark,!!ex.hidden[h.id],48)}<br>${ex.hidden[h.id] ? h.name+"<br><small>"+h.desc+"</small>" : "？？？"}</div>`).join("")}
       </div><div class="qzlist"><div class="row"><button id="qzMenu">えらびなおす</button></div></div>`;
     $("qzBody").querySelectorAll(".qzstamps [data-si]").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.si, +b.dataset.ti));
+    $("qzBody").querySelectorAll("[data-cert]").forEach(b=>b.onclick=()=>showCert(b.dataset.cert));
+    $("qzBody").querySelectorAll("[data-gcert]").forEach(b=>b.onclick=()=>showCert(b.dataset.gid, +b.dataset.gcert));
     $("qzMenu").onclick = closeQuiz;
   }
   $("qzClose").onclick = closeQuiz;
+
+
+  /* ---------- 対戦（あいことば対戦・ふたりで対戦） ---------- */
+  const BT_N = 5;
+  const STEPLIST = []; QSETS.forEach((S_,si)=>S_.steps.forEach((t,ti)=>STEPLIST.push({si,ti,label:S_.title.replace(/（.*$/,"")+"　"+(S_.genre==="calc"?"レベル":"ステップ")+(ti+1)})));
+  function rng(seed){ let a = seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+  function shuffled(arr, r){ const a=arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function battleQs(gi, seed){
+    const {si,ti} = STEPLIST[gi], S_ = QSETS[si], T = S_.steps[ti], r = rng(seed*7919+gi);
+    return shuffled(T.qs, r).slice(0, BT_N).map(q=>{
+      if (!T.num) return {q:q.q, a:q.a, ch:T.choices};
+      const n = +q.a, c = new Set([n]); const cand = shuffled([n+1,n-1,n+10,n-10,n+2,n-2], r);
+      for (const x of cand){ if (c.size>=3) break; if (x>=0) c.add(x); }
+      return {q:q.q+" ＝ （　）", a:q.a, ch:shuffled([...c].map(String), r)};
+    });
+  }
+  const stepOptions = () => STEPLIST.map((x,gi)=>`<option value="${gi}">${x.label}</option>`).join("");
+  function battleMenuHTML(){
+    return `<div class="qzlist">
+      <div class="qzset"><b>🔑 あいことば対戦（それぞれのスマホで）</b>
+        <p class="qznote">同じ「あいことば」を入れた人には、まったく同じ問題が同じ順番で${BT_N}問出ます。「よーい、スタート！」で一斉に解いて、正解数とタイムでくらべます。ネットは使いません。</p>
+        <div class="row"><button class="primary" id="btHost">あいことばを作る（先生・出題する人）</button><button id="btJoin">あいことばを入れて参加</button><button id="btTally">🏁 結果をくらべる</button></div></div>
+      <div class="qzset"><b>👥 ふたりで対戦（1台のスマホ・タブレットで）</b>
+        <p class="qznote">画面を上下に分けて、向かい合って早押し。先に正しい答えを押した人に1点。まちがえると、その問題はお休みです。</p>
+        <div class="row"><select id="duoStep">${stepOptions()}</select><button class="primary" id="duoGo">はじめる</button></div></div></div>`;
+  }
+  function bindBattleMenu(root){
+    root.querySelector("#btHost").onclick = btHost;
+    root.querySelector("#btJoin").onclick = ()=>btJoin("");
+    root.querySelector("#btTally").onclick = btTally;
+    root.querySelector("#duoGo").onclick = ()=>duoStart(+root.querySelector("#duoStep").value);
+  }
+  const codeOf = (gi, seed) => String(gi).padStart(2,"0") + String(seed).padStart(4,"0");
+  function btHost(){
+    openQuizShell("🔑 あいことばを作る");
+    $("qzBody").innerHTML = `<div class="qzgift"><label>問題をえらぶ<br><select id="btStep">${stepOptions()}</select></label>
+      <div class="row"><button class="primary" id="btMake">あいことばを作る</button></div><div id="btOut"></div></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
+    $("qzMenu").onclick = closeQuiz;
+    $("btMake").onclick = ()=>{ const gi = +$("btStep").value, code = codeOf(gi, Math.floor(Math.random()*10000));
+      $("btOut").innerHTML = `<div class="btcode">${code.slice(0,3)} ${code.slice(3)}</div><p class="qznote" style="text-align:center">この6けたを、みんなに伝えてください（ホワイトボードに書く・読み上げる）。<br>${STEPLIST[gi].label}・${BT_N}問</p>
+        <div class="row" style="justify-content:center"><button class="primary" id="btSelf">自分も参加する</button></div>`;
+      $("btSelf").onclick = ()=>btJoin(code); };
+  }
+  function btJoin(pre){
+    openQuizShell("🔑 あいことばで参加");
+    $("qzBody").innerHTML = `<div class="qzgift"><label>あいことば（6けた）<br><input id="btCode" inputmode="numeric" maxlength="7" value="${pre}" placeholder="例：123 456"></label>
+      <label>名前（ニックネームでOK）<br><input id="btName" maxlength="12" value="${curName()}"></label>
+      <div class="row"><button class="primary" id="btStart">よーい、スタート！</button></div><p id="btErr" class="qznote"></p></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
+    $("qzMenu").onclick = closeQuiz;
+    $("btStart").onclick = ()=>{ const c = $("btCode").value.replace(/\D/g,""); const gi = +c.slice(0,2), seed = +c.slice(2);
+      if (c.length!==6 || !STEPLIST[gi]){ $("btErr").textContent = "あいことばは6けたの数字です。もう一度たしかめてね。"; return; }
+      btPlay(c, gi, seed, $("btName").value.trim() || "なまえなし"); };
+  }
+  let bt = null;
+  function btPlay(code, gi, seed, name){
+    bt = {code, gi, name, qs:battleQs(gi, seed), i:0, ok:0, t0:Date.now()};
+    openQuizShell("🔑 " + STEPLIST[gi].label);
+    btDraw("normal","");
+  }
+  function btDraw(mood, say){
+    const q = bt.qs[bt.i];
+    $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG(mood)}</div><div class="qzsay">${say}</div>
+      <div class="qzdots">${bt.qs.map((_,k)=>`<span class="${k<bt.i?"on":""}"></span>`).join("")}</div>
+      <div class="qzq">${q.q.replace("（　）",`<span class="bk" id="qzBk">　</span>`)}</div>
+      <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
+      <p class="qznote" style="text-align:center">${bt.i+1} / ${bt.qs.length} 問目　（1回だけ答えられます）</p>`;
+    $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{
+      $("qzBody").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);
+      const ok = b.dataset.c === q.a; if (ok) bt.ok++;
+      b.classList.add(ok?"ok":"ng"); $("qzBk").textContent = q.a;
+      qzTone(ok ? [[660,0,.12],[880,.1,.2]] : [[300,0,.2]]);
+      setTimeout(()=>{ bt.i++; if (bt.i >= bt.qs.length) return btEnd(); btDraw(ok?"happy":"oops", ok?"せいかい！":"ざんねん、つぎ！"); }, 900);
+    });
+  }
+  function btEnd(){
+    const sec = ((Date.now()-bt.t0)/1000).toFixed(1), rc = `${bt.ok}-${sec}`;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot dance">${mascotSVG(bt.ok>=bt.qs.length?"dance":"happy")}</div><h3>おわり！</h3>
+      <p><b>${bt.name}</b> さん　${bt.qs.length}問中 <b>${bt.ok}</b>問せいかい　⏱ ${sec}秒</p>
+      <p>先生に見せる結果コード</p><div class="btcode">${rc}</div>
+      <div class="row" style="justify-content:center"><button id="btAgain">もう一度（同じあいことば）</button><button id="qzMenu">とじる</button></div></div>`;
+    if (bt.ok>=bt.qs.length) confetti();
+    const c = bt.code, n = bt.name; $("btAgain").onclick = ()=>btPlay(c, +c.slice(0,2), +c.slice(2), n); $("qzMenu").onclick = closeQuiz;
+  }
+  function btTally(){
+    openQuizShell("🏁 結果をくらべる");
+    const rows = Array.from({length:8},(_,k)=>`<div class="btrow"><input placeholder="名前" class="tN"><input placeholder="結果コード 例 4-38.5" class="tC" inputmode="decimal"></div>`).join("");
+    $("qzBody").innerHTML = `<div class="qzgift"><p class="qznote">みんなの「名前」と「結果コード（正解数-秒）」を入れて、じゅんいを出します。正解数が多い人が上、同じなら早い人が上です。</p>
+      <div id="btRows">${rows}</div><div class="row"><button id="btMore">＋ 行をふやす</button><button class="primary" id="btRank">じゅんいを出す</button></div><div id="btRes"></div></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
+    $("qzMenu").onclick = closeQuiz;
+    $("btMore").onclick = ()=>$("btRows").insertAdjacentHTML("beforeend", rows);
+    $("btRank").onclick = ()=>{
+      const l = [...document.querySelectorAll(".btrow")].map(r=>{ const m = r.querySelector(".tC").value.replace(/[－ー−]/g,"-").match(/(\d+)\s*-\s*(\d+(?:\.\d+)?)/); return m ? {n:r.querySelector(".tN").value||"？", ok:+m[1], t:+m[2]} : null; }).filter(Boolean);
+      l.sort((a,b)=>b.ok-a.ok || a.t-b.t);
+      $("btRes").innerHTML = l.length ? `<div class="qzrank"><table>${l.map((x,i)=>`<tr${i===0?' class="me"':""}><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${x.n.replace(/[<>&]/g,"")}</td><td>${x.ok}問・${x.t}秒</td></tr>`).join("")}</table></div>` : `<p class="qznote">結果コードが入っていません。</p>`;
+      if (l.length) { confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]]); }
+    };
+  }
+  /* ふたりで対戦（1台） */
+  let duo = null;
+  function duoStart(gi){
+    duo = {gi, qs:battleQs(gi, Math.floor(Math.random()*10000)), i:0, sc:[0,0], lock:[false,false], done:false};
+    openQuizShell("👥 " + STEPLIST[gi].label);
+    duoDraw();
+  }
+  function duoHalf(k, q){
+    return `<div class="duoh p${k}"><div class="duosc">${k?"🔵":"🩷"} ${duo.sc[k]} 点</div>
+      <div class="qzq">${q.q.replace("（　）",`<span class="bk duobk">${duo.done?q.a:"　"}</span>`)}</div>
+      <div class="qzch">${q.ch.map(c=>`<button data-p="${k}" data-c="${c}" ${duo.lock[k]||duo.done?"disabled":""}>${c}</button>`).join("")}</div></div>`;
+  }
+  function duoDraw(msg){
+    const q = duo.qs[duo.i];
+    $("qzBody").innerHTML = `<div class="duo">${duoHalf(1,q)}<div class="duomid">${msg||`${duo.i+1} / ${duo.qs.length} 問目　はやおし！`}</div>${duoHalf(0,q)}</div>`;
+    $("qzBody").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+      const k = +b.dataset.p; if (duo.done || duo.lock[k]) return;
+      if (b.dataset.c === q.a){ duo.done = true; duo.sc[k]++; qzTone([[660,0,.12],[880,.1,.2]]);
+        duoDraw(`${k?"🔵":"🩷"} の人が せいかい！`);
+        setTimeout(()=>{ duo.i++; duo.done=false; duo.lock=[false,false]; if (duo.i>=duo.qs.length) return duoEnd(); duoDraw(); }, 1300);
+      } else { duo.lock[k] = true; qzTone([[300,0,.2]]);
+        if (duo.lock[0] && duo.lock[1]){ duo.done = true; duoDraw(`ふたりとも おしい！ こたえは「${q.a}」`); setTimeout(()=>{ duo.i++; duo.done=false; duo.lock=[false,false]; if (duo.i>=duo.qs.length) return duoEnd(); duoDraw(); }, 1600); }
+        else duoDraw(`${k?"🔵":"🩷"} の人は この問題お休み`); }
+    });
+  }
+  function duoEnd(){
+    const [a,b] = duo.sc, w = a===b ? -1 : (a>b ? 0 : 1);
+    const half = k => `<div class="duoh p${k} duoend"><div class="qzmascot ${w===k||w<0?"dance":""}">${mascotSVG(w===k||w<0?"dance":"oops", k?{o:"#1e88e5",b:"#bbdefb",w:"#64b5f6"}:null)}</div><h3>${w<0?"ひきわけ！":w===k?"かち！":"まけ…またね！"}</h3><p>${duo.sc[k]} 点</p></div>`;
+    $("qzBody").innerHTML = `<div class="duo">${half(1)}<div class="duomid"><button id="duoAgain">もう一度</button> <button id="qzMenu">とじる</button></div>${half(0)}</div>`;
+    confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]]);
+    const gi = duo.gi; $("duoAgain").onclick = ()=>duoStart(gi); $("qzMenu").onclick = closeQuiz;
+  }
 
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
@@ -3558,7 +3862,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
-    if (c.quiz){
+    if (c.quiz==="battle"){
+      $("modesAll").innerHTML = ""; $("docList").innerHTML = battleMenuHTML(); bindBattleMenu($("docList"));
+    } else if (c.quiz){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = quizMenuHTML(c.quiz);
       bindQuizMenu($("docList"));
     } else if (c.doc){
@@ -3576,7 +3882,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
             const open = l.some(m=>m.id===S.mode) || c.grp.length <= 2;
             return `<details class="mg"${open?" open":""}><summary>${g}<span class="mgn">${l.length}</span></summary><div class="modes">${l.map(btn).join("")}</div></details>`; }).join("")
         : ms.map(btn).join("");
-      document.querySelectorAll("#modesAll button").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+      if (c.id==="write" || c.id==="writeP") $("modesAll").insertAdjacentHTML("beforeend", `<div class="giftrow"><button id="giftBtn">🎓 書いた作品に賞をおくる（名文賞・大発見賞）</button></div>`);
+      document.querySelectorAll("#modesAll button[data-mode]").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+      if ($("giftBtn")) $("giftBtn").onclick = openGift;
     }
     refreshModeUI();
     document.querySelectorAll("#modesAll button, #cats button, #kinds button").forEach(b=>b.disabled = running);
