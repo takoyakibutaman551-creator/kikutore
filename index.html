@@ -94,6 +94,22 @@
   .qzpad button.primary{font-size:17px;background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .qzhint #qzHintBtn{font-size:14px;padding:6px 10px;margin-bottom:6px}
   .qzhint #qzSteps div{font-size:15px;color:#4a3a48;margin:3px 0}
+  .qzstamps .sp{background:#fff;border-radius:12px;padding:6px 2px;text-align:center;font-size:10.5px;color:#777;border:1px solid #f1d7e0;line-height:1.3}
+  .qzstamps .sp.no{opacity:.6}
+  .qzstamps .sp small{font-size:9.5px;color:#999}
+  .rare-s{display:inline-block;vertical-align:middle;border-radius:50%;background:radial-gradient(#fffde7,#ffe082);box-shadow:0 0 0 2px #ffc400}
+  .rare-s svg{width:100%;height:100%}
+  .rare-s.q{width:52px;height:52px;line-height:52px;font-size:26px;color:#bbb;background:#eee;box-shadow:none}
+  .kirab{position:relative}
+  .kirab svg.ico{filter:drop-shadow(0 0 4px #ffd54f) drop-shadow(0 0 2px #ffb300)}
+  button.kirab{border:2px solid #ffc400!important;background:linear-gradient(135deg,#fffbe6,#fff)!important}
+  .kirab::after{content:"✨";position:absolute;top:2px;right:6px;font-size:14px}
+  .qzbonus{margin:8px auto;padding:8px 10px;border-radius:14px;max-width:340px;font-weight:700;font-size:15px;animation:qzpop .5s ease-out}
+  .qzbonus.kira{background:#fff8d6;color:#a67c00}
+  .qzbonus.rare{background:#f3e5ff;color:#6a1b9a}
+  .qzbonus.hid{background:#e3f2fd;color:#0d47a1}
+  .qzbonus small{font-weight:400;font-size:12px}
+  @keyframes qzpop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
   .qzgh{grid-column:1/-1;font-weight:700;font-size:14px;color:#c2185b;margin-top:6px}
   .qzclear{text-align:center}
   .qzclear h3{font-size:30px;margin:4px 0;color:#e0567f}
@@ -282,7 +298,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.1.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.2.0</span></p>
 </header>
 
 <main>
@@ -3352,10 +3368,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function saveStamps(o){ try { localStorage.setItem("kikutore_stamps", JSON.stringify(o)); } catch(e){} }
   const stampKey = (si,ti) => QSETS[si].id + "-" + ti;
   function stampIcon(si,ti){ let n=0; for (let i=0;i<si;i++) n+=QSETS[i].steps.length; return STAMP_ICONS[(n+ti) % STAMP_ICONS.length]; }
-  function mascotSVG(mood){
+  function mascotSVG(mood, skin){
+    const SK = skin || {o:"#e2668f", b:"#ffb0cb", w:"#ec80a8"};
     const lobes=[[70,82,25],[102,70,28],[134,82,25],[56,110,23],[148,110,23],[76,125,26],[129,125,26],[102,118,33]];
-    let g=""; lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r+3.4}" fill="#e2668f"/>`); lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffb0cb"/>`);
-    g+=`<path d="M60 76 a15 15 0 0 1 24 -8 M118 68 a15 15 0 0 1 26 10 M90 60 a13 13 0 0 1 24 0" fill="none" stroke="#ec80a8" stroke-width="2.8" stroke-linecap="round"/>`;
+    let g=""; lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r+3.4}" fill="${SK.o}"/>`); lobes.forEach(([x,y,r])=>g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${SK.b}"/>`);
+    g+=`<path d="M60 76 a15 15 0 0 1 24 -8 M118 68 a15 15 0 0 1 26 10 M90 60 a13 13 0 0 1 24 0" fill="none" stroke="${SK.w}" stroke-width="2.8" stroke-linecap="round"/>`;
     g+=`<path d="M102 43 v-20" stroke="#4caf50" stroke-width="3.6" stroke-linecap="round"/><path d="M102 25 c-2 -9 -14 -11 -18 -5 c5 5 12 6 18 5z M102 25 c2 -9 14 -11 18 -5 c-5 5 -12 6 -18 5z" fill="#7ccc6e" stroke="#3f8f45" stroke-width="2"/>`;
     const ink="#3c2832";
     if (mood==="happy"||mood==="dance"){
@@ -3370,8 +3387,43 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     }
     g+=`<ellipse cx="72" cy="122" rx="8" ry="5" fill="#ff7aa2" opacity=".55"/><ellipse cx="132" cy="122" rx="8" ry="5" fill="#ff7aa2" opacity=".55"/>`;
     if (mood==="dance") g+=`<path d="M30 40 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z M172 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#ffc400"/>`;
+    if (skin && skin.crown) g+=`<path d="M82 30 l8 -18 l12 12 l12 -12 l8 18 z" fill="#ffc400" stroke="#b8860b" stroke-width="2"/><circle cx="102" cy="22" r="3" fill="#e53935"/>`;
+    if (skin && skin.star) g+=`<path d="M170 24 l5 11 l12 2 l-9 8 l2 12 l-10 -6 l-10 6 l2 -12 l-9 -8 l12 -2z" fill="#ffd54f" stroke="#f9a825" stroke-width="1.5"/><path d="M160 40 q-30 20 -50 15" fill="none" stroke="#ffe082" stroke-width="4" stroke-linecap="round"/>`;
     return `<svg viewBox="0 0 204 170" aria-hidden="true">${g}</svg>`;
   }
+  /* ---------- レアシール・かくしシール ---------- */
+  const RARES = [
+    {id:"gold",    name:"金の脳くん",   skin:{o:"#c99700", b:"#ffd54f", w:"#e6b800"}},
+    {id:"rainbow", name:"にじの脳くん", skin:{o:"#7e57c2", b:"#b3e5fc", w:"#81d4fa"}},
+    {id:"king",    name:"王さま脳くん", skin:{o:"#e2668f", b:"#ffb0cb", w:"#ec80a8", crown:true}},
+    {id:"star",    name:"流れ星脳くん", skin:{o:"#3949ab", b:"#c5cae9", w:"#9fa8da", star:true}},
+  ];
+  const RARE_RATE = 0.12;   // クリアしたときにレアシールが出る確率
+  const today = () => { const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+  function loadEx(){ try { return Object.assign({kira:{}, rare:{}, hidden:{}, days:[], streak:0, best:0, clears:0}, JSON.parse(localStorage.getItem("kikutore_ex")||"{}")); } catch(e){ return {kira:{}, rare:{}, hidden:{}, days:[], streak:0, best:0, clears:0}; } }
+  function saveEx(o){ try { localStorage.setItem("kikutore_ex", JSON.stringify(o)); } catch(e){} }
+  const allCleared = (st,g) => QSETS.every((S_,si)=>S_.genre!==g || S_.steps.every((t,ti)=>st[stampKey(si,ti)]));
+  function dayRun(days){ // きょうまで何日つづけているか
+    const set=new Set(days); let n=0; const d=new Date();
+    while (set.has(d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate())){ n++; d.setDate(d.getDate()-1); }
+    return n;
+  }
+  const HIDDEN = [
+    {id:"first",  mark:"1",   name:"はじめの一歩",   desc:"はじめてクリアした",            test:(ex,st)=>ex.clears>=1},
+    {id:"perfect",mark:"満",  name:"パーフェクト",   desc:"一度もまちがえずにクリアした",  test:(ex,st,c)=>c.perfect},
+    {id:"combo10",mark:"10",  name:"れんぞく10",     desc:"10問つづけて一度で正解した",    test:(ex)=>ex.best>=10},
+    {id:"days3",  mark:"3日", name:"3日つづけて",    desc:"3日つづけてクリアした",         test:(ex)=>dayRun(ex.days)>=3},
+    {id:"morning",mark:"朝",  name:"朝のおべんきょう",desc:"朝5時〜9時にクリアした",        test:()=>{ const h=new Date().getHours(); return h>=5 && h<9; }},
+    {id:"koko5",  mark:"5回", name:"コツコツ名人",   desc:"同じステップを5回クリアした",   test:(ex,st,c)=>c.count>=5},
+    {id:"s30",    mark:"30",  name:"シール30まい",   desc:"ふつうのシールを30まい集めた",   test:(ex,st)=>Object.keys(st).length>=30},
+    {id:"kokugoM",mark:"国",  name:"国語マスター",   desc:"国語クイズを全部クリアした",    test:(ex,st)=>allCleared(st,"kokugo")},
+    {id:"calcM",  mark:"計",  name:"計算マスター",   desc:"計算クイズを全部クリアした",    test:(ex,st)=>allCleared(st,"calc")},
+  ];
+  function badgeSVG(mark, on, size){
+    const c = on ? ["#ffcf40","#e0a800","#e2668f","#7cc6ff"] : ["#ddd","#bbb","#ccc","#ccc"];
+    return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 30 l-5 15 l7 -3 l4 6 l4 -14z M33 30 l5 15 l-7 -3 l-4 6 l-4 -14z" fill="${c[2]}"/><circle cx="24" cy="22" r="16" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.5"/><circle cx="24" cy="22" r="11.5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/><text x="24" y="${mark.length>1?26.5:28}" text-anchor="middle" font-size="${mark.length>2?9.5:mark.length>1?12:16}" font-weight="700" fill="${on?"#7a4a00":"#999"}" font-family="sans-serif">${on?mark:"？"}</text></svg>`;
+  }
+  const rareSVG = (r, size) => `<span class="rare-s" style="width:${size}px;height:${size}px">${mascotSVG("happy", r.skin)}</span>`;
   let qzAC = null;
   function qzTone(notes){ try { qzAC = qzAC || new (window.AudioContext||window.webkitAudioContext)(); const t0=qzAC.currentTime;
       notes.forEach(([f,t,d])=>{ const o=qzAC.createOscillator(), gn=qzAC.createGain(); o.type="sine"; o.frequency.value=f; gn.gain.setValueAtTime(0.0001,t0+t); gn.gain.exponentialRampToValueAtTime(0.18,t0+t+0.02); gn.gain.exponentialRampToValueAtTime(0.0001,t0+t+d); o.connect(gn).connect(qzAC.destination); o.start(t0+t); o.stop(t0+t+d+0.05); }); } catch(e){} }
@@ -3414,20 +3466,21 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     });
     const hb = $("qzBody").querySelector("#qzHintBtn");
     if (hb){ if (!(q.steps||[]).length || qz.hint >= q.steps.length) hb.style.display="none";
-      hb.onclick = ()=>{ qz.hint++; qz.miss = true; $("qzSteps").innerHTML = q.steps.slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join(""); if (qz.hint>=q.steps.length) hb.style.display="none"; }; }
+      hb.onclick = ()=>{ qz.hint++; qz.miss = true; qz.anyMiss = true; $("qzSteps").innerHTML = q.steps.slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join(""); if (qz.hint>=q.steps.length) hb.style.display="none"; }; }
   }
   function answerQuiz(btn, q){
     if (qz.done) return;
     if (btn.dataset.c === q.a){
       qz.done = true; btn.classList.add("ok"); $("qzBk").textContent = q.a;
-      if (!qz.miss) qz.ok++;
+      if (!qz.miss){ qz.ok++; const ex=loadEx(); ex.streak++; ex.best=Math.max(ex.best,ex.streak); saveEx(ex); }
       const m = $("qzBody").querySelector(".qzmascot"); m.innerHTML = mascotSVG("happy"); m.className = "qzmascot nod";
       $("qzBody").querySelector(".qzsay").textContent = qz.miss ? "そう！ それだね" : ["せいかい！","すごい！","いいね！","ばっちり！"][qz.ok % 4];
       $("qzBody").querySelectorAll(".qzdots span").forEach((d,k)=>d.classList.toggle("on", k<qz.ok));
       qzTone([[660,0,.15],[880,.12,.25]]);
       setTimeout(()=>{ if (!qz) return; if (qz.ok >= QZ_GOAL) return clearQuiz(); qz.i++; qz.done=false; qz.miss=false; qz.inp=""; qz.hint=0; drawQuiz("normal", qz.ok ? `あと ${QZ_GOAL-qz.ok} 問！` : ""); }, 1300);
     } else {
-      qz.miss = true; btn.classList.add("ng"); btn.disabled = true;
+      qz.miss = true; qz.anyMiss = true; btn.classList.add("ng"); btn.disabled = true;
+      { const ex=loadEx(); ex.streak=0; saveEx(ex); }
       if (qz.T.num){ qz.inp = ""; $("qzBk").textContent = "　"; }
       const m = $("qzBody").querySelector(".qzmascot"); m.innerHTML = mascotSVG("oops"); m.className = "qzmascot shake";
       $("qzBody").querySelector(".qzsay").textContent = qz.T.num ? "おしい！ ヒントを見てもいいよ" : "おしい！ もう一回えらんでみよう";
@@ -3443,13 +3496,21 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function clearQuiz(){
     const st = loadStamps(), key = stampKey(qz.si, qz.ti), first = !st[key];
     st[key] = (st[key]||0) + 1; saveStamps(st);
+    const ex = loadEx(); ex.clears++; if (!ex.days.includes(today())) ex.days = ex.days.concat(today()).slice(-60);
+    const perfect = !qz.anyMiss, newKira = perfect && !ex.kira[key]; if (perfect) ex.kira[key] = true;
+    let rare = null; if (Math.random() < RARE_RATE){ rare = RARES[Math.floor(Math.random()*RARES.length)]; ex.rare[rare.id] = (ex.rare[rare.id]||0) + 1; }
+    const ctx = {perfect, count: st[key]}, got = HIDDEN.filter(h=>!ex.hidden[h.id] && h.test(ex, st, ctx));
+    got.forEach(h=>ex.hidden[h.id] = today()); saveEx(ex);
+    const extra = (perfect ? `<div class="qzbonus kira">✨ パーフェクト！ キラキラシールになったよ${newKira?"（はじめて！）":""}</div>` : "")
+      + (rare ? `<div class="qzbonus rare">🎉 レアシール「${rare.name}」が出た！<br>${rareSVG(rare,96)}</div>` : "")
+      + got.map(h=>`<div class="qzbonus hid">🔓 かくしシール「${h.name}」を見つけた！<br>${badgeSVG(h.mark,true,72)}<br><small>${h.desc}</small></div>`).join("");
     const nextTi = qz.ti + 1 < qz.S.steps.length ? qz.ti + 1 : null;
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot dance">${mascotSVG("dance")}</div><h3>クリア！</h3>
       <p>5問せいかい。脳くんもおどってよろこんでいるよ！</p>
       <p>${first ? "新しいシールをもらったよ" : "シールがもう1まいふえたよ"}</p>
-      <div style="margin:6px 0">${icon(stampIcon(qz.si,qz.ti),84)}</div>
+      <div style="margin:6px 0" class="${perfect?"kirab":""}">${icon(stampIcon(qz.si,qz.ti),84)}</div>${extra}
       <div class="row" style="justify-content:center">${nextTi!==null?`<button class="primary" id="qzNext">つぎのステップへ ▶</button>`:""}<button id="qzAgain">もう一度</button><button id="qzBook2">📒 シール帳</button><button id="qzMenu">えらびなおす</button></div></div>`;
-    confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]]);
+    confetti(); qzTone([[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]].concat(rare||got.length ? [[1319,.95,.2],[1568,1.1,.5]] : []));
     const si=qz.si, ti=qz.ti;
     if (nextTi!==null) $("qzNext").onclick = ()=>startQuiz(si, nextTi);
     $("qzAgain").onclick = ()=>startQuiz(si, ti);
@@ -3457,14 +3518,19 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = closeQuiz;
   }
   function showStampBook(){
-    const st = loadStamps(); let got=0, all=0;
+    const st = loadStamps(), ex = loadEx(); let got=0, all=0;
     let lastG = "";
     const cells = QSETS.map((S_,si)=>(S_.genre!==lastG ? `<div class="qzgh">${(lastG=S_.genre)==="calc"?"計算クイズ":"国語クイズ"}</div>` : "") + S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
-      return `<button class="${n?"":"no"}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre==="calc"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
+      return `<button class="${n?"":"no"}${ex.kira[stampKey(si,ti)]?" kirab":""}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre==="calc"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
     openQuizShell("📒 シール帳");
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG(got?"happy":"normal")}</div><p><b>${got} / ${all}</b> まい あつめたよ</p></div>
       <p style="text-align:center;font-size:13px;color:#6b5b62">シールを押すと、そのステップの問題が始まります。</p>
-      <div class="qzstamps">${cells}</div><div class="qzlist"><div class="row"><button id="qzMenu">えらびなおす</button></div></div>`;
+      <div class="qzstamps">${cells}
+        <div class="qzgh">レアシール（クリアしたとき、ときどき出る）</div>
+        ${RARES.map(r=>`<div class="sp ${ex.rare[r.id]?"":"no"}">${ex.rare[r.id] ? rareSVG(r,52) : `<span class="rare-s q">？</span>`}<br>${ex.rare[r.id] ? r.name + (ex.rare[r.id]>1?` ×${ex.rare[r.id]}`:"") : "？？？"}</div>`).join("")}
+        <div class="qzgh">かくしシール（ひみつの条件で出る）</div>
+        ${HIDDEN.map(h=>`<div class="sp ${ex.hidden[h.id]?"":"no"}">${badgeSVG(h.mark,!!ex.hidden[h.id],48)}<br>${ex.hidden[h.id] ? h.name+"<br><small>"+h.desc+"</small>" : "？？？"}</div>`).join("")}
+      </div><div class="qzlist"><div class="row"><button id="qzMenu">えらびなおす</button></div></div>`;
     $("qzBody").querySelectorAll(".qzstamps [data-si]").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.si, +b.dataset.ti));
     $("qzMenu").onclick = closeQuiz;
   }
