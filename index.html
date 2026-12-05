@@ -167,6 +167,11 @@
   .bttime span{display:block;height:100%;width:100%;background:#ff8fb1;transition:width .2s linear}
   .pledge{background:#fff;border:2px solid #ffb300;border-radius:12px;padding:10px!important;font-weight:700}
   .pledge input{width:auto!important;margin-right:6px;transform:scale(1.3)}
+  .qzq:has(br){font-size:17px;text-align:left;line-height:1.65}
+  .qzch rt{font-size:10px;opacity:.75}
+  .duoh .qzq:has(br){font-size:13.5px;line-height:1.4;padding:8px 10px;margin:4px 0}
+  .duoh .qzch:has(rt) button{font-size:16px;padding:6px 4px}
+  .duoh .qzch:has(rt){gap:6px}
   .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
   .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
   .aiscore small{color:#6b5b62}
@@ -369,7 +374,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.8.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.9.0</span></p>
 </header>
 
 <main>
@@ -625,6 +630,7 @@ const ICONS = {
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
+  ijin: bg("#f3ebff")+`<path d="M11 41 q13 -12 26 0" fill="#8fb3ff" ${L}/><circle cx="24" cy="25" r="9" fill="#ffe0c2" ${L}/><path d="M15 22 q9 -10 18 0 q-9 -4 -18 0z" fill="#3b3b4f" ${L} stroke-width="1.4"/><rect x="21.5" y="10" width="5" height="6" rx="2" fill="#3b3b4f" ${L} stroke-width="1.4"/>${face(24,27,.7)}<circle cx="38" cy="12" r="6" fill="#fff" ${L} stroke-width="1.6"/><text x="38" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#e2668f" font-family="sans-serif">?</text>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
@@ -3398,9 +3404,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
        grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
     {id:"writeP",  kind:"print",  icon:"write", name:"文をつくる・書くワーク", f:isCreM, grp:WRITE_GRP},
     {id:"kokugo",  kind:"print",  icon:"kokugo", name:"国語プリント", doc:true},
+    {id:"ijin",    kind:"print",  icon:"ijin",   name:"偉人当てクイズ", doc:true},
     {id:"nurie",   kind:"print",  icon:"nurie",  name:"計算ぬりえ（50ます・100ます）", doc:true},
     {id:"tenbyo",  kind:"print",  icon:"tenbyo", name:"見てうつす・点つなぎ", doc:true},
     {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:"kokugo"},
+    {id:"ijinQ",   kind:"app",    icon:"ijin",   name:"偉人当てクイズ", doc:true, quiz:"ijin"},
     {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
     {id:"battle",  kind:"app",    icon:"vs",     name:"対戦する", doc:true, quiz:"battle"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと ことば対戦", doc:true, quiz:"vsai"},
@@ -3416,6 +3424,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"nurie", f:"nuriekuri_kotae.pdf",  t:"計算ぬりえ（くり上がり・くり下がり）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
     {cat:"nurie", f:"nuriesize_mondai.pdf", t:"計算ぬりえ（マスの数がかわる）　問題6枚", d:"4×4＝16ます → 5×5 → 6×6 → 8×8 → たて10×よこ12 → 12×12＝144ます。マスの数が少しずつふえていきます。"},
     {cat:"nurie", f:"nuriesize_kotae.pdf",  t:"計算ぬりえ（マスの数がかわる）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
+    {cat:"ijin", f:"ijin_mondai.pdf", t:"日本の偉人当てクイズ　問題", d:"ヒント3つを読んで、その人をア〜エからえらび名前を書く。1ページ5問・3レベル45人（よく知られた人 → 歴史で学ぶ人 → もっと知りたい人）。名前にふりがなつき。文はすべてオリジナル。"},
+    {cat:"ijin", f:"ijin_kotae.pdf",  t:"日本の偉人当てクイズ　こたえ", d:"問題と同じ形で、こたえを赤で示しています。自分でまるつけできます。"},
     {cat:"kokugo", f:"setsuzoku_mondai.pdf", t:"接続語（つなぎことば）を入れよう　問題", d:"縦書き。（　）に入る接続語を選択肢からえらぶ問題。1ページ5問・3レベル45問（だから・しかし・そして → たとえば・つまり・それとも → なぜなら・ところで）。文はすべてオリジナル。"},
     {cat:"kokugo", f:"setsuzoku_kotae.pdf",  t:"接続語（つなぎことば）を入れよう　こたえ", d:"問題と同じ形で、こたえを赤字で入れています。自分でまるつけできます。"},
     {cat:"kokugo", f:"gutai_mondai.pdf", t:"具体と抽象（たとえば・つまり）　問題", d:"縦書き。（　）に入る接続語をえらぶ問題（こたえは一つ）をステップ1〜4、ステップ5は接続語を使って文を作る作文。1ページ5問。文はすべてオリジナル。"},
@@ -3446,7 +3456,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   const QZ_GOAL = 5;
   const CALCQ = KUMON.ORDER.map(k=>({id:"calc_"+k, genre:"calc", title:KUMON.NAMES[k], hint:"",
     steps:["1","2","3"].filter(l=>CALC[k][l]).map(l=>({title:"レベル"+l, num:true, qs:CALC[k][l].map(p=>({q:p.q, a:String(p.ans), steps:p.steps}))}))}));
-  const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ);
+  const IJIN = {"id": "ijin", "genre": "ijin", "title": "日本の偉人当てクイズ", "hint": "ヒントを上から順に読んで、だれのことか考えよう。", "steps": [{"title": "レベル1（よく知られた人）", "choices": [], "qs": [{"q": "① 飛鳥時代、天皇を助けて政治をおこなった。<br>② 役人の心がまえ「十七条の憲法」や、冠位十二階を定めた。<br>③ 法隆寺を建てたと伝えられている。<br>この人は（　）", "a": "聖徳太子", "c": ["葛飾北斎", "紫式部", "聖徳太子", "織田信長"]}, {"q": "① 今から1800年ほど前、うらないで国をおさめた。<br>② 中国の魏に使いを送り、「親魏倭王」の名と金印をもらったと記録にある。<br>③ 邪馬台国の女王。<br>この人は（　）", "a": "卑弥呼", "c": ["野口英世", "伊能忠敬", "葛飾北斎", "卑弥呼"]}, {"q": "① 尾張（今の愛知県）の戦国大名。<br>② 桶狭間の戦いで今川義元をやぶった。<br>③ 安土城を建てたが、本能寺の変でたおれた。<br>この人は（　）", "a": "織田信長", "c": ["伊能忠敬", "聖徳太子", "織田信長", "徳川家康"]}, {"q": "① 身分の低い家に生まれ、天下統一をなしとげた。<br>② 田畑の広さを調べる検地や、刀狩をおこなった。<br>③ 大阪城を建てた。<br>この人は（　）", "a": "豊臣秀吉", "c": ["豊臣秀吉", "卑弥呼", "松尾芭蕉", "宮沢賢治"]}, {"q": "① 小さいころ、人質としてすごした。<br>② 1600年、関ヶ原の戦いに勝った。<br>③ 江戸幕府を開いた。日光東照宮にまつられている。<br>この人は（　）", "a": "徳川家康", "c": ["坂本龍馬", "豊臣秀吉", "紫式部", "徳川家康"]}, {"q": "① 平氏をたおす戦いを起こした。弟は義経。<br>② 征夷大将軍になった。<br>③ 鎌倉幕府を開いた。<br>この人は（　）", "a": "源頼朝", "c": ["源頼朝", "野口英世", "清少納言", "紫式部"]}, {"q": "① 平安時代、天皇のきさきに仕えた女性。<br>② 光源氏という人物が主人公の、長い物語を書いた。<br>③ 『源氏物語』の作者。<br>この人は（　）", "a": "紫式部", "c": ["卑弥呼", "紫式部", "葛飾北斎", "野口英世"]}, {"q": "① 平安時代、天皇のきさきに仕えた女性。<br>② 季節や宮中のくらしを、するどい目で書きとめた。<br>③ 「春はあけぼの」で始まる『枕草子』の作者。<br>この人は（　）", "a": "清少納言", "c": ["清少納言", "坂本龍馬", "織田信長", "福沢諭吉"]}, {"q": "① 江戸時代、旅をしながら句をよんだ。<br>② 「古池や蛙飛びこむ水の音」という句が有名。<br>③ 東北・北陸を旅して『おくのほそ道』を書いた。<br>この人は（　）", "a": "松尾芭蕉", "c": ["松尾芭蕉", "紫式部", "清少納言", "源頼朝"]}, {"q": "① 江戸時代の浮世絵師。90歳近くまで絵をかきつづけた。<br>② 大きな波の向こうに富士山が見える絵が、世界中で知られている。<br>③ 「富嶽三十六景」をかいた。<br>この人は（　）", "a": "葛飾北斎", "c": ["宮沢賢治", "紫式部", "卑弥呼", "葛飾北斎"]}, {"q": "① 50歳をすぎてから、天文学や測量を学んだ。<br>② 日本中を歩いて、きょりをはかった。<br>③ とても正確な日本地図をつくった。<br>この人は（　）", "a": "伊能忠敬", "c": ["紫式部", "宮沢賢治", "葛飾北斎", "伊能忠敬"]}, {"q": "① 土佐（今の高知県）の出身。<br>② 薩摩藩と長州藩を仲直りさせ、薩長同盟の仲立ちをした。<br>③ 海援隊をつくり、船で商売をした。<br>この人は（　）", "a": "坂本龍馬", "c": ["豊臣秀吉", "坂本龍馬", "織田信長", "葛飾北斎"]}, {"q": "① 中津藩（今の大分県）の武士の家に生まれ、オランダ語や英語を学んだ。<br>② 「天は人の上に人を造らず」で始まる『学問のすゝめ』を書いた。<br>③ 慶應義塾をつくった。一万円札の顔だった。<br>この人は（　）", "a": "福沢諭吉", "c": ["紫式部", "葛飾北斎", "坂本龍馬", "福沢諭吉"]}, {"q": "① 福島県の生まれ。小さいころ、左手に大やけどをした。<br>② アメリカやアフリカで、黄熱病などの病気を研究した。<br>③ 千円札の顔だった。<br>この人は（　）", "a": "野口英世", "c": ["豊臣秀吉", "卑弥呼", "伊能忠敬", "野口英世"]}, {"q": "① 岩手県の生まれ。農業の先生として農家を助けた。<br>② 「雨ニモマケズ」という詩を手帳に書きのこした。<br>③ 『銀河鉄道の夜』や『注文の多い料理店』の作者。<br>この人は（　）", "a": "宮沢賢治", "c": ["坂本龍馬", "松尾芭蕉", "徳川家康", "宮沢賢治"]}]}, {"title": "レベル2（歴史で学ぶ人）", "choices": [], "qs": [{"q": "① 飛鳥時代、聖徳太子に命じられて海をわたった。<br>② 中国の隋の皇帝に、天皇の手紙をとどけた。<br>③ 遣隋使として有名。<br>この人は（　）", "a": "小野妹子", "c": ["勝海舟", "津田梅子", "樋口一葉", "小野妹子"]}, {"q": "① 中臣鎌足と力を合わせて、蘇我氏をたおした。<br>② そのあと、天皇中心の国づくり「大化の改新」を始めた。<br>③ のちに天智天皇になった。<br>この人は（　）", "a": "中大兄皇子", "c": ["平清盛", "樋口一葉", "中大兄皇子", "菅原道真"]}, {"q": "① 奈良時代の天皇。病気や争いが多く、仏教の力で国を守ろうとした。<br>② 国ごとに国分寺を建てさせた。<br>③ 東大寺の大仏をつくらせた。宝物は正倉院にのこる。<br>この人は（　）", "a": "聖武天皇", "c": ["杉田玄白", "津田梅子", "西郷隆盛", "聖武天皇"]}, {"q": "① 中国の唐のお坊さん。<br>② 日本へわたろうとして5回失敗し、目が見えなくなった。<br>③ 6回目に日本へ着き、唐招提寺を開いた。<br>この人は（　）", "a": "鑑真", "c": ["平清盛", "北里柴三郎", "杉田玄白", "鑑真"]}, {"q": "① 平安時代の学者で、政治家。<br>② 遣唐使をやめることを提案した。<br>③ 大宰府に送られて亡くなった。「学問の神様」として天満宮にまつられている。<br>この人は（　）", "a": "菅原道真", "c": ["菅原道真", "勝海舟", "雪舟", "樋口一葉"]}, {"q": "① 平安時代の終わりの武士。<br>② 武士としてはじめて太政大臣になった。<br>③ 中国の宋と貿易をし、厳島神社をあつく信仰した。<br>この人は（　）", "a": "平清盛", "c": ["杉田玄白", "樋口一葉", "中大兄皇子", "平清盛"]}, {"q": "① 室町幕府の3代将軍。<br>② 中国の明と貿易をおこなった。<br>③ 京都の北山に金閣を建てた。<br>この人は（　）", "a": "足利義満", "c": ["雪舟", "聖武天皇", "杉田玄白", "足利義満"]}, {"q": "① 室町時代のお坊さんで、絵かき。<br>② 小さいころ、なみだで足もとにねずみをかいたという話がある。<br>③ 墨だけで絵をかく「水墨画」で有名。<br>この人は（　）", "a": "雪舟", "c": ["杉田玄白", "雪舟", "中大兄皇子", "平清盛"]}, {"q": "① 江戸時代の医者。<br>② 前野良沢らと、オランダ語の体のしくみの本を、何年もかけて日本語にした。<br>③ 『解体新書』を出した。<br>この人は（　）", "a": "杉田玄白", "c": ["小野妹子", "雪舟", "杉田玄白", "聖武天皇"]}, {"q": "① 江戸幕府の家来で、海軍をつくることに力をつくした。<br>② 咸臨丸で太平洋をわたり、アメリカへ行った。<br>③ 坂本龍馬の先生でもあった。<br>この人は（　）", "a": "勝海舟", "c": ["勝海舟", "中大兄皇子", "西郷隆盛", "杉田玄白"]}, {"q": "① 薩摩（今の鹿児島県）の武士。<br>② 戦いをせずに江戸城を明けわたす話し合いをまとめた。<br>③ 東京の上野公園に、犬をつれた銅像がある。<br>この人は（　）", "a": "西郷隆盛", "c": ["勝海舟", "小野妹子", "西郷隆盛", "杉田玄白"]}, {"q": "① 6歳で、使節団といっしょにアメリカへ留学した。<br>② 女性が学べる学校「女子英学塾」をつくった。<br>③ 新しい五千円札の顔。<br>この人は（　）", "a": "津田梅子", "c": ["小野妹子", "聖武天皇", "平清盛", "津田梅子"]}, {"q": "① 熊本県の生まれ。ドイツで細菌を研究した。<br>② 破傷風という病気をなおす「血清療法」を考え出した。<br>③ 新しい千円札の顔。<br>この人は（　）", "a": "北里柴三郎", "c": ["杉田玄白", "北里柴三郎", "雪舟", "鑑真"]}, {"q": "① 明治時代、まずしいくらしの中で小説を書いた。<br>② 24歳の若さで亡くなった。<br>③ 『たけくらべ』の作者。五千円札の顔だった。<br>この人は（　）", "a": "樋口一葉", "c": ["西郷隆盛", "樋口一葉", "中大兄皇子", "足利義満"]}, {"q": "① イギリスに留学した英語の先生。<br>② ねこが話し手になる小説を書いた。<br>③ 『吾輩は猫である』『坊っちゃん』の作者。千円札の顔だった。<br>この人は（　）", "a": "夏目漱石", "c": ["夏目漱石", "杉田玄白", "北里柴三郎", "足利義満"]}]}, {"title": "レベル3（もっと知りたい人）", "choices": [], "qs": [{"q": "① 奈良時代のお坊さん。<br>② 人々のために、橋や池、道をつくりながら仏教を広めた。<br>③ 大仏づくりに協力し、大僧正という高い位についた。<br>この人は（　）", "a": "行基", "c": ["最澄", "空海", "歌川広重", "行基"]}, {"q": "① 平安時代のはじめ、唐にわたって仏教を学んだ。<br>② 天台宗を開いた。伝教大師ともよばれる。<br>③ 比叡山に延暦寺を開いた。<br>この人は（　）", "a": "最澄", "c": ["本居宣長", "最澄", "平塚らいてう", "小村寿太郎"]}, {"q": "① 平安時代のはじめ、唐にわたって仏教を学んだ。<br>② ふるさと香川の満濃池を修理したことでも知られる。<br>③ 真言宗を開き、高野山に寺を建てた。弘法大師ともよばれる。<br>この人は（　）", "a": "空海", "c": ["大隈重信", "空海", "吉田松陰", "本居宣長"]}, {"q": "① 源頼朝の妻。<br>② 頼朝が亡くなったあと、幕府を守る中心になった。「尼将軍」とよばれる。<br>③ 承久の乱のとき、武士たちに頼朝の恩を語って団結させた。<br>この人は（　）", "a": "北条政子", "c": ["北条政子", "与謝野晶子", "最澄", "吉田松陰"]}, {"q": "① 鎌倉幕府の執権。<br>② 若くして8代目の執権になった。<br>③ 元（モンゴル）が2回せめてきた元寇のとき、幕府の中心だった。<br>この人は（　）", "a": "北条時宗", "c": ["陸奥宗光", "歌川広重", "本居宣長", "北条時宗"]}, {"q": "① 堺の商人の家に生まれた。<br>② 織田信長や豊臣秀吉に仕えた。<br>③ かざりの少ない静かな茶の湯「わび茶」を大成した。<br>この人は（　）", "a": "千利休", "c": ["渋沢栄一", "最澄", "小村寿太郎", "千利休"]}, {"q": "① 伊勢松阪の医者。<br>② 日本の古い本から、昔の日本人の心を学ぶ「国学」を研究した。<br>③ 35年かけて『古事記伝』を書いた。<br>この人は（　）", "a": "本居宣長", "c": ["行基", "本居宣長", "空海", "小村寿太郎"]}, {"q": "① 江戸時代の浮世絵師。<br>② 雨や雪など、天気や季節を感じる風景画がとくい。<br>③ 「東海道五十三次」をかいた。<br>この人は（　）", "a": "歌川広重", "c": ["渋沢栄一", "小村寿太郎", "歌川広重", "吉田松陰"]}, {"q": "① 長州（今の山口県）の武士で、学者。<br>② 黒船に乗ってアメリカへ行こうとしたが、失敗した。<br>③ 松下村塾で、多くの若者を教えた。<br>この人は（　）", "a": "吉田松陰", "c": ["吉田松陰", "与謝野晶子", "空海", "大隈重信"]}, {"q": "① 佐賀の武士の家に生まれた。<br>② 2回、総理大臣になった。<br>③ 東京専門学校（今の早稲田大学）をつくった。<br>この人は（　）", "a": "大隈重信", "c": ["平塚らいてう", "北条時宗", "本居宣長", "大隈重信"]}, {"q": "① 紀州（今の和歌山県）の生まれ。<br>② 日清戦争のときの外務大臣。<br>③ 1894年、イギリスと話し合い、領事裁判権（治外法権）をなくした。<br>この人は（　）", "a": "陸奥宗光", "c": ["北条時宗", "千利休", "陸奥宗光", "空海"]}, {"q": "① 宮崎県の生まれの外交官。<br>② 日露戦争のあと、ポーツマス条約を結んだ。<br>③ 1911年、関税自主権をとりもどした。<br>この人は（　）", "a": "小村寿太郎", "c": ["小村寿太郎", "歌川広重", "与謝野晶子", "本居宣長"]}, {"q": "① 埼玉県の農家に生まれた。<br>② 銀行や会社など、約500の会社づくりにかかわった。<br>③ 「日本の資本主義の父」。新しい一万円札の顔。<br>この人は（　）", "a": "渋沢栄一", "c": ["歌川広重", "吉田松陰", "千利休", "渋沢栄一"]}, {"q": "① 大阪・堺の生まれの歌人。<br>② 歌集『みだれ髪』を出した。<br>③ 戦地の弟を思い「君死にたまふことなかれ」という詩を書いた。<br>この人は（　）", "a": "与謝野晶子", "c": ["与謝野晶子", "北条政子", "平塚らいてう", "最澄"]}, {"q": "① 東京生まれ。女性の生き方について文章を書いた。<br>② 女性による雑誌『青鞜』をつくった。<br>③ 女性の権利を広げる運動に一生をささげた。<br>この人は（　）", "a": "平塚らいてう", "c": ["陸奥宗光", "歌川広重", "千利休", "平塚らいてう"]}]}], "yomi": {"聖徳太子": "しょうとくたいし", "卑弥呼": "ひみこ", "織田信長": "おだのぶなが", "豊臣秀吉": "とよとみひでよし", "徳川家康": "とくがわいえやす", "源頼朝": "みなもとのよりとも", "紫式部": "むらさきしきぶ", "清少納言": "せいしょうなごん", "松尾芭蕉": "まつおばしょう", "葛飾北斎": "かつしかほくさい", "伊能忠敬": "いのうただたか", "坂本龍馬": "さかもとりょうま", "福沢諭吉": "ふくざわゆきち", "野口英世": "のぐちひでよ", "宮沢賢治": "みやざわけんじ", "小野妹子": "おののいもこ", "中大兄皇子": "なかのおおえのおうじ", "聖武天皇": "しょうむてんのう", "鑑真": "がんじん", "菅原道真": "すがわらのみちざね", "平清盛": "たいらのきよもり", "足利義満": "あしかがよしみつ", "雪舟": "せっしゅう", "杉田玄白": "すぎたげんぱく", "勝海舟": "かつかいしゅう", "西郷隆盛": "さいごうたかもり", "津田梅子": "つだうめこ", "北里柴三郎": "きたざとしばさぶろう", "樋口一葉": "ひぐちいちよう", "夏目漱石": "なつめそうせき", "行基": "ぎょうき", "最澄": "さいちょう", "空海": "くうかい", "北条政子": "ほうじょうまさこ", "北条時宗": "ほうじょうときむね", "千利休": "せんのりきゅう", "本居宣長": "もとおりのりなが", "歌川広重": "うたがわひろしげ", "吉田松陰": "よしだしょういん", "大隈重信": "おおくましげのぶ", "陸奥宗光": "むつむねみつ", "小村寿太郎": "こむらじゅたろう", "渋沢栄一": "しぶさわえいいち", "与謝野晶子": "よさのあきこ", "平塚らいてう": "ひらつからいちょう"}};
+  const YOMI = IJIN.yomi || {};
+  const chLabel = c => YOMI[c] ? `<ruby>${c}<rt>${YOMI[c]}</rt></ruby>` : c;
+  const GENRE_NAME = {kokugo:"国語クイズ", calc:"計算クイズ", ijin:"偉人当てクイズ"};
+  const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ).concat([IJIN]);
   const STAMP_ICONS = ["sprout","balloon","gem","book","speech","mirror","write","copy","body","calc","tenbyo","kokugo","listen","print","sheets","calcP","tap"];
   let qz = null;
   /* この端末で使う人（プレイヤー）ごとに記録を分ける。最初の人は "p0"（前からの記録） */
@@ -3492,7 +3506,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"star",    name:"流れ星脳くん", skin:{o:"#3949ab", b:"#c5cae9", w:"#9fa8da", star:true}},
   ];
   const RARE_RATE = 0.12;
-  const QUICK_MS = {kokugo:6000, calc:5000};   // これより早く、一度で正解したら「即答」
+  const QUICK_MS = {kokugo:6000, calc:5000, ijin:10000};   // これより早く、一度で正解したら「即答」
   const SPEED_MS = 30000;                       // 5問を30秒以内・パーフェクトでクリアしたら超レア
   const RANK_MIN = 30;                          // ランキングに入る最少の解答数
   const SUPERS = [
@@ -3541,6 +3555,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"hakken1",mark:"発",  name:"ことば大発見",   desc:"脳くんの知らない言葉を教えた",  test:(ex)=>(ex.discover||0)>=1},
     {id:"aiwin1", mark:"勝",  name:"脳くんに勝った", desc:"ことば対戦で脳くんに勝った",    test:(ex)=>(ex.aiWins||0)>=1},
     {id:"aiwin5", mark:"名人",name:"ことば名人",     desc:"ことば対戦で5回勝った",          test:(ex)=>(ex.aiWins||0)>=5},
+    {id:"ijinM",  mark:"偉",  name:"偉人はかせ",     desc:"偉人当てクイズを全部クリアした", test:(ex,st)=>allCleared(st,"ijin")},
     {id:"calcM",  mark:"計",  name:"計算マスター",   desc:"計算クイズを全部クリアした",    test:(ex,st)=>allCleared(st,"calc")},
   ];
   function badgeSVG(mark, on, size){
@@ -3573,7 +3588,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function closeQuiz(){ qz = null; bt = null; duo = null; ag = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
-    const pool = T.qs.slice(); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+    const pool = T.qs.map(q=>q.c ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
     qz = {si, ti, S:S_, T, pool, i:0, ok:0, miss:false, done:false, inp:"", hint:0, start:Date.now(), t0:Date.now()};
     openQuizShell(S_.title + "　" + (S_.steps.length>3?"ステップ":"レベル") + (ti+1));
     drawQuiz("normal", "がんばろう！");
@@ -3586,7 +3601,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-k="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>
         <div class="qzhint"><button id="qzHintBtn">💡 ヒント（工夫のしかた）</button><div id="qzSteps">${(q.steps||[]).slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join("")}</div></div>`
       : `<div class="qzq">${q.q.replace("（　）", `<span class="bk" id="qzBk">${qz.done?q.a:"　"}</span>`)}</div>
-        <div class="qzch">${qz.T.choices.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
+        <div class="qzch">${(q.c||qz.T.choices).map(c=>`<button data-c="${c}">${chLabel(c)}</button>`).join("")}</div>
         <div class="qzhint">ヒント：${qz.S.hint}</div>`}`;
     $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answerQuiz(b, q));
     $("qzBody").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
@@ -3718,8 +3733,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function showStampBook(){
     const st = loadStamps(), ex = loadEx(); let got=0, all=0;
     let lastG = "";
-    const cells = QSETS.map((S_,si)=>(S_.genre!==lastG ? `<div class="qzgh">${(lastG=S_.genre)==="calc"?"計算クイズ":"国語クイズ"}</div>` : "") + S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
-      return `<button class="${n?"":"no"}${ex.kira[stampKey(si,ti)]?" kirab":""}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre==="calc"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
+    const cells = QSETS.map((S_,si)=>(S_.genre!==lastG ? `<div class="qzgh">${GENRE_NAME[lastG=S_.genre]}</div>` : "") + S_.steps.map((t,ti)=>{ all++; const n=st[stampKey(si,ti)]||0; if (n) got++;
+      return `<button class="${n?"":"no"}${ex.kira[stampKey(si,ti)]?" kirab":""}" data-si="${si}" data-ti="${ti}">${icon(stampIcon(si,ti),48)}<br>${S_.title.replace(/（.*$/,"")} ${S_.genre!=="kokugo"?"Lv":""}${ti+1}${n>1?`<br>×${n}`:""}<br><small>${n?"もう一度":"ちょうせん"} ▶</small></button>`; }).join("")).join("");
     openQuizShell("📒 シール帳（" + curName() + "）");
     $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG(got?"happy":"normal")}</div><p><b>${got} / ${all}</b> まい あつめたよ</p></div>
       <p style="text-align:center;font-size:13px;color:#6b5b62">シールを押すと、そのステップの問題が始まります。</p>
@@ -3757,13 +3772,13 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ---------- 対戦（あいことば対戦・ふたりで対戦） ---------- */
   const BT_N = 5;
   const BT_SEC = 20;   // あいことば対戦の1問の時間制限（秒）
-  const STEPLIST = []; QSETS.forEach((S_,si)=>S_.steps.forEach((t,ti)=>STEPLIST.push({si,ti,label:S_.title.replace(/（.*$/,"")+"　"+(S_.genre==="calc"?"レベル":"ステップ")+(ti+1)})));
+  const STEPLIST = []; QSETS.forEach((S_,si)=>S_.steps.forEach((t,ti)=>STEPLIST.push({si,ti,label:S_.title.replace(/（.*$/,"")+"　"+(S_.genre!=="kokugo"?"レベル":"ステップ")+(ti+1)})));
   function rng(seed){ let a = seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
   function shuffled(arr, r){ const a=arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
   function battleQs(gi, seed){
     const {si,ti} = STEPLIST[gi], S_ = QSETS[si], T = S_.steps[ti], r = rng(seed*7919+gi);
     return shuffled(T.qs, r).slice(0, BT_N).map(q=>{
-      if (!T.num) return {q:q.q, a:q.a, ch:T.choices};
+      if (!T.num) return {q:q.q, a:q.a, ch: q.c ? shuffled(q.c, r) : T.choices};
       const n = +q.a, c = new Set([n]); const cand = shuffled([n+1,n-1,n+10,n-10,n+2,n-2], r);
       for (const x of cand){ if (c.size>=3) break; if (x>=0) c.add(x); }
       return {q:q.q+" ＝ （　）", a:q.a, ch:shuffled([...c].map(String), r)};
@@ -3822,7 +3837,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG(mood)}</div><div class="qzsay">${say}</div>
       <div class="qzdots">${bt.qs.map((_,k)=>`<span class="${k<bt.i?"on":""}"></span>`).join("")}</div>
       <div class="qzq">${q.q.replace("（　）",`<span class="bk" id="qzBk">　</span>`)}</div>
-      <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${c}</button>`).join("")}</div>
+      <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${chLabel(c)}</button>`).join("")}</div>
       <div class="bttime"><span id="btBar"></span></div>
       <p class="qznote" style="text-align:center">${bt.i+1} / ${bt.qs.length} 問目　（1回だけ・${BT_SEC}秒以内）</p>`;
     bt.answered = false; const qt0 = Date.now();
@@ -3877,7 +3892,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function duoHalf(k, q){
     return `<div class="duoh p${k}"><div class="duosc">${k?"🔵":"🩷"} ${duo.sc[k]} 点</div>
       <div class="qzq">${q.q.replace("（　）",`<span class="bk duobk">${duo.done?q.a:"　"}</span>`)}</div>
-      <div class="qzch">${q.ch.map(c=>`<button data-p="${k}" data-c="${c}" ${duo.lock[k]||duo.done?"disabled":""}>${c}</button>`).join("")}</div></div>`;
+      <div class="qzch">${q.ch.map(c=>`<button data-p="${k}" data-c="${c}" ${duo.lock[k]||duo.done?"disabled":""}>${chLabel(c)}</button>`).join("")}</div></div>`;
   }
   function duoDraw(msg){
     const q = duo.qs[duo.i];
