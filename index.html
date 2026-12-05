@@ -167,6 +167,20 @@
   .bttime span{display:block;height:100%;width:100%;background:#ff8fb1;transition:width .2s linear}
   .pledge{background:#fff;border:2px solid #ffb300;border-radius:12px;padding:10px!important;font-weight:700}
   .pledge input{width:auto!important;margin-right:6px;transform:scale(1.3)}
+  .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
+  .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
+  .aiscore small{color:#6b5b62}
+  .ailog{max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px;background:#fffaf2;border-radius:12px;margin-bottom:8px}
+  .aib{max-width:75%;padding:7px 12px;border-radius:16px;font-size:18px;font-weight:700}
+  .aib.me{align-self:flex-end;background:#ffd6e4}
+  .aib.ai{align-self:flex-start;background:#d6ebff}
+  .aib small{display:block;font-size:11px;font-weight:400;color:#7a5}
+  .aiin{display:flex;gap:6px;margin-bottom:8px}
+  .aiin input{flex:1;font-size:20px;padding:8px;border-radius:10px;border:2px solid #f1c4d4;min-width:0}
+  .aiask{flex:1;background:#fff8d6;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+  .aipad{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px}
+  .aipad button{font-size:18px;padding:8px 0;border-radius:10px;background:#fff;border:1px solid #f1c4d4}
+  .qzset label{display:block;margin:8px 0;font-size:14px}
   .qzgh{grid-column:1/-1;font-weight:700;font-size:14px;color:#c2185b;margin-top:6px}
   .qzclear{text-align:center}
   .qzclear h3{font-size:30px;margin:4px 0;color:#e0567f}
@@ -355,7 +369,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.7.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.8.0</span></p>
 </header>
 
 <main>
@@ -610,6 +624,7 @@ const ICONS = {
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
+  vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
@@ -3388,6 +3403,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kokugoQ", kind:"app",    icon:"kokugo", name:"国語クイズ", doc:true, quiz:"kokugo"},
     {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
     {id:"battle",  kind:"app",    icon:"vs",     name:"対戦する", doc:true, quiz:"battle"},
+    {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと ことば対戦", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
@@ -3522,6 +3538,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"koko5",  mark:"5回", name:"コツコツ名人",   desc:"同じステップを5回クリアした",   test:(ex,st,c)=>c.count>=5},
     {id:"s30",    mark:"30",  name:"シール30まい",   desc:"ふつうのシールを30まい集めた",   test:(ex,st)=>Object.keys(st).length>=30},
     {id:"kokugoM",mark:"国",  name:"国語マスター",   desc:"国語クイズを全部クリアした",    test:(ex,st)=>allCleared(st,"kokugo")},
+    {id:"hakken1",mark:"発",  name:"ことば大発見",   desc:"脳くんの知らない言葉を教えた",  test:(ex)=>(ex.discover||0)>=1},
+    {id:"aiwin1", mark:"勝",  name:"脳くんに勝った", desc:"ことば対戦で脳くんに勝った",    test:(ex)=>(ex.aiWins||0)>=1},
+    {id:"aiwin5", mark:"名人",name:"ことば名人",     desc:"ことば対戦で5回勝った",          test:(ex)=>(ex.aiWins||0)>=5},
     {id:"calcM",  mark:"計",  name:"計算マスター",   desc:"計算クイズを全部クリアした",    test:(ex,st)=>allCleared(st,"calc")},
   ];
   function badgeSVG(mark, on, size){
@@ -3551,7 +3570,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ qz = null; bt = null; duo = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ qz = null; bt = null; duo = null; ag = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.slice(); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -3881,6 +3900,155 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const gi = duo.gi; $("duoAgain").onclick = ()=>duoStart(gi); $("qzMenu").onclick = closeQuiz;
   }
 
+
+  /* ---------- 脳くんと ことば対戦（1人 対 アプリの脳くん） ---------- */
+  const AIW = {"heads": {"あ": ["あめ", "あさ", "あし", "あな", "あお", "あき", "あり", "あみ", "あゆ", "あじ", "あせ", "あひる", "あたま", "あさひ", "あおい", "あくび", "あずき", "あさがお", "あかちゃん", "アイス", "アニメ", "あられ", "あんず", "アイロン", "あまぐも", "あめだま", "あさごはん", "アルバム", "あそび", "あかり", "あぶら", "あわ"], "い": ["いえ", "いす", "いぬ", "いけ", "いと", "いか", "いし", "いも", "いた", "いき", "いちご", "いるか", "いのち", "いなか", "いずみ", "いかだ", "いのしし", "いちょう", "いちじく", "いぬごや", "いろがみ", "インク", "いわし", "いけばな", "いど", "いね", "いま", "いわ", "いろ", "いのり"], "う": ["うし", "うみ", "うた", "うで", "うめ", "うま", "うそ", "うさぎ", "うちわ", "うなぎ", "うどん", "うちゅう", "うきわ", "うぐいす", "うわぎ", "うんどう", "うしろ", "うさぎごや", "うつわ", "うろこ", "うがい", "うば", "うり", "うに"], "え": ["えき", "えだ", "えび", "えほん", "えんぴつ", "えのぐ", "えがお", "えりまき", "えだまめ", "えんそく", "えいが", "えさ", "えり", "エプロン", "えんがわ", "えくぼ", "えのき", "えびふらい"], "お": ["おに", "おの", "おか", "おけ", "おと", "おゆ", "おちゃ", "おかし", "おもち", "おにぎり", "おふろ", "おんがく", "おまつり", "おかね", "おどり", "おりがみ", "おじぞう", "おでん", "おばけ", "おやつ", "おかゆ", "おみそ", "おしろ", "おおかみ", "おもちゃ", "おまめ", "おかず"], "か": ["かさ", "かに", "かめ", "かお", "かぜ", "かき", "かみ", "かば", "かご", "かもめ", "かかし", "かえる", "からす", "かいだん", "かぼちゃ", "かまきり", "かたつむり", "カメラ", "カレー", "かがみ", "かぞく", "かばん", "かいがら", "かまど", "かるた", "かつお", "かぶ", "かや", "かた"], "き": ["きく", "きじ", "きつね", "きのこ", "きって", "きもの", "きりん", "きつつき", "きんぎょ", "キャベツ", "きゅうり", "きいろ", "きせつ", "きもち", "ききょう", "きゅうしょく", "きた", "きず", "きね", "きび", "きり"], "く": ["くも", "くし", "くま", "くつ", "くり", "くぎ", "くさ", "くじら", "くるま", "くちばし", "くつした", "くじゃく", "くすり", "くらげ", "くりすます", "くうき", "くろまめ", "くび", "くち", "くわ"], "け": ["けむし", "けいと", "けしごむ", "けんだま", "けいさん", "けいたい", "けがわ", "けやき", "けむり", "ケーキ", "けいろう", "けた", "けさ", "けん"], "こ": ["こま", "こい", "こめ", "こえ", "こけ", "こたつ", "こあら", "こども", "こけし", "こおり", "ことり", "こいのぼり", "こむぎ", "こしょう", "ころも", "こうえん", "こんぶ", "こぶし", "こまつな", "こてら"], "さ": ["さる", "さら", "さけ", "さめ", "さか", "さくら", "さかな", "さいふ", "さとう", "さんま", "さつまいも", "さざえ", "さんかく", "さかみち", "さじ", "さい", "さと", "さや", "さば", "サラダ", "サッカー", "サンタ"], "し": ["しか", "しお", "しま", "した", "しろ", "しば", "しじみ", "しいたけ", "しりとり", "しんぶん", "しゃしん", "しろくま", "しまうま", "しっぽ", "しずく", "しあわせ", "しばふ", "しぶき", "しも", "しわ", "シール", "シャツ"], "す": ["すし", "すな", "すず", "すみ", "すいか", "すずめ", "すみれ", "すいとう", "すりっぱ", "すけーと", "すべりだい", "すもう", "すずらん", "すいせん", "すき", "すだれ", "すこっぷ", "スープ"], "せ": ["せみ", "せき", "せん", "せなか", "せんす", "せんたく", "せいざ", "せっけん", "せんせい", "せんぷうき", "せり", "セーター", "セロリ"], "そ": ["そら", "そば", "そで", "そり", "そうじ", "そろばん", "そらまめ", "そうめん", "そよかぜ", "そだて", "そと", "そこ", "ソース", "ソファ"], "た": ["たこ", "たき", "たい", "たけ", "たな", "たまご", "たぬき", "たいこ", "たんぽぽ", "たけのこ", "たいよう", "たまねぎ", "たからもの", "たね", "たたみ", "たび", "タオル", "タクシー"], "ち": ["ちず", "ちち", "ちから", "ちくわ", "ちょう", "ちょうちょ", "ちゃわん", "ちりとり", "ちきゅう", "ちらし", "ちえ", "ちゃ", "チーズ", "チョコ"], "つ": ["つき", "つめ", "つる", "つの", "つくえ", "つばめ", "つみき", "つくし", "つるし", "つけもの", "つゆ", "つち", "つり", "つな", "つぼみ", "つばさ", "つみ"], "て": ["てら", "てん", "てつ", "てがみ", "てぶくろ", "てんき", "てるてるぼうず", "てまり", "てっぽう", "てちょう", "てんぐ", "テレビ", "テント", "テスト"], "と": ["とら", "とり", "とし", "とげ", "とまと", "とけい", "とんぼ", "とうふ", "ところてん", "とびら", "とうもろこし", "ともだち", "とうがらし", "とち", "とが", "トラック"], "な": ["なす", "なし", "なつ", "なべ", "なみ", "なまず", "なわとび", "なのはな", "なっとう", "なまえ", "なみだ", "なかま", "なぞなぞ", "なえ", "なか", "ナイフ"], "に": ["にじ", "にわ", "にく", "にもつ", "にわとり", "にんじん", "にんぎょう", "にんにく", "にぼし", "にっき", "にし", "にた"], "ぬ": ["ぬの", "ぬま", "ぬりえ", "ぬいぐるみ", "ぬか", "ぬかづけ", "ぬけがら", "ぬし"], "ね": ["ねこ", "ねぎ", "ねじ", "ねずみ", "ねっこ", "ねんど", "ねがお", "ねぶくろ", "ねまき", "ねつ", "ねんが", "ねりけし", "ネクタイ"], "の": ["のり", "のど", "のみ", "のはら", "のこぎり", "のりもの", "のうか", "のぎく", "のしもち", "のき", "ノート"], "は": ["はし", "はな", "はと", "はち", "はね", "はさみ", "はがき", "はなび", "はくさい", "はまぐり", "はたけ", "はっぱ", "はり", "はら", "はこ", "ハート", "ハンカチ"], "ひ": ["ひも", "ひげ", "ひよこ", "ひつじ", "ひまわり", "ひこうき", "ひなた", "ひのき", "ひなまつり", "ひょうたん", "ひる", "ひざ", "ひと", "ひかり"], "ふ": ["ふね", "ふえ", "ふく", "ふゆ", "ふじ", "ふくろう", "ふうせん", "ふとん", "ふでばこ", "ふうりん", "ふろしき", "ふた", "ふだ", "ふか"], "へ": ["へび", "へそ", "へや", "へちま", "へいわ", "へら", "へい", "へた", "へこみ", "ヘルメット"], "ほ": ["ほし", "ほん", "ほね", "ほたる", "ほうき", "ほたて", "ほっぺ", "ほうれんそう", "ほのお", "ほお", "ほこり", "ほら", "ほり"], "ま": ["まめ", "まど", "まり", "まつ", "まくら", "まつり", "まいご", "まめまき", "まつぼっくり", "まな", "まち", "まゆ", "まご", "マスク", "マッチ"], "み": ["みみ", "みち", "みず", "みそ", "みかん", "みのむし", "みつばち", "みずうみ", "みかづき", "みどり", "みき", "みせ", "みこし", "ミルク"], "む": ["むし", "むね", "むら", "むぎ", "むかで", "むすび", "むささび", "むらさき", "むしば", "むぎちゃ", "むかし", "むく"], "め": ["めだか", "めがね", "めじろ", "めだま", "めいろ", "めし", "めん", "めかぶ", "メロン", "メダル"], "も": ["もも", "もり", "もち", "もみじ", "もぐら", "ものさし", "もやし", "もちつき", "ものがたり", "もぎ", "もく", "モデル"], "や": ["やま", "やね", "やぎ", "やり", "やかん", "やさい", "やきいも", "やまびこ", "やどかり", "やぎゅう", "やみ", "やど"], "ゆ": ["ゆき", "ゆび", "ゆめ", "ゆか", "ゆかた", "ゆうひ", "ゆきだるま", "ゆりかご", "ゆうやけ", "ゆず", "ゆば", "ゆげ"], "よ": ["よる", "よこ", "よめ", "ようかん", "ようふく", "よぞら", "よっと", "ようちえん", "よもぎ", "よしず", "よみ"], "ら": ["らっぱ", "らくだ", "らいおん", "らっこ", "らくがき", "らっかせい", "らん", "らく", "ラジオ", "ラーメン", "ランドセル"], "り": ["りす", "りんご", "りぼん", "りゅう", "りか", "りく", "りょうり", "りんどう", "リュック"], "る": ["るす", "るり", "るすばん", "ルール", "ルビー"], "れ": ["れんこん", "れもん", "れんげ", "れいぞうこ", "れきし", "れつ", "レタス", "レール"], "ろ": ["ろば", "ろうそく", "ろけっと", "ろうか", "ろっかー", "ろじ", "ろく", "ロボット"], "わ": ["わに", "わら", "わた", "わし", "わかめ", "わなげ", "わごむ", "わたあめ", "わさび", "わりばし", "わかば", "ワイン"], "が": ["がけ", "がま", "がちょう", "がっこう", "がようし", "がむ", "がくぶち", "ガラス"], "ご": ["ごま", "ごみ", "ごはん", "ごぼう", "ごりら", "ごむ", "ごくろう", "ごちそう"], "だ": ["だるま", "だんご", "だいこん", "だちょう", "だいどころ", "だんごむし", "だいず", "ダンス"], "ば": ["ばら", "ばけつ", "ばった", "ばなな", "ばいく", "バス", "バター"]}, "cats": {"くだもの": ["りんご", "みかん", "ぶどう", "もも", "なし", "かき", "いちご", "バナナ", "メロン", "すいか", "さくらんぼ", "びわ", "キウイ", "レモン", "パイナップル", "マンゴー", "ゆず", "くり", "あんず", "いちじく", "ざくろ", "グレープフルーツ", "ブルーベリー", "オレンジ"], "やさい": ["だいこん", "にんじん", "たまねぎ", "じゃがいも", "キャベツ", "はくさい", "ほうれんそう", "なす", "きゅうり", "トマト", "ピーマン", "かぼちゃ", "ごぼう", "れんこん", "ねぎ", "ブロッコリー", "レタス", "しいたけ", "さつまいも", "とうもろこし", "アスパラガス", "かぶ", "セロリ", "もやし"], "どうぶつ": ["いぬ", "ねこ", "うさぎ", "さる", "くま", "ぞう", "きりん", "らいおん", "とら", "うま", "うし", "ぶた", "ひつじ", "やぎ", "しか", "たぬき", "きつね", "りす", "ねずみ", "パンダ", "ゴリラ", "コアラ", "カンガルー", "しまうま", "かば"], "のりもの": ["くるま", "でんしゃ", "バス", "ひこうき", "ふね", "じてんしゃ", "バイク", "タクシー", "しんかんせん", "トラック", "ヘリコプター", "ロケット", "きゅうきゅうしゃ", "しょうぼうしゃ", "パトカー", "ヨット", "ボート", "モノレール", "ケーブルカー", "いかだ"], "いろ": ["あか", "あお", "きいろ", "みどり", "しろ", "くろ", "ちゃいろ", "むらさき", "ピンク", "オレンジ", "はいいろ", "きんいろ", "ぎんいろ", "みずいろ", "こんいろ", "うすむらさき", "べにいろ", "そらいろ"]}};
+  const hira = w => [...(w||"")].map(c=>{ const k=c.charCodeAt(0); return (k>=0x30A1&&k<=0x30F6) ? String.fromCharCode(k-0x60) : c; }).join("");
+  const LV_FRAC = [0.35, 0.5, 0.65, 0.8, 1.0], LV_GIVEUP = [0.20, 0.13, 0.08, 0.05, 0.03];
+  function loadTaught(){ try { return JSON.parse(localStorage.getItem("kikutore_taught")||"[]"); } catch(e){ return []; } }
+  function saveTaught(a){ try { localStorage.setItem("kikutore_taught", JSON.stringify(a)); } catch(e){} }
+  const AI_HEADS = Object.keys(AIW.heads);
+  function aiMenuHTML(){
+    const ex = loadEx(), lv = ex.aiLv || 2;
+    return `<div class="qzlist"><div class="qzset"><b>🤖 脳くんと ことば対戦</b>
+      <p class="qznote">お題に合うことばを、あなたと脳くんがこうたいで言っていきます。言えなくなった方の負け。脳くんの知らない言葉を言えたら「大発見！」でボーナス。脳くんにことばを教えてあげよう！</p>
+      <label>お題<br><select id="aiMode">
+        <option value="h3">「◯」ではじまる 3文字のことば</option><option value="h2">「◯」ではじまる 2文字のことば</option>
+        <option value="h4">「◯」ではじまる 4文字のことば</option><option value="h0">「◯」ではじまる ことば（何文字でも）</option>
+        ${Object.keys(AIW.cats).map(c=>`<option value="c:${c}">${c}の なかまのことば</option>`).join("")}</select></label>
+      <div class="row"><button class="primary" id="aiGo">対戦スタート！</button><button id="aiNote">📓 脳くんノート（教えた言葉）</button></div>
+      <p class="qznote">いまの脳くん：レベル ${lv}　／　${curName()}さんの勝ち ${ex.aiWins||0} 回・大発見 ${ex.discover||0} こ<br>脳くんは、あなたが勝つと強くなり、負けると少しやさしくなります。</p></div></div>`;
+  }
+  function bindAiMenu(root){
+    root.querySelector("#aiGo").onclick = ()=>aiStart(root.querySelector("#aiMode").value);
+    root.querySelector("#aiNote").onclick = aiNotebook;
+  }
+  let ag = null;
+  function aiPool(){
+    const known = new Set(); const all = [];
+    if (ag.cat) all.push(...AIW.cats[ag.cat]);
+    else all.push(...(AIW.heads[ag.head]||[]).filter(w=>!ag.len || hira(w).length===ag.len));
+    const frac = LV_FRAC[ag.lv-1]; const n = Math.max(2, Math.round(all.length*frac));
+    const base = all.slice(0, n);
+    const taught = loadTaught().filter(t=>ag.cat ? t.cat===ag.cat : (hira(t.w)[0]===ag.head && (!ag.len || hira(t.w).length===ag.len)));
+    return base.map(w=>({w, taught:false})).concat(taught.map(t=>({w:t.w, taught:true, by:t.by})));
+  }
+  function aiStart(mode){
+    const ex = loadEx(), lv = ex.aiLv || 2;
+    ag = {mode, lv, used:new Set(), log:[], me:0, ai:0, found:0, turn:"me", over:false, inp:""};
+    if (mode.startsWith("c:")) ag.cat = mode.slice(2);
+    else { ag.len = +mode.slice(1);
+      const ok = AI_HEADS.filter(h=>(AIW.heads[h]||[]).filter(w=>!ag.len || hira(w).length===ag.len).length >= 4);
+      ag.head = ok[Math.floor(Math.random()*ok.length)]; }
+    ag.title = ag.cat ? `「${ag.cat}」の なかまのことば` : `「${ag.head}」ではじまる ${ag.len?ag.len+"文字の":""}ことば`;
+    openQuizShell("🤖 脳くんと ことば対戦");
+    aiDraw("normal", "よろしくね！ あなたから どうぞ");
+  }
+  const KANA_ROWS = ["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","や ゆ よ","らりるれろ","わをんー"];
+  const DAKU = {"か":"が","き":"ぎ","く":"ぐ","け":"げ","こ":"ご","さ":"ざ","し":"じ","す":"ず","せ":"ぜ","そ":"ぞ","た":"だ","ち":"ぢ","つ":"づ","て":"で","と":"ど","は":"ば","ひ":"び","ふ":"ぶ","へ":"べ","ほ":"ぼ","う":"ゔ"};
+  const HANDAKU = {"は":"ぱ","ひ":"ぴ","ふ":"ぷ","へ":"ぺ","ほ":"ぽ","ば":"ぱ","び":"ぴ","ぶ":"ぷ","べ":"ぺ","ぼ":"ぽ"};
+  const SMALL = {"や":"ゃ","ゆ":"ゅ","よ":"ょ","つ":"っ","あ":"ぁ","い":"ぃ","う":"ぅ","え":"ぇ","お":"ぉ","わ":"ゎ"};
+  function aiDraw(mood, say){
+    const log = ag.log.map(x=>`<div class="aib ${x.who}">${x.who==="ai"?"🤖 ":""}${x.w}${x.tag?`<small>${x.tag}</small>`:""}</div>`).join("");
+    const pad = KANA_ROWS.map(r=>[...r].map(c=>c===" " ? `<span></span>` : `<button data-kana="${c}">${c}</button>`).join("")).join("");
+    $("qzBody").innerHTML = `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
+      <div class="aititle">お題：${ag.title}</div>
+      <div class="aiscore">あなた <b>${ag.me}</b> こ ${ag.found?`（大発見 ${ag.found}）`:""}　｜　脳くん <b>${ag.ai}</b> こ　<small>脳くんLv${ag.lv}</small></div>
+      <div class="ailog" id="aiLog">${log}</div>
+      ${ag.over ? "" : `<div class="aiin"><input id="aiInp" placeholder="ひらがなで入れてね" value="${ag.inp}" autocomplete="off"><button class="primary" id="aiSend">こたえる</button>${("webkitSpeechRecognition" in window || "SpeechRecognition" in window)?`<button id="aiMic">🎤</button>`:""}</div>
+      <div class="aipad">${pad}<button data-k="゛">゛</button><button data-k="゜">゜</button><button data-k="小">小</button><button data-k="del">⌫</button></div>
+      <div class="row" style="justify-content:center"><button id="aiGive">まいった（ここまで）</button></div>
+      <p class="qznote">キーボードのマイクで話して入れてもOK。漢字になったら、ひらがなに直してね。</p>`}`;
+    const lg = $("aiLog"); if (lg) lg.scrollTop = lg.scrollHeight;
+    if (ag.over) return;
+    const inp = $("aiInp");
+    inp.oninput = ()=>{ ag.inp = inp.value; };
+    $("qzBody").querySelectorAll("[data-kana]").forEach(b=>b.onclick=()=>{ inp.value += b.dataset.kana; ag.inp = inp.value; });
+    $("qzBody").querySelectorAll(".aipad [data-k]").forEach(b=>b.onclick=()=>{
+      const v = inp.value, last = v.slice(-1), k = b.dataset.k;
+      if (k==="del") inp.value = v.slice(0,-1);
+      else if (k==="゛" && DAKU[last]) inp.value = v.slice(0,-1)+DAKU[last];
+      else if (k==="゜" && HANDAKU[last]) inp.value = v.slice(0,-1)+HANDAKU[last];
+      else if (k==="小" && SMALL[last]) inp.value = v.slice(0,-1)+SMALL[last];
+      ag.inp = inp.value; });
+    $("aiSend").onclick = ()=>aiUser(inp.value);
+    inp.onkeydown = e=>{ if (e.key==="Enter") aiUser(inp.value); };
+    $("aiGive").onclick = ()=>aiEnd(false);
+    const mic = $("aiMic"); if (mic) mic.onclick = ()=>{ try { const SR = window.SpeechRecognition||window.webkitSpeechRecognition; const r = new SR(); r.lang="ja-JP";
+      r.onresult = e=>{ inp.value = e.results[0][0].transcript.replace(/[。、\s]/g,""); ag.inp = inp.value; }; r.onerror = ()=>{ $("qzBody").querySelector(".qzsay").textContent = "マイクが使えませんでした。文字で入れてね"; }; r.start();
+      $("qzBody").querySelector(".qzsay").textContent = "🎤 どうぞ、話してください"; } catch(e){} };
+  }
+  function aiUser(raw){
+    if (!ag || ag.over || ag.turn!=="me") return;
+    const w = (raw||"").trim().replace(/\s/g,""), hw = hira(w);
+    const say = t => { $("qzBody").querySelector(".qzsay").textContent = t; };
+    if (!hw) return say("ことばを入れてね");
+    if (/[一-龯々]/.test(hw)) return say("漢字はひらがなに直してね（例：雨 → あめ）");
+    if (/[^ぁ-ゖー]/.test(hw)) return say("ひらがなか カタカナで入れてね");
+    if (!ag.cat && hw[0] !== ag.head) return say(`「${ag.head}」ではじまる ことばだよ`);
+    if (!ag.cat && ag.len && hw.length !== ag.len) return say(`${ag.len}文字のことばだよ（いまは ${hw.length}文字）`);
+    if (ag.used.has(hw)) return say("その言葉は もう出たよ。ほかの言葉を考えよう！");
+    const dict = ag.cat ? AIW.cats[ag.cat] : (AIW.heads[ag.head]||[]);
+    const known = dict.some(x=>hira(x)===hw) || loadTaught().some(t=>hira(t.w)===hw);
+    if (known) return aiAccept(w, false);
+    // 脳くんの知らない言葉 → 本当にある？
+    $("qzBody").querySelector(".aiin").innerHTML = `<div class="aiask">「${w}」は 脳くんの知らない言葉です。<br>${ag.cat?`本当に「${ag.cat}」のなかま？`:"本当にある言葉？"}<div class="row" style="justify-content:center"><button class="primary" id="aiYes">あるよ！</button><button id="aiNo">やっぱりちがう</button></div></div>`;
+    $("aiYes").onclick = ()=>{ const t = loadTaught(); if (!t.some(x=>hira(x.w)===hw)) { t.push({w, cat:ag.cat||null, by:curName(), date:today()}); saveTaught(t); } aiAccept(w, true); };
+    $("aiNo").onclick = ()=>{ ag.inp = ""; aiDraw("normal", "だいじょうぶ、ほかの言葉を考えよう！"); };
+  }
+  function aiAccept(w, found){
+    ag.used.add(hira(w)); ag.me += 1; if (found) ag.found++;
+    ag.log.push({who:"me", w, tag: found ? "🌟大発見！" : ""}); ag.inp = ""; ag.turn = "ai";
+    qzTone(found ? [[660,0,.12],[880,.1,.12],[1175,.2,.3]] : [[660,0,.12],[880,.1,.2]]);
+    aiDraw(found ? "dance" : "happy", found ? "えっ、その言葉は知らなかった！ 教えてくれてありがとう！" : "いいね！ ええと…（かんがえ中）");
+    $("qzBody").querySelectorAll(".aiin button,.aipad button,#aiGive").forEach(b=>b.disabled=true);
+    setTimeout(aiTurn, 1400 + Math.random()*900);
+  }
+  function aiTurn(){
+    if (!ag || ag.over) return;
+    const cand = aiPool().filter(x=>!ag.used.has(hira(x.w)));
+    const giveUp = LV_GIVEUP[ag.lv-1] + 0.035*ag.ai;
+    if (!cand.length || Math.random() < giveUp) return aiEnd(true);
+    const pick = cand[Math.floor(Math.random()*Math.min(cand.length, 6))];
+    ag.used.add(hira(pick.w)); ag.ai += 1;
+    ag.log.push({who:"ai", w:pick.w, tag: pick.taught ? `（${pick.by}さんに教えてもらった言葉！）` : ""});
+    ag.turn = "me";
+    aiDraw("normal", pick.taught ? "前に教えてもらった言葉を使ったよ！ つぎは あなた！" : "つぎは あなたの番！");
+  }
+  function aiEnd(userWin){
+    if (!ag || ag.over) return; ag.over = true;
+    const ex = loadEx(), best = ex.aiBest || 0;
+    ex.discover = (ex.discover||0) + ag.found; ex.aiBest = Math.max(best, ag.me);
+    if (userWin){ ex.aiWins = (ex.aiWins||0) + 1; ex.aiLv = Math.min(5, (ex.aiLv||2) + 1); }
+    else ex.aiLv = Math.max(1, (ex.aiLv||2) - 1);
+    const got = HIDDEN.filter(h=>["hakken1","aiwin1","aiwin5"].includes(h.id) && !ex.hidden[h.id] && h.test(ex));
+    got.forEach(h=>ex.hidden[h.id] = today()); saveEx(ex);
+    aiDraw(userWin ? "dance" : "happy", userWin ? "まいった〜！ もう思いつかないよ。あなたの勝ち！" : "おつかれさま！ たくさん言えたね");
+    const praise = [];
+    praise.push(`あなたは <b>${ag.me}</b> こ 言えました${ag.me > best ? "　🎉 自己ベスト！" : best ? `（自己ベスト ${best} こ）` : ""}`);
+    if (ag.found) praise.push(`🌟 脳くんの知らない言葉を <b>${ag.found}</b> こ 教えてくれました。あなたの言葉の力は、脳くんより上！`);
+    if (!userWin && !ag.found) praise.push("脳くんは言葉をたくさん知っているけれど、あなたは自分の経験から言葉を出しています。それがいちばん大事！");
+    praise.push(userWin ? "次の脳くんは レベル" + ex.aiLv + "。もっと強くなって待ってるよ！" : "脳くんは少し休けいして、次はレベル" + ex.aiLv + "で勝負するよ。");
+    $("qzBody").insertAdjacentHTML("beforeend", `<div class="qzclear"><h3>${userWin ? "あなたの勝ち！" : "ナイスファイト！"}</h3>
+      ${praise.map(t=>`<p>${t}</p>`).join("")}
+      ${got.map(h=>`<div class="qzbonus hid">🔓 かくしシール「${h.name}」を見つけた！<br>${badgeSVG(h.mark,true,72)}</div>`).join("")}
+      <div class="row" style="justify-content:center"><button class="primary" id="aiAgain">もう一度</button><button id="aiNote2">📓 脳くんノート</button><button id="qzMenu">とじる</button></div></div>`);
+    if (userWin || ag.found) confetti();
+    qzTone(userWin ? [[523,0,.18],[659,.15,.18],[784,.3,.18],[1047,.45,.45]] : [[523,0,.2],[659,.18,.3]]);
+    const m = ag.mode; $("aiAgain").onclick = ()=>aiStart(m); $("aiNote2").onclick = aiNotebook; $("qzMenu").onclick = closeQuiz;
+  }
+  function aiNotebook(){
+    const t = loadTaught();
+    openQuizShell("📓 脳くんノート");
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot">${mascotSVG(t.length?"happy":"normal")}</div>
+      <p>みんなが脳くんに教えてくれた言葉：<b>${t.length}</b> こ</p></div>
+      <div class="qzrank"><table>${t.length ? t.map((x,i)=>`<tr><td>${x.w}</td><td>${x.cat?x.cat+"のなかま":"「"+hira(x.w)[0]+"」ではじまる"}</td><td><small>${x.by||""}<br>${x.date||""}</small></td><td><button class="mini" data-del="${i}">けす</button></td></tr>`).join("") : `<tr><td>まだありません。対戦で、脳くんの知らない言葉を教えてあげよう！</td></tr>`}</table>
+      <p class="qznote">教えてもらった言葉は、脳くんも次から使います。まちがって入った言葉は、先生が「けす」で消せます。</p></div>
+      <div class="qzlist"><div class="row"><button id="qzMenu">もどる</button></div></div>`;
+    $("qzBody").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ if (!confirm("この言葉を ノートから けしますか？")) return; const a = loadTaught(); a.splice(+b.dataset.del,1); saveTaught(a); aiNotebook(); });
+    $("qzMenu").onclick = closeQuiz;
+  }
+
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
@@ -3903,7 +4071,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
-    if (c.quiz==="battle"){
+    if (c.quiz==="vsai"){
+      $("modesAll").innerHTML = ""; $("docList").innerHTML = aiMenuHTML(); bindAiMenu($("docList"));
+    } else if (c.quiz==="battle"){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = battleMenuHTML(); bindBattleMenu($("docList"));
     } else if (c.quiz){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = quizMenuHTML(c.quiz);
