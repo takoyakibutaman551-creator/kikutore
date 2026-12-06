@@ -459,7 +459,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.18.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.19.0</span></p>
 </header>
 
 <main>
@@ -3495,6 +3495,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"write",   kind:"listen", icon:"write", name:"文をつくる・書く", f:isCreM, grp:WRITE_GRP},
     {id:"body",    kind:"listen", icon:"body", name:"からだで答える",   f:m=>m.body},
     {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
+    {id:"shosha",  kind:"print",  icon:"write",  name:"書写×計算・ことば遊び", doc:true},
     {id:"cherryP", kind:"print",  icon:"calcP",  name:"さくらんぼ算プリント（たし算・ひき算）", doc:true},
     {id:"calcP",   kind:"print",  icon:"calcP", name:"計算プリント",     f:m=>m.calc,
        grp:[["段階別プリント（少しずつ難しく）", m=>m.id==="k_series"], ["工夫して解く計算（種類別）", m=>m.id!=="k_series"]]},
@@ -3531,6 +3532,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"nurie", f:"nuriesize_mondai.pdf", t:"計算ぬりえ（マスの数がかわる）　問題6枚", d:"4×4＝16ます → 5×5 → 6×6 → 8×8 → たて10×よこ12 → 12×12＝144ます。マスの数が少しずつふえていきます。"},
     {cat:"nurie", f:"nuriesize_kotae.pdf",  t:"計算ぬりえ（マスの数がかわる）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
     {cat:"ijin", f:"ijin_mondai.pdf", t:"日本の偉人当てクイズ　問題", d:"ヒント3つを読んで、その人をア〜エからえらび名前を書く。1ページ5問・3レベル45人（よく知られた人 → 歴史で学ぶ人 → もっと知りたい人）。名前にふりがなつき。文はすべてオリジナル。"},
+    {cat:"shosha", f:"shosha_angou_mondai.pdf", t:"暗号書写　問題8枚", d:"計算して、答えの数を暗号表で文字にかえ、十字の線のあるマスにていねいに書く。全部書くと、ことわざや学問のすゝめの一文があらわれる。たし算 → ひき算 → かけ算 → まぜ。"},
+    {cat:"shosha", f:"shosha_angou_kotae.pdf", t:"暗号書写　こたえ", d:"計算の答えと文字、あらわれることばを赤で。"},
+    {cat:"shosha", f:"shosha_kougo_mondai.pdf", t:"交互書き（文字と数の切りかえ）　問題5枚", d:"「あ 2 い 4 う 6…」のように、文字と数をかわりばんこに書く。2ずつ・3ずつ・5ずつ・100から3ずつへる・7ずつ。頭の切りかえのトレーニング。"},
+    {cat:"shosha", f:"shosha_kougo_kotae.pdf", t:"交互書き　こたえ", d:"全部の文字と数を赤で。"},
+    {cat:"shosha", f:"shosha_shiri_mondai.pdf", t:"しりとり書写　問題4枚", d:"手本のことばをていねいに書き写し、さいごの音から始まることばを考えて書く。2文字 → 3文字 → カタカナ → 漢字のことば。"},
+    {cat:"shosha", f:"shosha_shiri_kotae.pdf", t:"しりとり書写　こたえ（一例）", d:"つづくことばの一例です。ほかのことばでも正解。"},
+    {cat:"shosha", f:"shosha_sakasa_mondai.pdf", t:"さかさ書写　問題4枚", d:"ことばを最後の字から逆に書く。さかさにすると別のことばになるもの（いか→かい）、回文（しんぶんし）、短い文。"},
+    {cat:"shosha", f:"shosha_sakasa_kotae.pdf", t:"さかさ書写　こたえ", d:"さかさに書いた答えと、できたことばを赤で。"},
     {cat:"cherryP", f:"sakuranbo_mondai.pdf", t:"さくらんぼ算（かんたん・くり上がりのたし算）　問題", d:"ステップ1 10になる数 → ステップ2 数をわける → ステップ3〜5 さくらんぼ算（9＋□、8＋□・7＋□、いろいろ）。空らんをうめながら、10をつくって計算する。8ページ。"},
     {cat:"cherryP", f:"sakuranbo_kotae.pdf", t:"さくらんぼ算　こたえ", d:"問題と同じ形で、こたえを赤で入れています。"},
     {cat:"cherryP", f:"sakuranbo_hiki_mondai.pdf", t:"さくらんぼ算（くり下がりのひき算）　問題", d:"ステップ1 10からひく → ステップ2 10といくつ → ステップ3〜5 さくらんぼ算（1□－9、1□－8・1□－7、いろいろ）。ひかれる数を10といくつにわけて、10からひく。7ページ。"},
