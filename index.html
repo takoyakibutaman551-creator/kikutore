@@ -227,6 +227,8 @@
   .chs{display:inline-flex;vertical-align:middle;margin-right:5px}.chs svg{height:28px;width:auto;max-width:48px}
   .bk .chs svg{height:24px}
   .ckq{text-align:center;font-weight:800;font-size:26px}
+  .ckc{background:radial-gradient(circle at 30% 28%,#fff 0 9%,#ffd3dc 11%,#ffb0c0 100%)!important;border-color:#d9405c!important}
+  .ckstem path,.ckstem2 path{stroke:#6b8e23!important}.ckstem path.leaf,.ckstem2 path.leaf{fill:#6cc04a;stroke:#3f8f2f!important;stroke-width:1!important}
   .ckb{display:inline-block;min-width:1.6em;height:1.45em;line-height:1.45em;border:2.5px solid #f1c4d4;border-radius:10px;background:#fff;color:#c2456f;vertical-align:middle}
   .ckb.cur{border-color:#ff4f88;box-shadow:0 0 0 4px rgba(255,79,136,.2);animation:qznod 1s ease-in-out infinite}
   .ckb.fill{border-color:#8bd77d;color:#2f8a2f}.ckb.big{min-width:2.2em}.ckb.ghost{border-style:dashed;border-color:#ddd;background:#fafafa}
@@ -447,7 +449,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.17.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.17.1</span></p>
 </header>
 
 <main>
@@ -3781,16 +3783,16 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     }
     if (c.t==="fullsub"){
       const ans = (done||ci>2) ? `<b class="ckm">${c.k[2]}</b>` : "";
-      return `<div class="ckexp"><span class="ckn2 sp">${c.a}<svg class="ckstem2" viewBox="0 0 120 34"><path d="M60 2 L24 32 M60 2 L96 32"/></svg><span class="ckballs2"><span class="ckc given">10</span><span class="ckc">${B(0)}</span></span></span> － ${c.b} ＝ ${B(2,true)}</div>
+      return `<div class="ckexp"><span class="ckn2 sp">${c.a}<svg class="ckstem2" viewBox="0 0 120 34"><path d="M60 4 Q38 14 24 32 M60 4 Q82 14 96 32"/><path class="leaf" d="M60 4 q10 -8 20 -3 q-9 8 -20 3z"/></svg><span class="ckballs2"><span class="ckc given">10</span><span class="ckc">${B(0)}</span></span></span> － ${c.b} ＝ ${B(2,true)}</div>
         <div class="cksub"><div>10 － ${c.b} ＝ ${B(1)}</div><div>${M(1)} ＋ ${M(0)} ＝ ${ans || `<span class="ckb ghost">&nbsp;</span>`}</div></div>
         ${done ? "" : `<div class="cktip">${[`${c.a} を 10 と いくつに わける？`, `10 から ${c.b} を ひくと？`, `${c.k[1]} と ${c.k[0]} を たすと？`][ci]}</div>`}`;
     }
     if (c.t==="split"){
-      return `<div class="cherry one"><div class="ckn">${c.n}</div><svg class="ckstem" viewBox="0 0 120 34"><path d="M60 2 L28 32 M60 2 L92 32"/></svg><div class="ckballs"><span class="ckc given">${c.l}</span><span class="ckc">${B(0)}</span></div></div>
+      return `<div class="cherry one"><div class="ckn">${c.n}</div><svg class="ckstem" viewBox="0 0 120 34"><path d="M60 4 Q40 14 28 32 M60 4 Q80 14 92 32"/><path class="leaf" d="M60 4 q10 -8 20 -3 q-9 8 -20 3z"/></svg><div class="ckballs"><span class="ckc given">${c.l}</span><span class="ckc">${B(0)}</span></div></div>
         <div class="ckline">${c.n} は ${c.l} と ${B(0,true).replace("ckb","ckb mir")}</div>`.replace(/<span class="ckb mir[^>]*>[^<]*<\/span>/, M(0));
     }
     const sideA = c.s==="a";
-    const num = (v, on) => `<span class="ckn2${on?" sp":""}">${v}${on?`<svg class="ckstem2" viewBox="0 0 120 34"><path d="M60 2 L24 32 M60 2 L96 32"/></svg><span class="ckballs2"><span class="ckc">${B(0)}</span><span class="ckc">${B(1)}</span></span>`:""}</span>`;
+    const num = (v, on) => `<span class="ckn2${on?" sp":""}">${v}${on?`<svg class="ckstem2" viewBox="0 0 120 34"><path d="M60 4 Q38 14 24 32 M60 4 Q82 14 96 32"/><path class="leaf" d="M60 4 q10 -8 20 -3 q-9 8 -20 3z"/></svg><span class="ckballs2"><span class="ckc">${B(0)}</span><span class="ckc">${B(1)}</span></span>`:""}</span>`;
     return `<div class="ckexp">${num(c.a, sideA)} ＋ ${num(c.b, !sideA)} ＝ ${B(2,true)}</div>
       <div class="cksub"><div>${c.big} ＋ ${M(0)} ＝ 10</div><div>10 ＋ ${M(1)} ＝ ${(done||ci>2)?`<b class="ckm">${c.k[2]}</b>`:`<span class="ckb ghost">&nbsp;</span>`}</div></div>
       ${done ? "" : `<div class="cktip">${[`${c.big} は あと いくつで 10？`, `${c.a===c.big&&!sideA?c.b:c.a} を ${c.k[0]} と いくつに わける？`, `10 と ${c.k[1]} で いくつ？`][ci]}</div>`}`;
