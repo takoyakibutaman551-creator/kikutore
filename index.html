@@ -222,6 +222,10 @@
   body.pickopen #pickClose{font-size:14px;padding:6px 12px}
   @keyframes pkup{from{transform:translateY(100%)}to{transform:none}}
   @keyframes pkfade{from{opacity:0}to{opacity:1}}
+  .esym{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#fff0f5;color:#c2456f;font-weight:800;font-family:sans-serif}
+  .qzch button.ok .esym{background:rgba(255,255,255,.3);color:#fff}
+  .chs{display:inline-flex;vertical-align:middle;margin-right:5px}.chs svg{height:28px;width:auto;max-width:48px}
+  .bk .chs svg{height:24px}
   .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
   .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
   .aiscore small{color:#6b5b62}
@@ -424,7 +428,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.13.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.14.0</span></p>
 </header>
 
 <main>
@@ -3551,7 +3555,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   const TENKI = SYMQ.tenki, CHIZU = SYMQ.chizu, SEIZA = SYMQ.seiza;
   const SYMS = Object.assign({}, TENKI.sym, CHIZU.sym, SEIZA.sym);
   const YOMI = Object.assign({}, IJIN.yomi || {}, GENSO.yomi || {});
-  const chLabel = c => (c && c[0]==="@") ? `<span class="symc">${SYMS[c.slice(1)]||c}</span>` : YOMI[c] ? `<ruby>${c}<rt>${YOMI[c]}</rt></ruby>` : c;
+  const SYMSHOW = new Set(["genso","tenki","chizu","seiza"]);   // 当てクイズでは、答えにも記号をそえて見せる（くり返し見て覚える）
+  const chLabel = (c, withSym) => {
+    if (c && c[0]==="@") return `<span class="symc">${SYMS[c.slice(1)]||c}</span>`;
+    const base = YOMI[c] ? `<ruby>${c}<rt>${YOMI[c]}</rt></ruby>` : c;
+    if (!withSym) return base;
+    if (GENSO.elem[c]) return `${base}<b class="esym">${GENSO.elem[c].s}</b>`;
+    const sv = (TENKI.info[c] || CHIZU.info[c]) ? SYMS[c] : SEIZA.info[c] ? SEIZA.sym[c] : "";
+    return sv ? `<span class="chs">${sv}</span>${base}` : base;
+  };
   const GENRE_NAME = {kokugo:"国語クイズ", calc:"計算クイズ", ijin:"偉人当てクイズ", genso:"元素クイズ", tenki:"天気記号クイズ", chizu:"地図記号クイズ", seiza:"星座クイズ"};
   const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ).concat([IJIN, IJIN.eraq, GENSO, GENSO.symq, TENKI, TENKI.symq, CHIZU, CHIZU.symq, SEIZA, SEIZA.symq]);
   const STAMP_ICONS = ["sprout","balloon","gem","book","speech","mirror","write","copy","body","calc","tenbyo","kokugo","listen","print","sheets","calcP","tap"];
@@ -3701,7 +3713,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-k="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>
         <div class="qzhint"><button id="qzHintBtn">💡 ヒント（工夫のしかた）</button><div id="qzSteps">${(q.steps||[]).slice(0,qz.hint).map(t=>`<div>・${t}</div>`).join("")}</div></div>`
       : `<div class="qzq">${q.q.replace("（　）", `<span class="bk" id="qzBk">${qz.done?q.a:"　"}</span>`)}</div>
-        <div class="qzch">${(q.c||qz.T.choices).map(c=>`<button data-c="${c}">${chLabel(c)}</button>`).join("")}</div>
+        <div class="qzch">${(q.c||qz.T.choices).map(c=>`<button data-c="${c}">${chLabel(c, SYMSHOW.has(qz.S.id))}</button>`).join("")}</div>
         <div class="qzhint">ヒント：${qz.S.hint}</div>`}`;
     $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answerQuiz(b, q));
     $("qzBody").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
@@ -3718,7 +3730,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function answerQuiz(btn, q){
     if (qz.done) return;
     if (btn.dataset.c === q.a){
-      qz.done = true; btn.classList.add("ok"); $("qzBk").innerHTML = chLabel(q.a);
+      qz.done = true; btn.classList.add("ok"); $("qzBk").innerHTML = chLabel(q.a, SYMSHOW.has(qz.S.id));
       { const ex=loadEx(), dt=Date.now()-qz.t0; ex.answered++;
         if (!qz.miss){ qz.ok++; ex.firstOk++; ex.timeSum+=dt; if (dt < QUICK_MS[qz.S.genre]) { ex.quick++; qz.quickNow = true; } else qz.quickNow = false; ex.streak++; ex.best=Math.max(ex.best,ex.streak); }
         saveEx(ex); }
@@ -3880,7 +3892,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function battleQs(gi, seed){
     const {si,ti} = STEPLIST[gi], S_ = QSETS[si], T = S_.steps[ti], r = rng(seed*7919+gi);
     return shuffled(T.qs, r).slice(0, BT_N).map(q=>{
-      if (!T.num) return {q:q.q, a:q.a, ch: q.c ? (T.order ? q.c : shuffled(q.c, r)) : T.choices};
+      if (!T.num) return {q:q.q, a:q.a, sym:SYMSHOW.has(S_.id), ch: q.c ? (T.order ? q.c : shuffled(q.c, r)) : T.choices};
       const n = +q.a, c = new Set([n]); const cand = shuffled([n+1,n-1,n+10,n-10,n+2,n-2], r);
       for (const x of cand){ if (c.size>=3) break; if (x>=0) c.add(x); }
       return {q:q.q+" ＝ （　）", a:q.a, ch:shuffled([...c].map(String), r)};
@@ -3939,7 +3951,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG(mood)}</div><div class="qzsay">${say}</div>
       <div class="qzdots">${bt.qs.map((_,k)=>`<span class="${k<bt.i?"on":""}"></span>`).join("")}</div>
       <div class="qzq">${q.q.replace("（　）",`<span class="bk" id="qzBk">　</span>`)}</div>
-      <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${chLabel(c)}</button>`).join("")}</div>
+      <div class="qzch">${q.ch.map(c=>`<button data-c="${c}">${chLabel(c, q.sym)}</button>`).join("")}</div>
       <div class="bttime"><span id="btBar"></span></div>
       <p class="qznote" style="text-align:center">${bt.i+1} / ${bt.qs.length} 問目　（1回だけ・${BT_SEC}秒以内）</p>`;
     bt.answered = false; const qt0 = Date.now();
@@ -3954,7 +3966,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const q = bt.qs[bt.i];
     $("qzBody").querySelectorAll("[data-c]").forEach(x=>x.disabled=true);
     const ok = !!b && b.dataset.c === q.a; if (ok) bt.ok++;
-    if (b) b.classList.add(ok?"ok":"ng"); const bk = $("qzBk"); if (bk) bk.innerHTML = chLabel(q.a);
+    if (b) b.classList.add(ok?"ok":"ng"); const bk = $("qzBk"); if (bk) bk.innerHTML = chLabel(q.a, q.sym);
     qzTone(ok ? [[660,0,.12],[880,.1,.2]] : [[300,0,.2]]);
     setTimeout(()=>{ if (!bt) return; bt.i++; if (bt.i >= bt.qs.length) return btEnd(); btDraw(ok?"happy":"oops", why || (ok?"せいかい！":"ざんねん、つぎ！")); }, 900);
   }
@@ -3993,8 +4005,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function duoHalf(k, q){
     return `<div class="duoh p${k}"><div class="duosc">${k?"🔵":"🩷"} ${duo.sc[k]} 点</div>
-      <div class="qzq">${q.q.replace("（　）",`<span class="bk duobk">${duo.done?chLabel(q.a):"　"}</span>`)}</div>
-      <div class="qzch">${q.ch.map(c=>`<button data-p="${k}" data-c="${c}" ${duo.lock[k]||duo.done?"disabled":""}>${chLabel(c)}</button>`).join("")}</div></div>`;
+      <div class="qzq">${q.q.replace("（　）",`<span class="bk duobk">${duo.done?chLabel(q.a, q.sym):"　"}</span>`)}</div>
+      <div class="qzch">${q.ch.map(c=>`<button data-p="${k}" data-c="${c}" ${duo.lock[k]||duo.done?"disabled":""}>${chLabel(c, q.sym)}</button>`).join("")}</div></div>`;
   }
   function duoDraw(msg){
     const q = duo.qs[duo.i];
@@ -4303,7 +4315,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="aiscore">あなた <b id="ijMe">${ij.me}</b> 点　｜　脳くん <b id="ijAi">${ij.ai}</b> 点　<small>${ij.i+1}/5問・脳くんLv${ij.lv}</small></div>
       <div class="qzq" id="ijH">${q.hs.slice(0, ij.shown).join("<br>")}</div>
       <p class="qznote" style="text-align:center">いま答えると <b id="ijPt">${ijPts()}</b> 点</p>
-      <div class="qzch">${q.c.map(c=>`<button data-c="${c}">${chLabel(c)}</button>`).join("")}</div>`;
+      <div class="qzch">${q.c.map(c=>`<button data-c="${c}">${chLabel(c, true)}</button>`).join("")}</div>`;
     $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>ijMe(b));
   }
   function ijMe(b){
