@@ -447,7 +447,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.16.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.16.1</span></p>
 </header>
 
 <main>
@@ -3733,6 +3733,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function drawQuiz(mood, say, anim){
     const q = qz.pool[qz.i % qz.pool.length]; qz.t0 = Date.now();
+    if (q.ck && qz.ckq !== q){ qz.ckq = q; qz.ci = 0; qz.inp = ""; }   // 新しい問題では、空らんを最初からにする
     $("qzBody").innerHTML = `<div class="qzmascot ${anim||""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
       <div class="qzdots">${Array.from({length:QZ_GOAL},(_,k)=>`<span class="${k<qz.ok?"on":""}"></span>`).join("")}</div>
       ${q.ck ? `<div class="qzq ckq" id="ckArea">${ckHTML(q)}</div>
@@ -3745,7 +3746,6 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         <div class="qzch">${(q.c||qz.T.choices).map(c=>`<button data-c="${c}">${chLabel(c, SYMSHOW.has(qz.S.id))}</button>`).join("")}</div>
         <div class="qzhint">ヒント：${qz.S.hint}</div>`}`;
     $("qzBody").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>answerQuiz(b, q));
-    if (q.ck){ if (qz.ckq !== q){ qz.ckq = q; qz.ci = 0; } }
     $("qzBody").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
       if (qz.done) return; const k=b.dataset.k;
       if (q.ck){
