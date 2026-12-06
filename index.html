@@ -212,6 +212,16 @@
   .symcell svg{height:40px;width:auto;max-width:100%}.symgrid.big .symcell svg{height:120px}
   .symcell.on{outline:3px solid #ff8fb1}
   .duoh .symq svg{height:70px}.duoh .symc svg{height:34px}
+  .pickhead,.pickbg{display:none}
+  body.pickopen .pickbg{display:block;position:fixed;inset:0;z-index:150;background:rgba(40,20,30,.35);animation:pkfade .2s ease}
+  body.pickopen .pick{position:fixed;left:0;right:0;bottom:0;z-index:160;max-height:78vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#fffaf5;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:0 12px calc(16px + env(safe-area-inset-bottom));animation:pkup .28s cubic-bezier(.2,.9,.3,1.1)}
+  body.pickopen .pickhead{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:2;background:#fffaf5;padding:14px 2px 10px;border-bottom:2px solid #ffd6e4;margin-bottom:8px}
+  body.pickopen .pickhead b{flex:1;font-size:17px;display:flex;align-items:center;gap:6px}
+  body.pickopen .pickgrab{position:absolute;top:5px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#e9c6d3}
+  body.pickopen .pickinl{display:none}
+  body.pickopen #pickClose{font-size:14px;padding:6px 12px}
+  @keyframes pkup{from{transform:translateY(100%)}to{transform:none}}
+  @keyframes pkfade{from{opacity:0}to{opacity:1}}
   .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
   .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
   .aiscore small{color:#6b5b62}
@@ -414,7 +424,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.12.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.13.0</span></p>
 </header>
 
 <main>
@@ -425,9 +435,13 @@
     <div class="kinds" id="kinds"></div>
     <h2 class="sub">② ジャンル</h2>
     <div class="cats" id="cats"></div>
-    <h2 class="sub">③ 教材をえらぶ</h2>
-    <div class="modes" id="modesAll"></div>
-    <div class="doclist" id="docList"></div>
+    <div class="pickbg" id="pickBg"></div>
+    <div class="pick" id="pick">
+      <div class="pickhead"><span class="pickgrab"></span><b id="pickTitle">③ 教材をえらぶ</b><button id="pickClose">✕ とじる</button></div>
+      <h2 class="sub pickinl">③ 教材をえらぶ</h2>
+      <div class="modes" id="modesAll"></div>
+      <div class="doclist" id="docList"></div>
+    </div>
     <div class="curmode nodoc" id="curMode"></div>
     <div class="row" id="wordRow" style="margin-top:10px">
       <label class="lbl">ことばの長さ</label>
@@ -4358,8 +4372,16 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function renderCats(){
     $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${icon(c.icon,30)}</span><span class="cn">${c.name}</span></button>`).join("");
-    document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; chooseCat(b.dataset.cat); });
+    document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; chooseCat(b.dataset.cat); openPick(); });
   }
+  /* ジャンルを押したら、教材の一覧を下から浮かび上がらせる */
+  function openPick(){
+    const c = catOf(S.cat);
+    $("pickTitle").innerHTML = `${icon(c.icon,24)} ${c.name}`;
+    document.body.classList.add("pickopen"); $("pick").scrollTop = 0;
+  }
+  function closePick(){ document.body.classList.remove("pickopen"); }
+  $("pickBg").onclick = closePick; $("pickClose").onclick = closePick;
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
@@ -4386,7 +4408,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
             return `<details class="mg"${open?" open":""}><summary>${g}<span class="mgn">${l.length}</span></summary><div class="modes">${l.map(btn).join("")}</div></details>`; }).join("")
         : ms.map(btn).join("");
       if (c.id==="write" || c.id==="writeP") $("modesAll").insertAdjacentHTML("beforeend", `<div class="giftrow"><button id="giftBtn">🎓 書いた作品に賞をおくる（名文賞・大発見賞）</button></div>`);
-      document.querySelectorAll("#modesAll button[data-mode]").forEach(b=>b.onclick=()=>selectMode(b.dataset.mode));
+      document.querySelectorAll("#modesAll button[data-mode]").forEach(b=>b.onclick=()=>{ selectMode(b.dataset.mode);
+        if (document.body.classList.contains("pickopen")) setTimeout(()=>{ closePick(); const t = $("curMode"); if (t) t.scrollIntoView({block:"center", behavior:"smooth"}); }, 350); });
       if ($("giftBtn")) $("giftBtn").onclick = openGift;
     }
     refreshModeUI();
