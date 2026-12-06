@@ -247,6 +247,16 @@
   .cksub{display:flex;flex-direction:column;gap:4px;font-size:20px;margin-top:6px}
   .cktip{margin-top:8px;font-size:15px;color:#c2456f;background:#fff0f5;border-radius:10px;padding:4px 8px;display:inline-block}
   .tenf i.x{position:relative;opacity:.55}.tenf i.x::after{content:"×";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:#333;font-style:normal;font-weight:800}
+  body:not(.pickopen) .pick{display:none}
+  .pickopenbtn{width:100%;font-size:16px;font-weight:800;padding:12px;border-radius:14px;background:#fff0f5;border:2px dashed #ff8fb1;color:#c2456f;margin:4px 0 8px}
+  .foldh{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+  .foldh::before{content:"▼";font-size:12px;color:#c2456f;transition:transform .2s}
+  .fold.closed .foldh::before{transform:rotate(-90deg)}
+  .fold.closed>*:not(.foldh){display:none!important}
+  .fold.closed{padding-bottom:10px}
+  .foldv{font-size:12px;font-weight:400;color:#888;margin-left:auto}
+  .warnbox.clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;cursor:pointer;padding-right:78px}
+  .warnbox.clip::after{content:"▼ くわしく";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;background:#fff4e6;padding:0 4px;color:#c2456f}
   .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
   .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
   .aiscore small{color:#6b5b62}
@@ -449,7 +459,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.17.1</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.18.0</span></p>
 </header>
 
 <main>
@@ -467,6 +477,8 @@
       <div class="modes" id="modesAll"></div>
       <div class="doclist" id="docList"></div>
     </div>
+    <h2 class="sub">③ 教材</h2>
+    <button class="pickopenbtn" id="pickOpen">📚 教材の一覧を開いてえらぶ</button>
     <div class="curmode nodoc" id="curMode"></div>
     <div class="row" id="wordRow" style="margin-top:10px">
       <label class="lbl">ことばの長さ</label>
@@ -531,8 +543,8 @@
     </div>
   </section>
 
-  <section class="card lo nodoc">
-    <h2>読み上げスピード</h2>
+  <section class="card lo nodoc fold" data-fold="speed">
+    <h2 class="foldh">読み上げスピード<small class="foldv" id="foldSpeed"></small></h2>
     <div class="row">
       <button data-preset="0">ゆっくり</button>
       <button data-preset="1">ふつう</button>
@@ -554,8 +566,8 @@
     <p class="note">読み上げ中でもボタンで変更できます（次の文字から反映）。「はじめます」「チェンジ」などの案内は、いつもふつうの速さで話します。</p>
   </section>
 
-  <section class="card lo nodoc" id="sigCard">
-    <h2>合図（切り替え）の設定</h2>
+  <section class="card lo nodoc fold" id="sigCard" data-fold="sig">
+    <h2 class="foldh">合図（切り替え）の設定<small class="foldv" id="foldSig"></small></h2>
     <div class="row">
       <label class="lbl">合図の出し方</label>
       <select id="sigMode">
@@ -620,8 +632,8 @@
     </div>
   </section>
 
-  <section class="card nodoc">
-    <h2>印刷</h2>
+  <section class="card nodoc fold" data-fold="print">
+    <h2 class="foldh">印刷</h2>
     <div class="row">
       <span id="ksRangeWrap"><select id="ksRange"><option value="one">この1枚</option><option value="step">このステップの5枚まとめて</option></select></span>
       <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
@@ -4481,6 +4493,21 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function closePick(){ document.body.classList.remove("pickopen"); }
   $("pickBg").onclick = closePick; $("pickClose").onclick = closePick;
+  $("pickOpen").onclick = ()=>{ if (!running) openPick(); };
+  /* トップ画面の折りたたみ（開け閉めは端末に記録） */
+  document.querySelectorAll(".fold").forEach(sec=>{
+    const k = "kikutore_fold_"+sec.dataset.fold;
+    let open = false; try { open = localStorage.getItem(k)==="1"; } catch(e){}
+    sec.classList.toggle("closed", !open);
+    sec.querySelector(".foldh").onclick = ()=>{ const c = sec.classList.toggle("closed"); try { localStorage.setItem(k, c?"0":"1"); } catch(e){} };
+  });
+  function foldSummary(){
+    const sp = document.querySelector('[data-preset].on');
+    const fs = $("foldSpeed"); if (fs) fs.textContent = sp ? sp.textContent.trim() : "カスタム";
+    const sm = $("sigMode"); const fg = $("foldSig"); if (fg && sm && sm.options) fg.textContent = sm.options[sm.selectedIndex] ? sm.options[sm.selectedIndex].text : "";
+  }
+  setInterval(foldSummary, 1000); foldSummary();
+  { const w = $("voiceWarn"); if (w){ w.classList.add("clip"); w.onclick = ()=>w.classList.remove("clip"); } }
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
