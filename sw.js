@@ -1,6 +1,6 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "3.19.0";
+const VERSION = "3.20.0";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
