@@ -323,6 +323,13 @@
   @keyframes kbin{0%{transform:translateY(-26px) scale(1.3);opacity:.2}100%{transform:none;opacity:1}}
   .coin.gone{opacity:.15;filter:grayscale(1)}
   .kbcoins .coin.hl{animation:kbpulse .8s ease-in-out infinite}@keyframes kbpulse{50%{transform:scale(1.15)}}
+  .kbfx{position:fixed;inset:0;pointer-events:none;z-index:10000}
+  .kbfc{position:fixed}.kbfc svg{width:100%;height:100%}
+  .kbmorph{position:fixed;perspective:400px;pointer-events:none;z-index:10001}
+  .kbmst,.kbmnew{position:absolute;inset:0}.kbmst>div,.kbmnew>div{position:absolute;inset:0}.kbmst svg,.kbmnew svg{width:100%;height:100%}
+  .kbmnew{opacity:0}.kbmnew svg.glow,.kbmst svg.glow{filter:drop-shadow(0 0 4px #e0533d) drop-shadow(0 0 2px #e0533d)}
+  .kbmtag{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#e0533d;color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
+  .kbfdig{position:fixed;left:0;top:0;z-index:10002;pointer-events:none;font-size:30px;font-weight:900;color:#e0533d;text-shadow:0 0 4px #fff,0 0 8px #fff}
   .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
   .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
   .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -528,7 +535,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.24.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.24.1</span></p>
 </header>
 
 <main>
@@ -4900,6 +4907,104 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     };
     go();
   }
+  /* くり上がり・くり下がりの うごき：10こが かさなって 1つに かわる（くり下がりは その ぎゃく） */
+  const kbWait = ms => new Promise(r=>setTimeout(r, ms));
+  const kbCtr = r => [r.left + r.width/2, r.top + r.height/2];
+  function kbSayNow(t){ const s = $("kbSay"); if (s) s.textContent = t; }
+  function kbOverlay(){ const d = document.createElement("div"); d.className = "kbfx"; document.body.appendChild(d); return d; }
+  function kbMorphBox(x, y, w, fromHTML, toHTML, tag){
+    const mo = document.createElement("div"); mo.className = "kbmorph";
+    mo.style.cssText = `left:${x-w/2}px;top:${y-w/2}px;width:${w}px;height:${w}px`;
+    mo.innerHTML = `<div class="kbmst">${fromHTML}</div><div class="kbmnew">${toHTML}</div>${tag?`<span class="kbmtag">${tag}</span>`:""}`;
+    return mo;
+  }
+  async function kbFlyDigit(txt, fr, toEl, f){
+    if (!toEl) return;
+    const tr = toEl.getBoundingClientRect(), d = document.createElement("span"); d.className = "kbfdig"; d.textContent = txt;
+    document.body.appendChild(d); const r = d.getBoundingClientRect();
+    d.style.left = (fr[0]-r.width/2)+"px"; d.style.top = (fr[1]-r.height/2)+"px";
+    const [tx,ty] = kbCtr(tr), dx = tx-fr[0], dy = ty-fr[1];
+    await d.animate([{transform:"none",opacity:.9},{transform:`translate(${dx/2}px,${dy/2-40}px) scale(1.3)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px)`,opacity:1}],{duration:800*f,easing:"ease-in-out"}).finished.catch(()=>{});
+    d.remove();
+  }
+  async function kbCarryAnim(){
+    const C = kbC(), dec = C===KBC.dec, f = KB_SPD[kbSpd()][1]/450, u = dec?"本":"まい", u1 = dec?"こ":"まい";
+    kb.busy = true; kb.flash = {box:"o10"};
+    kbDraw("normal", `${C.loN}を 10${u} あつめるよ`);
+    await kbWait(1000*f);
+    const src = [...document.querySelectorAll(".kbbox.o .kbcoins .coin")].slice(0,10);
+    const rs = src.map(e=>e.getBoundingClientRect());
+    const cs = rs.map(kbCtr), cx = cs.reduce((s,c)=>s+c[0],0)/10, cy = cs.reduce((s,c)=>s+c[1],0)/10, w = Math.max(rs[0].width, 22)*1.5;
+    const fx = kbOverlay();
+    const cl = src.map((e,i)=>{ const d = document.createElement("div"); d.className = "kbfc";
+      d.style.cssText = `left:${rs[i].left}px;top:${rs[i].top}px;width:${rs[i].width}px;height:${rs[i].height}px;z-index:${5+i}`;
+      d.innerHTML = C.lo(""); fx.appendChild(d); e.style.visibility = "hidden"; return d; });
+    kbSayNow(`1、2、3、4、5、6、7、8、9、10！ ぜんぶ かさねるよ`);
+    await Promise.all(cl.map((d,i)=>d.animate([{transform:"none"},{transform:`translate(${cx-cs[i][0]}px,${cy-cs[i][1]-i*2}px)`}],
+      {duration:700*f, delay:i*60*f, easing:"cubic-bezier(.5,0,.3,1)", fill:"forwards"}).finished.catch(()=>{})));
+    await kbWait(400*f);
+    const stack = Array.from({length:10},(_,k)=>`<div style="transform:translateY(${-k*2}px)">${C.lo("")}</div>`).join("");
+    const mo = kbMorphBox(cx, cy, w, stack, C.hi("glow"), `${C.loN}10${u} → ${C.hiN}1${u1}`);
+    fx.innerHTML = ""; fx.appendChild(mo);
+    kbSayNow(`${C.loN} 10${u}が… ${C.hiN} 1${u1}に かわるよ！`);
+    const st = mo.querySelector(".kbmst"), nw = mo.querySelector(".kbmnew");
+    await st.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg) scale(.9)"}],{duration:500*f,easing:"ease-in",fill:"forwards"}).finished.catch(()=>{});
+    st.style.opacity = 0;
+    await nw.animate([{transform:"rotateY(-90deg) scale(.9)",opacity:1},{transform:"rotateY(0) scale(1.2)",opacity:1},{transform:"scale(1)",opacity:1}],{duration:650*f,easing:"ease-out",fill:"forwards"}).finished.catch(()=>{});
+    await kbWait(700*f);
+    // 十のくらいの はこへ おひっこし ＋ 筆算に 赤い「1」
+    kbSayNow(`${C.hiL}の はこへ おひっこし。筆算の ${C.hiL}に くり上がりの「1」を かくよ`);
+    const tc = [...document.querySelectorAll(".kbbox.t .kbcoins .coin")], tb = document.querySelector(".kbbox.t .kbcoins").getBoundingClientRect();
+    let [tx,ty] = kbCtr(tb);
+    if (tc.length){ const lr = tc[tc.length-1].getBoundingClientRect(); tx = lr.right + lr.width/2; ty = lr.top + lr.height/2; if (tx > tb.right) [tx,ty] = kbCtr(tb); }
+    const carryCell = document.querySelector(".hissan .hsrow.small span");
+    mo.querySelector(".kbmtag")?.remove();
+    await Promise.all([
+      mo.animate([{transform:"none"},{transform:`translate(${(tx-cx)/2}px,${(ty-cy)/2-50}px) scale(1.15)`,offset:.5},{transform:`translate(${tx-cx}px,${ty-cy}px) scale(.7)`}],{duration:900*f,easing:"ease-in-out",fill:"forwards"}).finished.catch(()=>{}),
+      kbFlyDigit("1", [cx,cy], carryCell, f)]);
+    fx.remove();
+    kb.ones -= 10; kb.tens += 1; kb.carry = true; kb.phase = 2; kb.flash = {box:"t", idx:kb.tens-1}; kb.busy = false;
+    kbDraw("happy", `とりかえた！ ${C.loN}10${u}で ${C.hiN}1${u1}。${C.hiL}が 1 ふえたね（くり上がり）。筆算の 小さい「1」と 同じだよ`);
+    kb.flash = null;
+  }
+  async function kbBorrowAnim(){
+    const C = kbC(), dec = C===KBC.dec, f = KB_SPD[kbSpd()][1]/450, u = dec?"本":"まい", u1 = dec?"こ":"まい";
+    kb.busy = true; kb.flash = {box:"t", idx:kb.tens-1};
+    kbDraw("normal", `${C.loL}が たりない。${C.hiN}を 1${u1} りょうがえ するよ`);
+    await kbWait(1000*f);
+    const tc = [...document.querySelectorAll(".kbbox.t .kbcoins .coin")], src = tc[tc.length-1];
+    const r0 = src.getBoundingClientRect(), [sx,sy] = kbCtr(r0), w = Math.max(r0.width, 22)*1.5;
+    const ob = document.querySelector(".kbbox.o .kbcoins").getBoundingClientRect(), [ox,oy] = kbCtr(ob);
+    const fx = kbOverlay();
+    const stack = Array.from({length:10},(_,k)=>`<div style="transform:translateY(${-k*2}px)">${C.lo("")}</div>`).join("");
+    const mo = kbMorphBox(sx, sy, w, C.hi("glow"), stack, "");
+    fx.appendChild(mo); src.style.visibility = "hidden";
+    const borrowCell = document.querySelectorAll(".hissan .hsrow.small span")[1];
+    kbSayNow(`${C.hiN} 1${u1}を ${C.loL}の はこへ もっていくよ`);
+    await Promise.all([
+      mo.animate([{transform:"none"},{transform:`translate(${(ox-sx)/2}px,${(oy-sy)/2-50}px) scale(1.15)`,offset:.5},{transform:`translate(${ox-sx}px,${oy-sy}px)`}],{duration:900*f,easing:"ease-in-out",fill:"forwards"}).finished.catch(()=>{}),
+      kbFlyDigit("10", [sx,sy], borrowCell, f)]);
+    mo.insertAdjacentHTML("beforeend", `<span class="kbmtag">${C.hiN}1${u1} → ${C.loN}10${u}</span>`);
+    kbSayNow(`${C.hiN} 1${u1}を くずすと… ${C.loN} 10${u}に なるよ！`);
+    await kbWait(500*f);
+    const st = mo.querySelector(".kbmst"), nw = mo.querySelector(".kbmnew");
+    await st.animate([{transform:"rotateY(0)"},{transform:"rotateY(90deg) scale(.9)"}],{duration:500*f,easing:"ease-in",fill:"forwards"}).finished.catch(()=>{});
+    st.style.opacity = 0;
+    await nw.animate([{transform:"rotateY(-90deg) scale(.9)",opacity:1},{transform:"rotateY(0) scale(1.15)",opacity:1},{transform:"scale(1)",opacity:1}],{duration:650*f,easing:"ease-out",fill:"forwards"}).finished.catch(()=>{});
+    await kbWait(600*f);
+    // かさなった 10こが ばらばらに なって はこに ならぶ
+    const n0 = kb.ones;
+    kb.tens -= 1; kb.ones += 10; kb.borrow = true; kb.phase = 1; kb.flash = null;
+    kbDraw("normal", "");
+    const mr = mo.getBoundingClientRect(), [mx,my] = kbCtr(mr);
+    fx.remove();
+    const dst = [...document.querySelectorAll(".kbbox.o .kbcoins .coin")].slice(n0);
+    kbSayNow(`ばらばらに すると… 1、2、3、4、5、6、7、8、9、10`);
+    await Promise.all(dst.map((e,i)=>{ const [ex,ey] = kbCtr(e.getBoundingClientRect());
+      return e.animate([{transform:`translate(${mx-ex}px,${my-ey-i*2}px)`},{transform:"none"}],{duration:700*f,delay:i*70*f,easing:"cubic-bezier(.45,0,.2,1)",fill:"backwards"}).finished.catch(()=>{}); }));
+    kb.busy = false;
+    kbDraw("happy", `りょうがえした！ ${C.hiN}が 1 へって、${C.loN}が 10 ふえたね（くり下がり）。筆算の 小さい「10」と 同じだよ。これで ${kb.need.o} とれるよ`);
+  }
   function kbDo(){
     if (kb.busy) return;
     const C = kbC(), add = kbIsAdd(), dec = C===KBC.dec, cu = dec ? "" : "まい";
@@ -4937,6 +5042,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         return kbRun(S, "normal", willOver ? `${C.loL}が 10を こえたよ！ ${C.loPer}と とりかえよう` : "いれたよ！ かぞえてみよう");
       }
       if (kb.phase===1 && kb.ones>=10){
+        if (KB_SPD[kbSpd()][1]) return kbCarryAnim();
         S.push([()=>{ kb.flash = {box:"o10"}; }, `${C.loN}を 10 あつめて…`]);
         for (let c=0;c<10;c++) S.push([()=>{ kb.ones--; kb.gone = (kb.gone||0)+1; kb.flash = {box:"o10"}; }, `${Array.from({length:c+1},(_,j)=>j+1).join("、")}`]);
         S.push([()=>{ kb.gone = 0; kb.tens++; kb.carry = true; fl("t", kb.tens-1); }, `${C.hiN} 1${dec?"こ":"まい"}に とりかえ！`]);
@@ -4945,6 +5051,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       }
     } else {
       if (kb.ones < kb.need.o && !kb.borrow){
+        if (KB_SPD[kbSpd()][1]) return kbBorrowAnim();
         S.push([()=>{ fl("t", kb.tens-1); }, `${C.hiN}を 1つ えらんで…`]);
         S.push([()=>{ kb.tens--; kb.borrow = true; kb.flash = null; }, `${C.loN} 10に りょうがえ`]);
         for (let c=0;c<10;c++) S.push([()=>{ kb.ones++; fl("o", kb.ones-1); }, `${C.loN}が ${Array.from({length:c+1},(_,j)=>j+1).join("、")}`]);
