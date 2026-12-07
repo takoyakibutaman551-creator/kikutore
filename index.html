@@ -330,6 +330,9 @@
   .kbmnew{opacity:0}.kbmnew svg.glow,.kbmst svg.glow{filter:drop-shadow(0 0 4px #e0533d) drop-shadow(0 0 2px #e0533d)}
   .kbmtag{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#e0533d;color:#fff;font-weight:800;font-size:13px;padding:2px 10px;border-radius:999px}
   .kbfdig{position:fixed;left:0;top:0;z-index:10002;pointer-events:none;font-size:30px;font-weight:900;color:#e0533d;text-shadow:0 0 4px #fff,0 0 8px #fff}
+  .qzbody:has(.kbhframe){max-width:none;padding:0;overflow:hidden;display:flex}
+  .kbhframe{display:block;flex:1;width:100%;height:auto;min-height:0;border:0;background:#FFF6F9}
+  .kbhbtn{width:100%;display:flex;flex-direction:column;gap:4px;align-items:center}.kbhbtn small{font-size:12px;font-weight:600;opacity:.9}
   .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
   .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
   .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -535,7 +538,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.24.1</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.25.0</span></p>
 </header>
 
 <main>
@@ -3850,7 +3853,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -4806,9 +4809,12 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return `<div class="qzlist"><div class="qzset"><b>🪙 くらいのはこ</b>
       <p class="qznote">10円玉は「十のくらい」、1円玉は「一のくらい」の箱に入れます。10まいになったら とりかえ（くり上がり）、たりないときは りょうがえ（くり下がり）。小数は「1のブロック」と「0.1のぼう」で、わり算は お金を お皿に 同じ数ずつ 分けて 考えます。となりに筆算も出ます。</p></div>
       <div class="qzset">${kbSpeedHTML()}<p class="qznote">お金（ブロック）が 1つずつ 動く はやさです。「なし」は いっきに 変わります。</p></div>
-      ${Object.keys(KB_TITLE).map(m=>`<div class="qzset"><b>${KB_TITLE[m]}</b><div class="qzsteps">${KB_LV[m].map((l,i)=>`<button data-kbm="${m}" data-kbl="${i}">Lv${i+1}　${l[0]}${best[m+i]?`<small>ベスト ${best[m+i]}</small>`:""}</button>`).join("")}</div></div>`).join("")}</div>`;
+      ${Object.keys(KB_TITLE).map(m=>`<div class="qzset"><b>${KB_TITLE[m]}</b><div class="qzsteps">${KB_LV[m].map((l,i)=>`<button data-kbm="${m}" data-kbl="${i}">Lv${i+1}　${l[0]}${best[m+i]?`<small>ベスト ${best[m+i]}</small>`:""}</button>`).join("")}</div></div>`).join("")}
+      <div class="qzset"><b>⬆ ステップアップ：なれてきたら</b><p class="qznote">上の 脳くんの もんだいで なれてきたら、はこ → ひっさん → こたえ を じぶんの ペースで すすめる ページへ。2けた・3けたの 計算や かけ算も できます。</p>
+      <button class="primary big kbhbtn" id="kbHissanBtn">🧠 脳くんと くらいのはこで ひっさん<small>たし算・ひき算・かけ算／くり上がり・くり下がり</small></button></div></div>`;
   }
-  function bindKuraiMenu(root){ bindKbSpeed(root); root.querySelectorAll("[data-kbm]").forEach(b=>b.onclick=()=>kbStart(b.dataset.kbm, +b.dataset.kbl)); }
+  function openKbHissan(){ openQuizShell("🧠 脳くんと くらいのはこで ひっさん"); $("qzBody").innerHTML = `<iframe class="kbhframe" src="kurai_hissan.html" title="くらいのはこで ひっさん"></iframe>`; }
+  function bindKuraiMenu(root){ const hb = root.querySelector("#kbHissanBtn"); if (hb) hb.onclick = openKbHissan; bindKbSpeed(root); root.querySelectorAll("[data-kbm]").forEach(b=>b.onclick=()=>kbStart(b.dataset.kbm, +b.dataset.kbl)); }
   function kbStart(mode, lv){ kb = {mode, lv, round:0, ok:0, rounds:5}; openQuizShell(`🪙 くらいのはこ　${KB_TITLE[mode].slice(2).replace(/（.*/,"")} Lv${lv+1}`); kbRound(); }
   const kbIsAdd = () => kb.mode==="add" || kb.mode==="dadd";
   const kbC = () => KBC[kb.mode[0]==="d" && kb.mode!=="div" ? "dec" : "money"];

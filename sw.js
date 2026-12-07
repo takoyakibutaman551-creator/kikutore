@@ -1,9 +1,9 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "3.24.1";
+const VERSION = "3.25.0";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
-  "./", "./index.html", "./manifest.webmanifest",
+  "./", "./index.html", "./kurai_hissan.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
   "./pdf.min.mjs", "./pdf.worker.min.mjs"
 ];
