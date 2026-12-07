@@ -309,6 +309,23 @@
   .argrid{display:grid;gap:2px}.argrid i{background:#eef2f7;border:1px solid #b8c4d2;border-radius:3px}.argrid i.a{background:#ff8fb1;border-color:#e2668f}.argrid i.b{background:#8fc7ff;border-color:#4a90d9}
   .arcap{font-size:18px;font-weight:800;text-align:center}.ka{color:#e2668f}.kb{color:#2f6fb3}
   .arfound{font-size:13px;text-align:center;background:#fffbe6;border-radius:10px;padding:4px}
+  .ogstage{display:flex;justify-content:center;align-items:center;height:220px;perspective:600px}
+  .ogpaper{width:200px;height:200px;background:linear-gradient(135deg,#ffb36b,#ff8f5a);border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.18);transition:clip-path .9s cubic-bezier(.5,.1,.3,1)}
+  .ogpaper.flap{animation:ogflap .9s ease}
+  @keyframes ogflap{0%{transform:rotateY(0)}45%{transform:rotateY(40deg) scale(.96)}100%{transform:none}}
+  .ogsq{width:210px;height:210px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+  .ogstage.open .ogsq{animation:mmpop .5s ease}
+  .ogcap{text-align:center;font-size:17px;font-weight:800;margin:4px 0}.ogcap.big{font-size:20px;line-height:1.8}
+  .ogfrac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.05;font-weight:800}
+  .ogfrac i{display:block;width:100%;min-width:1.2em;border-top:2.5px solid currentColor;margin:1px 0}
+  .ogfrac.big{font-size:30px;color:#c2456f;margin-left:8px}.ogfrac.big span{display:block;width:48px;height:42px;line-height:42px;font-size:30px;text-align:center;border-radius:8px;background:#fff;border:2px solid #f1c4d4}.ogfrac.big span.cur{background:#fff0f5;border-color:#ff4f88;box-shadow:0 0 0 3px rgba(255,79,136,.2)}.ogfrac.big i{border-top-width:3px;margin:4px 0}
+  .coin.new{animation:kbin .45s ease;filter:drop-shadow(0 0 5px #ff4f88)}
+  @keyframes kbin{0%{transform:translateY(-26px) scale(1.3);opacity:.2}100%{transform:none;opacity:1}}
+  .coin.gone{opacity:.15;filter:grayscale(1)}
+  .kbcoins .coin.hl{animation:kbpulse .8s ease-in-out infinite}@keyframes kbpulse{50%{transform:scale(1.15)}}
+  .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
+  .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
+  .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .aititle{text-align:center;font-size:20px;font-weight:800;background:#fff;border-radius:14px;padding:10px;margin:4px 0 6px;border:2px solid #ffb3cb}
   .aiscore{text-align:center;font-size:14px;margin-bottom:6px}
   .aiscore small{color:#6b5b62}
@@ -511,7 +528,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.23.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.24.0</span></p>
 </header>
 
 <main>
@@ -781,6 +798,7 @@ const ICONS = {
   memo: bg("#fff1e0")+`<rect x="11" y="9" width="22" height="28" rx="3" fill="#fff" ${L}/><path d="M15 16 h14 M15 21 h10" ${L} stroke-width="1.6"/><text x="22" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#e2668f" font-family="sans-serif">3+5</text><circle cx="35" cy="13" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(35,14,.45)}`,
   kurai: bg("#fff4dc")+`<rect x="6" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><rect x="25" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><circle cx="14.5" cy="27" r="5.5" fill="#d98b4e" stroke="#9a5a26" stroke-width="1.4"/><circle cx="30.5" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="37" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="33.5" cy="31" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><path d="M6 12 h36" ${L} stroke-width="1.6"/>`,
   area: bg("#e6f0ff")+`${[0,1,2].map(i=>[0,1,2,3].map(j=>`<rect x="${9+j*7.5}" y="${13+i*7.5}" width="6.5" height="6.5" rx="1" fill="${j<2?"#ff8fb1":"#8fc7ff"}" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M9 38 h31" ${L} stroke-width="1.4"/>`,
+  origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
 };
@@ -3550,6 +3568,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"write",   kind:"listen", icon:"write", name:"文をつくる・書く", f:isCreM, grp:WRITE_GRP},
     {id:"body",    kind:"listen", icon:"body", name:"からだで答える",   f:m=>m.body},
     {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
+    {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
     {id:"shosha",  kind:"print",  icon:"write",  name:"書写×計算・ことば遊び", doc:true},
     {id:"cherryP", kind:"print",  icon:"calcP",  name:"さくらんぼ算プリント（たし算・ひき算）", doc:true},
@@ -3573,6 +3592,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"calcQ",   kind:"app",    icon:"calc",   name:"計算クイズ（暗算）", doc:true, quiz:"calc"},
     {id:"battle",  kind:"app",    icon:"vs",     name:"対戦する", doc:true, quiz:"battle"},
     {id:"kurai",   kind:"app",    icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算）", doc:true, quiz:"kurai"},
+    {id:"origami", kind:"app",    icon:"origami", name:"折り紙で分数", doc:true, quiz:"origami"},
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
@@ -3591,6 +3611,10 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"nurie", f:"nuriesize_mondai.pdf", t:"計算ぬりえ（マスの数がかわる）　問題6枚", d:"4×4＝16ます → 5×5 → 6×6 → 8×8 → たて10×よこ12 → 12×12＝144ます。マスの数が少しずつふえていきます。"},
     {cat:"nurie", f:"nuriesize_kotae.pdf",  t:"計算ぬりえ（マスの数がかわる）　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。"},
     {cat:"ijin", f:"ijin_mondai.pdf", t:"日本の偉人当てクイズ　問題", d:"ヒント3つを読んで、その人をア〜エからえらび名前を書く。1ページ5問・3レベル45人（よく知られた人 → 歴史で学ぶ人 → もっと知りたい人）。名前にふりがなつき。文はすべてオリジナル。"},
+    {cat:"origamiP", f:"origami_cards.pdf", t:"折り方カード（1/2・1/4・1/8）", d:"長方形に折る・三角に折る の2通り。折る → ひらく → 色をぬる の流れを絵で。"},
+    {cat:"origamiP", f:"origami_board.pdf", t:"黒板用の大きな正方形（折り線入り）", d:"2つ・4つ・8つに分ける（長方形・三角）の6まい。切りとって、点線で折って、色をぬる。A4いっぱいの大きさ。"},
+    {cat:"origamiP", f:"origami_work_mondai.pdf", t:"折り紙で分数 ワーク　問題4まい", d:"① 色のところを分数で ② 分数のぶん色をぬる ③ 同じ大きさの分数（1/2＝2/4）④ 分数のたし算と「1」。"},
+    {cat:"origamiP", f:"origami_work_kotae.pdf", t:"折り紙で分数 ワーク　こたえ", d:"分数と、ぬるところを赤・色で。"},
     {cat:"kuraiP", f:"kurai_board.pdf", t:"黒板用　くらいのはこ（十のくらい・一のくらい）", d:"A4よこ1まいに1つの位。2まい横にならべて黒板にはる。遠くからも見える大きな字。"},
     {cat:"kuraiP", f:"kurai_coins.pdf", t:"お金のカード（10円玉・1円玉）", d:"切りとって使う。黒板用の大きいカード（10円玉12まい・1円玉40まい）と、机の上で使う小さいカード（10円玉20まい・1円玉40まい）。"},
     {cat:"kuraiP", f:"kurai_work_mondai.pdf", t:"くらいのはこ ワーク　問題8まい", d:"お金の絵に○や×をかきこんで、くり上がり（とりかえ）・くり下がり（りょうがえ）をたしかめ、まい数と筆算を書く。たし算 2けた＋1けた → 2けた＋2けた、ひき算 2けた−1けた → 2けた−2けた。"},
@@ -3819,7 +3843,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ kb = null; ar = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -4774,16 +4798,17 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ex = loadEx(), best = ex.kbBest || {};
     return `<div class="qzlist"><div class="qzset"><b>🪙 くらいのはこ</b>
       <p class="qznote">10円玉は「十のくらい」、1円玉は「一のくらい」の箱に入れます。10まいになったら とりかえ（くり上がり）、たりないときは りょうがえ（くり下がり）。小数は「1のブロック」と「0.1のぼう」で、わり算は お金を お皿に 同じ数ずつ 分けて 考えます。となりに筆算も出ます。</p></div>
+      <div class="qzset">${kbSpeedHTML()}<p class="qznote">お金（ブロック）が 1つずつ 動く はやさです。「なし」は いっきに 変わります。</p></div>
       ${Object.keys(KB_TITLE).map(m=>`<div class="qzset"><b>${KB_TITLE[m]}</b><div class="qzsteps">${KB_LV[m].map((l,i)=>`<button data-kbm="${m}" data-kbl="${i}">Lv${i+1}　${l[0]}${best[m+i]?`<small>ベスト ${best[m+i]}</small>`:""}</button>`).join("")}</div></div>`).join("")}</div>`;
   }
-  function bindKuraiMenu(root){ root.querySelectorAll("[data-kbm]").forEach(b=>b.onclick=()=>kbStart(b.dataset.kbm, +b.dataset.kbl)); }
+  function bindKuraiMenu(root){ bindKbSpeed(root); root.querySelectorAll("[data-kbm]").forEach(b=>b.onclick=()=>kbStart(b.dataset.kbm, +b.dataset.kbl)); }
   function kbStart(mode, lv){ kb = {mode, lv, round:0, ok:0, rounds:5}; openQuizShell(`🪙 くらいのはこ　${KB_TITLE[mode].slice(2).replace(/（.*/,"")} Lv${lv+1}`); kbRound(); }
   const kbIsAdd = () => kb.mode==="add" || kb.mode==="dadd";
   const kbC = () => KBC[kb.mode[0]==="d" && kb.mode!=="div" ? "dec" : "money"];
   function kbRound(){
     const [a,b] = KB_LV[kb.mode][kb.lv][1]();
     Object.assign(kb, {a, b, tens:Math.floor(a/10), ones:a%10, tray: kbIsAdd() ? {t:Math.floor(b/10), o:b%10} : null,
-      need:{t:Math.floor(b/10), o:b%10}, carry:false, borrow:false, phase:0, miss:false, inp:"", ansT:null, ansO:null, taken:{t:0,o:0},
+      need:{t:Math.floor(b/10), o:b%10}, busy:false, flash:null, gone:0, carry:false, borrow:false, phase:0, miss:false, inp:"", ansT:null, ansO:null, taken:{t:0,o:0},
       plates: kb.mode==="div" ? Array.from({length:b},()=>({t:0,o:0})) : null, rest:0});
     const C = kbC(), F = C.fmt;
     const say = kb.mode==="div" ? `${a}円を ${b}つの お皿に 同じ数ずつ 分けよう！ 1さらぶんは いくら？` :
@@ -4791,8 +4816,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     kbDraw("normal", say);
   }
   function kbBox(n, hi, hl){
-    const C = kbC(), mk = hi ? C.hi : C.lo;
-    return `<div class="kbcoins ${hi?"tens":"ones"}">${Array.from({length:n},(_,i)=>mk((hl && i<10) ? "hl" : "")).join("") || '<span class="kbempty">（からっぽ）</span>'}</div>`;
+    const C = kbC(), mk = hi ? C.hi : C.lo, f = kb.flash || {}, me = hi ? "t" : "o";
+    const gone = !hi && kb.gone ? Array.from({length:kb.gone},()=>mk("gone")).join("") : "";
+    return `<div class="kbcoins ${hi?"tens":"ones"}">${Array.from({length:n},(_,i)=>mk(((hl || f.box==="o10") && !hi && i<10) ? "hl" : (f.box===me && f.idx===i) ? "new" : "")).join("") + gone || '<span class="kbempty">（からっぽ）</span>'}</div>`;
   }
   function kbHissan(){
     const cell = c => `<span>${c===" "?"&nbsp;":c}</span>`;
@@ -4833,10 +4859,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       else if (kb.phase<=1 && kb.taken.o < kb.need.o) act = `<button class="primary big" id="kbAct">✋ ${C.loN}を ${kb.need.o}つ とる</button>`;
       else if (kb.taken.t < kb.need.t) act = `<button class="primary big" id="kbAct">✋ ${C.hiN}を ${kb.need.t}つ とる</button>`;
     }
-    const asking = !act;
+    if (kb.busy) act = `<div class="kbbusy">👀 よく見てね…</div>`;
+    const asking = !act && !kb.busy;
     const q = !asking ? "" : div ? (kb.ansT==null ? "1さらぶんの 10円玉は 何まい？" : "1さらぶんの 1円玉は 何まい？")
       : (kb.ansT==null ? `${C.hiL}（${C.hiN}）は いくつ？` : `${C.loL}（${C.loN}）は いくつ？`);
-    const plates = div ? `<div class="kbplates">${kb.plates.map((p,i)=>`<div class="kbplate"><div class="kbl">お皿${i+1}</div><div class="kbtrayc">${Array.from({length:p.t},()=>COIN(10)).join("")}${Array.from({length:p.o},()=>COIN(1)).join("")}</div></div>`).join("")}</div>
+    const plates = div ? `<div class="kbplates">${kb.plates.map((p,i)=>`<div class="kbplate"><div class="kbl">お皿${i+1}</div><div class="kbtrayc">${Array.from({length:p.t},(_,j)=>COIN(10, (kb.flash||{}).box==="p"+i+"t" && kb.flash.idx===j ? "new" : "")).join("")}${Array.from({length:p.o},(_,j)=>COIN(1, (kb.flash||{}).box==="p"+i+"o" && kb.flash.idx===j ? "new" : "")).join("")}</div></div>`).join("")}</div>
       ${kb.rest?`<div class="kbtray taken"><div class="kbl">あまり</div><div class="kbtrayc">${Array.from({length:kb.rest},()=>COIN(1)).join("")}</div></div>`:""}` : "";
     $("qzBody").innerHTML = `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood)}</div><div class="qzsay" id="kbSay">${say||""}</div>
       <div class="mmprog">${kb.round+1} / ${kb.rounds}　｜　せいかい ${kb.ok}</div>
@@ -4844,38 +4871,96 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         <div class="kbbox t"><div class="kbl">${C.hiL}</div>${kbBox(kb.tens,true,false)}<div class="kbn">${kb.tens}</div></div>
         <div class="kbbox o${over?" over":""}${short?" short":""}"><div class="kbl">${C.loL}</div>${kbBox(kb.ones,false,add&&over)}<div class="kbn">${kb.ones}</div></div>
       </div>${kbHissan()}</div>${plates}
-      ${add && kb.tray && kb.phase===0 ? `<div class="kbtray"><div class="kbl">たす ${C.fmt(kb.b)}${C.unit}</div><div class="kbtrayc">${Array.from({length:kb.tray.t},()=>C.hi("")).join("")}${Array.from({length:kb.tray.o},()=>C.lo("")).join("")}</div></div>` : ""}
-      ${!add && !div && (kb.taken.o||kb.taken.t) ? `<div class="kbtray taken"><div class="kbl">とったもの</div><div class="kbtrayc">${Array.from({length:kb.taken.t},()=>C.hi("")).join("")}${Array.from({length:kb.taken.o},()=>C.lo("")).join("")}</div></div>` : ""}
+      ${add && kb.tray && kb.phase===0 && (kb.tray.t||kb.tray.o||!kb.busy) ? `<div class="kbtray"><div class="kbl">たす ${C.fmt(kb.b)}${C.unit}</div><div class="kbtrayc">${Array.from({length:kb.tray.t},()=>C.hi("")).join("")}${Array.from({length:kb.tray.o},()=>C.lo("")).join("")}</div></div>` : ""}
+      ${!add && !div && (kb.taken.o||kb.taken.t) ? `<div class="kbtray taken"><div class="kbl">とったもの</div><div class="kbtrayc">${Array.from({length:kb.taken.t},(_,j)=>C.hi((kb.flash||{}).box==="xt" && kb.flash.idx===j ? "new" : "")).join("")}${Array.from({length:kb.taken.o},(_,j)=>C.lo((kb.flash||{}).box==="xo" && kb.flash.idx===j ? "new" : "")).join("")}</div></div>` : ""}
       <div class="kbact">${act}</div>
+      ${kbSpeedHTML()}
       ${asking ? `<div class="mmans"><span class="mmlabel">${q}</span><span class="mmin" id="mmIn">　</span></div><div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-kk="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>` : ""}`;
-    const b = $("kbAct"); if (b) b.onclick = kbDo;
+    const b = $("kbAct"); if (b) b.onclick = kbDo; bindKbSpeed($("qzBody"));
     $("qzBody").querySelectorAll("[data-kk]").forEach(x=>x.onclick=()=>{
       const k = x.dataset.kk; if (k==="⌫") kb.inp = kb.inp.slice(0,-1); else if (k==="OK"){ if (kb.inp!=="") kbAnswer(+kb.inp); return; } else if (kb.inp.length<2) kb.inp += k;
       $("mmIn").textContent = kb.inp || "　"; });
   }
+  /* うごきの はやさ（ゆっくり・ふつう・はやい・なし） */
+  const KB_SPD = [["ゆっくり",800],["ふつう",450],["はやい",200],["なし",0]];
+  const kbSpd = () => { const v = loadEx().kbSpd; return v==null ? 0 : v; };
+  function kbSpeedHTML(){ const s = kbSpd(); return `<div class="kbspd">うごきの はやさ：${KB_SPD.map((x,i)=>`<button data-kbs="${i}" class="${i===s?"on":""}">${x[0]}</button>`).join("")}</div>`; }
+  function bindKbSpeed(root){ root.querySelectorAll("[data-kbs]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.kbSpd = +b.dataset.kbs; saveEx(ex);
+    root.querySelectorAll("[data-kbs]").forEach(x=>x.classList.toggle("on", x===b)); }); }
+  // steps：[[状態を変える関数, ことば], …] を順番に見せる。「なし」なら いっきに。
+  function kbRun(steps, mood, endSay){
+    const ms = KB_SPD[kbSpd()][1];
+    if (!ms){ steps.forEach(s=>s[0]()); kb.flash = null; kb.busy = false; return kbDraw(mood, endSay); }
+    kb.busy = true; let i = 0;
+    const go = ()=>{
+      if (!kb) return;
+      if (i >= steps.length){ kb.busy = false; kb.flash = null; return kbDraw(mood, endSay); }
+      const [f, say] = steps[i++]; f(); kbDraw("normal", say); qzTone([[520+((i*40)%300),0,.05]]);
+      setTimeout(go, ms);
+    };
+    go();
+  }
   function kbDo(){
-    const C = kbC(), add = kbIsAdd(), ko = C===KBC.dec;
+    if (kb.busy) return;
+    const C = kbC(), add = kbIsAdd(), dec = C===KBC.dec, cu = dec ? "" : "まい";
+    const S = [];
+    const fl = (box, idx) => { kb.flash = {box, idx}; };
     if (kb.mode==="div"){
       const n = kb.b;
-      if (kb.phase===0){ const each = Math.floor(kb.tens/n); kb.plates.forEach(p=>p.t=each); kb.tens -= each*n; kb.phase = 1; qzTone([[600,0,.08],[700,.08,.08]]);
-        return kbDraw("normal", `1さらに 10円玉が ${each}まい ずつ。${kb.tens ? `10円玉が ${kb.tens}まい のこったね。このままでは 分けられないので 1円玉に りょうがえしよう` : "10円玉は ぴったり分けられたね。つぎは 1円玉"}`); }
-      if (kb.phase===1 && kb.tens>0){ kb.ones += kb.tens*10; kb.tens = 0; kb.phase = 2; qzTone([[700,0,.1],[900,.1,.15]]);
-        return kbDraw("happy", `りょうがえした！ 1円玉が ${kb.ones}まいに なったよ。筆算で 下の数を「おろす」のと 同じだよ`); }
-      { const each = Math.floor(kb.ones/n); kb.plates.forEach(p=>p.o=each); kb.rest = kb.ones - each*n; kb.ones = 0; kb.phase = 3; qzTone([[600,0,.08],[700,.08,.08]]);
-        return kbDraw("normal", `1さらに 1円玉が ${each}まい ずつ。${kb.rest?`${kb.rest}まい あまったね。`:""}1さらぶんを かぞえよう`); }
+      if (kb.phase===0){
+        const each = Math.floor(kb.tens/n), total = each*n;
+        for (let c=0;c<total;c++){ const p = c % n; S.push([()=>{ kb.tens--; kb.plates[p].t++; fl("p"+p+"t", kb.plates[p].t-1); }, `10円玉を お皿${p+1}へ…（${Math.floor(c/n)+1}まいめ）`]); }
+        S.push([()=>{ kb.phase = 1; kb.flash = null; }, ""]);
+        const left = kb.tens - total;
+        return kbRun(S, "normal", `1さらに 10円玉が ${each}まい ずつ。` + (left > 0 ? `10円玉が ${left}まい のこったね。このままでは 分けられないので 1円玉に りょうがえしよう` : "10円玉は ぴったり分けられたね。つぎは 1円玉"));
+      }
+      if (kb.phase===1 && kb.tens>0){
+        const r = kb.tens;
+        S.push([()=>{ fl("t", 0); }, `のこった 10円玉 ${r}まいを りょうがえするよ`]);
+        S.push([()=>{ kb.tens = 0; kb.flash = null; }, "10円玉を こわして…"]);
+        for (let c=0;c<r*10;c++) S.push([()=>{ kb.ones++; fl("o", kb.ones-1); }, `1円玉が ${c+1}まい`]);
+        S.push([()=>{ kb.phase = 2; }, ""]);
+        return kbRun(S, "happy", `りょうがえした！ 1円玉が ${kb.ones + r*10}まいに なったよ。筆算で 下の数を「おろす」のと 同じだよ`);
+      }
+      { const each = Math.floor(kb.ones/n), total = each*n, rest = kb.ones - total;
+        for (let c=0;c<total;c++){ const p = c % n; S.push([()=>{ kb.ones--; kb.plates[p].o++; fl("p"+p+"o", kb.plates[p].o-1); }, `1円玉を お皿${p+1}へ…（${Math.floor(c/n)+1}まいめ）`]); }
+        S.push([()=>{ kb.rest = kb.ones; kb.ones = 0; kb.phase = 3; kb.flash = null; }, ""]);
+        return kbRun(S, "normal", `1さらに 1円玉が ${each}まい ずつ。${rest?`${rest}まい あまったね。`:""}1さらぶんを かぞえよう`); }
     }
     if (add){
-      if (kb.phase===0){ kb.tens += kb.tray.t; kb.ones += kb.tray.o; kb.phase = 1; qzTone([[600,0,.08],[700,.08,.08]]);
-        return kbDraw("normal", kb.ones>=10 ? `${C.loL}が 10を こえたよ！ ${C.loPer}と とりかえよう` : "いれたよ！ かぞえてみよう"); }
-      if (kb.phase===1 && kb.ones>=10){ kb.ones -= 10; kb.tens += 1; kb.carry = true; kb.phase = 2; qzTone([[700,0,.1],[900,.1,.15]]);
-        return kbDraw("happy", `とりかえた！ ${C.hiL}が 1 ふえたね（くり上がり）。筆算の「1」と同じだよ`); }
+      if (kb.phase===0){
+        const T = kb.tray.t, O = kb.tray.o;
+        for (let c=0;c<T;c++) S.push([()=>{ kb.tray.t--; kb.tens++; fl("t", kb.tens-1); }, `${C.hiN}を ${C.hiL}へ（${c+1}）`]);
+        for (let c=0;c<O;c++) S.push([()=>{ kb.tray.o--; kb.ones++; fl("o", kb.ones-1); }, `${C.loN}を ${C.loL}へ（${c+1}）`]);
+        S.push([()=>{ kb.phase = 1; kb.flash = null; }, ""]);
+        const willOver = kb.ones + O >= 10;
+        return kbRun(S, "normal", willOver ? `${C.loL}が 10を こえたよ！ ${C.loPer}と とりかえよう` : "いれたよ！ かぞえてみよう");
+      }
+      if (kb.phase===1 && kb.ones>=10){
+        S.push([()=>{ kb.flash = {box:"o10"}; }, `${C.loN}を 10 あつめて…`]);
+        for (let c=0;c<10;c++) S.push([()=>{ kb.ones--; kb.gone = (kb.gone||0)+1; kb.flash = {box:"o10"}; }, `${Array.from({length:c+1},(_,j)=>j+1).join("、")}`]);
+        S.push([()=>{ kb.gone = 0; kb.tens++; kb.carry = true; fl("t", kb.tens-1); }, `${C.hiN} 1${dec?"こ":"まい"}に とりかえ！`]);
+        S.push([()=>{ kb.phase = 2; }, ""]);
+        return kbRun(S, "happy", `とりかえた！ ${C.hiL}が 1 ふえたね（くり上がり）。筆算の「1」と同じだよ`);
+      }
     } else {
-      if (kb.ones < kb.need.o && !kb.borrow){ kb.tens -= 1; kb.ones += 10; kb.borrow = true; kb.phase = 1; qzTone([[700,0,.1],[900,.1,.15]]);
-        return kbDraw("happy", `りょうがえした！ ${C.hiN}が 1 へって、${C.loN}が 10 ふえたね（くり下がり）。これで ${kb.need.o} とれるよ`); }
-      if (kb.taken.o < kb.need.o){ kb.ones -= kb.need.o; kb.taken.o = kb.need.o; kb.phase = 2; qzTone([[500,0,.08]]);
-        return kbDraw("normal", kb.need.t ? `${C.loN}を ${kb.need.o} とったよ。つぎは ${C.hiN}を ${kb.need.t} とろう` : "とったよ！ のこりを かぞえよう"); }
-      if (kb.taken.t < kb.need.t){ kb.tens -= kb.need.t; kb.taken.t = kb.need.t; kb.phase = 3; qzTone([[500,0,.08]]);
-        return kbDraw("normal", "とったよ！ のこりを かぞえよう"); }
+      if (kb.ones < kb.need.o && !kb.borrow){
+        S.push([()=>{ fl("t", kb.tens-1); }, `${C.hiN}を 1つ えらんで…`]);
+        S.push([()=>{ kb.tens--; kb.borrow = true; kb.flash = null; }, `${C.loN} 10に りょうがえ`]);
+        for (let c=0;c<10;c++) S.push([()=>{ kb.ones++; fl("o", kb.ones-1); }, `${C.loN}が ${Array.from({length:c+1},(_,j)=>j+1).join("、")}`]);
+        S.push([()=>{ kb.phase = 1; }, ""]);
+        return kbRun(S, "happy", `りょうがえした！ ${C.hiN}が 1 へって、${C.loN}が 10 ふえたね（くり下がり）。これで ${kb.need.o} とれるよ`);
+      }
+      if (kb.taken.o < kb.need.o){
+        for (let c=0;c<kb.need.o;c++) S.push([()=>{ kb.ones--; kb.taken.o++; fl("xo", kb.taken.o-1); }, `${C.loN}を とる（${c+1}）`]);
+        S.push([()=>{ kb.phase = 2; }, ""]);
+        return kbRun(S, "normal", kb.need.t ? `${C.loN}を ${kb.need.o} とったよ。つぎは ${C.hiN}を ${kb.need.t} とろう` : "とったよ！ のこりを かぞえよう");
+      }
+      if (kb.taken.t < kb.need.t){
+        for (let c=0;c<kb.need.t;c++) S.push([()=>{ kb.tens--; kb.taken.t++; fl("xt", kb.taken.t-1); }, `${C.hiN}を とる（${c+1}）`]);
+        S.push([()=>{ kb.phase = 3; }, ""]);
+        return kbRun(S, "normal", "とったよ！ のこりを かぞえよう");
+      }
     }
   }
   function kbAnswer(v){
@@ -5008,6 +5093,123 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("arAgain").onclick = ()=>arStart(l); if ($("arUp")) $("arUp").onclick = ()=>arStart(l+1); $("qzMenu").onclick = closeQuiz;
   }
 
+  /* ---------- 折り紙で分数 ---------- */
+  const ORI_PARTS = {
+    v2:[[0,0,50,0,50,100,0,100],[50,0,100,0,100,100,50,100]],
+    v4:[[0,0,50,0,50,50,0,50],[50,0,100,0,100,50,50,50],[0,50,50,50,50,100,0,100],[50,50,100,50,100,100,50,100]],
+    v8:[0,25,50,75].flatMap(x=>[[x,0,x+25,0,x+25,50,x,50],[x,50,x+25,50,x+25,100,x,100]]),
+    d2:[[0,0,100,0,0,100],[100,0,100,100,0,100]],
+    d4:[[0,0,100,0,50,50],[100,0,100,100,50,50],[100,100,0,100,50,50],[0,100,0,0,50,50]],
+    d8:[[0,0,50,0,50,50],[50,0,100,0,50,50],[100,0,100,50,50,50],[100,50,100,100,50,50],[100,100,50,100,50,50],[50,100,0,100,50,50],[0,100,0,50,50,50],[0,50,0,0,50,50]],
+  };
+  const ORI_FOLD = {   // 折ったあとの形（clip-path）
+    v:["polygon(0% 0%,100% 0%,100% 100%,0% 100%)","polygon(0% 0%,50% 0%,50% 100%,0% 100%)","polygon(0% 0%,50% 0%,50% 50%,0% 50%)","polygon(0% 0%,25% 0%,25% 50%,0% 50%)"],
+    d:["polygon(0% 0%,100% 0%,100% 100%,0% 100%)","polygon(0% 0%,100% 0%,0% 100%,0% 100%)","polygon(0% 0%,50% 50%,0% 100%,0% 100%)","polygon(0% 0%,50% 50%,0% 50%,0% 50%)"],
+  };
+  const ORI_LV = [["半分の半分… 1つ分（1/2・1/4・1/8）","one"],["いくつ分（2/4・3/8 など）","many"],["同じ大きさ（1/2＝2/4）","equiv"],["たし算と「1」（1/4＋2/4）","add"]];
+  let og = null;
+  function oriMenuHTML(){
+    const ex = loadEx(), best = ex.ogBest || {};
+    return `<div class="qzlist"><div class="qzset"><b>🟧 折り紙で分数</b><p class="qznote">正方形の折り紙を 折って、ひらいて、色をぬって 分数を 考えます。分母（下の数）は 分けた数、分子（上の数）は 色のところの数。本物の折り紙を いっしょに 折ると、もっと よくわかります。</p>
+      <div class="qzsteps">${ORI_LV.map((l,i)=>`<button data-ogl="${i}">Lv${i+1}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}</button>`).join("")}</div></div></div>`;
+  }
+  function bindOriMenu(root){ root.querySelectorAll("[data-ogl]").forEach(b=>b.onclick=()=>ogStart(+b.dataset.ogl)); }
+  function ogStart(lv){ og = {lv, kind:ORI_LV[lv][1], round:0, ok:0, rounds:5}; openQuizShell(`🟧 折り紙で分数　Lv${lv+1}`); ogRound(); }
+  function ogSquare(type, n, colA, colB, opt={}){
+    const parts = ORI_PARTS[type+n];
+    const poly = (p, fill) => `<polygon points="${p.reduce((s,v,i)=>s+(i%2?","+v+" ":v),"")}" fill="${fill}" stroke="#8a6b4f" stroke-width="${opt.thin?0.6:1}" stroke-dasharray="${opt.solid?"":"3 2"}"/>`;
+    return `<svg class="ogsq" viewBox="-2 -2 104 104">${parts.map((p,i)=>poly(p, colA.includes(i) ? "#ff8fb1" : colB && colB.includes(i) ? "#7ab8f5" : "#ffe6c7")).join("")}<rect x="0" y="0" width="100" height="100" fill="none" stroke="#8a6b4f" stroke-width="1.6"/></svg>`;
+  }
+  const ogFrac = (k, n, cls="") => `<span class="ogfrac ${cls}"><span>${k}</span><i></i><span>${n}</span></span>`;
+  function ogRound(){
+    const type = Math.random()<.5 ? "v" : "d";
+    let n, colA = [], colB = [], n0, k0;
+    if (og.kind==="one"){ n = [2,4,8][rint(0,2)]; colA = [rint(0,n-1)]; }
+    else if (og.kind==="many"){ n = [4,8][rint(0,1)]; const k = rint(2,n-1); colA = Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,k); }
+    else if (og.kind==="equiv"){ n0 = [2,4][rint(0,1)]; k0 = n0===2 ? 1 : rint(1,3); n = n0*2;
+      const P0 = ORI_PARTS[type+n0], P = ORI_PARTS[type+n];
+      // 半分に分けたあとも 同じ場所が 色になるように（ふくまれる小さい部分をさがす）
+      const cen = p=>{ let x=0,y=0,c=p.length/2; for (let i=0;i<p.length;i+=2){ x+=p[i]; y+=p[i+1]; } return [x/c,y/c]; };
+      const inside = (pt, poly)=>{ let c=false; for (let i=0,j=poly.length-2;i<poly.length;j=i,i+=2){ const xi=poly[i],yi=poly[i+1],xj=poly[j],yj=poly[j+1]; if (((yi>pt[1])!==(yj>pt[1])) && (pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi)) c=!c; } return c; };
+      const sel0 = Array.from({length:n0},(_,i)=>i).sort(()=>Math.random()-.5).slice(0,k0);
+      colA = P.map((p,i)=>i).filter(i=>sel0.some(s=>inside(cen(P[i]), P0[s])));
+      Object.assign(og, {n0, k0, sel0}); }
+    else { n = [4,8][rint(0,1)]; const a = rint(1, n-2), b = rint(1, n-a); const idx = Array.from({length:n},(_,i)=>i).sort(()=>Math.random()-.5); colA = idx.slice(0,a); colB = idx.slice(a,a+b); }
+    Object.assign(og, {type, n, colA, colB, step:0, inp:"", den:null, num:null, miss:false});
+    ogFoldAnim();
+  }
+  function ogFoldAnim(){
+    const folds = Math.log2(og.equiv0 ? og.n0 : og.n), n = og.kind==="equiv" ? og.n0 : og.n;
+    const times = Math.log2(n);
+    $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG("normal")}</div><div class="qzsay" id="ogSay">折り紙を 折るよ。よく見てね</div>
+      <div class="mmprog">${og.round+1} / ${og.rounds}　｜　せいかい ${og.ok}</div>
+      <div class="ogstage"><div class="ogpaper" id="ogP" style="clip-path:${ORI_FOLD[og.type][0]}"></div></div><div class="ogcap" id="ogCap">${og.type==="v"?"長方形に 折る":"三角に 折る"}</div>`;
+    let i = 0;
+    const step = ()=>{
+      if (!og) return;
+      if (i < times){ i++; $("ogP").style.clipPath = ORI_FOLD[og.type][i]; $("ogP").classList.remove("flap"); void $("ogP").offsetWidth; $("ogP").classList.add("flap");
+        $("ogSay").textContent = `${i}回 折ったよ（${2**i}まい かさなっている）`; qzTone([[500+i*80,0,.08]]); setTimeout(step, 1400); }
+      else { $("ogSay").textContent = "ひらくと…"; setTimeout(()=>{ if (og) ogAsk(); }, 900); }
+    };
+    setTimeout(step, 900);
+  }
+  function ogAsk(mood, say){
+    const k = og.kind, n = og.n;
+    let pic, q;
+    if (k==="equiv" && og.step===0){
+      pic = ogSquare(og.type, og.n0, og.sel0, null, {});
+      q = "色のところは 何分の何？";
+    } else pic = ogSquare(og.type, n, og.colA, og.colB, {});
+    if (!q) q = k==="add" ? "ピンクと青を あわせると 何分の何？" : "色のところは 何分の何？";
+    const curN = k==="equiv" && og.step===0 ? og.n0 : n;
+    const fr = `<span class="ogfrac big"><span class="${og.den!=null?"cur":""}">${og.den!=null ? (og.inp||"") : ""}</span><i></i><span class="${og.den==null?"cur":""}">${og.den!=null ? og.den : (og.inp||"")}</span></span>`;
+    const extra = k==="add" ? `<div class="ogcap">${ogFrac(og.colA.length, n)} ＋ ${ogFrac(og.colB.length, n)} ＝ ？</div>` : "";
+    $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="ogSay">${say || (og.den==null ? `ひらいたよ！ 折り目で いくつに 分かれた？（分母）` : `色のところは いくつ分？（分子）`)}</div>
+      <div class="mmprog">${og.round+1} / ${og.rounds}　｜　せいかい ${og.ok}</div>
+      <div class="ogstage open">${pic}</div>${extra}
+      <div class="mmans"><span class="mmlabel">${og.den==null?"いくつに 分かれた？":q}</span>${fr}</div>
+      <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(x=>`<button data-ok2="${x}" class="${x==="OK"?"primary":""}">${x==="OK"?"こたえる":x}</button>`).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-ok2]").forEach(b=>b.onclick=()=>{
+      const x = b.dataset.ok2; if (x==="⌫") og.inp = og.inp.slice(0,-1); else if (x==="OK"){ if (og.inp!=="") ogAnswer(+og.inp, curN); return; } else if (og.inp.length<2) og.inp += x;
+      const sp = $("qzBody").querySelectorAll(".ogfrac.big span"); if (og.den==null) sp[1].textContent = og.inp||""; else sp[0].textContent = og.inp||""; });
+  }
+  function ogAnswer(v, curN){
+    og.inp = "";
+    const k = og.kind, n = og.n;
+    if (og.den==null){
+      if (v===curN){ og.den = v; qzTone([[700,0,.08]]); return ogAsk("happy", `そう！ ${v}こに 分かれたね。分母は ${v}。こんどは 色のところ（分子）`); }
+      og.miss = true; qzTone([[300,0,.2]]); return ogAsk("oops", "おしい！ 折り目（点線）で 分かれた へやの数を 1つずつ 数えよう");
+    }
+    const want = k==="equiv" && og.step===0 ? og.sel0.length : k==="add" ? og.colA.length + og.colB.length : og.colA.length;
+    if (v!==want){ og.miss = true; qzTone([[300,0,.2]]); return ogAsk("oops", k==="add" ? "おしい！ ピンクと青の へやを ぜんぶ 数えよう" : "おしい！ 色が ぬってある へやを 数えよう"); }
+    if (k==="equiv" && og.step===0){
+      og.step = 1; og.first = [want, curN]; og.den = null; qzTone([[700,0,.1]]);
+      $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG("happy")}</div><div class="qzsay">${ogFrac(want,curN)} だね！ もう1回 折って ひらくと…</div><div class="ogstage"><div class="ogpaper flap" style="clip-path:${ORI_FOLD[og.type][1]}"></div></div>`;
+      return setTimeout(()=>{ if (og) ogAsk("normal", `へやが ${n}こに ふえたよ。色の大きさは かわったかな？ 何分の何？ まず 分母`); }, 1600);
+    }
+    const good = !og.miss; if (good) og.ok++;
+    let msg;
+    if (k==="one") msg = `${ogFrac(1,n)}　${n}こに 同じ大きさに 分けた 1こ分`;
+    else if (k==="many") msg = `${ogFrac(want,n)}　${ogFrac(1,n)} が ${want}こ分`;
+    else if (k==="equiv") msg = `${ogFrac(og.first[0],og.first[1])} ＝ ${ogFrac(want,n)}　色の大きさは 同じ！ 分母と分子が どちらも 2ばい`;
+    else msg = `${ogFrac(og.colA.length,n)} ＋ ${ogFrac(og.colB.length,n)} ＝ ${ogFrac(want,n)}${want===n?`　＝ <b>1</b>　ぜんぶ あつまると 1！`:"　分子どうしを たすだけ"}`;
+    qzTone([[660,0,.12],[880,.1,.2]]); if (good) confetti();
+    const sq = $("qzBody").querySelector(".ogstage").innerHTML;
+    $("qzBody").innerHTML = `<div class="qzmascot ${good?"dance":""}">${mascotSVG(good?"dance":"happy")}</div><div class="qzsay">${good?"せいかい！":"できたね！"}</div><div class="ogstage open">${sq}</div><div class="ogcap big">${msg}</div>
+      <div class="row" style="justify-content:center"><button class="primary big" id="ogNext">${og.round+1>=og.rounds?"けっかを見る":"つぎへ"}</button></div>`;
+    $("ogNext").onclick = ()=>{ og.round++; if (og.round>=og.rounds) return ogEnd(); ogRound(); };
+  }
+  function ogEnd(){
+    const ex = loadEx(); ex.ogBest = ex.ogBest || {}; const sc = `${og.ok}/${og.rounds}`;
+    if (!ex.ogBest[og.lv] || og.ok > +ex.ogBest[og.lv].split("/")[0]) ex.ogBest[og.lv] = sc; saveEx(ex);
+    const l = og.lv, perfect = og.ok===og.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${og.rounds}問中 <b>${og.ok}</b>問 一度でせいかい</p><p>本物の折り紙でも 折って、ひらいて、色をぬってみよう。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="ogAgain">もう一度</button>${l<3?`<button id="ogUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("ogAgain").onclick = ()=>ogStart(l); if ($("ogUp")) $("ogUp").onclick = ()=>ogStart(l+1); $("qzMenu").onclick = closeQuiz;
+  }
+
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
@@ -5053,7 +5255,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
-    if (c.quiz==="area"){
+    if (c.quiz==="origami"){
+      $("modesAll").innerHTML = ""; $("docList").innerHTML = oriMenuHTML(); bindOriMenu($("docList"));
+    } else if (c.quiz==="area"){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = areaMenuHTML(); bindAreaMenu($("docList"));
     } else if (c.quiz==="kurai"){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = kuraiMenuHTML(); bindKuraiMenu($("docList"));
