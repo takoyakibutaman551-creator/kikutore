@@ -1,6 +1,6 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "3.28.0";
+const VERSION = "3.28.1";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./kurai_hissan.html", "./manifest.webmanifest",

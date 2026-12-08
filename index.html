@@ -371,6 +371,7 @@
   .kjbox>svg,.kjbox>canvas,.kjbox .kjans{position:absolute;inset:0;width:100%;height:100%}.kjbox canvas{touch-action:none;cursor:crosshair}
   .kjsvg.guide .kjp path{stroke:#d9d2d6;stroke-width:6}.kjsvg.guide .kjp path.ok{stroke:transparent}.kjsvg.guide .kjp path.next{stroke:#ffc2d6}
   .kjpad.write .kjsvg.guide .kjp{display:none}.kjsvg.guide .kjdot{fill:#ff4f88;animation:kjdot .9s ease-in-out infinite alternate}@keyframes kjdot{to{r:5.5;opacity:.6}}
+  .kjsn{font-weight:800;text-anchor:middle}.kjsn.done{font-size:6.5px;fill:#b48aa0;paint-order:stroke;stroke:#fff;stroke-width:1.6px}.kjsn.now circle{fill:#ff4f88}.kjsn.now text{font-size:7.5px;fill:#fff;font-weight:900;text-anchor:middle}
   .kjsvg.ink polyline{fill:none;stroke:#3c2832;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
   .kjans{background:rgba(255,255,255,.72);border-radius:4px}.kjans svg{width:100%;height:100%}.kjsvg.ans .kjp path{stroke:#e53935;stroke-width:3.5}.kjsvg.ans .kjgrid rect{fill:none}
   .kjbtns{justify-content:center;gap:8px;margin-top:4px}
@@ -586,7 +587,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.1</span></p>
 </header>
 
 <main>
@@ -5374,7 +5375,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   /* ----- 書く ところ（なぞり・書き取り） ----- */
   function kjPad(e, mode){
-    return `<div class="kjpad ${mode}"><div class="kjbox" id="kjBox">${kjSVG(e, {k:"guide", cls:i=>mode==="trace"?"g":"h"})}<svg viewBox="0 0 109 109" class="kjsvg ink" id="kjInk"></svg><canvas id="kjCv"></canvas></div></div>`;
+    return `<div class="kjpad ${mode}"><div class="kjbox" id="kjBox">${kjSVG(e, {k:"guide", cls:i=>mode==="trace"?"g":"h"})}<svg viewBox="0 0 109 109" class="kjsvg ink" id="kjInk"></svg><svg viewBox="0 0 109 109" class="kjsvg numl" id="kjNumL"></svg><canvas id="kjCv"></canvas></div></div>`;
   }
   function kjBindPad(e, onStroke){
     const box = $("kjBox"), cv = $("kjCv"), r = box.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
@@ -5407,8 +5408,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("kjSkip").onclick = kjNextLearn;
     const strokesDone = [];
     const mark = () => { const g = $("kjBox").querySelector(".guide"); g.querySelectorAll(".kjp path").forEach((p,i)=>{ p.classList.toggle("ok", i<kj.done); p.classList.toggle("next", i===kj.done); });
-      g.querySelectorAll(".kjdot").forEach(x=>x.remove());
-      if (kj.done < e.n){ const a = ref[kj.done][0]; g.insertAdjacentHTML("beforeend", `<circle class="kjdot" cx="${a[0]}" cy="${a[1]}" r="4.2"/>`); } };
+      g.querySelectorAll(".kjdot").forEach(x=>x.remove()); const nl = $("kjNumL");
+      const pos = i => { const a = ref[i][0], b = ref[i][2], dx = a[0]-b[0], dy = a[1]-b[1], l = Math.hypot(dx,dy)||1;
+        return [Math.min(103, Math.max(6, a[0]+dx/l*9)), Math.min(103, Math.max(6, a[1]+dy/l*9))]; };
+      let h = "", dot = "";
+      for (let i=0;i<Math.min(kj.done, e.n);i++){ const [x,y] = pos(i); h += `<text class="kjsn done" x="${x.toFixed(1)}" y="${(y+2.5).toFixed(1)}">${i+1}</text>`; }
+      if (kj.done < e.n){ const a = ref[kj.done][0], [x,y] = pos(kj.done);
+        dot = `<circle class="kjdot" cx="${a[0]}" cy="${a[1]}" r="4.2"/>`; h += `<g class="kjsn now"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6"/><text x="${x.toFixed(1)}" y="${(y+2.6).toFixed(1)}">${kj.done+1}</text></g>`; }
+      g.insertAdjacentHTML("beforeend", dot); if (nl) nl.innerHTML = h; };
     mark();
     $("kjRedo").onclick = ()=>{ kj.done = 0; strokesDone.length = 0; kjInk([]); mark(); $("kjSay").innerHTML = "うすい 字を なぞろう。<b>1画め</b>は 赤い ●から"; };
     kjBindPad(e, (u, cx, W)=>{
