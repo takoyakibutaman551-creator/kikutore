@@ -382,6 +382,9 @@
   .kjbig{display:flex;justify-content:center}.kjbig svg{width:170px;height:170px}.kjsvg .kjp path.gray{stroke:#c8c0c4}.kjsvg .kjp path.red{stroke:#e53935;stroke-width:5}
   .kjch button{font-size:22px}.kjch button.ok{background:#e6f7ea;border-color:#4caf50}.kjch button.ng{background:#ffe6e6;border-color:#e53935}
   .kjstars{font-size:28px;color:#f4b400;letter-spacing:3px;margin:4px 0}.kjbigtxt{font-size:24px;color:#c2185b}
+  .sfhelp{position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+  .sfbox{background:#fff;border-radius:18px;padding:16px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px}.sfbox ol{padding-left:1.3em;margin:8px 0;line-height:1.6}
+  .sfurl{width:100%;font-size:13px;padding:8px;border:2px solid #f1c4d4;border-radius:10px;margin:6px 0;background:#fff8fb}.sfbox .row{justify-content:center;gap:8px}.sfmsg{font-size:13px;color:#c2185b;min-height:1.2em;margin:6px 0 0;text-align:center}
   .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
   .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
   .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -587,7 +590,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.1</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.2</span></p>
 </header>
 
 <main>
@@ -797,13 +800,13 @@
   <div class="qzbody" id="qzBody"></div>
 </div>
 <div class="pdfv" id="pdfv" style="display:none">
-  <div class="pvbar"><b id="pdfvTitle">PDF</b><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvClose">✕ 閉じる</button></div>
-  <div class="pvnote">全部のページが表示されないときや、ここから印刷できないときは「📤 アプリに送る」を押して、送り先で「プリント」かプリンターのアプリを選んでください。</div>
+  <div class="pvbar"><b id="pdfvTitle">PDF</b><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvSafari" style="display:none">🧭 Safari</button><button id="pdfvClose">✕ 閉じる</button></div>
+  <div class="pvnote">全部のページが表示されないときや、ここから印刷できないときは「📤 アプリに送る」を押して、送り先で「プリント」かプリンターのアプリを選んでください。iPhone・iPadで うまく いかないときは「🧭 Safari」→ 共有ボタン（□↑）→「プリント」。</div>
   <div id="pdfvPages" class="pdfpages"></div>
 </div>
 <div class="pv" id="pv" style="display:none">
-  <div class="pvbar"><b>印刷プレビュー</b><button class="primary" id="pvPrint">🖨 印刷する</button><button id="pvClose">✕ 閉じる</button></div>
-  <div class="pvnote" id="pvNote" style="display:none">iPhone・iPadのホーム画面アプリでは「印刷する」を押しても印刷画面が出ないことがあります。そのときは、この画面で中身を確認し、印刷はパソコンか、Safariでこのページを開いて行ってください。</div>
+  <div class="pvbar"><b>印刷プレビュー</b><button class="primary" id="pvPrint">🖨 印刷する</button><button id="pvSafari" style="display:none">🧭 Safari</button><button id="pvClose">✕ 閉じる</button></div>
+  <div class="pvnote" id="pvNote" style="display:none">iPhone・iPadのホーム画面アプリでは「印刷する」を押しても印刷画面が出ないことがあります。そのときは「🧭 Safari」を押して、Safariで おなじ プリントを えらんで 印刷してください（Safariでは 設定が はじめの 状態に もどることが あります）。</div>
   <div class="pvbody" id="pvBody"></div>
 </div>
 <div class="print-area" id="printAnswer"></div>
@@ -3439,8 +3442,36 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   $("pvPrint").onclick = ()=>{ try { window.print(); } catch(e){} };
   $("pvClose").onclick = closePreview;
-  const iosApp = navigator.standalone === true || (/iPhone|iPad|iPod/.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches);
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  const iosApp = navigator.standalone === true || (isIOS && window.matchMedia("(display-mode: standalone)").matches);
   if (iosApp) $("pvNote").style.display = "";
+  /* ---------- iPhone・iPad：Safariで ひらいて 印刷する ---------- */
+  function openInSafari(path){
+    const url = new URL(path || "./", location.href).href;
+    if (!iosApp){ const w = window.open(url, "_blank"); if (!w) location.href = url; return; }
+    let left = false; const onHide = ()=>{ if (document.hidden) left = true; };
+    document.addEventListener("visibilitychange", onHide);
+    location.href = "x-safari-" + url;            // iOS 17 以降：Safariで ひらく
+    setTimeout(()=>{ document.removeEventListener("visibilitychange", onHide); if (!left) showSafariHelp(url); }, 1500);
+  }
+  function showSafariHelp(url){
+    let d = $("sfHelp");
+    if (!d){ d = document.createElement("div"); d.id = "sfHelp"; d.className = "sfhelp"; document.body.appendChild(d); }
+    const isPdf = /\.pdf$/i.test(url);
+    d.innerHTML = `<div class="sfbox"><b>🧭 Safariで ひらいて 印刷</b>
+      <ol><li>下の「アドレスを コピー」を おす</li><li>Safari を ひらいて、上の アドレス欄に 貼りつけて ひらく</li><li>${isPdf ? "PDFが ひらいたら、共有ボタン（□↑）→「プリント」" : "印刷したい プリントを ひらいて「🖨 印刷する」"}</li></ol>
+      <input class="sfurl" readonly value="${url}">
+      <div class="row"><button class="primary" id="sfCopy">📋 アドレスを コピー</button><button id="sfClose">とじる</button></div><p class="sfmsg" id="sfMsg"></p></div>`;
+    d.style.display = "flex";
+    $("sfCopy").onclick = async ()=>{ const inp = d.querySelector(".sfurl"); let ok = false;
+      try { await navigator.clipboard.writeText(url); ok = true; } catch(e){ try { inp.select(); ok = document.execCommand("copy"); } catch(_){} }
+      $("sfMsg").textContent = ok ? "コピーしました。Safariの アドレス欄に 貼りつけてね。" : "コピーできませんでした。上の アドレスを 長押しして コピーしてください。"; };
+    $("sfClose").onclick = ()=>{ d.style.display = "none"; };
+  }
+  if (isIOS){
+    $("pdfvSafari").style.display = ""; $("pdfvSafari").onclick = ()=>openInSafari(viewing);
+    if (iosApp){ $("pvSafari").style.display = ""; $("pvSafari").onclick = ()=>openInSafari("./"); }
+  }
 
   /* ---------- 音声 ---------- */
   const synth = window.speechSynthesis;
@@ -5809,9 +5840,10 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     } else if (c.doc){
       $("modesAll").innerHTML = "";
       $("docList").innerHTML = DOCS.filter(d=>d.cat===c.id).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
-        <div class="row"><button class="primary" data-view="${d.f}">📖 見る</button><button data-send="${d.f}">📤 アプリに送る（印刷）</button></div></div>`).join("");
+        <div class="row"><button class="primary" data-view="${d.f}">📖 見る</button><button data-send="${d.f}">📤 アプリに送る（印刷）</button>${isIOS?`<button data-safari="${d.f}">🧭 Safariで ひらく</button>`:""}</div></div>`).join("");
       document.querySelectorAll("#docList [data-view]").forEach(b=>b.onclick=()=>openPdfViewer(b.dataset.view));
       document.querySelectorAll("#docList [data-send]").forEach(b=>b.onclick=()=>sharePdfFile(b.dataset.send));
+      document.querySelectorAll("#docList [data-safari]").forEach(b=>b.onclick=()=>openInSafari(b.dataset.safari));
     } else {
       $("docList").innerHTML = "";
       const ms = modesOf(c);
