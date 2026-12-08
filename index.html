@@ -347,6 +347,10 @@
   .wren{text-align:center;font-size:22px;font-weight:900}.wren .pay{color:#1f6fb2}.wren .off{color:#e53935}
   .wrlines{display:flex;flex-direction:column;align-items:center;gap:2px}.wrln{font-size:17px;font-weight:800}.wrln b{color:#e53935;margin-left:6px}
   .wrf{font-size:20px;color:#3c2832}
+  .wrtape.c4{grid-template-columns:repeat(4,1fr)}.wrtape.c5{grid-template-columns:repeat(5,1fr)}
+  .wrtn .ogfrac,.wrfn .ogfrac,.wrln .ogfrac,.qzsay .ogfrac{font-size:13px}.wrln .ogfrac{font-size:15px;color:#e53935}
+  .wrtn{align-items:center}.wrfn{text-align:center;font-size:13px;color:#7a2e4c;margin-top:4px;background:#fff8e1;border-radius:8px;padding:3px 6px}
+  .mmlabel small{font-size:12px;color:#c2456f}
   .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
   .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
   .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -552,7 +556,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.26.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.27.0</span></p>
 </header>
 
 <main>
@@ -3641,7 +3645,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"origamiP", f:"origami_cards.pdf", t:"折り方カード（1/2・1/4・1/8）", d:"長方形に折る・三角に折る の2通り。折る → ひらく → 色をぬる の流れを絵で。"},
     {cat:"origamiP", f:"origami_board.pdf", t:"黒板用の大きな正方形（折り線入り）", d:"2つ・4つ・8つに分ける（長方形・三角）の6まい。切りとって、点線で折って、色をぬる。A4いっぱいの大きさ。"},
     {cat:"origamiP", f:"origami_work_mondai.pdf", t:"折り紙で分数 ワーク　問題4まい", d:"① 色のところを分数で ② 分数のぶん色をぬる ③ 同じ大きさの分数（1/2＝2/4）④ 分数のたし算と「1」。"},
-    {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題5まい", d:"○円引・半額・1割引・2〜5割引・％OFF を 1まいずつ。品物の絵と シール、テープの図つき。"},
+    {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題6まい", d:"○円引・半額・1割引・2〜5割引・％OFF・分数で考える を 1まいずつ。品物の絵と シール、テープの図つき。"},
     {cat:"wariP", f:"wari_kotae.pdf", t:"わりびきシール ワーク　こたえ", d:"とちゅうの 式（1わり → やすくなる ぶん → かう ねだん）も 赤で。"},
     {cat:"wariP", f:"wari_sticker.pdf", t:"シールの 見本と よみかた", d:"30円引・100円引・半額・1〜5割引・10/20/50％OFF。切りとって 品物に はり、おみせやさんごっこにも。"},
     {cat:"origamiP", f:"origami_work_kotae.pdf", t:"折り紙で分数 ワーク　こたえ", d:"分数と、ぬるところを赤・色で。"},
@@ -5129,7 +5133,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
 
   /* ---------- おみせの わりびきシール（○円引・半額・○割引・％OFF） ---------- */
   const WARI = {"goods": {"onigiri": {"n": "おにぎり", "lo": 100, "hi": 200, "svg": "<path d=\"M30 8 C36 8 52 36 52 44 C52 51 46 53 30 53 C14 53 8 51 8 44 C8 36 24 8 30 8Z\" fill=\"#fff\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"36\" width=\"22\" height=\"17\" rx=\"2\" fill=\"#2f3b2f\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"26\" r=\"3\" fill=\"#e85a5a\"/>"}, "pan": {"n": "メロンパン", "lo": 100, "hi": 300, "svg": "<path d=\"M7 40 C7 18 53 18 53 40 C53 47 7 47 7 40Z\" fill=\"#f3c46b\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16 26 L40 44 M26 21 L48 38 M12 34 L28 46 M44 24 L20 44 M34 21 L12 38 M50 32 L36 45\" stroke=\"#d99a36\" stroke-width=\"1.6\"/>"}, "juice": {"n": "ジュース", "lo": 100, "hi": 200, "svg": "<rect x=\"20\" y=\"16\" width=\"20\" height=\"38\" rx=\"5\" fill=\"#ffb347\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"6\" width=\"12\" height=\"11\" rx=\"2\" fill=\"#7cc6ff\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"28\" width=\"20\" height=\"13\" fill=\"#fff\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"34.5\" r=\"4\" fill=\"#ff8c1a\"/>"}, "ringo": {"n": "りんご", "lo": 100, "hi": 300, "svg": "<path d=\"M30 18 C20 10 6 16 8 32 C10 48 22 56 30 51 C38 56 50 48 52 32 C54 16 40 10 30 18Z\" fill=\"#e84a4a\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M30 18 V8\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M31 11 C36 4 44 6 46 9 C41 13 35 13 31 11Z\" fill=\"#6cc04a\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"}, "bento": {"n": "おべんとう", "lo": 400, "hi": 900, "svg": "<rect x=\"6\" y=\"14\" width=\"48\" height=\"36\" rx=\"4\" fill=\"#f6efe2\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"14\" x2=\"30\" y2=\"50\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"32\" x2=\"54\" y2=\"32\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"24\" r=\"2\" fill=\"#333\"/><circle cx=\"22\" cy=\"30\" r=\"2\" fill=\"#333\"/><circle cx=\"15\" cy=\"40\" r=\"2\" fill=\"#333\"/><circle cx=\"23\" cy=\"42\" r=\"2\" fill=\"#333\"/><circle cx=\"42\" cy=\"23\" r=\"6\" fill=\"#ffd34d\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M35 41 h14\" stroke=\"#7cc04a\" stroke-width=\"6\" stroke-linecap=\"round\"/>"}, "cake": {"n": "ケーキ", "lo": 300, "hi": 600, "svg": "<path d=\"M8 46 L52 46 L52 30 L8 22Z\" fill=\"#fff6e0\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M8 22 L52 30 L52 36 L8 28Z\" fill=\"#ffd1e0\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"20\" r=\"6\" fill=\"#e84a4a\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M28 14 l2 -4 l2 4\" fill=\"#6cc04a\"/>"}, "note": {"n": "ノート", "lo": 100, "hi": 300, "svg": "<rect x=\"12\" y=\"6\" width=\"36\" height=\"48\" rx=\"3\" fill=\"#7cb7ff\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"14\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#fff\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"12\" y1=\"6\" x2=\"12\" y2=\"54\" stroke=\"#3c2832\" stroke-width=\"5\"/>"}, "pencil": {"n": "えんぴつ", "lo": 100, "hi": 200, "svg": "<g transform=\"rotate(-35 30 30)\"><rect x=\"12\" y=\"24\" width=\"30\" height=\"12\" fill=\"#ffcf3f\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M42 24 L54 30 L42 36Z\" fill=\"#f6d7b0\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M50 28 L54 30 L50 32Z\" fill=\"#3c2832\"/><rect x=\"6\" y=\"24\" width=\"7\" height=\"12\" rx=\"2\" fill=\"#ff9cb8\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/></g>"}, "omocha": {"n": "おもちゃの車", "lo": 500, "hi": 2000, "svg": "<rect x=\"6\" y=\"26\" width=\"48\" height=\"16\" rx=\"5\" fill=\"#4caf50\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16 26 L22 14 H38 L44 26Z\" fill=\"#a5d6a7\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"18\" cy=\"44\" r=\"6\" fill=\"#555\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"44\" r=\"6\" fill=\"#555\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"}, "nuigurumi": {"n": "ぬいぐるみ", "lo": 800, "hi": 2000, "svg": "<circle cx=\"18\" cy=\"14\" r=\"7\" fill=\"#c98b5a\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"14\" r=\"7\" fill=\"#c98b5a\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"30\" cy=\"28\" r=\"17\" fill=\"#d9a06b\" stroke=\"#3c2832\" stroke-width=\"2\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"34\" rx=\"8\" ry=\"6\" fill=\"#f3d9bd\"/><circle cx=\"24\" cy=\"25\" r=\"2\" fill=\"#333\"/><circle cx=\"36\" cy=\"25\" r=\"2\" fill=\"#333\"/><circle cx=\"30\" cy=\"31\" r=\"2\" fill=\"#333\"/>"}}};
-  const WR_LV = [["en","○円引き シール","ねだんから シールの お金を ひく"],["han","半額（はんがく）シール","はんぶんの ねだん"],["w1","1割引き シール","10こに わけた 1つぶんを ひく"],["wn","2〜5割引き シール","1わりの いくつぶんを ひく"],["pc","％OFF シール","10％＝1わり"]];
+  const WR_LV = [["en","○円引き シール","ねだんから シールの お金を ひく"],["han","半額（はんがく）シール","はんぶんの ねだん"],["w1","1割引き シール","10こに わけた 1つぶんを ひく"],["wn","2〜5割引き シール","1わりの いくつぶんを ひく"],["pc","％OFF シール","10％＝1わり"],["fr","分数で 考える","3わり＝3/10。かうのは のこりの 7/10"]];
+  const wrG = (a,b) => b ? wrG(b, a%b) : a;
   const WR_READ = {en:v=>`${v}えん びき`, han:()=>"はんがく", wari:v=>`${v}わり びき`, pc:v=>`${v}パーセント オフ`};
   let wr = null;
   function wrSticker(kind, v){
@@ -5147,6 +5152,17 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         return {k, p, kind:"en", v:off, n:0, off, pay:p-off, steps:[{q:"いくらで かえる？", f:`${p} − ${off} ＝`, a:p-off}]}; }
       if (lv==="han"){ const p = pick(g.lo, g.hi, 20); if (!p) continue;
         return {k, p, kind:"han", v:0, n:1, cells:2, off:p/2, pay:p/2, steps:[{q:"はんぶんは 何円？（これが かう ねだん）", f:`${p} ÷ 2 ＝`, a:p/2, cell:true}]}; }
+      if (lv==="fr"){
+        const opts = [["han",0,1,2],["pc",50,1,2],["pc",25,1,4],["pc",20,1,5],["wari",2,1,5],["wari",1,1,10],["wari",3,3,10],["wari",4,2,5],["pc",30,3,10]];
+        const [kind,v,rn,rd] = opts[rint(0,opts.length-1)];
+        const p = kind==="han" ? pick(g.lo, g.hi, 20) : pick(Math.max(100,g.lo), g.hi, 100); if (!p) continue;
+        const pn = rd-rn, one = p/rd;
+        const tenths = kind==="wari" ? v : kind==="pc" && v%10===0 ? v/10 : null;
+        return {k, p, kind, v, n:rn, cells:rd, frac:[rn,rd], tenths, off:one*rn, pay:one*pn, steps:[
+          {q:"ひくのは ねだんの 何分の何？", fr:[rn,rd], f:""},
+          {q:"かうのは ねだんの 何分の何？", fr:[pn,rd], f:`1 − ${rn}/${rd} ＝`},
+          {q:"いくらで かえる？", f:`${p} × ${pn}/${rd} ＝ ${p} ÷ ${rd} × ${pn} ＝`, a:one*pn}]};
+      }
       const p = pick(Math.max(100,g.lo), g.hi, 100); if (!p) continue;
       const n = lv==="w1" ? 1 : lv==="wn" ? rint(2,5) : [1,2,3,5][rint(0,3)], one = p/10;
       const steps = [{q:"1わり（10こに わけた 1つ）は 何円？", f:`${p} ÷ 10 ＝`, a:one, cell:true}];
@@ -5158,45 +5174,62 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function wariMenuHTML(){
     const best = loadEx().wrBest || {};
     return `<div class="qzlist"><div class="qzset"><b>🏷️ おみせの わりびきシール</b>
-      <p class="qznote">スーパーで 見かける シール（○円引・半額・○割引・％OFF）の ねだんを 計算します。わりびきは「テープの図」で、10こに わけた いくつぶんを ひくのか を 見ながら すすめます。</p>
+      <p class="qznote">スーパーで 見かける シール（○円引・半額・○割引・％OFF）の ねだんを 計算します。わりびきは「テープの図」で、10こに わけた いくつぶんを ひくのか を 見ながら すすめます。Lv6 では わりびきを 分数（3わり＝3/10、半額＝1/2、25％＝1/4）で 考え、かうのは のこりの ぶん（1 − ひく ぶん）として 計算します。</p>
       <div class="wrsamp">${[["en",30],["han",0],["wari",2],["pc",20]].map(([k,v])=>`<span>${wrSticker(k,v)}<small>${WR_READ[k](v)}</small></span>`).join("")}</div></div>
       <div class="qzset"><div class="qzsteps">${WR_LV.map(([id,t,d],i)=>`<button data-wrl="${i}">Lv${i+1}　${t}<small>${d}${best[id]?`　ベスト ${best[id]}`:""}</small></button>`).join("")}</div></div></div>`;
   }
   function bindWariMenu(root){ root.querySelectorAll("[data-wrl]").forEach(b=>b.onclick=()=>wrStart(+b.dataset.wrl)); }
   function wrStart(lv){ wr = {lv, round:0, rounds:5, ok:0, last:null}; openQuizShell(`🏷️ わりびきシール　Lv${lv+1} ${WR_LV[lv][1]}`); wrRound(); }
-  function wrRound(){ const q = wrGen(WR_LV[wr.lv][0], wr.last); wr.last = q; Object.assign(wr, {q, si:0, inp:"", miss:false, done:false}); wrDraw("normal", q.kind==="en" ? "シールの お金を ねだんから ひこう" : q.kind==="han" ? "半額は ねだんの はんぶん。2つに わけよう" : (q.kind==="pc" ? `${q.v}％は ${q.n}わり。` : "") + "まず 1わりを 出そう"); }
+  function wrRound(){ const q = wrGen(WR_LV[wr.lv][0], wr.last); wr.last = q; Object.assign(wr, {q, si:0, inp:"", den:null, miss:false, done:false}); wrDraw("normal", q.frac ? "わりびきを 分数で 考えよう。テープを 見て、ひく ぶんは ぜんたいの 何分の何？" : q.kind==="en" ? "シールの お金を ねだんから ひこう" : q.kind==="han" ? "半額は ねだんの はんぶん。2つに わけよう" : (q.kind==="pc" ? `${q.v}％は ${q.n}わり。` : "") + "まず 1わりを 出そう"); }
   function wrDraw(mood, say){
     const q = wr.q, g = WARI.goods[q.k], st = q.steps[wr.si];
-    const cellKnown = q.steps.some((s,i)=>s.cell && (i<wr.si || wr.done));
+    const cellKnown = q.steps.some((s,i)=>s.cell && (i<wr.si || wr.done)) || (q.frac && wr.done);
     const per = q.cells ? q.p/q.cells : 0;
+    const showFr = q.cells && (!q.frac ? (wr.done || wr.si>0) : wr.si>=2 || wr.done);
+    const frNote = !q.frac ? "" : (q.kind==="han" ? `<div class="wrfn">半額 ＝ はんぶん ＝ ${ogFrac(1,2)}</div>` : q.tenths && q.cells!==10 ? `<div class="wrfn">${q.kind==="pc"?q.v+"％ ＝ ":""}${q.tenths}わり ＝ ${ogFrac(q.tenths,10)} ＝ ${ogFrac(q.n,q.cells)}（10マスを ${10/q.cells}マスずつ まとめると ${q.cells}マス）</div>` : q.kind==="pc" && q.v===25 ? `<div class="wrfn">25％ ＝ 100こに わけた 25こ ＝ ${ogFrac(1,4)}（4つに わけた 1つ）</div>` : `<div class="wrfn">${q.kind==="pc"?q.v+"％ ＝ ":""}${q.tenths}わり ＝ ${ogFrac(q.tenths,10)}</div>`);
     const tape = q.cells ? `<div class="wrtp"><div class="wrtl"><span>${q.p}円</span>${q.kind==="pc"?`<b>${q.v}％ ＝ ${q.n}わり</b>`:""}</div>
       <div class="wrtape c${q.cells}">${Array.from({length:q.cells},(_,i)=>`<div class="${i>=q.cells-q.n?"off":"pay"}">${cellKnown?per:"?"}</div>`).join("")}</div>
-      <div class="wrtn"><span class="pay">かう ぶん</span><span class="off">ひく ぶん（${q.cells===2?"はんぶん":q.n+"わり"}）</span></div></div>` : `<div class="wrtp"><div class="wren"><span class="pay">${q.p}円</span> − <span class="off">${q.off}円</span></div></div>`;
-    const done = q.steps.map((s,i)=>i<wr.si||wr.done ? `<div class="wrln ok"><span>${s.f}</span><b>${s.a}円</b></div>` : "").join("");
+      <div class="wrtn"><span class="pay">かう ぶん ${showFr?ogFrac(q.cells-q.n,q.cells):""}</span><span class="off">ひく ぶん${q.frac?(wr.si>=1||wr.done?"（"+ogFrac(q.n,q.cells)+"）":""):"（"+(q.cells===2?"はんぶん":q.n+"わり")+"）"}${showFr&&!q.frac?" ＝ "+ogFrac(q.n,q.cells):""}</span></div>${q.frac&&!(wr.si>=1||wr.miss||wr.done)?"":frNote}</div>` : `<div class="wrtp"><div class="wren"><span class="pay">${q.p}円</span> − <span class="off">${q.off}円</span></div></div>`;
+    const done = q.steps.map((s,i)=>i<wr.si||wr.done ? `<div class="wrln ok"><span>${s.fr?s.q.replace("何分の何？","")+" "+s.f:s.f}</span><b>${s.fr?ogFrac(s.fr[0],s.fr[1]):s.a+"円"}</b></div>` : "").join("");
+    const ansBox = st && st.fr ? `<span class="ogfrac big"><span class="${wr.den!=null?"cur":""}">${wr.den!=null?(wr.inp||""):""}</span><i></i><span class="${wr.den==null?"cur":""}">${wr.den!=null?wr.den:(wr.inp||"")}</span></span>` : `<span class="mmin" id="mmIn">${wr.inp||"　"}</span><span>円</span>`;
     $("qzBody").innerHTML = `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
       <div class="mmprog">${wr.round+1} / ${wr.rounds}　｜　せいかい ${wr.ok}</div>
       <div class="wrcard"><div class="wrgd"><svg viewBox="0 0 60 60">${g.svg}</svg><div class="wrst">${wrSticker(q.kind,q.v)}</div></div>
         <div class="wrinfo"><div class="wrname">${g.n}</div><div class="wrprice${wr.done?" x":""}">${q.p}円</div>${wr.done?`<div class="wrnew">${q.pay}円！</div>`:""}<div class="wrread">シール：${WR_READ[q.kind](q.v)}</div></div></div>
       ${tape}<div class="wrlines">${done}</div>
       ${wr.done ? `<div class="kbact"><button class="primary big" id="wrNext">${wr.round+1>=wr.rounds?"けっかを見る":"つぎへ"}</button></div>` :
-      `<div class="mmans"><span class="mmlabel">${st.q}<br><b class="wrf">${st.f}</b></span><span class="mmin" id="mmIn">${wr.inp||"　"}</span><span>円</span></div>
+      `<div class="mmans"><span class="mmlabel">${st.q}${st.fr?`<br><small>${wr.den==null?"まず 分母（いくつに わけた？）":"つぎは 分子（いくつぶん？）"}</small>`:""}<br><b class="wrf">${st.f}</b></span>${ansBox}</div>
        <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-wk="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>`}`;
     if (wr.done){ $("wrNext").onclick = ()=>{ wr.round++; if (wr.round>=wr.rounds) return wrEnd(); wrRound(); }; return; }
     $("qzBody").querySelectorAll("[data-wk]").forEach(x=>x.onclick=()=>{
-      const k = x.dataset.wk; if (k==="⌫") wr.inp = wr.inp.slice(0,-1); else if (k==="OK"){ if (wr.inp!=="") wrAnswer(+wr.inp); return; } else if (wr.inp.length<4) wr.inp += k;
-      $("mmIn").textContent = wr.inp || "　"; });
+      const k = x.dataset.wk, frq = st.fr;
+      if (k==="⌫") wr.inp = wr.inp.slice(0,-1);
+      else if (k==="OK"){ if (wr.inp==="") return; if (frq && wr.den==null){ wr.den = +wr.inp; wr.inp = ""; return wrDraw("normal", "分母は "+wr.den+"。つぎは 分子（いくつぶん？）"); } wrAnswer(+wr.inp); return; }
+      else if (wr.inp.length<(frq?2:4)) wr.inp += k;
+      if (frq){ const sp = $("qzBody").querySelectorAll(".ogfrac.big span"); if (wr.den==null) sp[1].textContent = wr.inp; else sp[0].textContent = wr.inp; }
+      else $("mmIn").textContent = wr.inp || "　"; });
   }
   function wrAnswer(v){
     const q = wr.q, st = q.steps[wr.si]; wr.inp = "";
+    if (st.fr){
+      const d = wr.den; wr.den = null;
+      if (d>0 && v*st.fr[1]===st.fr[0]*d){
+        qzTone([[700,0,.08]]); wr.si++;
+        const same = d!==st.fr[1] ? `（${ogFrac(v,d)} ＝ ${ogFrac(st.fr[0],st.fr[1])} おなじ 大きさ！）` : "";
+        return wrDraw("happy", wr.si===1 ? `そう！ ひくのは ${ogFrac(st.fr[0],st.fr[1])}${same}。のこりが かう ぶん だよ` : `そう！ かうのは ${ogFrac(st.fr[0],st.fr[1])}${same}。${q.cells}つに わけた ${st.fr[0]}つぶんの ねだんを 出そう`);
+      }
+      wr.miss = true; qzTone([[300,0,.2]]);
+      return wrDraw("oops", wr.si===0 ? `おしい！ テープは ${q.cells}マス。ひく ぶん（しましま）は ${q.n}マス だよ` : `おしい！ ぜんぶ（${ogFrac(q.cells,q.cells)}）から ひく ぶんを とると、のこりは 何マス？`);
+    }
     if (v===st.a){
       qzTone([[700,0,.08]]); wr.si++;
-      if (wr.si < q.steps.length){ const nx = q.steps[wr.si]; return wrDraw("happy", st.cell && q.cells===10 ? `そう！ 1マスは ${st.a}円。` + (q.n>1 ? `ひく ぶんは ${q.n}マス だね` : "ねだんから 1マスぶん ひこう") : "そう！ つぎは " + nx.q.replace(/？.*$/,"")); }
+      if (wr.si < q.steps.length){ const nx = q.steps[wr.si]; return wrDraw("happy", q.frac ? "そう！" : st.cell && q.cells===10 ? `そう！ 1マスは ${st.a}円。` + (q.n>1 ? `ひく ぶんは ${q.n}マス だね` : "ねだんから 1マスぶん ひこう") : "そう！ つぎは " + nx.q.replace(/？.*$/,"")); }
       wr.done = true; if (!wr.miss) wr.ok++;
       qzTone([[660,0,.12],[880,.1,.2]]); if (!wr.miss) confetti();
-      return wrDraw(wr.miss?"happy":"dance", `${q.p}円の ${q.kind==="en"?q.off+"円引き":q.kind==="han"?"半額":q.kind==="pc"?q.v+"％OFF":q.n+"割引き"}で <b>${q.pay}円</b>！ ${q.off}円 おとく！`);
+      return wrDraw(wr.miss?"happy":"dance", (q.frac ? `${ogFrac(q.cells-q.n,q.cells)}を かうから ` : "") + `${q.p}円の ${q.kind==="en"?q.off+"円引き":q.kind==="han"?"半額":q.kind==="pc"?q.v+"％OFF":q.v+"割引き"}で <b>${q.pay}円</b>！ ${q.off}円 おとく！`);
     }
     wr.miss = true; qzTone([[300,0,.2]]);
-    const hint = st.f.includes("÷ 10") ? `10で わると 0が 1つ へるよ（${q.p} → ${q.p/10}）` : st.f.includes("÷ 2") ? `はんぶんに しよう。${q.p}円を 2人で わけると 1人いくら？` : st.f.includes("×") ? `1マス ${q.p/10}円が ${q.n}こ。たすと？` : `ねだん ${q.p}円から ${q.off}円 ひくよ`;
+    const hint = q.frac ? `1マスは ${q.p} ÷ ${q.cells} ＝ ${q.p/q.cells}円。それが ${q.cells-q.n}マス` : st.f.includes("÷ 10") ? `10で わると 0が 1つ へるよ（${q.p} → ${q.p/10}）` : st.f.includes("÷ 2") ? `はんぶんに しよう。${q.p}円を 2人で わけると 1人いくら？` : st.f.includes("×") ? `1マス ${q.p/10}円が ${q.n}こ。たすと？` : `ねだん ${q.p}円から ${q.off}円 ひくよ`;
     wrDraw("oops", "おしい！ " + hint);
   }
   function wrEnd(){
