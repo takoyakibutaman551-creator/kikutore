@@ -1,11 +1,12 @@
 // 聞くトレ：オフライン用のしくみ
 // ★更新するときは、下の VERSION の数字を1つ上げてからアップロードしてください
-const VERSION = "3.27.0";
+const VERSION = "3.28.0";
 const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./kurai_hissan.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
-  "./pdf.min.mjs", "./pdf.worker.min.mjs"
+  "./pdf.min.mjs", "./pdf.worker.min.mjs",
+  "./kanji_g1.json", "./kanji_g2.json", "./kanji_g3.json", "./kanji_g4.json", "./kanji_g5.json", "./kanji_g6.json"
 ];
 
 self.addEventListener("install", e => {

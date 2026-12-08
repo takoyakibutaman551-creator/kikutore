@@ -1,0 +1,8 @@
+kanji_g1.json 〜 kanji_g6.json（漢字れんしゅう の データ）と、それを使った 漢字プリント について
+
+・筆順（ストローク）データ：KanjiVG（http://kanjivg.tagaini.net）
+  Copyright (C) 2009-2024 Ulrich Apel. Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0)
+  https://creativecommons.org/licenses/by-sa/3.0/
+  → このデータを使った部分（kanji_g*.json と 漢字プリント）も CC BY-SA 3.0 で公開します。
+・読み・用例：常用漢字表（平成22年 内閣告示）
+・学年：学年別漢字配当表（小学校学習指導要領 2017年告示・2020年度実施）
