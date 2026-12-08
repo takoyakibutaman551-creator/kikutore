@@ -469,7 +469,8 @@
   .print-area{display:none}
 
   /* ===== 印刷 ===== */
-  @page{size:A4 portrait;margin:10mm}
+  /* 余白を 0 に すると、ブラウザが 上下に アドレス・日付・タイトルを 入れなくなる（余白は .sheet の 内がわで とる） */
+  @page{size:A4 portrait;margin:0}
   /* 印刷用シート（印刷とプレビューで共通） */
   .sheet{width:190mm;margin:0 auto;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
   .sheet h1{font-size:15pt;margin:0 0 2mm;text-align:center;letter-spacing:.1em}
@@ -584,13 +585,15 @@
     body.p-answer #printAnswer{display:block}
     body.p-blank #printBlank{display:block}
     .sheet+.sheet{break-before:page}
+    html,body{margin:0!important}
+    .print-area .sheet{width:210mm;box-sizing:border-box;padding:10mm;margin:0}
   }
 </style>
 </head>
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.2</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.3</span></p>
 </header>
 
 <main>
