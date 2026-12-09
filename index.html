@@ -393,6 +393,26 @@
   .kgtimer{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px}.kgtimer b{color:#c2185b;font-size:16px;min-width:120px}
   .kgtips{font-size:12.5px;color:#7a2e4c;background:#fff8e1;border-radius:10px;padding:6px 10px;margin-top:8px}
   .msb{display:inline-block;margin-left:6px;font-size:11px;color:#f4b400;letter-spacing:1px;white-space:nowrap}.msb.due{color:#fff;background:#ff8a1a;border-radius:999px;padding:0 6px;letter-spacing:0;animation:kjdot .9s ease-in-out infinite alternate}.msb.done{color:#3a9e68;letter-spacing:0}
+  .tnshelf{position:relative;display:grid;gap:8px;max-width:330px;margin:6px auto;padding:10px;background:#a1887f;border-radius:10px;box-shadow:inset 0 0 0 4px #8d6e63}
+  .tnshelf.g3{grid-template-columns:repeat(3,1fr)}.tnshelf.g2{grid-template-columns:repeat(2,1fr);max-width:260px}
+  .tncell{position:relative;aspect-ratio:1/1;background:#fff8ec;border:none;border-bottom:5px solid #6d4c41;border-radius:6px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#5a4a42}
+  .tncell .tnpic{width:60%;height:auto}.tncell small{font-size:12px;font-weight:700;line-height:1.2}
+  .tncell:disabled{opacity:1;cursor:default}.tncell.bad:disabled{opacity:.35}.tncell.dim:disabled{opacity:.45}
+  .tncell.pop .tnpic{animation:mmpop .5s ease}.tncell.nw{box-shadow:0 0 0 3px #ffb74d}.tncell.put{background:#fff}
+  .tncell.right{box-shadow:0 0 0 3px #66bb6a;background:#f1fbf1}.tncell.fix{background:#fffde7;animation:tnglow .8s ease-in-out infinite alternate}
+  .tncell.bad{opacity:.35}.tncell.dim{opacity:.45}.tnno{position:absolute;top:3px;left:5px;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#e2668f;border-radius:999px;min-width:18px;line-height:18px}
+  @keyframes tnglow{from{box-shadow:0 0 0 2px #ffca28}to{box-shadow:0 0 0 6px #ffca28}}
+  .tncloth{position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(45deg,#7e57c2 0 10px,#9575cd 10px 20px);animation:tncloth .9s ease forwards;transform-origin:top}
+  @keyframes tncloth{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .tntray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto;max-width:360px}
+  .tntray button{width:74px;padding:4px;border-radius:12px;background:#fff;border:2px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;color:#5a4a42}
+  .tntray button.on{border-color:#e2668f;background:#ffe3ec;transform:translateY(-3px);box-shadow:0 3px 8px rgba(226,102,143,.3)}
+  .tntray .tnpic{width:44px;height:44px}.tntray small{font-size:12px}
+  .tnact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+  .tnbar{height:8px;max-width:330px;margin:4px auto;background:#eee;border-radius:4px;overflow:hidden}.tnbar i{display:block;height:100%;width:0;background:#ff8fb1;transition:width .1s linear}
+  .tnhint{width:100%;text-align:center;font-size:15px;line-height:1.7;color:#5a4a42}.tnseq{width:100%;text-align:center;font-size:13px;color:#666}
+  .tntip{text-align:center;font-size:13px;color:#6b5b62;margin:4px 12px}.tnok{font-size:14px;color:#2f8a2f;padding:12px}
+  .tnopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tnopt span{font-size:13px;min-width:64px}.tnopt button{font-size:13px;padding:6px 10px}.tnopt button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .msdue{background:#fff1e0;border:2px solid #ffb877;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:14px;color:#8a4a00}.msdue span{display:block;font-size:11.5px}
   .msnote{background:#f2fbf4;border-radius:10px;padding:6px 10px;font-size:13.5px;color:#2b6b45;line-height:1.6}
   #qzBody[data-rv="1"]::before{content:"🔁 おさらい：さっきと にた 問題";display:block;text-align:center;font-size:13px;font-weight:800;color:#8a4a00;background:#fff1e0;border:2px dashed #ffb877;border-radius:10px;padding:3px 8px;margin:0 auto 6px;max-width:320px}
@@ -624,7 +644,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.31.2</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.32.0</span></p>
 </header>
 
 <main>
@@ -893,6 +913,7 @@ const ICONS = {
   seiza: bg("#e6e9ff")+`<path d="M24 9 l4 9 l9.5 1 l-7 6.5 l2 9.5 l-8.5 -5 l-8.5 5 l2 -9.5 l-7 -6.5 l9.5 -1z" fill="#ffd25e" ${L}/>${face(24,24,.6)}<circle cx="38" cy="36" r="1.8" fill="#8fb3ff"/><circle cx="10" cy="34" r="1.4" fill="#8fb3ff"/>`,
   memo: bg("#fff1e0")+`<rect x="11" y="9" width="22" height="28" rx="3" fill="#fff" ${L}/><path d="M15 16 h14 M15 21 h10" ${L} stroke-width="1.6"/><text x="22" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#e2668f" font-family="sans-serif">3+5</text><circle cx="35" cy="13" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(35,14,.45)}`,
   kurai: bg("#fff4dc")+`<rect x="6" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><rect x="25" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><circle cx="14.5" cy="27" r="5.5" fill="#d98b4e" stroke="#9a5a26" stroke-width="1.4"/><circle cx="30.5" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="37" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="33.5" cy="31" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><path d="M6 12 h36" ${L} stroke-width="1.6"/>`,
+  tana: bg("#f3ebe4")+`<rect x="8" y="8" width="32" height="32" rx="2" fill="#bcaaa4" ${L}/><path d="M8 18.7 H40 M8 29.3 H40 M18.7 8 V40 M29.3 8 V40" ${L} stroke-width="1.4"/><circle cx="13.4" cy="13.4" r="3.2" fill="#ef5350"/><circle cx="34.6" cy="24" r="3.2" fill="#ffd54f"/><rect x="21" y="31.5" width="6" height="5.5" fill="#42a5f5"/>`,
   area: bg("#e6f0ff")+`${[0,1,2].map(i=>[0,1,2,3].map(j=>`<rect x="${9+j*7.5}" y="${13+i*7.5}" width="6.5" height="6.5" rx="1" fill="${j<2?"#ff8fb1":"#8fc7ff"}" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M9 38 h31" ${L} stroke-width="1.4"/>`,
   sakubun: bg("#fff0f5")+`<rect x="8" y="10" width="11" height="15" rx="2" fill="#ffd1e0" ${L}/><rect x="19" y="10" width="11" height="15" rx="2" fill="#d6e8ff" ${L}/><rect x="30" y="10" width="11" height="15" rx="2" fill="#d6f2e0" ${L}/><path d="M10 32 H38 M10 37 H32" ${L} stroke-width="2"/>`,
   kanji: bg("#eaf4ff")+`<rect x="9" y="9" width="30" height="30" rx="3" fill="#fff" ${L}/><path d="M24 9 V39 M9 24 H39" stroke="#c9d6e6" stroke-width="1" stroke-dasharray="2 2"/><path d="M15 17 H33 M24 13 V36 M16 27 L22 23 M32 27 L26 23" ${L} stroke-width="2.6"/>`,
@@ -3697,6 +3718,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
+    {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
@@ -3728,10 +3750,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"gacha",   kind:"app",    icon:"sakubun", name:"三つのことば ガチャ（作文）", doc:true, quiz:"gacha"},
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
+    {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
+    {cat:"tanaP", f:"tana_work_mondai.pdf", t:"たなおき ワーク　問題8まい", d:"上の たなを 見て おぼえたら、紙を 折って かくし、下の たなに 品物の 名前（絵でも よい）を 書きます。2×2 → 3×3 → 置いた順番 → 何が かわった？ の 4だんかい。"},
+    {cat:"tanaP", f:"tana_work_kotae.pdf", t:"たなおき ワーク　こたえ", d:"もとの 置き場所・順番・かわった 品物を 赤で。"},
+    {cat:"tanaP", f:"tana_sheet.pdf", t:"たなシート（3×3・2×2）と 品物カード", d:"A4いっぱいの たなと、切りとって 使う 品物カード18まい（＋白紙カード）。2人組で「1人が 置く → 布や 紙で かくす → もう1人が もどす」。"},
+    {cat:"tanaP", f:"tana_pair.pdf", t:"2人組の 進め方カード・きろく用紙", d:"進め方（見る時間・かくし方・声かけ）と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"tenbyo", f:"tenbyo_rittai.pdf", t:"立体の点つなぎ（左右を見くらべてうつす）", d:"左のお手本を見ながら、右の点をつないで同じ立体をかきます。眼球運動のトレーニングにも。5レベル40問（A4よこ・20枚）。印刷は「実際のサイズ（100%）」で。"},
     {cat:"nurie", f:"nurie_mondai.pdf", t:"計算ぬりえ　問題（50ます3枚・100ます6枚）", d:"マスの計算をして、きまりに合う答えのマスをぬると絵がうかび上がります。50ます（たし算）→ 100ます（たし算・ひき算・かけ算九九）。かかった時間も書けます。"},
     {cat:"nurie", f:"nurie_kotae.pdf",  t:"計算ぬりえ　こたえ", d:"全部の答えと、ぬったときの絵（色つき）。まるつけと、絵の答え合わせに。"},
@@ -4084,7 +4111,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (tn){ tnClear(); tn = null; } wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -5991,6 +6018,198 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("ogAgain").onclick = ()=>ogStart(l); if ($("ogUp")) $("ogUp").onclick = ()=>ogStart(l+1); $("qzMenu").onclick = closeQuiz;
   }
 
+  /* ---------- たなおき：品物の絵（オリジナル） ---------- */
+  const TN_L = `stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+  const TN_ITEMS = [
+    ["ringo","りんご",`<path d="M20 12 C12 8 6 13 7 21 C8 30 14 35 20 33 C26 35 32 30 33 21 C34 13 28 8 20 12 Z" fill="#ef5350" ${TN_L}/><path d="M20 12 V6" fill="none" ${TN_L}/><path d="M21 8 C24 4 29 5 30 7 C27 10 23 10 21 8 Z" fill="#66bb6a" ${TN_L}/>`],
+    ["kagi","かぎ",`<circle cx="12" cy="20" r="7" fill="#ffd54f" ${TN_L}/><circle cx="12" cy="20" r="2.6" fill="#fff" ${TN_L}/><path d="M19 18 H35 V22 H19 Z" fill="#ffd54f" ${TN_L}/><path d="M29 22 V27 H32 V22 M24 22 V26 H26.5 V22" fill="#ffd54f" ${TN_L}/>`],
+    ["megane","めがね",`<circle cx="12" cy="21" r="6.5" fill="#e3f2fd" ${TN_L}/><circle cx="28" cy="21" r="6.5" fill="#e3f2fd" ${TN_L}/><path d="M18.5 20 Q20 17.5 21.5 20 M5.5 19 L3 15 M34.5 19 L37 15" fill="none" ${TN_L}/>`],
+    ["saifu","さいふ",`<path d="M7 17.5 H33 C35.5 27 31 34.5 20 34.5 C9 34.5 4.5 27 7 17.5 Z" fill="#e57373" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="13" cy="26" r="1.2" fill="#ffcdd2"/><circle cx="20" cy="28.5" r="1.2" fill="#ffcdd2"/><circle cx="27" cy="26" r="1.2" fill="#ffcdd2"/><circle cx="16.5" cy="31" r="1.1" fill="#ffcdd2"/><circle cx="23.5" cy="31" r="1.1" fill="#ffcdd2"/><path d="M6.5 18 Q20 12.5 33.5 18" fill="none" stroke="#5a4a42" stroke-width="4.6" stroke-linecap="round"/><path d="M6.5 18 Q20 12.5 33.5 18" fill="none" stroke="#fbc02d" stroke-width="2.4" stroke-linecap="round"/><path d="M18.4 15 V12.6 M21.6 15 V12.6" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="18" cy="10.6" r="2.5" fill="#fbc02d" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="22" cy="10.6" r="2.5" fill="#fbc02d" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`],
+    ["tokei","とけい",`<circle cx="20" cy="21" r="13" fill="#fff" ${TN_L}/><circle cx="20" cy="21" r="10.5" fill="#fff8e1" stroke="#5a4a42" stroke-width="1"/><path d="M20 21 V13.5 M20 21 L25.5 24" fill="none" ${TN_L}/><circle cx="20" cy="21" r="1.3" fill="#5a4a42"/><path d="M20 8 V5" ${TN_L}/>`],
+    ["boushi","ぼうし",`<path d="M9 26 C9 14 31 14 31 26 Z" fill="#42a5f5" ${TN_L}/><path d="M4 26 Q20 32 36 26 Q20 29 4 26 Z" fill="#1e88e5" ${TN_L}/><path d="M10 23 H30" stroke="#ffeb3b" stroke-width="2.4"/>`],
+    ["koppu","コップ",`<path d="M10 9 H30 L27 33 H13 Z" fill="#b3e5fc" ${TN_L}/><path d="M11.5 18 H28.5" stroke="#4fc3f7" stroke-width="1.4"/><path d="M14 22 V29" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`],
+    ["hasami","はさみ",`<path d="M17.6 22.5 Q19.5 12 27.5 3 Q26.5 13 23 21.2 Z" fill="#cfd8dc" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M22.4 22.5 Q20.5 12 12.5 3 Q13.5 13 17 21.2 Z" fill="#eceff1" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M18.8 22 L14.8 27.5 M21.2 22 L25.2 27.5" fill="none" stroke="#5a4a42" stroke-width="4.4" stroke-linecap="round"/><path d="M18.8 22 L14.8 27.5 M21.2 22 L25.2 27.5" fill="none" stroke="#ff8a65" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="12.5" cy="31" rx="5.2" ry="4.4" fill="#ff8a65" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="12.5" cy="31" rx="2.6" ry="2" fill="#fff" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="27.5" cy="31" rx="5.2" ry="4.4" fill="#ff8a65" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="27.5" cy="31" rx="2.6" ry="2" fill="#fff" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="20.3" r="1.6" fill="#5a4a42"/>`],
+    ["enpitsu","えんぴつ",`<g transform="rotate(-40 20 20)"><rect x="4" y="16" width="24" height="8" fill="#ffca28" ${TN_L}/><path d="M28 16 L36 20 L28 24 Z" fill="#ffe0b2" ${TN_L}/><path d="M33.5 18.8 L36 20 L33.5 21.2 Z" fill="#5a4a42"/><rect x="1" y="16" width="3.5" height="8" fill="#f48fb1" ${TN_L}/></g>`],
+    ["supuun","スプーン",`<ellipse cx="14" cy="13" rx="6" ry="8" transform="rotate(-35 14 13)" fill="#cfd8dc" ${TN_L}/><path d="M18 18.5 L32 34" fill="none" stroke="#5a4a42" stroke-width="4.4" stroke-linecap="round"/><path d="M18 18.5 L32 34" fill="none" stroke="#cfd8dc" stroke-width="2.2" stroke-linecap="round"/>`],
+    ["kasa","かさ",`<path d="M4 21 C4 12 11 6.5 20 6.5 C29 6.5 36 12 36 21 Q32 18 28 21 Q24 18 20 21 Q16 18 12 21 Q8 18 4 21 Z" fill="#ab47bc" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 6.5 Q13.5 12 12 21 M20 6.5 Q26.5 12 28 21" fill="none" stroke="#7b1fa2" stroke-width="1.1" stroke-linecap="round"/><path d="M20 21 V32 Q20 36 16 36 Q13 36 13 33" fill="none" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 6.5 V3" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`],
+    ["kutsu","くつ",`<path d="M6 14 H15 Q17 21 26 22 Q35 23 35 29 V31 H6 Z" fill="#ef6c00" ${TN_L}/><path d="M6 27 H35" fill="none" ${TN_L}/><path d="M16 18 L19 16 M19 20 L22 18" ${TN_L}/>`],
+    ["hon","ほん",`<path d="M20 11 Q13 7 5 9 V31 Q13 29 20 33 Q27 29 35 31 V9 Q27 7 20 11 Z" fill="#81c784" ${TN_L}/><path d="M20 11 V33" fill="none" ${TN_L}/><path d="M9 14 Q13 13 16 14.5 M9 18 Q13 17 16 18.5 M24 14.5 Q27 13 31 14 M24 18.5 Q27 17 31 18" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`],
+    ["denwa","でんわ",`<rect x="12" y="5" width="16" height="30" rx="3" fill="#546e7a" ${TN_L}/><rect x="14.5" y="9" width="11" height="20" rx="1" fill="#b2ebf2"/><circle cx="20" cy="32" r="1.4" fill="#fff"/>`],
+    ["banana","バナナ",`<path d="M10 9 C4.5 22 13 33.5 32 30.5 Q36.5 29.5 34.5 26 C23 27.5 15.5 20.5 15 9.5 Z" fill="#ffeb3b" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 15 C11 23 17 28.5 27 29.5" fill="none" stroke="#fbc02d" stroke-width="1.3" stroke-linecap="round"/><path d="M10 9.2 L10.6 5 L14.6 5.6 L15 9.5" fill="#8d6e63" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M34.5 26 Q36.5 29.5 32 30.5" fill="none" stroke="#5a4a42" stroke-width="2.6" stroke-linecap="round"/>`],
+    ["haburashi","はブラシ",`<g transform="rotate(-38 20 20)"><path d="M2 21 Q2 18.2 5 18.2 H21 Q24 18.2 25.5 19.6 H37.5 Q39 19.6 39 21 Q39 22.4 37.5 22.4 H25.5 Q24 23.8 21 23.8 H5 Q2 23.8 2 21 Z" fill="#4db6ac" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><rect x="27" y="13" width="11.5" height="6.6" rx="1.2" fill="#e3f2fd" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M29.3 14.2 V18.6 M31.6 14.2 V18.6 M33.9 14.2 V18.6 M36.2 14.2 V18.6" stroke="#64b5f6" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="21" r="1.1" fill="#fff"/></g>`],
+    ["tegami","てがみ",`<rect x="5" y="10" width="30" height="21" rx="2" fill="#fff" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M5 11 L20 23 L35 11" fill="none" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>`],
+    ["hana","はな",`<path d="M20 22 V36" stroke="#43a047" stroke-width="2.4"/><path d="M20 30 Q26 26 29 29 Q25 33 20 30 Z" fill="#66bb6a" ${TN_L}/>${[0,72,144,216,288].map(a=>`<ellipse cx="20" cy="9.5" rx="4.6" ry="6" transform="rotate(${a} 20 16)" fill="#f48fb1" ${TN_L}/>`).join("")}<circle cx="20" cy="16" r="3.6" fill="#ffeb3b" ${TN_L}/>`],
+  ];
+  const tnSVG = (k, cls="") => { const it = TN_ITEMS.find(x=>x[0]===k); return `<svg class="tnpic ${cls}" viewBox="0 0 40 40" aria-hidden="true">${it?it[2]:""}</svg>`; };
+  const tnName = k => (TN_ITEMS.find(x=>x[0]===k)||["",""])[1];
+  const TN_ROW = {2:["上","下"], 3:["上","まん中","下"]}, TN_COL = {2:["左","右"], 3:["左","まん中","右"]};
+  function tnPos(c, g){ const r = Math.floor(c/g), q = c%g, R = TN_ROW[g][r], C = TN_COL[g][q];
+    if (g===3 && r===1 && q===1) return "まん中"; return `${R}の だんの ${C}`; }
+  /* ---------- 脳くんの たなおき（どこに おいた？） ----------
+     見る → 布をかける → もとの場所へ。まちがえたら 同じ数・ちがう品物・ちがう配置の にた問題（rvLabel / rvAdvance） */
+  const TN_LV = [
+    ["場所を おぼえる（2〜3こ）","place",[2,3]],
+    ["場所を おぼえる（4〜5こ）","place",[4,5]],
+    ["おいた 順番も（3〜4こ）","order",[3,4]],
+    ["何が かわった？（4〜6こ）","change",[4,6]],
+    ["つみあげ（1こずつ ふえる）","stack",[2,2]],
+  ];
+  const TN_TIPS = ["「かぎは 上の だんの 左」のように、ことばに して 言うと おぼえやすいよ",
+    "2こずつ まとめて おぼえてみよう（「上の だんは りんごと とけい」）",
+    "たて・よこ・ななめの「形」で おぼえる 方法も あるよ",
+    "家でも「かぎは ここ」と おき場所を 決めて おくと、わすれにくく なるよ"];
+  var tn = null;
+  function tnOpt(){ const o = loadEx().tnOpt || {}; return {sec: o.sec!=null ? o.sec : 10, g: o.g || 3, voice: !!o.voice}; }
+  function tanaMenuHTML(){
+    const ex = loadEx(), best = ex.tnBest || {}, o = tnOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-tno="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("tn-")}<div class="qzset"><b>🗄️ 脳くんの たなおき ― どこに おいた？</b><p class="qznote">脳くんが たなに 品物を おきます。よく見て おぼえたら、布が かかります。品物を もとの 場所に もどそう。「かぎは どこ？」「めがねは？」を ふせぐ 練習にも なります。</p>
+      <div class="qzsteps">${TN_LV.map((l,i)=>`<button data-tnl="${i}">Lv${i+1}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("tn-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>見る 時間</span>${seg("sec",[[5,"5秒"],[10,"10秒"],[20,"20秒"],[0,"じぶんで"]])}</div>
+      <div class="tnopt"><span>たな</span>${seg("g",[[3,"3×3"],[2,"2×2（やさしい）"]])}</div>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <p class="qznote">「じぶんで」は 時間を はからず、「おぼえた！」を おすまで 見られます。こたえる 時間に せいげんは ありません。<br>「ことばで おぼえる 作戦」を おすと、時間が とまり、置き場所を 声で 読み上げます。</p></div></div>`;
+  }
+  function bindTanaMenu(root){
+    root.querySelectorAll("[data-tnl]").forEach(b=>b.onclick=()=>tnStart(+b.dataset.tnl));
+    root.querySelectorAll("[data-tno]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.tno.split(":"); const ex = loadEx();
+      ex.tnOpt = Object.assign({}, ex.tnOpt, {[k]: k==="voice" ? v==="true" : +v}); saveEx(ex); root.innerHTML = tanaMenuHTML(); bindTanaMenu(root); });
+  }
+  function tnClear(){ if (!tn) return; (tn.tm||[]).forEach(clearTimeout); tn.tm = []; if (tn.iv){ clearInterval(tn.iv); tn.iv = null; } try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function tnLater(f, ms){ const id = setTimeout(()=>{ if (tn) f(); }, ms); tn.tm.push(id); }
+  function tnStart(lv){
+    if (tn) tnClear(); const o = tnOpt(), kind = TN_LV[lv][1];
+    tn = {lv, kind, g:o.g, sec:o.sec, voice:o.voice, round:0, ok:0, rounds: kind==="stack" ? (o.g===2 ? 3 : 5) : 5, tm:[], stack:null};
+    openQuizShell(`🗄️ たなおき　Lv${lv+1}`); tnRound();
+  }
+  const tnPick = (n, not=[]) => TN_ITEMS.map(x=>x[0]).filter(k=>!not.includes(k)).sort(()=>Math.random()-.5).slice(0,n);
+  const tnCells = (n, g, not=[]) => Array.from({length:g*g},(_,i)=>i).filter(i=>!not.includes(i)).sort(()=>Math.random()-.5).slice(0,n);
+  function tnRound(){
+    tnClear(); const g = tn.g; let P;
+    if (tn.kind==="stack"){
+      if (!tn.stack || tn.review){ const n = tn.stack ? tn.stack.length : 2, ks = tnPick(n), cs = tnCells(n,g); tn.stack = ks.map((k,i)=>({k, c:cs[i]})); tn.newFrom = 0; }
+      else { const k = tnPick(1, tn.stack.map(x=>x.k))[0], c = tnCells(1, g, tn.stack.map(x=>x.c))[0]; tn.stack = tn.stack.concat([{k, c}]); tn.newFrom = tn.stack.length-1; }
+      P = tn.stack;
+    } else {
+      const [a,b] = TN_LV[tn.lv][2]; const n = Math.min(tn.review && tn.lastN ? tn.lastN : rint(a,b), g*g);
+      const ks = tnPick(n), cs = tnCells(n,g); P = ks.map((k,i)=>({k, c:cs[i]})); tn.newFrom = 0;
+    }
+    Object.assign(tn, {place:P, lastN:P.length, miss:false, ans:{}, seq:[], sel:null, tray:null, phase:"show", chg:null});
+    if (tn.kind==="change"){ const i = rint(0, P.length-1); tn.chg = {i, from:P[i].k, to:tnPick(1, P.map(x=>x.k))[0]}; }
+    tnShow();
+  }
+  function tnShelf(cells, opt={}){
+    const g = tn.g;
+    return `<div class="tnshelf g${g}">${Array.from({length:g*g},(_,c)=>{ const x = cells[c] || {};
+      return `<button class="tncell ${x.cls||""}" data-tnc="${c}" ${opt.dis?"disabled":""}>${x.k?tnSVG(x.k)+`<small>${tnName(x.k)}</small>`:""}${x.badge?`<i class="tnno">${x.badge}</i>`:""}</button>`; }).join("")}${opt.cloth?`<div class="tncloth"></div>`:""}</div>`;
+  }
+  function tnHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="tnSay">${say}</div>
+      <div class="mmprog">${tn.round+1} / ${tn.rounds}${tn.kind==="stack"?`　｜　品物 ${tn.place.length}こ`:""}　｜　せいかい ${tn.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function tnShow(){
+    const P = tn.place, cells = [];
+    for (let i=0;i<tn.newFrom;i++) cells[P[i].c] = {k:P[i].k};
+    $("qzBody").innerHTML = tnHead(tn.newFrom>0 ? "1こ ふえるよ。前の 品物も そのまま。よく見てね" : "脳くんが たなに おくよ。よく見てね")
+      + `<div id="tnStage">${tnShelf(cells,{dis:true})}</div><div class="tnbar"><i id="tnBar"></i></div><div class="tnact" id="tnAct"></div>`;
+    let i = tn.newFrom;
+    const step = ()=>{
+      if (i < P.length){ const p = P[i]; cells[p.c] = {k:p.k, cls:"pop nw"}; $("tnStage").innerHTML = tnShelf(cells,{dis:true}); qzTone([[520+i*60,0,.08]]);
+        $("tnSay").textContent = tn.kind==="order" ? `${i+1}ばんめ：${tnName(p.k)}` : `${tnName(p.k)}を おいたよ`;
+        if (tn.voice) speak(tn.kind==="order" ? `${i+1}ばんめ、${tnName(p.k)}` : tnName(p.k), 1.0);
+        cells[p.c] = {k:p.k}; i++; tnLater(step, tn.voice ? 1600 : 1150); }
+      else tnWatch();
+    };
+    tnLater(step, 700);
+  }
+  function tnWatch(){
+    const P = tn.place, cells = []; P.forEach((p,j)=>cells[p.c] = {k:p.k, cls: tn.newFrom>0 && j>=tn.newFrom ? "nw" : ""});
+    $("tnStage").innerHTML = tnShelf(cells,{dis:true});
+    $("tnSay").textContent = tn.sec ? `${tn.sec}秒 見て おぼえよう` : "おぼえたら「おぼえた！」を おしてね";
+    $("tnAct").innerHTML = `<button id="tnHint">🗣️ ことばで おぼえる 作戦</button><button class="primary" id="tnGo">おぼえた！</button><div id="tnHintT" class="tnhint"></div>`;
+    $("tnHint").onclick = ()=>{
+      if (tn.iv){ clearInterval(tn.iv); tn.iv = null; $("tnBar").style.width = "0"; }
+      const L = (tn.kind==="order" ? P : P.slice().sort((a,b)=>a.c-b.c)).map((p,j)=>`${tn.kind==="order"?(j+1)+"ばんめ、":""}${tnName(p.k)}は ${tnPos(p.c,tn.g)}`);
+      $("tnHintT").innerHTML = L.join("<br>") + `<br><small>時間を とめたよ。声に 出して 言ってから「おぼえた！」</small>`; speak(L.join("。"), 0.95); };
+    $("tnGo").onclick = tnCover;
+    if (tn.sec){ const t0 = Date.now(), T = tn.sec*1000; $("tnBar").style.width = "100%";
+      tn.iv = setInterval(()=>{ if (!tn) return; const r = Math.max(0, 1-(Date.now()-t0)/T), b = $("tnBar"); if (b) b.style.width = (r*100)+"%"; if (r<=0) tnCover(); }, 100); }
+  }
+  function tnCover(){
+    if (!tn || tn.phase!=="show") return; tn.phase = "cover"; tnClear();
+    const P = tn.place, cells = []; P.forEach(p=>cells[p.c] = {k:p.k});
+    $("tnStage").innerHTML = tnShelf(cells,{dis:true, cloth:true}); $("tnAct").innerHTML = ""; $("tnBar").parentNode.style.visibility = "hidden";
+    $("tnSay").textContent = "布を かけるよ…"; qzTone([[400,0,.15],[300,.15,.2]]);
+    tnLater(()=> tn.kind==="change" ? tnChangeAsk() : tnPlaceAsk(), 1400);
+  }
+  function tnPlaceAsk(say){
+    tn.phase = "ans";
+    const P = tn.place, cells = [], used = Object.values(tn.ans);
+    Object.keys(tn.ans).forEach(c=>cells[c] = {k:tn.ans[c], cls:"put"});
+    if (!tn.tray) tn.tray = P.map(p=>p.k).sort(()=>Math.random()-.5);
+    const left = tn.tray.filter(k=>!used.includes(k));
+    if (!tn.sel && left.length===1) tn.sel = left[0];
+    const head = say || (tn.sel ? `${tnName(tn.sel)}は どこに あった？ たなを タップしよう` : tn.kind==="order" ? "おいた 順番に、品物を えらんで もとの 場所へ" : "下の 品物を えらんで、もとの 場所を タップしよう");
+    $("qzBody").innerHTML = tnHead(head) + `<div id="tnStage">${tnShelf(cells)}</div>
+      <div class="tntray">${left.map(k=>`<button data-tnk="${k}" class="${tn.sel===k?"on":""}">${tnSVG(k)}<small>${tnName(k)}</small></button>`).join("") || `<span class="tnok">ぜんぶ おけたね！</span>`}</div>
+      <div class="tnact">${tn.kind==="order"?`<span class="tnseq">おいた 順：${tn.seq.map((k,i)=>`${i+1}.${tnName(k)}`).join("　")||"まだ なし"}</span>`:""}
+      ${tn.seq.length?`<button id="tnUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="tnCheck">こたえあわせ</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-tnk]").forEach(b=>b.onclick=()=>{ tn.sel = b.dataset.tnk; tnPlaceAsk(); });
+    $("qzBody").querySelectorAll("[data-tnc]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.tnc;
+      if (tn.ans[c]!=null){ if (tn.kind==="order") return tnPlaceAsk("順番の ときは「↩ ひとつ もどす」で なおしてね");
+        const k = tn.ans[c]; delete tn.ans[c]; tn.seq = tn.seq.filter(x=>x!==k); tn.sel = k; return tnPlaceAsk(`${tnName(k)}を 手に もどしたよ。どこに おく？`); }
+      if (!tn.sel) return tnPlaceAsk("さきに 下の 品物を えらんでね");
+      tn.ans[c] = tn.sel; tn.seq.push(tn.sel); tn.sel = null; qzTone([[620,0,.06]]);
+      tnPlaceAsk(tn.seq.length===P.length ? "ぜんぶ おけたね！「こたえあわせ」を おそう" : null); });
+    if ($("tnUndo")) $("tnUndo").onclick = ()=>{ const k = tn.seq.pop(), c = Object.keys(tn.ans).find(c=>tn.ans[c]===k); delete tn.ans[c]; tn.sel = k; tnPlaceAsk(); };
+    if ($("tnCheck")) $("tnCheck").onclick = tnPlaceCheck;
+  }
+  function tnPlaceCheck(){
+    const P = tn.place, wrong = P.filter(p=>tn.ans[p.c]!==p.k), orderOk = tn.kind!=="order" || tn.seq.every((k,i)=>k===P[i].k), good = !wrong.length && orderOk;
+    const cells = []; P.forEach((p,j)=>cells[p.c] = {k:p.k, cls: tn.ans[p.c]===p.k ? "right" : "fix", badge: tn.kind==="order" ? j+1 : ""});
+    Object.keys(tn.ans).forEach(c=>{ if (!P.some(p=>p.c===+c)) cells[c] = {k:tn.ans[c], cls:"bad"}; });
+    const msg = good ? ["せいかい！ ばっちり おぼえていたね","すごい！ ぜんぶ もとの 場所！","せいかい！ 記憶 ばっちり"][tn.ok%3]
+      : !wrong.length ? `場所は ぜんぶ せいかい！ 順番は ${P.map(p=>tnName(p.k)).join(" → ")} だったよ`
+      : `おしい！ ${P.length-wrong.length}こ できたよ。光っている ところが もとの 場所`;
+    tnResult(good, msg, cells);
+  }
+  function tnChangeAsk(){
+    tn.phase = "ans"; const P = tn.place, cells = []; P.forEach((p,i)=>cells[p.c] = {k: i===tn.chg.i ? tn.chg.to : p.k});
+    $("qzBody").innerHTML = tnHead("布を とったよ。1つだけ かわった 品物が あるよ。どれかな？") + `<div id="tnStage">${tnShelf(cells)}</div>`;
+    $("qzBody").querySelectorAll("[data-tnc]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.tnc; if (!cells[c]) return; tnChangeFrom(c===P[tn.chg.i].c, c); });
+  }
+  function tnChangeFrom(right, c){
+    const P = tn.place, cc = P[tn.chg.i].c, cells = [];
+    P.forEach((p,i)=>cells[p.c] = {k: i===tn.chg.i ? tn.chg.to : p.k, cls: p.c===cc ? "fix" : p.c===c ? "dim" : ""});
+    const opts = [tn.chg.from, ...tnPick(2, P.map(p=>p.k).concat([tn.chg.to]))].sort(()=>Math.random()-.5);
+    $("qzBody").innerHTML = tnHead(right ? `そう！ ${tnName(tn.chg.to)}が かわっていたね。では、もとは 何だった？` : `おしい！ かわったのは 光っている ${tnName(tn.chg.to)}。では、もとは 何だった？`, right?"happy":"normal")
+      + `<div id="tnStage">${tnShelf(cells,{dis:true})}</div><div class="tntray">${opts.map(k=>`<button data-tnf="${k}">${tnSVG(k)}<small>${tnName(k)}</small></button>`).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-tnf]").forEach(b=>b.onclick=()=>{ const good = right && b.dataset.tnf===tn.chg.from, f = tnName(tn.chg.from), t = tnName(tn.chg.to);
+      const cells2 = []; P.forEach(p=>cells2[p.c] = {k:p.k, cls: p.c===cc ? "right" : ""});
+      tnResult(good, good ? `せいかい！ ${f} が ${t} に かわっていたね` : `もとは ${f} だったよ（${f} → ${t}）`, cells2); });
+  }
+  function tnResult(good, msg, cells){
+    tn.miss = !good; if (good){ tn.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = tnHead(msg, good?"dance":"happy") + `<div id="tnStage">${tnShelf(cells,{dis:true})}</div>${good?"":`<p class="tntip">💡 ${TN_TIPS[rint(0,TN_TIPS.length-1)]}</p>`}
+      <div class="row" style="justify-content:center"><button class="primary big" id="tnNext">${rvLabel(tn)}</button></div>`;
+    $("tnNext").onclick = ()=>{ if (rvAdvance(tn)) return tnEnd(); tnRound(); };
+  }
+  function tnEnd(){
+    tnClear(); const ex = loadEx(); ex.tnBest = ex.tnBest || {}; const l = tn.lv, sc = `${tn.ok}/${tn.rounds}`;
+    if (!ex.tnBest[l] || tn.ok > +ex.tnBest[l].split("/")[0]) ex.tnBest[l] = sc; saveEx(ex);
+    const perfect = tn.ok===tn.rounds, max = tn.kind==="stack" ? tn.stack.length : 0;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${tn.rounds}問中 <b>${tn.ok}</b>問 一度でせいかい${max?`　｜　さいごは <b>${max}こ</b>`:""}</p>${msEndHTML("tn-"+l, tn.ok>=tn.rounds-1, tn.rounds, tn.fixes)}
+      <p>家でも、かぎ・めがね・さいふの「おき場所」を 決めて、「かぎは げんかんの たな」と 声に 出して おいてみよう。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="tnAgain">🔁 にた問題で もう1セット</button>${l<TN_LV.length-1?`<button id="tnUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("tnAgain").onclick = ()=>tnStart(l); if ($("tnUp")) $("tnUp").onclick = ()=>tnStart(l+1); $("qzMenu").onclick = closeQuiz;
+  }
+
+
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
@@ -6038,6 +6257,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
+    if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = oriMenuHTML(); bindOriMenu($("docList"));
