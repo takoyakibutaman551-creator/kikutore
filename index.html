@@ -385,6 +385,13 @@
   .sfhelp{position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
   .sfbox{background:#fff;border-radius:18px;padding:16px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px}.sfbox ol{padding-left:1.3em;margin:8px 0;line-height:1.6}
   .sfurl{width:100%;font-size:13px;padding:8px;border:2px solid #f1c4d4;border-radius:10px;margin:6px 0;background:#fff8fb}.sfbox .row{justify-content:center;gap:8px}.sfmsg{font-size:13px;color:#c2185b;min-height:1.2em;margin:6px 0 0;text-align:center}
+  .kgcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+  .kgc{position:relative;background:#fff;border:3px solid var(--c);border-radius:16px;padding:10px 6px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 4px 0 var(--c)}
+  .kgc small{background:var(--c);color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:800}.kgc b{font-size:30px;color:var(--c);font-weight:900;text-align:center;word-break:keep-all}
+  .kgc button{position:absolute;right:6px;top:6px;padding:0 6px;min-height:0;font-size:13px;border-radius:999px}
+  .kgc.spin{animation:kgspin .7s cubic-bezier(.3,1.4,.5,1) both}@keyframes kgspin{0%{transform:rotateY(90deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+  .kgtimer{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px}.kgtimer b{color:#c2185b;font-size:16px;min-width:120px}
+  .kgtips{font-size:12.5px;color:#7a2e4c;background:#fff8e1;border-radius:10px;padding:6px 10px;margin-top:8px}
   .kbbusy{font-size:18px;font-weight:800;color:#c2456f;padding:12px}
   .kbspd{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;color:#666;margin:4px 0;flex-wrap:wrap}
   .kbspd button{font-size:12px;padding:4px 10px;border-radius:14px;background:#fff;border:1px solid #f1c4d4}.kbspd button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -593,7 +600,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.28.3</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.29.0</span></p>
 </header>
 
 <main>
@@ -863,6 +870,7 @@ const ICONS = {
   memo: bg("#fff1e0")+`<rect x="11" y="9" width="22" height="28" rx="3" fill="#fff" ${L}/><path d="M15 16 h14 M15 21 h10" ${L} stroke-width="1.6"/><text x="22" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#e2668f" font-family="sans-serif">3+5</text><circle cx="35" cy="13" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(35,14,.45)}`,
   kurai: bg("#fff4dc")+`<rect x="6" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><rect x="25" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><circle cx="14.5" cy="27" r="5.5" fill="#d98b4e" stroke="#9a5a26" stroke-width="1.4"/><circle cx="30.5" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="37" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="33.5" cy="31" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><path d="M6 12 h36" ${L} stroke-width="1.6"/>`,
   area: bg("#e6f0ff")+`${[0,1,2].map(i=>[0,1,2,3].map(j=>`<rect x="${9+j*7.5}" y="${13+i*7.5}" width="6.5" height="6.5" rx="1" fill="${j<2?"#ff8fb1":"#8fc7ff"}" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M9 38 h31" ${L} stroke-width="1.4"/>`,
+  sakubun: bg("#fff0f5")+`<rect x="8" y="10" width="11" height="15" rx="2" fill="#ffd1e0" ${L}/><rect x="19" y="10" width="11" height="15" rx="2" fill="#d6e8ff" ${L}/><rect x="30" y="10" width="11" height="15" rx="2" fill="#d6f2e0" ${L}/><path d="M10 32 H38 M10 37 H32" ${L} stroke-width="2"/>`,
   kanji: bg("#eaf4ff")+`<rect x="9" y="9" width="30" height="30" rx="3" fill="#fff" ${L}/><path d="M24 9 V39 M9 24 H39" stroke="#c9d6e6" stroke-width="1" stroke-dasharray="2 2"/><path d="M15 17 H33 M24 13 V36 M16 27 L22 23 M32 27 L26 23" ${L} stroke-width="2.6"/>`,
   wari: bg("#fff4e0")+`<rect x="8" y="12" width="26" height="30" rx="3" fill="#fff" ${L}/><path d="M14 20 h14 M14 26 h10" ${L} stroke-width="1.6"/><circle cx="33" cy="17" r="11" fill="#ffe14d" stroke="#e53935" stroke-width="2"/><text x="33" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#e53935" font-family="sans-serif">引</text>`,
   origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
@@ -3666,6 +3674,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
+    {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
     {id:"shosha",  kind:"print",  icon:"write",  name:"書写×計算・ことば遊び", doc:true},
     {id:"cherryP", kind:"print",  icon:"calcP",  name:"さくらんぼ算プリント（たし算・ひき算）", doc:true},
@@ -3692,6 +3701,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origami", kind:"app",    icon:"origami", name:"折り紙で分数", doc:true, quiz:"origami"},
     {id:"wari",    kind:"app",    icon:"wari",    name:"おみせの わりびきシール", doc:true, quiz:"wari"},
     {id:"kanji",   kind:"app",    icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true, quiz:"kanji"},
+    {id:"gacha",   kind:"app",    icon:"sakubun", name:"三つのことば ガチャ（作文）", doc:true, quiz:"gacha"},
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
@@ -3731,6 +3741,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"kanjiP", f:"kanji6_nazori.pdf", t:"6年　なぞり書き（191字）", d:"1字ずつ 音・訓・画数・用例と 書きじゅんコマ。うすい字を 3回 なぞって、6回 書きます。1まい 5字＝アプリの 1ユニット。"},
     {cat:"kanjiP", f:"kanji6_test.pdf", t:"6年　ミニテスト", d:"1ユニット（5字）で 読み5問・書き5問。アプリの ユニット番号と おなじ 字です。"},
     {cat:"kanjiP", f:"kanji6_kotae.pdf", t:"6年　ミニテスト こたえ", d:"書き取りの こたえは 書きじゅんデータの 字で しめします。"},
+    {cat:"sakubunP", f:"sakubun_mittsu.pdf", t:"三つのことばで 作文（低・中学年／高学年）", d:"上の だんに ことばを 3つ 書いて となりの 人へ。もらった人が 3つ ぜんぶ 使って 作文。高学年は「はじめ・なか・おわり」と 会話文の チャレンジつき。"},
+    {cat:"sakubunP", f:"sakubun_relay.pdf", t:"おりたたみ リレー作文（4人で 1まい）＋ふりかえり", d:"1人 1文ずつ つなぐ。見えるのは 1つ前の 文だけ。つなぎことば（そして・ところが・だから…）で つなぎ、さいごに ひらいて 読む。ふりかえりで「つながらない ところ」を 書きなおす。"},
+    {cat:"sakubunP", f:"sakubun_cards.pdf", t:"ことばカード・つなぎことばカード", d:"なにが・だれが／どうする／どんな の 3色 カードと、つなぎことば カード。ことばが 思いつかない 子の サポートに。"},
     {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題6まい", d:"○円引・半額・1割引・2〜5割引・％OFF・分数で考える を 1まいずつ。品物の絵と シール、テープの図つき。"},
     {cat:"wariP", f:"wari_kotae.pdf", t:"わりびきシール ワーク　こたえ", d:"とちゅうの 式（1わり → やすくなる ぶん → かう ねだん）も 赤で。"},
     {cat:"wariP", f:"wari_sticker.pdf", t:"シールの 見本と よみかた", d:"30円引・100円引・半額・1〜5割引・10/20/50％OFF。切りとって 品物に はり、おみせやさんごっこにも。"},
@@ -3963,7 +3976,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ wr = null; kj = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -5562,6 +5575,41 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = closeQuiz;
   }
 
+  /* ---------- 三つのことば ガチャ（作文のお題を出す） ---------- */
+  const SAKU = {"words": {"nani": ["いぬ", "ねこ", "うさぎ", "ぞう", "ペンギン", "カメ", "くじら", "おばけ", "ロボット", "にんじゃ", "おひめさま", "先生", "おばあちゃん", "赤ちゃん", "自転車", "でんしゃ", "ふうせん", "かさ", "ぼうし", "くつ", "えんぴつ", "ケーキ", "おにぎり", "りんご", "たまご", "月", "たいよう", "ほし", "雲", "雪", "かみなり", "木", "花", "川", "海", "山", "学校", "こうえん", "図書館", "たからばこ"], "dou": ["走る", "とぶ", "およぐ", "ねむる", "わらう", "なく", "おこる", "おどる", "うたう", "食べる", "のむ", "さがす", "見つける", "かくれる", "ころぶ", "すべる", "まわる", "ひっぱる", "おす", "なげる", "ひろう", "かく", "よむ", "つくる", "こわす", "なおす", "まつ", "おいかける", "にげる", "のぼる", "おりる", "ひっこす", "まいごになる", "へんしんする"], "donna": ["大きい", "小さい", "ながい", "みじかい", "おもい", "かるい", "はやい", "おそい", "あつい", "つめたい", "あまい", "からい", "しょっぱい", "ふわふわの", "ぴかぴかの", "ざらざらの", "まるい", "しかくい", "赤い", "青い", "きいろい", "まっくらな", "にぎやかな", "しずかな", "ふしぎな", "こわい", "やさしい", "おかしな", "ねむそうな", "げんきな"]}, "tsunagi": ["そして", "すると", "ところが", "だから", "そのとき", "でも", "とつぜん", "やがて", "それから", "さいごに"]};
+  let kg = null;
+  const KG_COL = {nani:["なにが・だれが","#e2668f"], dou:["どうする","#3d8bd9"], donna:["どんな","#3a9e68"]};
+  function gachaMenuHTML(){
+    return `<div class="qzlist"><div class="qzset"><b>🎰 三つのことば ガチャ</b>
+      <p class="qznote">作文の お題を 3まい 出します（なにが・だれが／どうする／どんな）。3つ ぜんぶ 使って 文や お話を 作ろう。となりの 人が いない ときの ひとり練習や、プリントの「三つのことばで 作文」「おりたたみ リレー作文」の カードの かわりにも 使えます。</p>
+      <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px"><button class="primary big" data-kgm="3">3まい ひく</button><button class="primary big" data-kgm="relay">リレー用（＋つなぎことば）</button></div></div></div>`;
+  }
+  function bindGachaMenu(root){ root.querySelectorAll("[data-kgm]").forEach(b=>b.onclick=()=>kgStart(b.dataset.kgm)); }
+  function kgStart(mode){ kg = {mode, t:null, left:0}; openQuizShell("🎰 三つのことば ガチャ"); kgSpin(); }
+  function kgPick(a){ return a[rint(0, a.length-1)]; }
+  function kgSpin(){
+    const w = SAKU.words, cards = ["nani","dou","donna"].map(k=>({k, w:kgPick(w[k])}));
+    if (kg.mode==="relay") cards.push({k:"tsu", w:kgPick(SAKU.tsunagi)});
+    kg.cards = cards; kgDraw(true);
+  }
+  function kgDraw(anim){
+    $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG("happy")}</div><div class="qzsay">${kg.mode==="relay"?"3つの ことばと、つなぎことばを 1つ 使って つづけよう":"この 3つを ぜんぶ 使って、文や お話を 作ろう！"}</div>
+      <div class="kgcards">${kg.cards.map((c,i)=>{ const [t,col] = c.k==="tsu" ? ["つなぎことば","#7a2e4c"] : KG_COL[c.k];
+        return `<div class="kgc ${anim?"spin":""}" style="--c:${col};animation-delay:${i*.18}s"><small>${t}</small><b>${c.w}</b><button data-kgr="${i}" title="この 1まいだけ ひきなおす">↻</button></div>`; }).join("")}</div>
+      <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="primary big" id="kgAgain">🎰 もう一回</button></div>
+      <div class="kgtimer"><span>じかんを はかる：</span>${[3,5,10].map(m=>`<button data-kgt="${m}">${m}分</button>`).join("")}<b id="kgLeft">${kg.left?kgFmt(kg.left):""}</b></div>
+      <div class="kgtips"><b>ヒント</b>　いつ・どこで・だれが・どうした を 入れると お話に なるよ。さいごに「おち」（びっくり・にっこり）を つけよう。</div>`;
+    $("kgAgain").onclick = kgSpin;
+    $("qzBody").querySelectorAll("[data-kgr]").forEach(b=>b.onclick=()=>{ const c = kg.cards[+b.dataset.kgr]; c.w = kgPick(c.k==="tsu" ? SAKU.tsunagi : SAKU.words[c.k]); kgDraw(false); });
+    $("qzBody").querySelectorAll("[data-kgt]").forEach(b=>b.onclick=()=>kgTimer(+b.dataset.kgt*60));
+  }
+  const kgFmt = s => `のこり ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  function kgTimer(sec){
+    clearInterval(kg.t); kg.left = sec; $("kgLeft").textContent = kgFmt(sec);
+    kg.t = setInterval(()=>{ if (!kg){ return; } kg.left--; const el = $("kgLeft"); if (el) el.textContent = kgFmt(Math.max(0,kg.left));
+      if (kg.left<=0){ clearInterval(kg.t); kg.left = 0; qzTone([[660,0,.15],[880,.15,.3]]); if (el) el.textContent = "じかんです！ 読み合おう"; } }, 1000);
+  }
+
   /* ---------- 九九を面積で（ならべて、分けて、長方形をさがす） ---------- */
   let ar = null;
   const AR_LV = [["ならびを見て かけ算（2〜5の段）","see"],["ならびを見て かけ算（6〜9の段）","see2"],["分けて考える（5といくつ）","split"],["長方形さがし（約数）","rect"]];
@@ -5823,6 +5871,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function renderModes(){
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
+    if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
