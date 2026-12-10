@@ -394,6 +394,8 @@
   .kjstap svg{width:240px;height:240px;touch-action:none;cursor:pointer}.kjsvg.tap .kjp path.cand{stroke:#cfc6ca;stroke-width:6}.kjsvg.tap .kjp path.blk{stroke:#3c2832;stroke-width:5}
   .kjsres{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px 0}.kjsres span{display:flex;flex-direction:column;align-items:center;font-size:36px;border:2px solid #ddd;border-radius:12px;padding:2px 10px;background:#fafafa}.kjsres span.ok{border-color:#9fd8ae;background:#f2fbf4}.kjsres small{font-size:11px;color:#777}
   .kjsunit{font-size:13px;color:#666}.kjsunit span{margin:0 4px;font-size:18px}.kjsunit i{font-style:normal;font-size:9px;color:#e2668f;margin-left:1px}.kjsplantend{font-size:14px}
+  .kjbox.kjwait canvas{pointer-events:none}.kjbox.kjwait{opacity:.6}.kjbox.kjwait:after{content:"🔊 脳くんの 声を まってね";position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:13px;font-weight:800;color:#7a2e4c;opacity:1}
+  .kjbox:not(.kjwait){transition:opacity .2s}.kjsnote{font-size:14px;color:#666}
   .kjslow .qzsay{font-size:21px;line-height:1.5}
   .kjopt{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;margin:4px 0;font-size:13px}.kjopt span{min-width:84px;text-align:right;color:#666}.kjopt button{padding:3px 10px;border-radius:12px;font-size:13px}.kjopt button.on{background:#e2668f;color:#fff;border-color:#e2668f}
   .kjunits .kjunext{display:block;font-size:11px;color:#c2185b;font-weight:700}.kjuk i{font-style:normal;font-size:8px;color:#e2668f;display:block;letter-spacing:0;line-height:1}.kjuk .kjc{display:inline-block;text-align:center;margin:0 1px;font-size:20px;letter-spacing:0}.kjunits button .kjuk:has(.kjc){letter-spacing:0;white-space:nowrap}
@@ -660,7 +662,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.33.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.34.0</span></p>
 </header>
 
 <main>
@@ -4127,7 +4129,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (tn){ tnClear(); tn = null; } if (kj && kj.tm) kj.tm.forEach(clearTimeout); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (tn){ tnClear(); tn = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -5558,8 +5560,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return `<div class="qzlist"><div class="qzset"><b>✏️ 漢字れんしゅう（1〜6年）</b>
       <p class="qznote">5字ずつ「書きじゅんを 見る → なぞる」で おぼえて、さいごに 5問の ミニテスト（音読み・訓読み・書き取り・書きじゅん）。1回 5分ほどで おわるので、なんども くりかえせます。まちがえた字は「にがて」に たまるので、あとで ふくしゅう できます。</p>
       <div class="kjgr">${[1,2,3,4,5,6].map(n=>`<button data-kjg="${n}" class="${n===g?"on":""}">${n}年</button>`).join("")}</div>
-      <div class="kjopts">${kjOptRow("step","すすめかた",[[true,"じっくり（1回に 1だん）"],[false,"まとめて（5字）"]])}${kjOpt().step?kjOptRow("n","1回の 字数",[[1,"1字"],[2,"2字"],[3,"3字"]])+kjOptRow("slow","ゆっくり",[[true,"あり"],[false,"なし"]])+kjOptRow("count","声で かぞえる",[[true,"あり"],[false,"なし"]]):""}</div>
-      ${kjOpt().step?`<p class="qznote">じっくり：① なぞり → ② 書きじゅん クイズ → ③ 書きじゅん 書く → ④ 読み → ⑤ テスト。1回に 1つの だんだけ。合格すると つぎの だんに すすみます。</p>`:""}</div>
+      <div class="kjopts">${kjOptRow("step","すすめかた",[[true,"じっくり（1回に 1だん）"],[false,"まとめて（5字）"]])}${kjOpt().step?kjOptRow("n","1回の 字数",[[1,"1字"],[2,"2字"],[3,"3字"]])+kjOptRow("slow","ゆっくり",[[true,"あり"],[false,"なし"]])+kjOptRow("count","声で かぞえる",[[true,"あり"],[false,"なし"]])+kjOptRow("rhythm","リズムで 書く",[[true,"あり"],[false,"なし"]]):""}</div>
+      ${kjOpt().step?`<p class="qznote">リズムで 書く：脳くんが 番号を 言ってから 1画ずつ 書きます（はやく 書きすぎる 子に）。<br>じっくり：① なぞり → ② 書きじゅん クイズ → ③ 書きじゅん 書く → ④ 読み → ⑤ テスト。1回に 1つの だんだけ。合格すると つぎの だんに すすみます。</p>`:""}</div>
       <div id="kjUnits"><div class="qzset">よみこみ中…</div></div>
       <p class="kjcredit">${KJ_CREDIT}</p></div>`;
   }
@@ -5629,7 +5631,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       if (onlyOne && i>from){ p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return; }
       p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
       const d = Math.max(slow?600:250, Math.min(sp, L*(slow?18:9)));
-      p.animate([{strokeDashoffset:L},{strokeDashoffset:0}], {duration:d, delay:t, fill:"forwards", easing:"ease-in-out"}); if (typeof kjCount==="function" && kjCount() && !onlyOne){ const k = i+1; kjsLater(()=>kjSay(KJS_NUM[k]||String(k)), t); } t += d + gap; });
+      p.animate([{strokeDashoffset:L},{strokeDashoffset:0}], {duration:d, delay:t, fill:"forwards", easing:"ease-in-out"}); t += d + gap; });
     return t;
   }
   /* ----- 書く ところ（なぞり・書き取り） ----- */
@@ -5694,13 +5696,51 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function kjNextLearn(){ kj.i++; if (kj.i < kj.list.length) return kjLearn(); kj.phase = "test"; kjMakeTest(); }
   /* ----- じっくりモード：1回に 1つの 段だけ ----- */
   const KJS_NAME = ["","① なぞり","② 書きじゅん クイズ","③ 書きじゅん 書く","④ 読み","⑤ テスト"], KJS_MAX = 4;
-  function kjOpt(){ const o = loadEx().kjOpt || {}; return {step: o.step!=null ? o.step : true, n: o.n || 1, slow: o.slow!=null ? o.slow : true, count: o.count!=null ? o.count : true}; }
-  const kjSlow = () => !!(kj && kj.step && kjOpt().slow), kjCount = () => !!(kj && kj.step && kjOpt().count);
+  function kjOpt(){ const o = loadEx().kjOpt || {}; return {step: o.step!=null ? o.step : true, n: o.n || 1, slow: o.slow!=null ? o.slow : true, count: o.count!=null ? o.count : true, rhythm: o.rhythm!=null ? o.rhythm : true}; }
+  const kjSlow = () => !!(kj && kj.step && kjOpt().slow), kjCount = () => !!(kj && kj.step && kjOpt().count), kjRhythm = () => !!(kj && kj.step && kjOpt().rhythm);
   function kjLv(g, k){ return ((loadEx().kjSt||{})[`${g}:${k}`]) || 0; }
   function kjSetLv(g, k, v){ const ex = loadEx(); ex.kjSt = ex.kjSt || {}; const key = `${g}:${k}`; if (v > (ex.kjSt[key]||0)) ex.kjSt[key] = v; saveEx(ex); }
   function kjStepsBar(stage){ return `<div class="kjsbar">${[1,2,3,4,5].map(s=>`<span class="${s<stage?"kd":s===stage?"kn":""}">${KJS_NAME[s]}</span>`).join("")}</div>`; }
   const KJS_NUM = ["","いち","に","さん","よん","ご","ろく","なな","はち","きゅう","じゅう","じゅういち","じゅうに","じゅうさん","じゅうよん","じゅうご","じゅうろく","じゅうなな","じゅうはち","じゅうきゅう","にじゅう"];
-  function kjSay(t, rate){ try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ja-JP"; u.rate = rate || (kjOpt().slow ? .75 : .95); speechSynthesis.speak(u); } catch(e){} }
+  /* 声：1か所で 順番に。止めたら 予定も ぜんぶ 消す（エコー防止） */
+  function kjsStop(){ if (!kj) return; kj.vg = (kj.vg||0) + 1; (kj.tm||[]).forEach(clearTimeout); kj.tm = []; (kj.anims||[]).forEach(a=>{ try { a.finish(); } catch(e){} }); kj.anims = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} kj.lastSay = null; }
+  function kjUtter(text, onstart, onend){
+    if (!kj) return; const gen = kj.vg||0; let st = false, en = false;
+    const S0 = ()=>{ if (st || !kj || (kj.vg||0)!==gen) return; st = true; onstart && onstart(); };
+    const E0 = ()=>{ S0(); if (en || !kj || (kj.vg||0)!==gen) return; en = true; onend && onend(); };
+    const est = 350 + text.length*(kjOpt().slow ? 170 : 120);
+    const now = Date.now(); if (kj.lastSay && kj.lastSay.t===text && now-kj.lastSay.at < 700){ S0(); kjsLater(E0, est); return; }
+    kj.lastSay = {t:text, at:now};
+    let ok = false; try { ok = !!(window.speechSynthesis && (typeof voices==="undefined" || !voices.length || voices.some(v=>/^ja/i.test(v.lang)))); } catch(e){}
+    if (!ok){ kjsLater(S0, 0); kjsLater(E0, est); return; }
+    const go = ()=>{ if (!kj || (kj.vg||0)!==gen) return;
+      const u = new SpeechSynthesisUtterance(text); try { const v = voices[+$("voice").value]; if (v && /^ja/i.test(v.lang)){ u.voice = v; u.lang = v.lang; } else u.lang = "ja-JP"; } catch(e){ u.lang = "ja-JP"; }
+      u.rate = kjOpt().slow ? .75 : .95; u.onstart = S0; u.onend = E0; u.onerror = E0; speechSynthesis.speak(u);
+      kjsLater(S0, 600); kjsLater(E0, est + 1500); };
+    if (speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); kjsLater(go, 120); } else go();
+  }
+  const kjSay = t => kjUtter(t);
+  // 線を 1画ずつ、声に あわせて かく（声が 出はじめたら 線を うごかす）
+  function kjsDraw(svg, e, order, opt, onEnd){
+    kjsStop(); const gen = kj.vg, ref = kjSamples(e), ps = [...svg.querySelectorAll(".kjp path")], slow = kjOpt().slow, lab = opt.label ? svg.parentNode.querySelector(".kjslab") : null;
+    ps.forEach(p=>{ p.getAnimations().forEach(a=>a.cancel()); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+    svg.querySelectorAll(".kjsno").forEach(x=>x.remove());
+    const step = n => {
+      if (!kj || kj.vg!==gen) return;
+      if (n >= order.length){ if (lab) lab.innerHTML = ""; return onEnd && onEnd(); }
+      const si = order[n], p = ps[si], L = p.getTotalLength(), d = slow ? Math.max(800, Math.min(1700, L*18)) : Math.max(400, Math.min(850, L*9));
+      const k = kjsKind(ref[si]), text = !kjCount() ? "" : opt.kind ? `${KJS_NUM[n+1]}、${k}` : (KJS_NUM[n+1]||String(n+1));
+      let aDone = false, vDone = !text, started = false;
+      const next = ()=>{ if (aDone && vDone) kjsLater(()=>step(n+1), slow ? 450 : 200); };
+      const go = ()=>{ if (started || !kj || kj.vg!==gen) return; started = true;
+        if (lab) lab.innerHTML = `<b>${n+1}</b> ${k}`; if (opt.tone !== false) kjsTone(n, false);
+        if (opt.nums){ const a = ref[si][0], t2 = document.createElementNS(KJ_NS, "text"); t2.setAttribute("class","kjsno"); t2.setAttribute("x", a[0].toFixed(1)); t2.setAttribute("y", (a[1]-2).toFixed(1)); t2.textContent = n+1; svg.appendChild(t2); }
+        const an = p.animate([{strokeDashoffset:L},{strokeDashoffset:0}], {duration:d, fill:"forwards", easing:"ease-in-out"}); (kj.anims = kj.anims||[]).push(an);
+        an.onfinish = ()=>{ aDone = true; next(); }; };
+      if (text) kjUtter(text, go, ()=>{ vDone = true; next(); }); else go();
+    };
+    kjsLater(()=>step(0), 250);
+  }
   const KJS_SCALE = [0,2,4,5,7,9,11,12,14,16,17,19,21,23,24,26,28,29,31,33,35,36];
   function kjsTone(i, last){ const f = j => 523.25*Math.pow(2, KJS_SCALE[Math.min(j,KJS_SCALE.length-1)]/12);
     if (last) qzTone([[f(i),0,.12],[f(0),.12,.5],[f(4)*1,.12,.5],[f(7),.12,.5]]); else qzTone([[f(i),0,.14]]); }
@@ -5743,17 +5783,45 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ①なぞり ③書く：1字ずつ くりかえし（まちがえた 画だけ やりなおし） */
   function kjsTraceNext(){
     if (kj.i >= kj.list.length) return kjsEnd();
-    kj.rnd = 1; kj.need = 3; kjsTrace(kj.list[kj.i]);
+    kj.rnd = 1; kj.need = 3; const e = kj.list[kj.i];
+    if (kj.stage===1 && !kj.chal) return kjsChallenge(e);
+    kjsTrace(e);
+  }
+  /* A：知ってる字チャレンジ（① の前に 手本なしで 1回。書きじゅんも 形も あえば ① を とばす） */
+  function kjsChallenge(e){
+    kjsStop(); const st = [];
+    $("qzBody").innerHTML = `${kjsHead(`<span>知ってる字 チャレンジ</span>`)}<div class="qzmascot">${mascotSVG("happy")}</div>
+      <div class="qzsay" id="kjSay">この 字、知ってる？ 手本なしで 書けたら <b>① なぞり</b>は とばせるよ。<br><small>しらない 字は 「なぞりから」で だいじょうぶ</small></div>
+      <div class="kjq"><span class="kjqw kjsbig">${e.k}</span><span class="kjsnote">を 下に 書こう</span></div>
+      ${kjPad(e, "write")}
+      <div class="row kjbtns"><button id="kjRedo">けす</button><button class="primary" id="kjCheck">こたえあわせ</button><button id="kjsSkipC">なぞりから ›</button></div>`;
+    kjBindPad(e, (u, cx, W)=>{ cx.clearRect(0,0,W,W); st.push(u); kjInk(st); });
+    $("kjRedo").onclick = ()=>{ st.length = 0; kjInk([]); };
+    $("kjsSkipC").onclick = ()=>{ kj.chal = true; kjsTrace(e); kj.chal = false; };
+    $("kjCheck").onclick = ()=>{ if (!st.length) return;
+      const res = kjJudgeRes(e, st); kj.att += e.n; $("qzBody").querySelectorAll(".kjbtns button").forEach(b=>b.disabled = true);
+      const cv = $("kjCv"); if (cv) cv.style.pointerEvents = "none";
+      const pad = $("kjBox"); pad.insertAdjacentHTML("beforeend", `<div class="kjans">${kjSVG(e, {num:true, k:"ans"})}</div>`); const s2 = pad.querySelector(".kjans svg"); kjNumbers(s2, e);
+      let btn;
+      if (res==="ok"){ kj.res[e.k] = "skip"; kjSetLv(kj.g, e.k, 1); kjsGrow(); kjsGrow(); confetti(); qzTone([[660,0,.1],[880,.1,.16],[1046,.2,.25]]);
+        $("kjSay").innerHTML = `すごい！ 書きじゅんも 形も ばっちり。<b>${e.k}</b>は ① なぞりを とびきゅう！`; $("qzBody").querySelector(".qzmascot").innerHTML = mascotSVG("dance");
+        btn = kj.i+1<kj.list.length ? "つぎの 字へ" : "おわり"; }
+      else { $("kjSay").innerHTML = (res==="order" ? `形は いいね！ でも 書きじゅんが ちがう ところが あるよ。` : `おしい！`) + `なぞりで しっかり おぼえよう`; btn = "なぞりへ"; }
+      kjsDraw(s2, e, e.s.map((_,i)=>i), {nums:false, tone:false}, null);
+      $("qzBody").querySelector(".kjbtns").innerHTML = `<button class="primary big" id="kjsNext">${btn}</button>`;
+      $("kjsNext").onclick = ()=>{ kjsStop(); if (res==="ok"){ kj.i++; kjsTraceNext(); } else { kj.chal = true; kjsTrace(e); kj.chal = false; } };
+    };
   }
   function kjsTrace(e){
-    const ref = kjSamples(e), w3 = kj.stage===3, r = kj.rnd;
-    // ①：1回め 手本＋番号＋● → 2回め 点線＋番号＋● → 3回め〜 点線＋●
-    // ③：1回め うすい＋● → 2回め とても うすい → 3回め〜 手本なし
+    kjsStop();
+    const ref = kjSamples(e), w3 = kj.stage===3, r = kj.rnd, strict = r>=3;
+    // ①：1回め 手本＋番号＋● → 2回め 点線＋番号＋● → 3回め〜 点線＋●（形を きびしく）
+    // ③：1回め うすい＋● → 2回め とても うすい → 3回め〜 手本なし（形を きびしく）
     const cls = w3 ? (r===1 ? "faint" : r===2 ? "faint2" : "ghost") : (r===1 ? "" : "dash");
-    const showDot = w3 ? r===1 : true, showNum = !w3 && r<=2, tolAdd = w3 && r>=3 ? 6 : w3 && r===2 ? 2 : 0;
+    const showDot = w3 ? r===1 : true, showNum = !w3 && r<=2, tolAdd = w3 ? (r===2 ? 2 : strict ? 3 : 0) : (strict ? -3 : 0);
     kj.done = 0; let miss = 0, sameMiss = 0; const strokesDone = [];
     const dots = Array.from({length:Math.max(kj.need, r)},(_,i)=>`<i class="${i<r-1?"kd":i===r-1?"kn":""}"></i>`).join("");
-    const label = w3 ? ["","うすい 手本","もっと うすく","手本なし！"][Math.min(r,3)] : ["","手本","点線","番号なし"][Math.min(r,3)];
+    const label = (w3 ? ["","うすい 手本","もっと うすく","手本なし！"] : ["","手本","点線","番号なし"])[Math.min(r,3)] + (strict ? "・ていねいに" : "");
     $("qzBody").innerHTML = `${kjsHead(`<span class="kjsdots">${dots}<small>${r}回め・${label}</small></span>`)}
       <div class="kjcard kjsmall"><div class="kjmodel" id="kjModel">${kjSVG(e, {num:true})}<button id="kjPlay" class="kjplay">▶ 書きじゅん</button></div>
         <div class="kjinfo"><div class="kjsbig">${e.k}</div><div class="kjrow"><span class="kjtag">画</span><span><b>${e.n}</b> 画</span></div></div></div>
@@ -5762,39 +5830,53 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="row kjbtns"><button id="kjRedo">けして やりなおす</button><button id="kjsNext" style="display:none" class="primary big"></button></div>`;
     const model = $("kjModel").querySelector("svg"); kjNumbers(model, e);
     if (w3) $("kjModel").classList.add("hide2");
-    $("kjPlay").onclick = ()=>{ $("kjModel").classList.remove("hide2"); kjAnimate(model); };
-    if (!w3 && r===1) kjsLater(()=>kjAnimate(model), 300);
     const say0 = w3 ? (r===1 ? `<b>1画め</b>は 赤い ●から。番号は 出ないよ` : r===2 ? `●も なしで 書いてみよう。<b>1画め</b>は どこから？` : `手本なしで 書けるかな？ まよったら 2回 まちがえると ヒントが 出るよ`)
-      : r===1 ? `うすい 字を なぞろう。<b>1画め</b>は 赤い ●から` : r===2 ? `こんどは 点線。<b>1画め</b>から なぞろう` : `番号なし。書きじゅんを 思い出して なぞろう`;
-    $("kjSay").innerHTML = say0;
+      : r===1 ? `うすい 字を なぞろう。<b>1画め</b>は 赤い ●から` : r===2 ? `こんどは 点線。<b>1画め</b>から なぞろう` : `番号なし。ていねいに なぞろう`;
+    $("kjSay").innerHTML = say0 + (strict ? `<br><small>3回めは 線から はみださないように ていねいに</small>` : "");
+    // B：リズムで 書く（脳くんが 番号を 言ってから 1画）
+    const box = $("kjBox");
+    const gate = open => box.classList.toggle("kjwait", !open);
+    const cue = () => { if (kj.done >= e.n) return; if (!kjRhythm()) return gate(true);
+      gate(false); kjUtter(KJS_NUM[kj.done+1]||String(kj.done+1), null, ()=>{ if (kj && kj.done < e.n) gate(true); }); };
+    const playModel = () => { gate(!kjRhythm()); $("kjModel").classList.remove("hide2"); kjsDraw(model, e, e.s.map((_,i)=>i), {nums:false}, ()=>{ model.querySelectorAll(".kjp path").forEach(p=>{ p.getAnimations().forEach(a=>a.cancel()); p.style.strokeDasharray = ""; p.style.strokeDashoffset = ""; }); if (w3) $("kjModel").classList.add("hide2"); cue(); }); };
+    $("kjPlay").onclick = playModel;
     const pos = i => { const a = ref[i][0], b = ref[i][2], dx = a[0]-b[0], dy = a[1]-b[1], l = Math.hypot(dx,dy)||1;
       return [Math.min(103, Math.max(6, a[0]+dx/l*9)), Math.min(103, Math.max(6, a[1]+dy/l*9))]; };
-    const mark = (hint) => { const g = $("kjBox").querySelector(".guide"); g.querySelectorAll(".kjp path").forEach((p,i)=>{ p.classList.toggle("ok", i<kj.done); p.classList.toggle("next", i===kj.done && (!w3 || hint)); });
+    const mark = (hint) => { const g = box.querySelector(".guide"); g.querySelectorAll(".kjp path").forEach((p,i)=>{ p.classList.toggle("ok", i<kj.done); p.classList.toggle("next", i===kj.done && (!w3 || hint)); });
       g.querySelectorAll(".kjdot").forEach(x=>x.remove()); let h = "";
       if (showNum) for (let i=0;i<Math.min(kj.done, e.n);i++){ const [x,y] = pos(i); h += `<text class="kjsn done" x="${x.toFixed(1)}" y="${(y+2.5).toFixed(1)}">${i+1}</text>`; }
       if (kj.done < e.n && (showNum || hint)){ const [x,y] = pos(kj.done); h += `<g class="kjsn now"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.6"/><text x="${x.toFixed(1)}" y="${(y+2.6).toFixed(1)}">${kj.done+1}</text></g>`; }
       if (kj.done < e.n && (showDot || hint)){ const a = ref[kj.done][0]; g.insertAdjacentHTML("beforeend", `<circle class="kjdot" cx="${a[0]}" cy="${a[1]}" r="4.2"/>`); }
       $("kjNumL").innerHTML = h; };
     mark(false);
-    $("kjRedo").onclick = ()=>{ kj.done = 0; strokesDone.length = 0; kjInk([]); mark(false); $("kjSay").innerHTML = say0; };
+    $("kjRedo").onclick = ()=>{ kjsStop(); kj.done = 0; strokesDone.length = 0; kjInk([]); mark(false); $("kjSay").innerHTML = say0; cue(); };
     kjBindPad(e, (u, cx, W)=>{
-      cx.clearRect(0,0,W,W); if (kj.done>=e.n) return;
+      cx.clearRect(0,0,W,W); if (kj.done>=e.n || box.classList.contains("kjwait")) return;
       const rs = kjResample(u), want = ref[kj.done], d = kjDist(rs, want), rev = kjDist(rs.slice().reverse(), want);
       const tol = (want.len < 12 ? 14 : 15) + tolAdd;
-      if (d < tol){ strokesDone.push(u); kj.done++; sameMiss = 0; kjInk(strokesDone); mark(false); kjsTone(kj.done-1, kj.done>=e.n);
-        if (kjCount()) kjSay(KJS_NUM[kj.done] || String(kj.done));
-        if (kj.done>=e.n) return kjsRoundDone(e, miss);
-        $("kjSay").innerHTML = `いいね！ つぎは <b>${kj.done+1}画め</b>`; return; }
+      // D：3回めは 長さも 見る（はみだし・みじかすぎ）
+      let ulen = 0; for (let i=1;i<u.length;i++) ulen += Math.hypot(u[i][0]-u[i-1][0], u[i][1]-u[i-1][1]);
+      const lenOK = !strict || want.len < 12 || (ulen > want.len*.6 && ulen < want.len*1.5);
+      if (d < tol && lenOK){ strokesDone.push(u); kj.done++; sameMiss = 0; kjInk(strokesDone); mark(false); kjsTone(kj.done-1, kj.done>=e.n);
+        if (kj.done>=e.n){ gate(true); return kjsRoundDone(e, miss); }
+        $("kjSay").innerHTML = `いいね！ つぎは <b>${kj.done+1}画め</b>`;
+        if (kjRhythm()) cue(); else if (kjCount()) kjSay(KJS_NUM[kj.done] || String(kj.done));
+        return; }
       miss++; sameMiss++; kj.att++; qzTone([[300,0,.15]]);
       const other = ref.findIndex((r2,j)=>j>kj.done && kjDist(rs, r2) < tol);
       const hint = w3 && sameMiss>=2;
-      $("kjSay").innerHTML = (rev < tol ? `書く むきが ぎゃく だよ。` : other>=0 ? `それは ${other+1}画め。` : `おしい！ `) + `<b>${kj.done+1}画め</b>だけ もう一度` + (hint ? `（ヒントを 出したよ）` : "");
+      $("kjSay").innerHTML = (rev < tol ? `書く むきが ぎゃく だよ。` : other>=0 ? `それは ${other+1}画め。` : d < tol && !lenOK ? `${ulen > want.len ? "はみだしたよ。" : "みじかいよ。"}` : `おしい！ `) + `<b>${kj.done+1}画め</b>だけ もう一度` + (hint ? `（ヒントを 出したよ）` : "");
       if (hint) mark(true);
-      const gp = $("kjBox").querySelector(`.guide .kjp path[data-i="${kj.done}"]`);
+      const gp = box.querySelector(`.guide .kjp path[data-i="${kj.done}"]`);
       if (gp && (!w3 || hint)){ const L = gp.getTotalLength(); gp.animate([{strokeDasharray:L, strokeDashoffset:L, stroke:"#ff4f88"},{strokeDasharray:L, strokeDashoffset:0, stroke:"#ff4f88"}], {duration:kjSlow()?1400:700}); }
+      if (kjRhythm()) cue();
     });
+    // 書きはじめたら お手本の アニメと 声を 止める（リズムの ときは 番号を 言いおわるまで 待つ）
+    $("kjCv").addEventListener("pointerdown", ()=>{ if (!kjRhythm() && (kj.anims||[]).length){ kjsStop(); } }, true);
+    if (!w3 && r===1) playModel(); else cue();
   }
   function kjsRoundDone(e, miss){
+    kjsStop();
     kj.att += e.n; if (miss===0 && kj.rnd>1) kj.fixes++; kjsGrow();
     const r = kj.rnd, last = r >= kj.need, ok = miss <= 1; let msg, btn, fin = false;
     if (!last){ msg = `${r}回め できた！${miss?"":" まちがい なし！"}　あと ${kj.need-r}回`; btn = "もう1回 書く"; kj.rnd++; }
@@ -5813,25 +5895,13 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (kj.i >= kj.list.length) return kjsEnd();
     kj.miss = 0; kjsSora(kj.list[kj.i]);
   }
-  function kjsAnimSay(svg, e, order, onEnd){
-    const ref = kjSamples(e), ps = [...svg.querySelectorAll(".kjp path")], slow = kjOpt().slow, lab = svg.parentNode.querySelector(".kjslab");
-    ps.forEach(p=>{ p.getAnimations().forEach(a=>a.cancel()); const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-    svg.querySelectorAll(".kjsno").forEach(x=>x.remove());
-    let t = 300;
-    order.forEach((si, n)=>{ const p = ps[si], L = p.getTotalLength(), d = slow ? Math.max(900, Math.min(1800, L*20)) : Math.max(450, Math.min(900, L*10));
-      kjsLater(()=>{ const k = kjsKind(ref[si]); if (lab) lab.innerHTML = `<b>${n+1}</b> ${k}`; if (kjCount()) kjSay(`${KJS_NUM[n+1]}、${k}`); kjsTone(n, false);
-        const a = ref[si][0], t2 = document.createElementNS(KJ_NS, "text"); t2.setAttribute("class","kjsno"); t2.setAttribute("x", a[0].toFixed(1)); t2.setAttribute("y", (a[1]-2).toFixed(1)); t2.textContent = n+1; svg.appendChild(t2);
-        p.animate([{strokeDashoffset:L},{strokeDashoffset:0}], {duration:d, fill:"forwards", easing:"ease-in-out"}); }, t);
-      t += d + (slow ? 900 : 450); });
-    kjsLater(()=>{ if (lab) lab.innerHTML = ""; onEnd && onEnd(); }, t);
-  }
   function kjsSora(e){
     let times = 0;
     $("qzBody").innerHTML = `${kjsHead(`<span>空書き</span>`)}<div class="qzsay" id="kjSay">🙆 立って、うでを 大きく！ 脳くんと いっしょに 空中に 書こう。<br>「いち、よこ」と 声も 出そう</div>
       <div class="kjbig kjsora"><div style="position:relative">${kjSVG(e, {k:"sora"})}<div class="kjslab"></div></div></div>
       <div class="row kjbtns"><button class="primary big" id="kjsPlay">▶ いっしょに 書く</button><button id="kjsOk" disabled>できた ›</button></div>`;
     const svg = $("qzBody").querySelector(".kjsora svg"), order = e.s.map((_,i)=>i);
-    $("kjsPlay").onclick = ()=>{ $("kjsPlay").disabled = true; kjsAnimSay(svg, e, order, ()=>{ times++; $("kjsPlay").disabled = false; $("kjsPlay").textContent = "▶ もう一度";
+    $("kjsPlay").onclick = ()=>{ $("kjsPlay").disabled = true; kjsDraw(svg, e, order, {label:true, nums:true, kind:true}, ()=>{ times++; $("kjsPlay").disabled = false; $("kjsPlay").textContent = "▶ もう一度";
       $("kjSay").innerHTML = times>=2 ? "じょうず！ 「できた」で つぎへ" : "もう1回 いっしょに 書こう！"; if (times>=2){ $("kjsOk").disabled = false; $("kjsOk").classList.add("primary"); kjsGrow(); } }); };
     $("kjsOk").onclick = ()=>kjsTap(e);
   }
@@ -5862,13 +5932,13 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="kjbig kjsora"><div style="position:relative">${kjSVG(e, {k:"sora"})}<div class="kjslab"></div></div></div>
       <div class="qzch kjch" id="kjsBugCh" style="visibility:hidden"><button data-b="ok">⭕ あってる</button><button data-b="ng">❌ ちがう！</button></div>`;
     const svg = $("qzBody").querySelector(".kjsora svg");
-    kjsAnimSay(svg, e, order, ()=>{ $("kjsBugCh").style.visibility = ""; $("kjSay").innerHTML = "脳くんの 書きじゅん、あってる？"; });
+    kjsDraw(svg, e, order, {label:true, nums:true, kind:false}, ()=>{ $("kjsBugCh").style.visibility = ""; $("kjSay").innerHTML = "脳くんの 書きじゅん、あってる？"; });
     $("qzBody").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{
       const ok = (b.dataset.b==="ng") === wrong; kj.att++; $("qzBody").querySelectorAll("[data-b]").forEach(x=>x.disabled = true); b.classList.add(ok?"ok":"ng");
       $("qzBody").querySelector(".qzmascot").innerHTML = mascotSVG(ok?"dance":"oops");
       if (ok) qzTone([[660,0,.1],[880,.08,.16]]); else { kj.miss++; qzTone([[300,0,.2]]); }
       $("kjSay").innerHTML = (ok ? "せいかい！ " : "ざんねん。") + (wrong ? `脳くんは <b>${j+1}画め</b>と <b>${j+2}画め</b>を ぎゃくに 書いたよ。正しい じゅんばんを 見よう` : "脳くんの 書きじゅんは あっていたよ");
-      kjsLater(()=>kjsAnimSay(svg, e, e.s.map((_,i)=>i), ()=>{
+      kjsLater(()=>kjsDraw(svg, e, e.s.map((_,i)=>i), {label:true, nums:true, kind:false}, ()=>{
         $("qzBody").insertAdjacentHTML("beforeend", `<div class="row kjbtns"><button class="primary big" id="kjNext">つぎへ</button></div>`); $("kjNext").onclick = ()=>kjsNan(e); }), 600);
     });
   }
@@ -5883,11 +5953,12 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       $("qzBody").querySelector(".qzmascot").innerHTML = mascotSVG(ok?"happy":"oops");
       if (ok) qzTone([[660,0,.1],[880,.08,.16]]); else { kj.miss++; qzTone([[300,0,.2]]); }
       $("kjSay").innerHTML = ok ? "せいかい！" : `こたえは <b>${q.a}画め</b>。書きじゅんを 見よう`;
-      if (!ok){ const s = $("qzBody").querySelector(".kjbig svg"); kjAnimate(s); }
+      if (!ok){ const s = $("qzBody").querySelector(".kjbig svg"); s.querySelectorAll(".kjp path").forEach(p=>p.classList.remove("red","gray")); kjsDraw(s, e, e.s.map((_,i)=>i), {nums:true}, null); }
       $("qzBody").insertAdjacentHTML("beforeend", `<div class="row kjbtns"><button class="primary big" id="kjNext">つぎへ</button></div>`); $("kjNext").onclick = ()=>kjsQuizDone(e);
     });
   }
   function kjsQuizDone(e){
+    kjsStop();
     const ok = kj.miss <= 1; kj.res[e.k] = ok; if (ok){ kjSetLv(kj.g, e.k, 2); confetti(); } kj.i++; kjsQuizNext();
   }
 
@@ -5935,7 +6006,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const nextTxt = m>=KJS_MAX ? "⑤ テストへ" : `つぎへ（${KJS_NAME[m+1]}）`;
     $("qzBody").innerHTML = `<div class="qzclear">${kjStepsBar(kj.stage)}<div class="qzmascot ${all?"dance":""}">${mascotSVG(all?"dance":"happy")}</div>
       <h3>${KJS_NAME[kj.stage]}　${all?"合格！":"よく がんばったね！"}</h3>
-      <div class="kjsres">${ks.map(k=>`<span class="${kj.res[k]?"ok":""}">${k}<small>${kj.res[k]?"合格":"もう少し"}</small></span>`).join("")}</div>
+      <div class="kjsres">${ks.map(k=>`<span class="${kj.res[k]?"ok":""}">${k}<small>${kj.res[k]==="skip"?"とびきゅう":kj.res[k]?"合格":"もう少し"}</small></span>`).join("")}</div>
       <p class="kjsplantend">きょう そだった 植木：${kjsPlantHTML()}</p>
       <p class="kjsunit">ユニット${u+1}：${UL.map((e,i)=>`<span>${e.k}<i>${"●".repeat(lv[i])}${"○".repeat(KJS_MAX-lv[i])}</i></span>`).join("")}</p>
       ${gpGain(kj.att, kj.fixes, false)}
@@ -5989,8 +6060,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="qzch kjch">${q.ch.map(c=>`<button data-kc="${c}">${q.t==="order"?c+"画め":q.t==="count"?c+"画":c}</button>`).join("")}</div>`;
     $("qzBody").querySelectorAll("[data-kc]").forEach(b=>b.onclick=()=>kjAnswer(b.dataset.kc===q.a, b));
   }
-  function kjJudgeWrite(q, st){
-    const e = q.e, ref = kjSamples(e), all = st.flat(), rall = ref.flat();
+  function kjJudgeWrite(q, st){ kjShowWriteResult(q, st, kjJudgeRes(q.e, st)); }
+  function kjJudgeRes(e, st){
+    const ref = kjSamples(e), all = st.flat(), rall = ref.flat();
     const bb = ps => { const xs = ps.map(p=>p[0]), ys = ps.map(p=>p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
     const [ux0,uy0,ux1,uy1] = bb(all), [rx0,ry0,rx1,ry1] = bb(rall);
     const sc = Math.max(rx1-rx0, ry1-ry0) / Math.max(ux1-ux0, uy1-uy0, 1), ucx = (ux0+ux1)/2, ucy = (uy0+uy1)/2, rcx = (rx0+rx1)/2, rcy = (ry0+ry1)/2;
@@ -6001,7 +6073,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       if (inOrder) res = "ok";
       else { const used = new Set(); const shape = norm.every(u=>{ const j = ref.findIndex((r,k)=>!used.has(k) && kjDist(u, r) < T); if (j<0) return false; used.add(j); return true; }); if (shape) res = "order"; }
     }
-    kjShowWriteResult(q, st, res);
+    return res;
   }
   function kjShowWriteResult(q, st, res){
     const e = q.e, good = res==="ok";
