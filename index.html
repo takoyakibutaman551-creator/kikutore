@@ -415,6 +415,15 @@
   .nvcard p{margin:3px 0 8px;font-size:12.5px;color:#777}
   .nvmd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nvmd button{font-size:14px;font-weight:700;padding:9px 0;border-radius:10px;border:none}
   .nvmd .l{background:#ffeef4;color:#c2185b}.nvmd .p{background:#eaf7ea;color:#2f7d2f}.nvmd .a{background:#e8f0ff;color:#1e5bd8}
+  .nvsrch input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 14px;border-radius:999px;border:2px solid #f1c4d4;background:#fff;margin:0 0 8px}
+  .nvnone{font-size:13.5px;color:#6b5b62;line-height:1.7;background:#fff7fa;border-radius:12px;padding:10px 12px}.nvtag.fld{background:#e8f0ff;color:#1e5bd8}
+  .nveasy{display:block;margin:14px auto 0;font-size:14px;padding:8px 14px;border-radius:999px}.nveasy.on{background:#ffe3ec;border-color:#ff8fb1}
+  body.easy .nvh{font-size:19px}body.easy .nvgrid{grid-template-columns:1fr;gap:10px}body.easy .nvgrid button{min-height:84px;padding:12px 14px}
+  body.easy .nvgrid button b{font-size:21px}body.easy .nvgrid button small{font-size:14px}body.easy .nvchip{font-size:18px;padding:10px 14px}body.easy .nvchip small{font-size:13px}
+  body.easy .nvback b{font-size:21px}body.easy .nvback button{font-size:17px;padding:10px 14px}body.easy .nvg{font-size:16px}
+  body.easy .nvcard{padding:14px}body.easy .nvct b{font-size:20px}body.easy .nvcard p{font-size:15px}body.easy .nvtag{font-size:13px}
+  body.easy .nvmd{grid-template-columns:1fr;gap:8px}body.easy .nvmd span{display:none}body.easy .nvmd button{font-size:19px;padding:14px 0}
+  body.easy .nveasy{font-size:17px;padding:12px 18px}body.easy .nvfav{font-size:28px}
   .tnshelf{position:relative;display:grid;gap:8px;max-width:330px;margin:6px auto;padding:10px;background:#a1887f;border-radius:10px;box-shadow:inset 0 0 0 4px #8d6e63}
   .tnshelf.g3{grid-template-columns:repeat(3,1fr)}.tnshelf.g2{grid-template-columns:repeat(2,1fr);max-width:260px}
   .tncell{position:relative;aspect-ratio:1/1;background:#fff8ec;border:none;border-bottom:5px solid #6d4c41;border-radius:6px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#5a4a42}
@@ -666,7 +675,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.33.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.34.0</span></p>
 </header>
 
 <main>
@@ -6284,53 +6293,106 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     Object.keys(ms).forEach(k=>{ const t = navOwner(k); if (!t) return; const s = msState(k); if (s.due) due[t.id] = (due[t.id]||0)+1; if (s.done) done[t.id] = (done[t.id]||0)+1; });
     return {due, done}; }
   function navCatTopic(catId){ for (const t of NAV_TOPICS) for (const [m] of NAV_MODES) if (t[m]===catId) return [t, m]; return [null, null]; }
-  let NV = {v:"home", m:"all", t:"all"}; try { Object.assign(NV, JSON.parse(localStorage.getItem("kikutore_nav")||"{}")); } catch(e){}
+  let NV = {v:"home", m:"all", t:"all"}; try { Object.assign(NV, JSON.parse(localStorage.getItem("kikutore_nav")||"{}")); } catch(e){} NV.q = "";
   const navSave = () => { try { localStorage.setItem("kikutore_nav", JSON.stringify(NV)); } catch(e){} };
   function navRecent(catId){ const ex = loadEx(); ex.recent = [catId].concat((ex.recent||[]).filter(x=>x!==catId)).slice(0,3); saveEx(ex); }
   function navOpen(catId){
     if (running || !catOf(catId)) return;
     S.kind = catOf(catId).kind; chooseCat(catId); openPick();
   }
+  /* さがす：名前・説明・分野のほかに、この ことばでも 見つかる（ひらがな・カタカナ・漢字 どれでも） */
+  const NAV_KW = {
+    kiki:"ききうつし 書き写す かきうつし 聞く きく 数字 すうじ ひらがな カタカナ ローマ字 ことば 聞き取り ききとり 注意 ちゅうい",
+    tenbyo:"てんびょう 点描 点つなぎ てんつなぎ 見てうつす みてうつす 立体 りったい 図形 ずけい 眼球運動 目の運動",
+    calc:"けいさん 計算 たしざん たし算 足し算 ひきざん ひき算 引き算 かけざん かけ算 暗算 あんざん 百ます ひゃくます 100ます 工夫 くふう 読み上げ",
+    cherry:"さくらんぼ さくらんぼ算 くりあがり くり上がり くりさがり くり下がり 10をつくる のこりポケット たしざん ひきざん",
+    nurie:"ぬりえ ぬり絵 計算ぬりえ けいさん 50ます 100ます 百ます 絵",
+    kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
+    area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
+    origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
+    wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
+    kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
+    kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
+    write:"さくぶん 作文 詩 し 書く かく 文 ぶん じぶん 自分 ふりかえり 学問のすすめ 対話 てつがく 哲学",
+    sakubun:"さくぶん 作文 三つのことば みっつのことば ガチャ リレー作文 つなぎことば 文をつくる",
+    shosha:"しょしゃ 書写 暗号 あんごう 交互 こうご さかさ しりとり ことばあそび ことば遊び",
+    memo:"きおく 記憶 メモ メモ帳 ワーキングメモリ 計算 けいさん おぼえる",
+    tana:"たなおき 棚 たな 記憶 きおく 場所 ばしょ 置き忘れ おきわすれ どこにおいた 順番 じゅんばん 何がかわった ワーキングメモリ",
+    ijin:"いじん 偉人 歴史 れきし 年表 ねんぴょう 人物 じんぶつ 社会",
+    chizu:"ちず 地図 地図記号 ちずきごう 記号 社会",
+    tenki:"てんき 天気 天気記号 てんききごう 雨 晴れ 理科",
+    seiza:"せいざ 星座 星 ほし 理科",
+    genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
+    vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
+    battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
+    body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
+    sheets:"ようし 用紙 こたえ 答え 解答 講師 先生 指導 白紙",
+  };
+  const navNorm = s => (s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・、。（）()「」]/g, "");
+  function navFind(q){
+    const words = (q||"").normalize("NFKC").split(/[\s　]+/).map(navNorm).filter(Boolean); if (!words.length) return [];
+    return NAV_TOPICS.map(t=>{ const f = NAV_FIELDS.find(x=>x.id===t.f), hay = navNorm([t.name, t.sub, t.tag, f.name, NAV_KW[t.id]].join(" ")), nm = navNorm(t.name);
+      if (!words.every(w=>hay.includes(w))) return null; return [t, words.some(w=>nm.includes(w)) ? 0 : 1]; }).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  }
+  const navEasy = () => document.body.classList.contains("easy");
   function navChip(t, label, cls, attr){ return `<button class="nvchip ${cls||""}" ${attr}>${label}<small>${t}</small></button>`; }
+  function navCard(t, st, showField){
+    const fav = loadEx().fav || [], f = NAV_FIELDS.find(x=>x.id===t.f);
+    return `<div class="nvcard" id="nvc-${t.id}"><div class="nvct"><b>${t.name}</b>${t.tag?`<span class="nvtag">${t.tag}</span>`:""}${showField?`<span class="nvtag fld">${f.name}</span>`:""}
+        <span class="nvst">${st.due[t.id]?`<span class="msb due">🔁ふくしゅう</span>`:st.done[t.id]?`<span class="msb done">🏅定着 ${st.done[t.id]}</span>`:""}</span>
+        <button class="nvfav ${fav.includes(t.id)?"on":""}" data-nvfav="${t.id}" aria-label="お気に入り">${fav.includes(t.id)?"★":"☆"}</button></div>
+        <p>${t.sub}</p><div class="nvmd">${NAV_MODES.map(([m,l,c])=>t[m]?`<button class="${c}" data-nvo="${t[m]}">${l}</button>`:`<span></span>`).join("")}</div></div>`;
+  }
+  function navResults(){
+    const r = $("nvRes"), hb = $("nvHomeBody"); if (!r) return;
+    const q = NV.q || "", list = navFind(q);
+    if (hb) hb.style.display = q.trim() && list.length ? "none" : "";
+    r.innerHTML = !q.trim() ? "" : list.length ? `<h2 class="nvh">「${q.replace(/[<>&"]/g,"")}」の 教材　${list.length}こ</h2>${list.map(t=>navCard(t, navMs(), true)).join("")}`
+      : `<p class="nvnone">「${q.replace(/[<>&"]/g,"")}」は 見つかりませんでした。<br>ちがう ことば（れい：たしざん、くく、かんじ、ちず）で さがすか、下の 分野から えらんでね。</p>`;
+  }
   function renderNav(){
     const box = $("nav"); if (!box) return;
-    const {due, done} = navMs(), ex = loadEx();
+    const st = navMs(), {due} = st, ex = loadEx(), easy = navEasy();
     if (NV.v==="home" || !NAV_FIELDS.find(f=>f.id===NV.v)){
       const dueH = Object.keys(due).map(id=>{ const t = navTopic(id); return navChip("ふくしゅうの日", `🔁 ${t.name}${due[id]>1?`（${due[id]}）`:""}`, "due", `data-nvt="${id}"`); }).join("");
-      const recH = (ex.recent||[]).filter(catOf).map(c=>{ const [t, m] = navCatTopic(c); if (!t) return ""; const md = NAV_MODES.find(x=>x[0]===m);
+      const recH = easy ? "" : (ex.recent||[]).filter(catOf).map(c=>{ const [t, m] = navCatTopic(c); if (!t) return ""; const md = NAV_MODES.find(x=>x[0]===m);
         return navChip(md[1], `▶ ${t.name}`, "", `data-nvo="${c}"`); }).join("");
-      const favH = (ex.fav||[]).map(navTopic).filter(Boolean).map(t=>navChip(NAV_FIELDS.find(f=>f.id===t.f).name, `★ ${t.name}`, "fav", `data-nvt="${t.id}"`)).join("");
-      box.innerHTML = `${dueH||recH ? `<h2 class="nvh">🔁 きょうの ふくしゅう・つづき</h2><div class="nvrow">${dueH}${recH}</div>` : ""}
+      const favH = easy ? "" : (ex.fav||[]).map(navTopic).filter(Boolean).map(t=>navChip(NAV_FIELDS.find(f=>f.id===t.f).name, `★ ${t.name}`, "fav", `data-nvt="${t.id}"`)).join("");
+      box.innerHTML = `${easy ? "" : `<div class="nvsrch"><input id="nvQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 さがす（れい：わり算、九九、漢字、ちず）" value="${(NV.q||"").replace(/"/g,"&quot;")}"></div><div id="nvRes"></div>`}
+        <div id="nvHomeBody">${dueH||recH ? `<h2 class="nvh">🔁 きょうの ふくしゅう${easy?"":"・つづき"}</h2><div class="nvrow">${dueH}${recH}</div>` : ""}
         ${favH ? `<h2 class="nvh">★ お気に入り</h2><div class="nvrow">${favH}</div>` : ""}
         <h2 class="nvh">分野から えらぶ</h2><div class="nvgrid">${NAV_FIELDS.map(f=>{ const ts = NAV_TOPICS.filter(t=>t.f===f.id), d = ts.reduce((s,t)=>s+(due[t.id]||0),0);
-          return `<button data-nvf="${f.id}"><span class="ci">${icon(f.icon,34)}</span><span><b>${f.name}</b><small>${ts.length}こ　${f.sub}</small></span>${d?`<i class="nvbd">🔁${d}</i>`:""}</button>`; }).join("")}</div>
-        <button class="nvold" data-nvold="1">⇄ 前の えらび方（どう取り組む？ から えらぶ）</button>`;
+          return `<button data-nvf="${f.id}"><span class="ci">${icon(f.icon, easy?44:34)}</span><span><b>${f.name}</b><small>${ts.length}こ　${f.sub}</small></span>${d?`<i class="nvbd">🔁${d}</i>`:""}</button>`; }).join("")}</div></div>
+        <button class="nveasy ${easy?"on":""}" data-nveasy="1">👓 かんたん表示（字を 大きく）：<b>${easy?"ON":"OFF"}</b></button>
+        ${easy ? "" : `<button class="nvold" data-nvold="1">⇄ 前の えらび方（どう取り組む？ から えらぶ）</button>`}`;
+      const q = $("nvQ");
+      if (q){ q.oninput = ()=>{ NV.q = q.value; navResults(); }; q.onkeydown = e=>{ if (e.key==="Enter") q.blur(); }; navResults(); }
     } else {
-      const f = NAV_FIELDS.find(x=>x.id===NV.v), fav = ex.fav || [];
-      const ts = NAV_TOPICS.filter(t=>t.f===f.id && (NV.m==="all" || t[NV.m]) && (NV.t==="all" || t.t.includes(NV.t)));
-      const allTs = NAV_TOPICS.filter(t=>t.f===f.id);
-      const modeChips = [["all","ぜんぶ"]].concat(NAV_MODES.filter(([m])=>allTs.some(t=>t[m])).map(x=>[x[0],x[1]]));
+      const f = NAV_FIELDS.find(x=>x.id===NV.v), m = easy ? "all" : NV.m, tg = easy ? "all" : NV.t;
+      const allTs = NAV_TOPICS.filter(t=>t.f===f.id), ts = allTs.filter(t=>(m==="all" || t[m]) && (tg==="all" || t.t.includes(tg)));
+      const modeChips = [["all","ぜんぶ"]].concat(NAV_MODES.filter(([x])=>allTs.some(t=>t[x])).map(x=>[x[0],x[1]]));
       const groups = []; ts.forEach(t=>{ const g = t.g||""; let G = groups.find(x=>x[0]===g); if (!G) groups.push(G = [g, []]); G[1].push(t); });
-      const card = t => `<div class="nvcard" id="nvc-${t.id}"><div class="nvct"><b>${t.name}</b>${t.tag?`<span class="nvtag">${t.tag}</span>`:""}
-          <span class="nvst">${due[t.id]?`<span class="msb due">🔁ふくしゅう</span>`:done[t.id]?`<span class="msb done">🏅定着 ${done[t.id]}</span>`:""}</span>
-          <button class="nvfav ${fav.includes(t.id)?"on":""}" data-nvfav="${t.id}" aria-label="お気に入り">${fav.includes(t.id)?"★":"☆"}</button></div>
-          <p>${t.sub}</p><div class="nvmd">${NAV_MODES.map(([m,l,c])=>t[m]?`<button class="${c}" data-nvo="${t[m]}">${l}</button>`:`<span></span>`).join("")}</div></div>`;
-      box.innerHTML = `<div class="nvback"><button data-nvhome="1">← ホーム</button><b>${icon(f.icon,26)} ${f.name}</b><small>${allTs.length}こ</small></div>
-        ${modeChips.length>2?`<div class="nvfil">${modeChips.map(([m,l])=>`<button data-nvm="${m}" class="${NV.m===m?"on":""}">${l}</button>`).join("")}</div>`:""}
-        <div class="nvfil">${NAV_TGT.map(([m,l])=>`<button data-nvtg="${m}" class="${NV.t===m?"on":""}">${l}</button>`).join("")}</div>
-        ${groups.map(([g,list])=>`${g?`<h3 class="nvg">${g}</h3>`:""}${list.map(card).join("")}`).join("") || `<p class="qznote">この 絞りこみに 合う 教材は ありません。「ぜんぶ」「だれでも」に もどしてね。</p>`}`;
+      box.innerHTML = `<div class="nvback"><button data-nvhome="1">← ホーム</button><b>${icon(f.icon, easy?32:26)} ${f.name}</b><small>${allTs.length}こ</small></div>
+        ${easy ? "" : `${modeChips.length>2?`<div class="nvfil">${modeChips.map(([x,l])=>`<button data-nvm="${x}" class="${m===x?"on":""}">${l}</button>`).join("")}</div>`:""}
+        <div class="nvfil">${NAV_TGT.map(([x,l])=>`<button data-nvtg="${x}" class="${tg===x?"on":""}">${l}</button>`).join("")}</div>`}
+        ${groups.map(([g,list])=>`${g?`<h3 class="nvg">${g}</h3>`:""}${list.map(t=>navCard(t, st)).join("")}`).join("") || `<p class="nvnone">この 絞りこみに 合う 教材は ありません。「ぜんぶ」「だれでも」に もどしてね。</p>`}
+        <button class="nvold" data-nvhome="1">← ホームに もどる</button>`;
       if (NV.hl){ const el = $("nvc-"+NV.hl); NV.hl = null; if (el){ el.classList.add("hl"); setTimeout(()=>el.scrollIntoView({block:"center", behavior:"smooth"}), 50); } }
     }
-    box.querySelectorAll("[data-nvf]").forEach(b=>b.onclick=()=>{ NV.v = b.dataset.nvf; NV.m = "all"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); });
-    box.querySelectorAll("[data-nvhome]").forEach(b=>b.onclick=()=>{ NV.v = "home"; navSave(); renderNav(); });
-    box.querySelectorAll("[data-nvt]").forEach(b=>b.onclick=()=>{ const t = navTopic(b.dataset.nvt); NV.v = t.f; NV.m = "all"; NV.t = "all"; NV.hl = t.id; navSave(); renderNav(); });
-    box.querySelectorAll("[data-nvo]").forEach(b=>b.onclick=()=>navOpen(b.dataset.nvo));
-    box.querySelectorAll("[data-nvm]").forEach(b=>b.onclick=()=>{ NV.m = b.dataset.nvm; navSave(); renderNav(); });
-    box.querySelectorAll("[data-nvtg]").forEach(b=>b.onclick=()=>{ NV.t = b.dataset.nvtg; navSave(); renderNav(); });
-    box.querySelectorAll("[data-nvfav]").forEach(b=>b.onclick=()=>{ const ex = loadEx(), id = b.dataset.nvfav; ex.fav = ex.fav||[];
-      ex.fav = ex.fav.includes(id) ? ex.fav.filter(x=>x!==id) : ex.fav.concat([id]); saveEx(ex); renderNav(); });
-    box.querySelectorAll("[data-nvold]").forEach(b=>b.onclick=()=>navStyle(true));
+    box.onclick = e=>{ const b = e.target.closest && e.target.closest("button"); if (!b || !box.contains(b)) return; const d = b.dataset;
+      if (d.nvf){ NV.v = d.nvf; NV.m = "all"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
+      else if (d.nvhome){ NV.v = "home"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
+      else if (d.nvt){ const t = navTopic(d.nvt); NV.v = t.f; NV.m = "all"; NV.t = "all"; NV.hl = t.id; navSave(); renderNav(); }
+      else if (d.nvo) navOpen(d.nvo);
+      else if (d.nvm){ NV.m = d.nvm; navSave(); renderNav(); }
+      else if (d.nvtg){ NV.t = d.nvtg; navSave(); renderNav(); }
+      else if (d.nvfav){ const ex = loadEx(), id = d.nvfav; ex.fav = ex.fav||[]; ex.fav = ex.fav.includes(id) ? ex.fav.filter(x=>x!==id) : ex.fav.concat([id]); saveEx(ex);
+        if ($("nvRes") && (NV.q||"").trim()) navResults(); else renderNav(); }
+      else if (d.nveasy) navEasySet(!navEasy());
+      else if (d.nvold) navStyle(true);
+    };
   }
+  function navEasySet(on){ document.body.classList.toggle("easy", on); try { localStorage.setItem("kikutore_easy", on?"1":"0"); } catch(e){} renderNav(); }
   function navStyle(old){ document.body.classList.toggle("oldnav", old); try { localStorage.setItem("kikutore_oldnav", old?"1":"0"); } catch(e){} if (!old) renderNav(); }
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
@@ -6470,7 +6532,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   $("ksRange").addEventListener("change", setButtons);
   if (!KINDS.find(k=>k.id===S.kind)) S.kind = "listen";
   if (!catOf(S.cat) || catOf(S.cat).kind!==S.kind || (!catOf(S.cat).doc && !catOf(S.cat).f(modeObj()))) S.cat = (CATS.find(c=>c.kind===S.kind && !c.doc && c.f(modeObj())) || CATS.find(c=>c.kind===S.kind)).id;
-  try { document.body.classList.toggle("oldnav", localStorage.getItem("kikutore_oldnav")==="1"); } catch(e){}
+  try { document.body.classList.toggle("oldnav", localStorage.getItem("kikutore_oldnav")==="1"); document.body.classList.toggle("easy", localStorage.getItem("kikutore_easy")==="1"); } catch(e){}
   $("toNewNav").onclick = ()=>navStyle(false);
   renderKinds(); renderCats(); renderModes(); setKindClass(); refreshSpeed();
   pdfAutoSelect();
