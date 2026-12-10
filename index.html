@@ -411,6 +411,37 @@
   .kgtimer{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px}.kgtimer b{color:#c2185b;font-size:16px;min-width:120px}
   .kgtips{font-size:12.5px;color:#7a2e4c;background:#fff8e1;border-radius:10px;padding:6px 10px;margin-top:8px}
   .msb{display:inline-block;margin-left:6px;font-size:11px;color:#f4b400;letter-spacing:1px;white-space:nowrap}.msb.due{color:#fff;background:#ff8a1a;border-radius:999px;padding:0 6px;letter-spacing:0;animation:kjdot .9s ease-in-out infinite alternate}.msb.done{color:#3a9e68;letter-spacing:0}
+  body:not(.oldnav) #oldNav{display:none}body.oldnav #nav{display:none}
+  #selHead .seln{display:none}body:not(.oldnav) #selHead .selo{display:none}body:not(.oldnav) #selHead .seln{display:inline}
+  body:not(.oldnav).docmode #selHead,body:not(.oldnav).docmode #pickOpen{display:none}
+  .nvh{font-size:15px;margin:4px 0 6px}.nvh:not(:first-child){margin-top:14px}
+  .nvrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+  .nvchip{flex:0 0 auto;text-align:left;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid #e6e1e3;line-height:1.3}
+  .nvchip small{display:block;font-size:11px;font-weight:400;color:#888}.nvchip.due{background:#fff3e0;border:2px solid #ff8a1a}.nvchip.fav{border-color:#f4c84a}
+  .nvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .nvgrid button{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:10px 8px;border-radius:14px;background:#fff;border:1.5px solid #e6e1e3;min-height:68px}
+  .nvgrid button b{display:block;font-size:15.5px}.nvgrid button small{display:block;font-size:11px;color:#777;font-weight:400;line-height:1.35}
+  .nvbd{position:absolute;top:-6px;right:6px;font-style:normal;background:#ff8a1a;color:#fff;font-size:11px;border-radius:999px;padding:1px 7px}
+  .nvold{display:block;margin:14px auto 2px;background:none;border:none;color:#1e5bd8;font-size:13px;text-decoration:underline}
+  .nvback{display:flex;align-items:center;gap:10px;margin-bottom:8px}.nvback b{font-size:17px;display:flex;align-items:center;gap:4px}.nvback small{color:#888}
+  .nvback button{font-size:14px;padding:6px 10px}
+  .nvfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.nvfil button{font-size:13px;padding:5px 11px;border-radius:999px}.nvfil button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
+  .nvg{font-size:13.5px;color:#666;margin:12px 0 6px}
+  .nvcard{background:#fff;border:1.5px solid #ece7e9;border-radius:14px;padding:10px 12px;margin-bottom:8px}.nvcard.hl{border-color:#ff8fb1;box-shadow:0 0 0 3px #ffe3ec}
+  .nvct{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nvct b{font-size:16px}.nvtag{font-size:11px;background:#f3f1f2;border-radius:6px;padding:1px 6px;color:#666}
+  .nvst{margin-left:auto}.nvst .msb{margin:0}.nvfav{background:none;border:none;font-size:22px;line-height:1;color:#ccc;padding:0 2px}.nvfav.on{color:#f4b400}
+  .nvcard p{margin:3px 0 8px;font-size:12.5px;color:#777}
+  .nvmd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nvmd button{font-size:14px;font-weight:700;padding:9px 0;border-radius:10px;border:none}
+  .nvmd .l{background:#ffeef4;color:#c2185b}.nvmd .p{background:#eaf7ea;color:#2f7d2f}.nvmd .a{background:#e8f0ff;color:#1e5bd8}
+  .nvsrch input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 14px;border-radius:999px;border:2px solid #f1c4d4;background:#fff;margin:0 0 8px}
+  .nvnone{font-size:13.5px;color:#6b5b62;line-height:1.7;background:#fff7fa;border-radius:12px;padding:10px 12px}.nvtag.fld{background:#e8f0ff;color:#1e5bd8}
+  .nveasy{display:block;margin:14px auto 0;font-size:14px;padding:8px 14px;border-radius:999px}.nveasy.on{background:#ffe3ec;border-color:#ff8fb1}
+  body.easy .nvh{font-size:19px}body.easy .nvgrid{grid-template-columns:1fr;gap:10px}body.easy .nvgrid button{min-height:84px;padding:12px 14px}
+  body.easy .nvgrid button b{font-size:21px}body.easy .nvgrid button small{font-size:14px}body.easy .nvchip{font-size:18px;padding:10px 14px}body.easy .nvchip small{font-size:13px}
+  body.easy .nvback b{font-size:21px}body.easy .nvback button{font-size:17px;padding:10px 14px}body.easy .nvg{font-size:16px}
+  body.easy .nvcard{padding:14px}body.easy .nvct b{font-size:20px}body.easy .nvcard p{font-size:15px}body.easy .nvtag{font-size:13px}
+  body.easy .nvmd{grid-template-columns:1fr;gap:8px}body.easy .nvmd span{display:none}body.easy .nvmd button{font-size:19px;padding:14px 0}
+  body.easy .nveasy{font-size:17px;padding:12px 18px}body.easy .nvfav{font-size:28px}
   .tnshelf{position:relative;display:grid;gap:8px;max-width:330px;margin:6px auto;padding:10px;background:#a1887f;border-radius:10px;box-shadow:inset 0 0 0 4px #8d6e63}
   .tnshelf.g3{grid-template-columns:repeat(3,1fr)}.tnshelf.g2{grid-template-columns:repeat(2,1fr);max-width:260px}
   .tncell{position:relative;aspect-ratio:1/1;background:#fff8ec;border:none;border-bottom:5px solid #6d4c41;border-radius:6px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#5a4a42}
@@ -429,6 +460,31 @@
   .tnact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
   .tnbar{height:8px;max-width:330px;margin:4px auto;background:#eee;border-radius:4px;overflow:hidden}.tnbar i{display:block;height:100%;width:0;background:#ff8fb1;transition:width .1s linear}
   .tnhint{width:100%;text-align:center;font-size:15px;line-height:1.7;color:#5a4a42}.tnseq{width:100%;text-align:center;font-size:13px;color:#666}
+  /* こよみ車 */
+  .kyring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(86vw,330px);aspect-ratio:1;margin:6px auto}
+  .kyring.two{aspect-ratio:2/1.15}
+  .kyq{border:3px solid;display:flex;flex-direction:column;align-items:center;padding:8px 6px;cursor:pointer;overflow:hidden}
+  .kyq b{font-size:17px}.kyring .q0{border-radius:100% 6px 6px 6px;justify-content:flex-start;align-items:flex-end}.kyring .q1{border-radius:6px 100% 6px 6px;align-items:flex-start}
+  .kyring .q3{border-radius:6px 6px 6px 100%;justify-content:flex-end;align-items:flex-end}.kyring .q2{border-radius:6px 6px 100% 6px;justify-content:flex-end;align-items:flex-start}
+  .kyring.two .kyq:first-child{border-radius:999px 12px 12px 999px}.kyring.two .kyq:nth-child(2){border-radius:12px 999px 999px 12px}
+  .kyin{display:flex;flex-wrap:wrap;gap:3px;max-width:130px;justify-content:center}
+  .kychip{background:#fff;border-radius:8px;padding:1px 5px;font-size:12px;border:1px solid #ccc}
+  .kycenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #e2668f;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+  .kycenter svg{width:54px;height:54px}
+  .kytray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto;max-width:380px}
+  .kycard{width:86px;padding:6px 4px;border-radius:12px;background:#fff;border:2px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;color:#5a4a42}
+  .kycard.on{border-color:#e2668f;background:#ffe3ec;transform:translateY(-3px);box-shadow:0 3px 8px rgba(226,102,143,.3)}
+  .kytray.big .kycard{width:110px;padding:10px 4px}.kytray.big .kye{font-size:44px}
+  .kye{font-size:34px;line-height:1.15}.kycard small,.kyslot small{font-size:13px;line-height:1.25;text-align:center}
+  .kyseq{display:flex;align-items:center;justify-content:center;gap:2px;margin:8px auto;flex-wrap:wrap}
+  .kyslot{width:70px;min-height:82px;border:2px dashed #e2a7bb;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
+  .kyslot i{font-style:normal;font-size:22px;color:#e2a7bb;font-weight:800}.kyslot.right{border:2px solid #4caf50;background:#eef9ee}.kyslot.fix{border:2px solid #ff9800;background:#fff5e6}
+  .kyarr{color:#c2185b;font-weight:800}
+  .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
+  .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
+  .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
+  .kymemo input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:6px 0;border:2px solid #ffd35c;border-radius:8px}
+  .kylist{list-style:none;padding:0;margin:6px 0}.kylist li{padding:5px 0;border-bottom:1px dashed #eee;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.kylist small{color:#999;margin-left:auto}
   .tntip{text-align:center;font-size:13px;color:#6b5b62;margin:4px 12px}.tnok{font-size:14px;color:#2f8a2f;padding:12px}
   .tnopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tnopt span{font-size:13px;min-width:64px}.tnopt button{font-size:13px;padding:6px 10px}.tnopt button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .msdue{background:#fff1e0;border:2px solid #ffb877;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:14px;color:#8a4a00}.msdue span{display:block;font-size:11.5px}
@@ -662,17 +718,19 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.34.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.35.0</span></p>
 </header>
 
 <main>
   <div class="warnbox" id="voiceWarn"></div>
 
   <section class="card">
+    <div class="nav" id="nav"></div>
+    <div id="oldNav"><button class="nvold" id="toNewNav">⇄ 分野から えらぶ（新しい 表示に もどす）</button>
     <h2>① どう取り組む？</h2>
     <div class="kinds" id="kinds"></div>
     <h2 class="sub">② ジャンル</h2>
-    <div class="cats" id="cats"></div>
+    <div class="cats" id="cats"></div></div>
     <div class="pickbg" id="pickBg"></div>
     <div class="pick" id="pick">
       <div class="pickhead"><span class="pickgrab"></span><b id="pickTitle">③ 教材をえらぶ</b><button id="pickClose">✕ とじる</button></div>
@@ -680,7 +738,7 @@
       <div class="modes" id="modesAll"></div>
       <div class="doclist" id="docList"></div>
     </div>
-    <h2 class="sub">③ 教材</h2>
+    <h2 class="sub" id="selHead"><span class="selo">③ 教材</span><span class="seln">🎧 えらんだ 教材（聞いて 取り組む）</span></h2>
     <button class="pickopenbtn" id="pickOpen">📚 教材の一覧を開いてえらぶ</button>
     <div class="curmode nodoc" id="curMode"></div>
     <div class="row" id="wordRow" style="margin-top:10px">
@@ -939,6 +997,7 @@ const ICONS = {
   origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
+  koyomi: bg("#fff0e6")+`<circle cx="24" cy="24" r="15" fill="#fff" ${L}/><path d="M24 9 A15 15 0 0 1 39 24 L24 24Z" fill="#9fd0ff"/><path d="M39 24 A15 15 0 0 1 24 39 L24 24Z" fill="#ffc08a"/><path d="M24 39 A15 15 0 0 1 9 24 L24 24Z" fill="#e8eef6"/><path d="M9 24 A15 15 0 0 1 24 9 L24 24Z" fill="#ffb3cb"/><circle cx="24" cy="24" r="15" fill="none" ${L}/><circle cx="24" cy="24" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(24,24.5,.55)}`,
 };
 const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||""}</svg>`;
 
@@ -3737,6 +3796,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
+    {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
@@ -3769,10 +3829,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
+    {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
+    {cat:"koyomiP", f:"koyomi_mondai.pdf", t:"こよみ車 ワーク　問題6まい", d:"夏と冬に わける → 4つの 季節 → そだつ 順番 → 行事を 月の 順に → こよみ（二十四節気）→ なかまはずれ。カードの 名前を わっかに 書きこみます。"},
+    {cat:"koyomiP", f:"koyomi_kotae.pdf", t:"こよみ車 ワーク　こたえ", d:"こたえと ひとこと解説。地域や 家で ちがう ものは「どちらも ○」と 書いて あります。"},
+    {cat:"koyomiP", f:"koyomi_cards.pdf", t:"季節の わっか（台紙）と カード", d:"A4の わっか台紙と、切りとって 使う 季節カード48まい・順番カード24まい。2人組や グループで「わける・ならべる・なかまはずれ・いまは いつ？」。さいごの ページに こたえと ひとこと解説。"},
+    {cat:"koyomiP", f:"koyomi_kiroku.pdf", t:"たのしみリスト・きろく用紙", d:"季節ごとの「たのしみ」を 書く 用紙と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"tanaP", f:"tana_work_mondai.pdf", t:"たなおき ワーク　問題8まい", d:"上の たなを 見て おぼえたら、紙を 折って かくし、下の たなに 品物の 名前（絵でも よい）を 書きます。2×2 → 3×3 → 置いた順番 → 何が かわった？ の 4だんかい。"},
     {cat:"tanaP", f:"tana_work_kotae.pdf", t:"たなおき ワーク　こたえ", d:"もとの 置き場所・順番・かわった 品物を 赤で。"},
     {cat:"tanaP", f:"tana_sheet.pdf", t:"たなシート（3×3・2×2）と 品物カード", d:"A4いっぱいの たなと、切りとって 使う 品物カード18まい（＋白紙カード）。2人組で「1人が 置く → 布や 紙で かくす → もう1人が もどす」。"},
@@ -6557,6 +6622,370 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
 
 
+  /* ---------- 脳くんの こよみ車（きせつの わっか） ----------
+     旬・行事・天気・生き物を 季節の わっかに わける／順に ならべる／なかまはずれ／いまは いつ？
+     まちがえたら 同じ 形の にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（ky-） */
+  const KY_S = [["春","🌸","#ffd6e4","#e2668f"],["夏","☀️","#cfe8ff","#3d8bd4"],["秋","🍁","#ffd9b3","#d9782b"],["冬","❄️","#f7f9fc","#7a8ca3"]];
+  // [名前, 絵, 季節(0春 1夏 2秋 3冬), しゅるい, ひとこと, ほかに ○に する 季節]
+  const KY_ITEMS = [
+    ["さくら","🌸",0,"しぜん","3〜4月に さく。花見を する"],
+    ["ひなまつり","🎎",0,"行事","3月3日。女の子の すこやかな 成長を ねがう"],
+    ["こどもの日","🎏",0,"行事","5月5日。こいのぼりを かざる"],
+    ["入学式","🎒",0,"くらし","4月。新しい 学年が はじまる"],
+    ["卒業式","🎓",0,"くらし","3月に 多い"],
+    ["チューリップ","🌷",0,"しぜん","4月ごろ さく"],
+    ["菜の花","🌼",0,"しぜん","3〜4月。黄色い 花ばたけ"],
+    ["いちご","🍓",0,"旬","外の 畑では 春が 旬。ハウスの いちごは 冬から 店に ならぶ",[3]],
+    ["うぐいすの 声","🐦",0,"生き物","2〜3月ごろから「ホーホケキョ」と 鳴く"],
+    ["ちょうちょ","🦋",0,"生き物","春に よく 見かける（夏にも とぶ）",[1]],
+    ["春一番","🌬️",0,"天気","立春の あと、はじめて ふく 強い 南風"],
+    ["新茶・茶つみ","🍵",0,"くらし","5月はじめ（八十八夜）ごろ"],
+    ["すいか","🍉",1,"旬","7〜8月が 旬"],
+    ["ひまわり","🌻",1,"しぜん","7〜8月に さく"],
+    ["かき氷","🍧",1,"くらし","あつい 日の おやつ"],
+    ["七夕","🎋",1,"行事","7月7日。たんざくに ねがいごとを 書く（8月に する 地方も ある）"],
+    ["花火大会","🎆",1,"行事","夏の 夜の 楽しみ"],
+    ["風りん","🎐",1,"くらし","音で すずしさを 感じる"],
+    ["海水浴","🏖️",1,"くらし","7〜8月"],
+    ["とうもろこし","🌽",1,"旬","6〜9月が 旬"],
+    ["トマト","🍅",1,"旬","外の 畑では 夏が 旬"],
+    ["つゆ（梅雨）","☔",1,"天気","6〜7月の 長雨（北海道には ほとんど ない）"],
+    ["入道雲","☁️",1,"天気","夏の 午後に もくもく 高く のびる 雲。夕立を ふらせる"],
+    ["ぼんおどり","🏮",1,"行事","8月の お盆の ころ"],
+    ["もみじ","🍁",2,"しぜん","10〜11月ごろ 赤く 色づく"],
+    ["くり","🌰",2,"旬","9〜10月が 旬"],
+    ["お月見","🎑",2,"行事","9月ごろの 十五夜。だんごと すすきを かざる"],
+    ["さつまいも","🍠",2,"旬","秋に とれる（冬の 焼きいもも おなじみ）",[3]],
+    ["さんま","🐟",2,"旬","9〜10月が 旬"],
+    ["稲かり","🌾",2,"くらし","9〜10月。お米の とりいれ"],
+    ["きのこ","🍄",2,"旬","秋に 多く とれる"],
+    ["ぶどう","🍇",2,"旬","8〜10月が 旬（夏の おわりから）",[1]],
+    ["落ち葉","🍂",2,"しぜん","10〜11月。木の 葉が 落ちる"],
+    ["七五三","👘",2,"行事","11月15日ごろ。子どもの 成長を いわう"],
+    ["運動会","🏃",2,"くらし","秋に 多い（春に する 学校も ある）",[0]],
+    ["なし（梨）","🍐",2,"旬","8〜10月が 旬",[1]],
+    ["ゆず湯","♨️",3,"行事","冬至（12月22日ごろ）に ゆずを うかべた おふろに 入る"],
+    ["雪だるま","⛄",3,"くらし","雪の 日の あそび"],
+    ["みかん","🍊",3,"旬","11〜1月が 旬"],
+    ["お正月","🎍",3,"行事","1月1日。門松を かざって 新しい 年を むかえる"],
+    ["節分","👹",3,"行事","2月3日ごろ。豆まき「おには そと、ふくは うち」"],
+    ["年こしそば","🍜",3,"行事","12月31日（大みそか）に 食べる"],
+    ["クリスマス","🎄",3,"行事","12月25日"],
+    ["手ぶくろ","🧤",3,"くらし","さむい 日に 手を あたためる"],
+    ["白菜","🥬",3,"旬","11〜2月が 旬。なべ料理に"],
+    ["なべ料理","🍲",3,"くらし","さむい 日の 夕ごはん"],
+    ["雪","❄️",3,"天気","冬に ふる（北国では 春まで のこる）"],
+    ["年賀状","📮",3,"くらし","お正月に とどく あいさつの はがき"],
+  ];
+  const KY_GROW = [
+    ["お米が できるまで",[["田植え","🌱"],["青い 穂が 出る","🌿"],["稲かり","🌾"],["新米を 食べる","🍚"]]],
+    ["さくらの 木の 1年",[["花が さく","🌸"],["緑の 葉が しげる","🌳"],["葉が 色づく","🍂"],["葉が 落ちて 枝だけ","🌬️"]]],
+    ["ちょうの そだち",[["たまご","🥚"],["あおむし","🐛"],["さなぎ","💤"],["ちょう","🦋"]]],
+    ["かえるの そだち",[["たまご","🥚"],["おたまじゃくし","〰️"],["足が はえる","🦵"],["かえる","🐸"]]],
+    ["ひまわりの そだち",[["たねを まく","🤲"],["芽が 出る","🌱"],["花が さく","🌻"],["たねが できる","🌻"]]],
+    ["かきの 実の 1年",[["白い 花が さく","🌼"],["青い 実","🟢"],["だいだい色の 実","🟠"],["ほしがき","🧡"]]],
+  ];
+  const KY_CAL = [["お正月","🎍",1],["節分","👹",2],["ひなまつり","🎎",3],["入学式","🎒",4],["こどもの日","🎏",5],["つゆ入り","☔",6],
+    ["七夕","🎋",7],["ぼんおどり","🏮",8],["お月見","🎑",9],["七五三","👘",11],["クリスマス","🎄",12]];
+  const KY_KOYOMI = [["大寒","🥶",1,"1月20日ごろ。いちばん さむい ころ"],["立春","🌱",2,"2月4日ごろ。こよみの 上で 春の はじまり"],
+    ["春分","🌸",3,"3月21日ごろ。昼と 夜の 長さが ほぼ 同じ"],["夏至","☀️",6,"6月21日ごろ。昼が いちばん 長い"],
+    ["立秋","🍃",8,"8月8日ごろ。こよみの 上で 秋の はじまり"],["秋分","🎑",9,"9月23日ごろ。昼と 夜の 長さが ほぼ 同じ"],
+    ["立冬","🍂",11,"11月7日ごろ。こよみの 上で 冬の はじまり"],["冬至","♨️",12,"12月22日ごろ。昼が いちばん 短い"]];
+  const KY_LV = [
+    ["夏と 冬に わける","sort2"],["4つの 季節に わける","sort4"],["そだつ・うつりかわる 順番","grow"],
+    ["1年の 行事を 月の 順に","cal"],["こよみ（二十四節気）を 順に","koyomi"],["なかまはずれ","odd"],["きょうの こよみ車（まぜて 5分）","mix"],
+  ];
+  const KY_MIX = ["now","sort4","grow","odd","cal"];
+  const KY_TIPS = ["「食べもの・行事・天気」の どれかな？と 考えると わけやすいよ","その ころ、外は あつい？ さむい？ と 思い出してみよう",
+    "カレンダーの 月を 思いうかべると 順番が わかりやすいよ","家の 人に「むかしは どうだった？」と 聞いてみよう"];
+  var ky = null;
+  const kySeasonOf = m => [3,3,0,0,0,1,1,1,2,2,2,3][m-1];
+  function kyOpt(){ const o = loadEx().kyOpt || {}; return {voice: !!o.voice, memo: o.memo!==false}; }
+  const kyShuf = a => a.slice().sort(()=>Math.random()-.5);
+  const kyOk = (it, s) => it[2]===s || (it[5]||[]).includes(s);
+  const kyPure = s => KY_ITEMS.filter(x=>x[2]===s && !x[5]);
+  function kySeasonTag(s){ const S_ = KY_S[s]; return `<span class="kyst" style="background:${S_[2]};border-color:${S_[3]}">${S_[1]} ${S_[0]}</span>`; }
+  function koyomiMenuHTML(){
+    const ex = loadEx(), best = ex.kyBest || {}, o = kyOpt(), list = (ex.kyList||[]).slice(-12).reverse();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-kyo="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("ky-")}<div class="qzset"><b>🎡 脳くんの こよみ車 ― きせつの わっか</b><p class="qznote">旬の 食べもの・行事・天気・生き物を、春・夏・秋・冬の わっかに わけたり、順番に ならべたり します。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${KY_LV.map((l,i)=>`<button data-kyl="${i}">${i===KY_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("ky-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <div class="tnopt"><span>思い出ひとこと</span>${seg("memo",[[true,"あり"],[false,"なし"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。「いちご」「運動会」のように 地域や 家で ちがう ものは、どちらに おいても ○ です。「思い出ひとこと」は ⭐きょうの こよみ車の さいごに 出ます（正解は ありません）。</p></div>
+      <div class="qzset"><b>🌼 きせつの たのしみリスト</b>${list.length ? `<ul class="kylist">${list.map(x=>`<li>${kySeasonTag(x.s)} ${String(x.t).replace(/[<>&"]/g,"")}<small>${x.d}</small><button class="mini" data-kydel="${x.id}">けす</button></li>`).join("")}</ul>` : `<p class="qznote">⭐きょうの こよみ車の さいごに 書いた「思い出ひとこと」が ここに たまります。季節ごとの 楽しみを ふやしていこう。</p>`}</div></div>`;
+  }
+  function bindKoyomiMenu(root){
+    root.querySelectorAll("[data-kyl]").forEach(b=>b.onclick=()=>kyStart(+b.dataset.kyl));
+    root.querySelectorAll("[data-kyo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.kyo.split(":"); const ex = loadEx();
+      ex.kyOpt = Object.assign({}, ex.kyOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = koyomiMenuHTML(); bindKoyomiMenu(root); });
+    root.querySelectorAll("[data-kydel]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.kyList = (ex.kyList||[]).filter(x=>String(x.id)!==b.dataset.kydel); saveEx(ex); root.innerHTML = koyomiMenuHTML(); bindKoyomiMenu(root); });
+  }
+  function kyStart(lv){
+    const o = kyOpt(); ky = {lv, kind:KY_LV[lv][1], voice:o.voice, memo:o.memo, round:0, ok:0, rounds:5, type:null};
+    openQuizShell(`🎡 こよみ車　${KY_LV[lv][0]}`); kyRound();
+  }
+  function kyHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `${mood==="none"?"":`<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div>`}<div class="qzsay" id="kySay">${say}</div>
+      <div class="mmprog">${ky.round+1} / ${ky.rounds}　｜　せいかい ${ky.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  const kySay = t => { if (ky && ky.voice) speak(t.replace(/<[^>]+>/g,""), 0.95); };
+  function kyRound(){
+    if (!(ky.review && ky.type)) ky.type = ky.kind==="mix" ? KY_MIX[ky.round % KY_MIX.length] : ky.kind;
+    Object.assign(ky, {miss:false, sel:null, put:{}, seq:[]});
+    const t = ky.type;
+    if (t==="sort2" || t==="sort4"){
+      const ss = t==="sort2" ? [1,3] : [0,1,2,3], n = t==="sort2" ? 4 : 5;
+      let pick = []; ss.forEach(s=>pick.push(kyShuf(KY_ITEMS.filter(x=>x[2]===s))[0]));
+      pick = pick.concat(kyShuf(KY_ITEMS.filter(x=>ss.includes(x[2]) && !pick.includes(x))).slice(0, n-pick.length));
+      ky.q = {ss, cards:kyShuf(pick)}; return kySortAsk();
+    }
+    if (t==="grow"){ const g = KY_GROW[rint(0,KY_GROW.length-1)]; ky.q = {title:g[0], order:g[1], cards:kyShuf(g[1].map((x,i)=>i))}; }
+    if (t==="cal" || t==="koyomi"){ const src = t==="cal" ? KY_CAL : KY_KOYOMI, ord = kyShuf(src).slice(0,4).sort((a,b)=>a[2]-b[2]);
+      ky.q = {title: t==="cal" ? "1月から 順に ならべよう" : "こよみの 順に（1月から）", order:ord.map(x=>[x[0],x[1],x[2],x[3]]), cards:kyShuf([0,1,2,3])}; }
+    if (t==="grow" || t==="cal" || t==="koyomi"){ while (ky.q.cards.every((c,i)=>c===i)) ky.q.cards = kyShuf(ky.q.cards); return kySeqAsk(); }
+    if (t==="odd"){ const s = rint(0,3), o = kyShuf([0,1,2,3].filter(x=>x!==s))[0], three = kyShuf(kyPure(s)).slice(0,3), one = kyShuf(kyPure(o))[0];
+      ky.q = {s, one, cards:kyShuf(three.concat([one]))}; return kyPickAsk("なかまはずれは どれ？ 1つだけ ちがう 季節の ものが あるよ"); }
+    if (t==="now"){ const m = new Date().getMonth()+1, s = kySeasonOf(m), right = kyShuf(kyPure(s))[0];
+      const others = kyShuf([0,1,2,3].filter(x=>x!==s)).slice(0,2).map(x=>kyShuf(kyPure(x))[0]);
+      ky.q = {s, m, one:right, cards:kyShuf([right].concat(others))}; return kyPickAsk(`きょうは ${m}月。外は どんなかな？ いまの 季節に 合うのは どれ？`); }
+  }
+  const kyCardHTML = (it, attr, cls) => `<button class="kycard ${cls||""}" ${attr}><span class="kye">${it[1]}</span><small>${it[0]}</small></button>`;
+  /* わける */
+  function kySortAsk(say){
+    const q = ky.q, left = q.cards.map((c,i)=>i).filter(i=>ky.put[i]==null);
+    if (ky.sel==null && left.length===1) ky.sel = left[0];
+    const head = say || (ky.sel!=null ? `「${q.cards[ky.sel][0]}」は どの 季節？ わっかを タップ` : "カードを えらんで、季節の わっかに 入れよう");
+    $("qzBody").innerHTML = kyHead(head, "none") + kyRing(q.ss, s=>q.cards.map((c,i)=>i).filter(i=>ky.put[i]===s).map(i=>`<span class="kychip" data-kyback="${i}">${q.cards[i][1]}${q.cards[i][0]}</span>`).join(""))
+      + `<div class="kytray">${left.map(i=>kyCardHTML(q.cards[i], `data-kyc="${i}"`, ky.sel===i?"on":"")).join("") || `<span class="tnok">ぜんぶ 入れたね！</span>`}</div>
+      <div class="tnact">${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-kyc]").forEach(b=>b.onclick=()=>{ ky.sel = +b.dataset.kyc; kySay(q.cards[ky.sel][0]); kySortAsk(); });
+    $("qzBody").querySelectorAll("[data-kys]").forEach(b=>b.onclick=e=>{ const bk = e.target.closest("[data-kyback]");
+      if (bk && ky.sel==null){ const i = +bk.dataset.kyback; delete ky.put[i]; ky.sel = i; return kySortAsk(`「${q.cards[i][0]}」を 手に もどしたよ`); }
+      if (ky.sel==null) return kySortAsk("さきに 下の カードを えらんでね");
+      ky.put[ky.sel] = +b.dataset.kys; ky.sel = null; qzTone([[620,0,.06]]); kySortAsk(); });
+    if ($("kyCheck")) $("kyCheck").onclick = ()=>{
+      const wrong = q.cards.filter((c,i)=>!kyOk(c, ky.put[i])), good = !wrong.length;
+      const alt = q.cards.filter((c,i)=>c[5] && ky.put[i]!==c[2] && kyOk(c, ky.put[i]));
+      const notes = q.cards.map((c,i)=>{ const ok = kyOk(c, ky.put[i]); return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} ${c[1]} <b>${c[0]}</b> → ${kySeasonTag(c[2])}${c[5]&&q.ss.includes(c[5][0])?`（${KY_S[c[5][0]][0]}も ○）`:""}<br><small>${c[4]}</small></li>`; }).join("");
+      kyResult(good, good ? (alt.length ? `せいかい！「${alt[0][0]}」は 地域や 家で ちがうから どちらも ○` : "せいかい！ ぜんぶ ぴったり") : `おしい！ ${q.cards.length-wrong.length}まい できたよ`, `<ul class="kynotes">${notes}</ul>`);
+    };
+    kySay(head);
+  }
+  function kyRing(ss, inner){
+    if (ss.length===2) return `<div class="kyring two">${ss.map(s=>`<div class="kyq" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${KY_S[s][1]} ${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
+    return `<div class="kyring">${[0,1,3,2].map(s=>`<div class="kyq q${s}" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${KY_S[s][1]} ${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
+  }
+  /* 順番 */
+  function kySeqAsk(say){
+    const q = ky.q, it = i => q.order[i], left = q.cards.filter(i=>!ky.seq.includes(i));
+    const head = say || (q.title + (ky.seq.length ? `　…${ky.seq.length+1}ばんめは？` : "。1ばんめから タップしよう"));
+    $("qzBody").innerHTML = kyHead(head) + `<div class="kyseq">${[0,1,2,3].map(j=>{ const i = ky.seq[j]; return `<div class="kyslot">${i!=null?`<span class="kye">${it(i)[1]}</span><small>${it(i)[0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join(`<span class="kyarr">→</span>`)}</div>
+      <div class="kytray">${left.map(i=>kyCardHTML(it(i), `data-kyq="${i}"`)).join("") || `<span class="tnok">ぜんぶ ならべたね！</span>`}</div>
+      <div class="tnact">${ky.seq.length?`<button id="kyUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-kyq]").forEach(b=>b.onclick=()=>{ ky.seq.push(+b.dataset.kyq); kySay(it(+b.dataset.kyq)[0]); qzTone([[560+ky.seq.length*60,0,.06]]); kySeqAsk(); });
+    if ($("kyUndo")) $("kyUndo").onclick = ()=>{ ky.seq.pop(); kySeqAsk(); };
+    if ($("kyCheck")) $("kyCheck").onclick = ()=>{
+      const good = ky.seq.every((i,j)=>i===j), cal = ky.type!=="grow";
+      const ans = q.order.map((x,j)=>`<div class="kyslot ${ky.seq[j]===j?"right":"fix"}"><span class="kye">${x[1]}</span><small>${x[0]}${cal?`<br><b>${x[2]}月</b>`:""}</small></div>`).join(`<span class="kyarr">→</span>`);
+      const notes = ky.type==="koyomi" ? `<ul class="kynotes">${q.order.map(x=>`<li>${x[1]} <b>${x[0]}</b>　<small>${x[3]}</small></li>`).join("")}</ul>` : "";
+      kyResult(good, good ? "せいかい！ 順番 ばっちり" : "おしい！ ただしい 順番は こうだよ", `<div class="kyseq">${ans}</div>${notes}`);
+    };
+    if (!ky.seq.length) kySay(head);
+  }
+  /* 1つ えらぶ（なかまはずれ・いまは いつ？） */
+  function kyPickAsk(say){
+    const q = ky.q;
+    $("qzBody").innerHTML = kyHead(say) + `<div class="kytray big">${q.cards.map((c,i)=>kyCardHTML(c, `data-kyp="${i}"`)).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-kyp]").forEach(b=>b.onclick=()=>{
+      const c = q.cards[+b.dataset.kyp], good = c===q.one;
+      const notes = `<ul class="kynotes">${q.cards.map(x=>`<li class="${x===q.one?"ok":""}">${x===q.one?"👉":"・"} ${x[1]} <b>${x[0]}</b> → ${kySeasonTag(x[2])}<br><small>${x[4]}</small></li>`).join("")}</ul>`;
+      const msg = ky.type==="now" ? (good ? `せいかい！ ${q.m}月は ${KY_S[q.s][0]}。「${q.one[0]}」が ぴったり` : `${q.m}月は ${KY_S[q.s][0]}。いまに 合うのは「${q.one[0]}」だよ`)
+        : (good ? `せいかい！「${q.one[0]}」だけ ${KY_S[q.one[2]][0]}。ほかは ${KY_S[q.s][0]}` : `なかまはずれは「${q.one[0]}」（${KY_S[q.one[2]][0]}）。ほかは ${KY_S[q.s][0]}だよ`);
+      kyResult(good, msg, notes);
+    });
+    kySay(say);
+  }
+  function kyResult(good, msg, body){
+    ky.miss = !good; if (good){ ky.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = kyHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${KY_TIPS[rint(0,KY_TIPS.length-1)]}</p>`)
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="kyNext">${rvLabel(ky)}</button></div>`;
+    kySay(msg);
+    $("kyNext").onclick = ()=>{ if (rvAdvance(ky)) return kyEnd(); kyRound(); };
+  }
+  function kyEnd(){
+    const ex = loadEx(); ex.kyBest = ex.kyBest || {}; const l = ky.lv, sc = `${ky.ok}/${ky.rounds}`;
+    if (!ex.kyBest[l] || ky.ok > +ex.kyBest[l].split("/")[0]) ex.kyBest[l] = sc; saveEx(ex);
+    const perfect = ky.ok===ky.rounds, s = kySeasonOf(new Date().getMonth()+1), memo = ky.kind==="mix" && ky.memo;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${ky.rounds}問中 <b>${ky.ok}</b>問 一度でせいかい</p>${msEndHTML("ky-"+l, ky.ok>=ky.rounds-1, ky.rounds, ky.fixes)}
+      ${memo?`<div class="kymemo"><b>🌼 思い出ひとこと</b>（正解は ありません）<p>あなたの 家の「${KY_S[s][0]}」と いえば？ 楽しみに していることや、むかしの 思い出を 1行で。</p>
+        <input id="kyMemoIn" maxlength="60" placeholder="れい：${["さくらもちを 食べる","川で あそんだ","くりごはんを たく","こたつで みかん"][s]}"><button class="primary" id="kyMemoSave">たのしみリストに のせる</button><div id="kyMemoMsg"></div></div>`:""}
+      <p>外に 出たら、${KY_S[s][0]}を 1つ さがしてみよう（におい・音・食べもの・空）。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="kyAgain">🔁 にた問題で もう1セット</button>${l<KY_LV.length-1?`<button id="kyUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    if (memo) $("kyMemoSave").onclick = ()=>{ const t = $("kyMemoIn").value.trim(); if (!t) return; const e = loadEx(); e.kyList = (e.kyList||[]).concat([{id:Date.now(), s, t, d:today()}]).slice(-40); saveEx(e);
+      $("kyMemoMsg").textContent = "のせたよ！ メニューの「きせつの たのしみリスト」で 見られます"; $("kyMemoSave").disabled = true; };
+    $("kyAgain").onclick = ()=>kyStart(l); if ($("kyUp")) $("kyUp").onclick = ()=>kyStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="koyomi") renderModes(); };
+  }
+
+  /* ---------- 分野から えらぶ（ホームの ナビ） ----------
+     教材（トピック）ごとに 1まいの カード。カードの「聞く／プリント／アプリ」から 今までの 画面（CATS）を ひらく。
+     教材を 足すときは、NAV_TOPICS に 1行 足すだけ。ms は くりかえし学習の 記ろくの 頭の文字 */
+  const NAV_FIELDS = [
+    {id:"kiku",   name:"聞く・見る",     icon:"listen",  sub:"注意力"},
+    {id:"keisan", name:"計算・数",       icon:"calc",    sub:"たし算〜分数・割合"},
+    {id:"kokugo", name:"国語",           icon:"kokugo",  sub:"漢字・読む・書く"},
+    {id:"kioku",  name:"記憶",           icon:"tana",    sub:"ワーキングメモリ"},
+    {id:"chishiki",name:"知識",          icon:"chizu",   sub:"社会・理科"},
+    {id:"kangae", name:"考える・対話",   icon:"vsai",    sub:"対戦・やりとり"},
+    {id:"karada", name:"からだと脳",     icon:"body",    sub:"うごいて 答える"},
+    {id:"sensei", name:"先生・保護者用", icon:"sheets",  sub:"用紙・答え・講師用"},
+  ];
+  // e＝はじめて　k＝小学生　o＝大人・高齢者
+  const NAV_TOPICS = [
+    {id:"kiki",    f:"kiku",   name:"聞いて 書き写す", sub:"数字・ひらがな・ことばを 聞いて 書く", t:"eko", listen:"listen"},
+    {id:"tenbyo",  f:"kiku",   name:"見てうつす・点つなぎ", sub:"お手本を 見て 点を つなぐ", t:"eko", print:"tenbyo"},
+    {id:"calc",    f:"keisan", g:"たし算・ひき算・暗算", name:"計算れんしゅう", sub:"読み上げ計算・百ます・工夫して解く・暗算クイズ", t:"ko", listen:"calc", print:"calcP", app:"calcQ", ms:["qz-calc_"]},
+    {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
+    {id:"nurie",   f:"keisan", g:"たし算・ひき算・暗算", name:"計算ぬりえ", sub:"計算して ぬると 絵が うかぶ", t:"eko", print:"nurie"},
+    {id:"kurai",   f:"keisan", g:"たし算・ひき算・暗算", name:"くらいのはこ", tag:"2〜4年", sub:"くり上がり・小数・わり算の 筆算", t:"k", print:"kuraiP", app:"kurai", ms:["kb-"]},
+    {id:"area",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"九九を面積で", tag:"2〜3年", sub:"ならべる・分ける・長方形", t:"k", app:"area", ms:["ar-"]},
+    {id:"origami", f:"keisan", g:"かけ算・わり算・分数・割合", name:"折り紙で分数", tag:"3〜4年", sub:"折って ひらいて 色を ぬる", t:"k", print:"origamiP", app:"origami", ms:["og-"]},
+    {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
+    {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
+    {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
+    {id:"write",   f:"kokugo", g:"書く", name:"文を つくる・書く", sub:"詩・作文・じぶんを 見つめる 文", t:"ko", listen:"write", print:"writeP"},
+    {id:"sakubun", f:"kokugo", g:"書く", name:"三つのことば 作文", sub:"ことばガチャ・おりたたみ リレー作文", t:"k", print:"sakubunP", app:"gacha"},
+    {id:"shosha",  f:"kokugo", g:"書く", name:"書写×計算・ことば遊び", sub:"暗号・交互・さかさ 書写", t:"ko", print:"shosha"},
+    {id:"memo",    f:"kioku",  name:"記憶×計算（頭のメモ帳）", sub:"計算しながら こたえを おぼえて おく", t:"ko", app:"memo"},
+    {id:"tana",    f:"kioku",  name:"脳くんの たなおき", sub:"どこに おいた？ 場所・順番・何が かわった", t:"eko", print:"tanaP", app:"tana", ms:["tn-"]},
+    {id:"ijin",    f:"chishiki", g:"社会", name:"偉人当てクイズ・年表", sub:"ヒント3つで 当てる", t:"ko", print:"ijin", app:"ijinQ", ms:["qz-ijin"]},
+    {id:"chizu",   f:"chishiki", g:"社会", name:"地図記号", sub:"記号と 意味", t:"ko", print:"chizu", app:"chizuQ", ms:["qz-chizu"]},
+    {id:"tenki",   f:"chishiki", g:"理科", name:"天気記号", sub:"記号と 天気", t:"ko", print:"tenki", app:"tenkiQ", ms:["qz-tenki"]},
+    {id:"seiza",   f:"chishiki", g:"理科", name:"星座", sub:"星座の 形と 名前", t:"ko", print:"seiza", app:"seizaQ", ms:["qz-seiza"]},
+    {id:"genso",   f:"chishiki", g:"理科", name:"元素・周期表", sub:"元素記号と なかま", t:"ko", print:"genso", app:"gensoQ", ms:["qz-genso"]},
+    {id:"koyomi",  f:"chishiki", g:"生活", name:"脳くんの こよみ車", sub:"旬・行事・天気を 季節の わっかに", t:"eko", print:"koyomiP", app:"koyomiQ", ms:["ky-"]},
+    {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
+    {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
+    {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
+    {id:"sheets",  f:"sensei", name:"用紙・答え・講師用", sub:"白紙の 用紙・答え・指導用テキスト", t:"eko", print:"sheets"},
+  ];
+  const NAV_MODES = [["listen","🎧 聞く","l"],["print","📄 プリント","p"],["app","📱 アプリ","a"]];
+  const NAV_TGT = [["all","だれでも"],["e","はじめて"],["k","小学生"],["o","大人・高齢者"]];
+  const navTopic = id => NAV_TOPICS.find(t=>t.id===id);
+  function navOwner(msId){ let best = null, bl = 0;   // 記ろくの id → どの 教材か（いちばん長く 合う 頭の文字）
+    NAV_TOPICS.forEach(t=>(t.ms||[]).forEach(p=>{ if (msId.startsWith(p) && p.length>bl){ best = t; bl = p.length; } })); return best; }
+  function navMs(){ const ms = loadEx().ms || {}, due = {}, done = {};
+    Object.keys(ms).forEach(k=>{ const t = navOwner(k); if (!t) return; const s = msState(k); if (s.due) due[t.id] = (due[t.id]||0)+1; if (s.done) done[t.id] = (done[t.id]||0)+1; });
+    return {due, done}; }
+  function navCatTopic(catId){ for (const t of NAV_TOPICS) for (const [m] of NAV_MODES) if (t[m]===catId) return [t, m]; return [null, null]; }
+  let NV = {v:"home", m:"all", t:"all"}; try { Object.assign(NV, JSON.parse(localStorage.getItem("kikutore_nav")||"{}")); } catch(e){} NV.q = "";
+  const navSave = () => { try { localStorage.setItem("kikutore_nav", JSON.stringify(NV)); } catch(e){} };
+  function navRecent(catId){ const ex = loadEx(); ex.recent = [catId].concat((ex.recent||[]).filter(x=>x!==catId)).slice(0,3); saveEx(ex); }
+  function navOpen(catId){
+    if (running || !catOf(catId)) return;
+    S.kind = catOf(catId).kind; chooseCat(catId); openPick();
+  }
+  /* さがす：名前・説明・分野のほかに、この ことばでも 見つかる（ひらがな・カタカナ・漢字 どれでも） */
+  const NAV_KW = {
+    kiki:"ききうつし 書き写す かきうつし 聞く きく 数字 すうじ ひらがな カタカナ ローマ字 ことば 聞き取り ききとり 注意 ちゅうい",
+    tenbyo:"てんびょう 点描 点つなぎ てんつなぎ 見てうつす みてうつす 立体 りったい 図形 ずけい 眼球運動 目の運動",
+    calc:"けいさん 計算 たしざん たし算 足し算 ひきざん ひき算 引き算 かけざん かけ算 暗算 あんざん 百ます ひゃくます 100ます 工夫 くふう 読み上げ",
+    cherry:"さくらんぼ さくらんぼ算 くりあがり くり上がり くりさがり くり下がり 10をつくる のこりポケット たしざん ひきざん",
+    nurie:"ぬりえ ぬり絵 計算ぬりえ けいさん 50ます 100ます 百ます 絵",
+    kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
+    area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
+    origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
+    wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
+    kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
+    kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
+    write:"さくぶん 作文 詩 し 書く かく 文 ぶん じぶん 自分 ふりかえり 学問のすすめ 対話 てつがく 哲学",
+    sakubun:"さくぶん 作文 三つのことば みっつのことば ガチャ リレー作文 つなぎことば 文をつくる",
+    shosha:"しょしゃ 書写 暗号 あんごう 交互 こうご さかさ しりとり ことばあそび ことば遊び",
+    memo:"きおく 記憶 メモ メモ帳 ワーキングメモリ 計算 けいさん おぼえる",
+    tana:"たなおき 棚 たな 記憶 きおく 場所 ばしょ 置き忘れ おきわすれ どこにおいた 順番 じゅんばん 何がかわった ワーキングメモリ",
+    ijin:"いじん 偉人 歴史 れきし 年表 ねんぴょう 人物 じんぶつ 社会",
+    chizu:"ちず 地図 地図記号 ちずきごう 記号 社会",
+    tenki:"てんき 天気 天気記号 てんききごう 雨 晴れ 理科",
+    seiza:"せいざ 星座 星 ほし 理科",
+    koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
+    genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
+    vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
+    battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
+    body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
+    sheets:"ようし 用紙 こたえ 答え 解答 講師 先生 指導 白紙",
+  };
+  const navNorm = s => (s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・、。（）()「」]/g, "");
+  function navFind(q){
+    const words = (q||"").normalize("NFKC").split(/[\s　]+/).map(navNorm).filter(Boolean); if (!words.length) return [];
+    return NAV_TOPICS.map(t=>{ const f = NAV_FIELDS.find(x=>x.id===t.f), hay = navNorm([t.name, t.sub, t.tag, f.name, NAV_KW[t.id]].join(" ")), nm = navNorm(t.name);
+      if (!words.every(w=>hay.includes(w))) return null; return [t, words.some(w=>nm.includes(w)) ? 0 : 1]; }).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  }
+  const navEasy = () => document.body.classList.contains("easy");
+  function navChip(t, label, cls, attr){ return `<button class="nvchip ${cls||""}" ${attr}>${label}<small>${t}</small></button>`; }
+  function navCard(t, st, showField){
+    const fav = loadEx().fav || [], f = NAV_FIELDS.find(x=>x.id===t.f);
+    return `<div class="nvcard" id="nvc-${t.id}"><div class="nvct"><b>${t.name}</b>${t.tag?`<span class="nvtag">${t.tag}</span>`:""}${showField?`<span class="nvtag fld">${f.name}</span>`:""}
+        <span class="nvst">${st.due[t.id]?`<span class="msb due">🔁ふくしゅう</span>`:st.done[t.id]?`<span class="msb done">🏅定着 ${st.done[t.id]}</span>`:""}</span>
+        <button class="nvfav ${fav.includes(t.id)?"on":""}" data-nvfav="${t.id}" aria-label="お気に入り">${fav.includes(t.id)?"★":"☆"}</button></div>
+        <p>${t.sub}</p><div class="nvmd">${NAV_MODES.map(([m,l,c])=>t[m]?`<button class="${c}" data-nvo="${t[m]}">${l}</button>`:`<span></span>`).join("")}</div></div>`;
+  }
+  function navResults(){
+    const r = $("nvRes"), hb = $("nvHomeBody"); if (!r) return;
+    const q = NV.q || "", list = navFind(q);
+    if (hb) hb.style.display = q.trim() && list.length ? "none" : "";
+    r.innerHTML = !q.trim() ? "" : list.length ? `<h2 class="nvh">「${q.replace(/[<>&"]/g,"")}」の 教材　${list.length}こ</h2>${list.map(t=>navCard(t, navMs(), true)).join("")}`
+      : `<p class="nvnone">「${q.replace(/[<>&"]/g,"")}」は 見つかりませんでした。<br>ちがう ことば（れい：たしざん、くく、かんじ、ちず）で さがすか、下の 分野から えらんでね。</p>`;
+  }
+  function renderNav(){
+    const box = $("nav"); if (!box) return;
+    const st = navMs(), {due} = st, ex = loadEx(), easy = navEasy();
+    if (NV.v==="home" || !NAV_FIELDS.find(f=>f.id===NV.v)){
+      const dueH = Object.keys(due).map(id=>{ const t = navTopic(id); return navChip("ふくしゅうの日", `🔁 ${t.name}${due[id]>1?`（${due[id]}）`:""}`, "due", `data-nvt="${id}"`); }).join("");
+      const recH = easy ? "" : (ex.recent||[]).filter(catOf).map(c=>{ const [t, m] = navCatTopic(c); if (!t) return ""; const md = NAV_MODES.find(x=>x[0]===m);
+        return navChip(md[1], `▶ ${t.name}`, "", `data-nvo="${c}"`); }).join("");
+      const favH = easy ? "" : (ex.fav||[]).map(navTopic).filter(Boolean).map(t=>navChip(NAV_FIELDS.find(f=>f.id===t.f).name, `★ ${t.name}`, "fav", `data-nvt="${t.id}"`)).join("");
+      box.innerHTML = `${easy ? "" : `<div class="nvsrch"><input id="nvQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 さがす（れい：わり算、九九、漢字、ちず）" value="${(NV.q||"").replace(/"/g,"&quot;")}"></div><div id="nvRes"></div>`}
+        <div id="nvHomeBody">${dueH||recH ? `<h2 class="nvh">🔁 きょうの ふくしゅう${easy?"":"・つづき"}</h2><div class="nvrow">${dueH}${recH}</div>` : ""}
+        ${favH ? `<h2 class="nvh">★ お気に入り</h2><div class="nvrow">${favH}</div>` : ""}
+        <h2 class="nvh">分野から えらぶ</h2><div class="nvgrid">${NAV_FIELDS.map(f=>{ const ts = NAV_TOPICS.filter(t=>t.f===f.id), d = ts.reduce((s,t)=>s+(due[t.id]||0),0);
+          return `<button data-nvf="${f.id}"><span class="ci">${icon(f.icon, easy?44:34)}</span><span><b>${f.name}</b><small>${ts.length}こ　${f.sub}</small></span>${d?`<i class="nvbd">🔁${d}</i>`:""}</button>`; }).join("")}</div></div>
+        <button class="nveasy ${easy?"on":""}" data-nveasy="1">👓 かんたん表示（字を 大きく）：<b>${easy?"ON":"OFF"}</b></button>
+        ${easy ? "" : `<button class="nvold" data-nvold="1">⇄ 前の えらび方（どう取り組む？ から えらぶ）</button>`}`;
+      const q = $("nvQ");
+      if (q){ q.oninput = ()=>{ NV.q = q.value; navResults(); }; q.onkeydown = e=>{ if (e.key==="Enter") q.blur(); }; navResults(); }
+    } else {
+      const f = NAV_FIELDS.find(x=>x.id===NV.v), m = easy ? "all" : NV.m, tg = easy ? "all" : NV.t;
+      const allTs = NAV_TOPICS.filter(t=>t.f===f.id), ts = allTs.filter(t=>(m==="all" || t[m]) && (tg==="all" || t.t.includes(tg)));
+      const modeChips = [["all","ぜんぶ"]].concat(NAV_MODES.filter(([x])=>allTs.some(t=>t[x])).map(x=>[x[0],x[1]]));
+      const groups = []; ts.forEach(t=>{ const g = t.g||""; let G = groups.find(x=>x[0]===g); if (!G) groups.push(G = [g, []]); G[1].push(t); });
+      box.innerHTML = `<div class="nvback"><button data-nvhome="1">← ホーム</button><b>${icon(f.icon, easy?32:26)} ${f.name}</b><small>${allTs.length}こ</small></div>
+        ${easy ? "" : `${modeChips.length>2?`<div class="nvfil">${modeChips.map(([x,l])=>`<button data-nvm="${x}" class="${m===x?"on":""}">${l}</button>`).join("")}</div>`:""}
+        <div class="nvfil">${NAV_TGT.map(([x,l])=>`<button data-nvtg="${x}" class="${tg===x?"on":""}">${l}</button>`).join("")}</div>`}
+        ${groups.map(([g,list])=>`${g?`<h3 class="nvg">${g}</h3>`:""}${list.map(t=>navCard(t, st)).join("")}`).join("") || `<p class="nvnone">この 絞りこみに 合う 教材は ありません。「ぜんぶ」「だれでも」に もどしてね。</p>`}
+        <button class="nvold" data-nvhome="1">← ホームに もどる</button>`;
+      if (NV.hl){ const el = $("nvc-"+NV.hl); NV.hl = null; if (el){ el.classList.add("hl"); setTimeout(()=>el.scrollIntoView({block:"center", behavior:"smooth"}), 50); } }
+    }
+    box.onclick = e=>{ const b = e.target.closest && e.target.closest("button"); if (!b || !box.contains(b)) return; const d = b.dataset;
+      if (d.nvf){ NV.v = d.nvf; NV.m = "all"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
+      else if (d.nvhome){ NV.v = "home"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
+      else if (d.nvt){ const t = navTopic(d.nvt); NV.v = t.f; NV.m = "all"; NV.t = "all"; NV.hl = t.id; navSave(); renderNav(); }
+      else if (d.nvo) navOpen(d.nvo);
+      else if (d.nvm){ NV.m = d.nvm; navSave(); renderNav(); }
+      else if (d.nvtg){ NV.t = d.nvtg; navSave(); renderNav(); }
+      else if (d.nvfav){ const ex = loadEx(), id = d.nvfav; ex.fav = ex.fav||[]; ex.fav = ex.fav.includes(id) ? ex.fav.filter(x=>x!==id) : ex.fav.concat([id]); saveEx(ex);
+        if ($("nvRes") && (NV.q||"").trim()) navResults(); else renderNav(); }
+      else if (d.nveasy) navEasySet(!navEasy());
+      else if (d.nvold) navStyle(true);
+    };
+  }
+  function navEasySet(on){ document.body.classList.toggle("easy", on); try { localStorage.setItem("kikutore_easy", on?"1":"0"); } catch(e){} renderNav(); }
+  function navStyle(old){ document.body.classList.toggle("oldnav", old); try { localStorage.setItem("kikutore_oldnav", old?"1":"0"); } catch(e){} if (!old) renderNav(); }
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
@@ -6578,7 +7007,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   /* ジャンルを押したら、教材の一覧を下から浮かび上がらせる */
   function openPick(){
-    const c = catOf(S.cat);
+    const c = catOf(S.cat); navRecent(S.cat);
     $("pickTitle").innerHTML = `${icon(c.icon,24)} ${c.name}`;
     document.body.classList.add("pickopen"); $("pick").scrollTop = 0;
   }
@@ -6600,10 +7029,12 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   setInterval(foldSummary, 1000); foldSummary();
   { const w = $("voiceWarn"); if (w){ w.classList.add("clip"); w.onclick = ()=>w.classList.remove("clip"); } }
   function renderModes(){
+    renderNav();
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
+    if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
@@ -6694,6 +7125,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   $("ksRange").addEventListener("change", setButtons);
   if (!KINDS.find(k=>k.id===S.kind)) S.kind = "listen";
   if (!catOf(S.cat) || catOf(S.cat).kind!==S.kind || (!catOf(S.cat).doc && !catOf(S.cat).f(modeObj()))) S.cat = (CATS.find(c=>c.kind===S.kind && !c.doc && c.f(modeObj())) || CATS.find(c=>c.kind===S.kind)).id;
+  try { document.body.classList.toggle("oldnav", localStorage.getItem("kikutore_oldnav")==="1"); document.body.classList.toggle("easy", localStorage.getItem("kikutore_easy")==="1"); } catch(e){}
+  $("toNewNav").onclick = ()=>navStyle(false);
   renderKinds(); renderCats(); renderModes(); setKindClass(); refreshSpeed();
   pdfAutoSelect();
   new MutationObserver(()=>{ $("barPos").textContent = $("pos").textContent; }).observe($("pos"), {childList:true, characterData:true, subtree:true}); fillCre(); build(); setButtons(); updateStatus();
