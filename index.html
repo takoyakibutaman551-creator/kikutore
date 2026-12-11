@@ -396,6 +396,9 @@
   .kjsunit{font-size:13px;color:#666}.kjsunit span{margin:0 4px;font-size:18px}.kjsunit i{font-style:normal;font-size:9px;color:#e2668f;margin-left:1px}.kjsplantend{font-size:14px}
   .kjbox.kjwait canvas{pointer-events:none}.kjbox.kjwait{opacity:.6}.kjbox.kjwait:after{content:"🔊 脳くんの 声を まってね";position:absolute;left:0;right:0;top:-2px;text-align:center;font-size:13px;font-weight:800;color:#7a2e4c;opacity:1}
   .kjbox:not(.kjwait){transition:opacity .2s}.kjsnote{font-size:14px;color:#666}
+  .sensei{font-size:11px;padding:1px 8px;border-radius:10px;background:transparent;border:1px solid #bbb;color:#666;margin-left:4px}.sensei.on{background:#fff3e0;border-color:#ff9800;color:#e65100;opacity:1}
+  body.learner .teach-only{display:none !important}
+  .ssbg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9999;display:flex;align-items:center;justify-content:center}.ssbox{background:#fff;border-radius:16px;padding:18px;width:min(320px,90vw);text-align:center}.ssbox input{font-size:24px;width:10em;text-align:center;letter-spacing:.2em;padding:6px;border:2px solid #ddd;border-radius:10px;margin:8px 0}.ssbox p{font-size:13px;color:#666;margin:4px 0}
   .kjslow .qzsay{font-size:21px;line-height:1.5}
   .kjopt{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;margin:4px 0;font-size:13px}.kjopt span{min-width:84px;text-align:right;color:#666}.kjopt button{padding:3px 10px;border-radius:12px;font-size:13px}.kjopt button.on{background:#e2668f;color:#fff;border-color:#e2668f}
   .kjunits .kjunext{display:block;font-size:11px;color:#c2185b;font-weight:700}.kjuk i{font-style:normal;font-size:8px;color:#e2668f;display:block;letter-spacing:0;line-height:1}.kjuk .kjc{display:inline-block;text-align:center;margin:0 1px;font-size:20px;letter-spacing:0}.kjunits button .kjuk:has(.kjc){letter-spacing:0;white-space:nowrap}
@@ -411,37 +414,6 @@
   .kgtimer{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:13px}.kgtimer b{color:#c2185b;font-size:16px;min-width:120px}
   .kgtips{font-size:12.5px;color:#7a2e4c;background:#fff8e1;border-radius:10px;padding:6px 10px;margin-top:8px}
   .msb{display:inline-block;margin-left:6px;font-size:11px;color:#f4b400;letter-spacing:1px;white-space:nowrap}.msb.due{color:#fff;background:#ff8a1a;border-radius:999px;padding:0 6px;letter-spacing:0;animation:kjdot .9s ease-in-out infinite alternate}.msb.done{color:#3a9e68;letter-spacing:0}
-  body:not(.oldnav) #oldNav{display:none}body.oldnav #nav{display:none}
-  #selHead .seln{display:none}body:not(.oldnav) #selHead .selo{display:none}body:not(.oldnav) #selHead .seln{display:inline}
-  body:not(.oldnav).docmode #selHead,body:not(.oldnav).docmode #pickOpen{display:none}
-  .nvh{font-size:15px;margin:4px 0 6px}.nvh:not(:first-child){margin-top:14px}
-  .nvrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
-  .nvchip{flex:0 0 auto;text-align:left;border-radius:12px;padding:7px 11px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid #e6e1e3;line-height:1.3}
-  .nvchip small{display:block;font-size:11px;font-weight:400;color:#888}.nvchip.due{background:#fff3e0;border:2px solid #ff8a1a}.nvchip.fav{border-color:#f4c84a}
-  .nvgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .nvgrid button{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:10px 8px;border-radius:14px;background:#fff;border:1.5px solid #e6e1e3;min-height:68px}
-  .nvgrid button b{display:block;font-size:15.5px}.nvgrid button small{display:block;font-size:11px;color:#777;font-weight:400;line-height:1.35}
-  .nvbd{position:absolute;top:-6px;right:6px;font-style:normal;background:#ff8a1a;color:#fff;font-size:11px;border-radius:999px;padding:1px 7px}
-  .nvold{display:block;margin:14px auto 2px;background:none;border:none;color:#1e5bd8;font-size:13px;text-decoration:underline}
-  .nvback{display:flex;align-items:center;gap:10px;margin-bottom:8px}.nvback b{font-size:17px;display:flex;align-items:center;gap:4px}.nvback small{color:#888}
-  .nvback button{font-size:14px;padding:6px 10px}
-  .nvfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.nvfil button{font-size:13px;padding:5px 11px;border-radius:999px}.nvfil button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
-  .nvg{font-size:13.5px;color:#666;margin:12px 0 6px}
-  .nvcard{background:#fff;border:1.5px solid #ece7e9;border-radius:14px;padding:10px 12px;margin-bottom:8px}.nvcard.hl{border-color:#ff8fb1;box-shadow:0 0 0 3px #ffe3ec}
-  .nvct{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.nvct b{font-size:16px}.nvtag{font-size:11px;background:#f3f1f2;border-radius:6px;padding:1px 6px;color:#666}
-  .nvst{margin-left:auto}.nvst .msb{margin:0}.nvfav{background:none;border:none;font-size:22px;line-height:1;color:#ccc;padding:0 2px}.nvfav.on{color:#f4b400}
-  .nvcard p{margin:3px 0 8px;font-size:12.5px;color:#777}
-  .nvmd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nvmd button{font-size:14px;font-weight:700;padding:9px 0;border-radius:10px;border:none}
-  .nvmd .l{background:#ffeef4;color:#c2185b}.nvmd .p{background:#eaf7ea;color:#2f7d2f}.nvmd .a{background:#e8f0ff;color:#1e5bd8}
-  .nvsrch input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 14px;border-radius:999px;border:2px solid #f1c4d4;background:#fff;margin:0 0 8px}
-  .nvnone{font-size:13.5px;color:#6b5b62;line-height:1.7;background:#fff7fa;border-radius:12px;padding:10px 12px}.nvtag.fld{background:#e8f0ff;color:#1e5bd8}
-  .nveasy{display:block;margin:14px auto 0;font-size:14px;padding:8px 14px;border-radius:999px}.nveasy.on{background:#ffe3ec;border-color:#ff8fb1}
-  body.easy .nvh{font-size:19px}body.easy .nvgrid{grid-template-columns:1fr;gap:10px}body.easy .nvgrid button{min-height:84px;padding:12px 14px}
-  body.easy .nvgrid button b{font-size:21px}body.easy .nvgrid button small{font-size:14px}body.easy .nvchip{font-size:18px;padding:10px 14px}body.easy .nvchip small{font-size:13px}
-  body.easy .nvback b{font-size:21px}body.easy .nvback button{font-size:17px;padding:10px 14px}body.easy .nvg{font-size:16px}
-  body.easy .nvcard{padding:14px}body.easy .nvct b{font-size:20px}body.easy .nvcard p{font-size:15px}body.easy .nvtag{font-size:13px}
-  body.easy .nvmd{grid-template-columns:1fr;gap:8px}body.easy .nvmd span{display:none}body.easy .nvmd button{font-size:19px;padding:14px 0}
-  body.easy .nveasy{font-size:17px;padding:12px 18px}body.easy .nvfav{font-size:28px}
   .tnshelf{position:relative;display:grid;gap:8px;max-width:330px;margin:6px auto;padding:10px;background:#a1887f;border-radius:10px;box-shadow:inset 0 0 0 4px #8d6e63}
   .tnshelf.g3{grid-template-columns:repeat(3,1fr)}.tnshelf.g2{grid-template-columns:repeat(2,1fr);max-width:260px}
   .tncell{position:relative;aspect-ratio:1/1;background:#fff8ec;border:none;border-bottom:5px solid #6d4c41;border-radius:6px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#5a4a42}
@@ -460,32 +432,6 @@
   .tnact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
   .tnbar{height:8px;max-width:330px;margin:4px auto;background:#eee;border-radius:4px;overflow:hidden}.tnbar i{display:block;height:100%;width:0;background:#ff8fb1;transition:width .1s linear}
   .tnhint{width:100%;text-align:center;font-size:15px;line-height:1.7;color:#5a4a42}.tnseq{width:100%;text-align:center;font-size:13px;color:#666}
-  /* こよみ車 */
-  .kyring{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(86vw,330px);aspect-ratio:1;margin:6px auto}
-  .kyring.two{aspect-ratio:2/1.15}
-  .kyq{border:3px solid;display:flex;flex-direction:column;align-items:center;padding:8px 6px;cursor:pointer;overflow:hidden}
-  .kyq b{font-size:17px}.kyring .q0{border-radius:100% 6px 6px 6px;justify-content:flex-start;align-items:flex-end}.kyring .q1{border-radius:6px 100% 6px 6px;align-items:flex-start}
-  .kyring .q3{border-radius:6px 6px 6px 100%;justify-content:flex-end;align-items:flex-end}.kyring .q2{border-radius:6px 6px 100% 6px;justify-content:flex-end;align-items:flex-start}
-  .kyring.two .kyq:first-child{border-radius:999px 12px 12px 999px}.kyring.two .kyq:nth-child(2){border-radius:12px 999px 999px 12px}
-  .kyin{display:flex;flex-wrap:wrap;gap:3px;max-width:130px;justify-content:center}
-  .kychip{background:#fff;border-radius:8px;padding:1px 5px;font-size:12px;border:1px solid #ccc}
-  .kycenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#fff;border:3px solid #e2668f;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
-  .kycenter svg{width:54px;height:54px}
-  .kytray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto;max-width:380px}
-  .kycard{width:86px;padding:6px 4px;border-radius:12px;background:#fff;border:2px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;color:#5a4a42}
-  .kycard.on{border-color:#e2668f;background:#ffe3ec;transform:translateY(-3px);box-shadow:0 3px 8px rgba(226,102,143,.3)}
-  .kytray.big .kycard{width:110px;padding:10px 4px}.kytray.big .kye{font-size:44px}
-  .kye{font-size:34px;line-height:1.15}.kycard small,.kyslot small{font-size:13px;line-height:1.25;text-align:center}
-  .kyseq{display:flex;align-items:center;justify-content:center;gap:2px;margin:8px auto;flex-wrap:wrap}
-  .kyslot{width:70px;min-height:82px;border:2px dashed #e2a7bb;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
-  .kyslot i{font-style:normal;font-size:22px;color:#e2a7bb;font-weight:800}.kyslot.right{border:2px solid #4caf50;background:#eef9ee}.kyslot.fix{border:2px solid #ff9800;background:#fff5e6}
-  .kyarr{color:#c2185b;font-weight:800}
-  .kypic{width:46px;height:46px;display:block}.kypic.s{width:20px;height:20px;display:inline-block;vertical-align:-5px;margin-right:2px}.kytray.big .kypic{width:62px;height:62px}.kyslot .kypic{width:44px;height:44px}.kyq b .kypic.s{width:24px;height:24px;vertical-align:-6px}.kychip .kypic.s{width:16px;height:16px;vertical-align:-3px}
-  .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
-  .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
-  .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
-  .kymemo input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:6px 0;border:2px solid #ffd35c;border-radius:8px}
-  .kylist{list-style:none;padding:0;margin:6px 0}.kylist li{padding:5px 0;border-bottom:1px dashed #eee;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.kylist small{color:#999;margin-left:auto}
   .tntip{text-align:center;font-size:13px;color:#6b5b62;margin:4px 12px}.tnok{font-size:14px;color:#2f8a2f;padding:12px}
   .tnopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tnopt span{font-size:13px;min-width:64px}.tnopt button{font-size:13px;padding:6px 10px}.tnopt button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .msdue{background:#fff1e0;border:2px solid #ffb877;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:14px;color:#8a4a00}.msdue span{display:block;font-size:11.5px}
@@ -494,7 +440,7 @@
   .msnote.ng{background:#fff4e5;color:#8a4a00}.msnote small{font-size:11.5px;opacity:.85}
   .gpbox{background:#f1f8e9;border:2px dashed #9ccc65;border-radius:12px;padding:6px 10px;margin:6px 0;font-size:13.5px;color:#33691e;line-height:1.6}.gpbox .mini{margin-left:6px}
   .gpup{font-weight:800;color:#2e7d32;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-  .gpgarden{width:240px;height:180px;background:linear-gradient(#e3f2fd,#fffde7);border-radius:16px}.gpnote{font-size:13px;color:#555;line-height:1.6}
+  .gpgarden{width:100%;max-width:340px;height:auto;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}.gppetal{animation:gpfall linear infinite;transform-box:fill-box}@keyframes gpfall{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(-30px,60px) rotate(300deg);opacity:0}}.gpnote{font-size:13px;color:#555;line-height:1.6}
   .gpskins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:6px}.gpskins button{display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:12px;background:#fff}.gpskins button svg{width:72px;height:60px}.gpskins button.on{border-color:#43a047;background:#f1f8e9}.gpskins button:disabled{opacity:.45}.gpskins small{font-size:11px;color:#3c2832}
   .stdots{font-size:10px;color:#f4b400;letter-spacing:1px}.goldb{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffab00)}
   .ckc.bl{border-color:#3d8bd9!important;background:radial-gradient(circle at 30% 28%,#fff 0 9%,#d6e8ff 11%,#a9cdf5 100%)!important}
@@ -719,19 +665,17 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.36.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.35.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
   <div class="warnbox" id="voiceWarn"></div>
 
   <section class="card">
-    <div class="nav" id="nav"></div>
-    <div id="oldNav"><button class="nvold" id="toNewNav">⇄ 分野から えらぶ（新しい 表示に もどす）</button>
     <h2>① どう取り組む？</h2>
     <div class="kinds" id="kinds"></div>
     <h2 class="sub">② ジャンル</h2>
-    <div class="cats" id="cats"></div></div>
+    <div class="cats" id="cats"></div>
     <div class="pickbg" id="pickBg"></div>
     <div class="pick" id="pick">
       <div class="pickhead"><span class="pickgrab"></span><b id="pickTitle">③ 教材をえらぶ</b><button id="pickClose">✕ とじる</button></div>
@@ -739,7 +683,7 @@
       <div class="modes" id="modesAll"></div>
       <div class="doclist" id="docList"></div>
     </div>
-    <h2 class="sub" id="selHead"><span class="selo">③ 教材</span><span class="seln">🎧 えらんだ 教材（聞いて 取り組む）</span></h2>
+    <h2 class="sub">③ 教材</h2>
     <button class="pickopenbtn" id="pickOpen">📚 教材の一覧を開いてえらぶ</button>
     <div class="curmode nodoc" id="curMode"></div>
     <div class="row" id="wordRow" style="margin-top:10px">
@@ -899,7 +843,7 @@
     <div class="row">
       <span id="ksRangeWrap"><select id="ksRange"><option value="one">この1枚</option><option value="step">このステップの5枚まとめて</option></select></span>
       <select id="printN"><option value="1">1枚</option><option value="2">2枚</option><option value="3">3枚</option><option value="5">5枚</option></select>
-      <button id="printAnswerBtn">🖨 読み上げ表（答え）を印刷</button>
+      <button id="printAnswerBtn" class="teach-only">🖨 読み上げ表（答え）を印刷</button>
       <button id="printBlankBtn">🖨 受講者用の白紙マス目を印刷</button>
     </div>
     <div class="pdfbox">
@@ -998,7 +942,6 @@ const ICONS = {
   origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
-  koyomi: bg("#fff0e6")+`<circle cx="24" cy="24" r="15" fill="#fff" ${L}/><path d="M24 9 A15 15 0 0 1 39 24 L24 24Z" fill="#9fd0ff"/><path d="M39 24 A15 15 0 0 1 24 39 L24 24Z" fill="#ffc08a"/><path d="M24 39 A15 15 0 0 1 9 24 L24 24Z" fill="#e8eef6"/><path d="M9 24 A15 15 0 0 1 24 9 L24 24Z" fill="#ffb3cb"/><circle cx="24" cy="24" r="15" fill="none" ${L}/><circle cx="24" cy="24" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(24,24.5,.55)}`,
 };
 const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||""}</svg>`;
 
@@ -3467,10 +3410,28 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return ["聞いて書く・ワーク","見てうつす・点つなぎ","計算問題","段階別プリント まとめ","段階別プリント"];
   }
   let pdfOrderKey = "";
+  /* ----- 指導者モード：答え・指導者用・講師用は 合言葉を 入れた 端末だけ ----- */
+  const SENSEI_H = "ab3e3881e5dc35dc5200a3f80956b5bde4c9f80351054762479b4bcb88e2c4f0";
+  const isSensei = () => { try { return localStorage.getItem("kikutore_sensei")===SENSEI_H; } catch(e){ return false; } };
+  const isTeachDoc = d => /kotae|answer|teacher|_ans|pics_(hajime|kantan|jikkuri)/i.test(d.f||"") || /(こたえ|答え|解答|講師|指導者|指導の手引き)/.test(d.t||"");
+  async function senseiHash(c){ const s = "kikutore:" + String(c).trim(); const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+  function applySensei(){ const on = isSensei(); document.body.classList.toggle("learner", !on);
+    const b = $("senseiBtn"); if (b){ b.textContent = on ? "🔓 指導者モード中" : "🔒 指導者"; b.classList.toggle("on", on); }
+    pdfOrderKey = ""; try { fillPdfSel(); } catch(e){} }
+  function senseiDialog(){
+    if (isSensei()){ const d = document.createElement("div"); d.className = "ssbg"; d.innerHTML = `<div class="ssbox"><b>指導者モード中です</b><p>この 端末では こたえ・指導者用・講師用が 見えます。</p><div class="row" style="justify-content:center"><button id="ssOff">指導者モードを おわる</button><button class="primary" id="ssClose">とじる</button></div></div>`;
+      document.body.appendChild(d); d.querySelector("#ssClose").onclick = ()=>d.remove(); d.querySelector("#ssOff").onclick = ()=>{ try { localStorage.removeItem("kikutore_sensei"); } catch(e){} d.remove(); applySensei(); renderCats && renderCats(); }; return; }
+    const d = document.createElement("div"); d.className = "ssbg";
+    d.innerHTML = `<div class="ssbox"><b>🔒 指導者モード</b><p>合言葉を 入れると、この 端末で こたえ・指導者用・講師用が 見えるように なります。</p><input id="ssIn" type="password" inputmode="numeric" autocomplete="off"><p id="ssMsg"></p><div class="row" style="justify-content:center"><button id="ssClose">やめる</button><button class="primary" id="ssOk">OK</button></div></div>`;
+    document.body.appendChild(d); const inp = d.querySelector("#ssIn"); inp.focus();
+    const ok = async ()=>{ const h = await senseiHash(inp.value); if (h===SENSEI_H){ try { localStorage.setItem("kikutore_sensei", h); } catch(e){} d.remove(); applySensei(); renderCats && renderCats(); } else { d.querySelector("#ssMsg").textContent = "合言葉が ちがいます"; inp.value = ""; } };
+    d.querySelector("#ssOk").onclick = ok; inp.onkeydown = e=>{ if (e.key==="Enter") ok(); }; d.querySelector("#ssClose").onclick = ()=>d.remove();
+  }
+
   function fillPdfSel(){
     const order = pdfOrder(), key = order.join();
     if (key === pdfOrderKey) return; pdfOrderKey = key;
-    $("pdfSel").innerHTML = order.map(g=>`<optgroup label="${g}">${PDFS.filter(x=>x.g===g).map(x=>`<option value="${x.f}">${x.t}</option>`).join("")}</optgroup>`).join("");
+    $("pdfSel").innerHTML = order.map(g=>`<optgroup label="${g}">${PDFS.filter(x=>x.g===g && (isSensei() || !isTeachDoc(x))).map(x=>`<option value="${x.f}">${x.t}</option>`).join("")}</optgroup>`).join("");
   }
   function pdfAutoSelect(){
     fillPdfSel();
@@ -3797,7 +3758,6 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
-    {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
@@ -3830,15 +3790,10 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
-    {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
-    {cat:"koyomiP", f:"koyomi_mondai.pdf", t:"こよみ車 ワーク　問題6まい", d:"夏と冬に わける → 4つの 季節 → そだつ 順番 → 行事を 月の 順に → こよみ（二十四節気）→ なかまはずれ。カードの 名前を わっかに 書きこみます。"},
-    {cat:"koyomiP", f:"koyomi_kotae.pdf", t:"こよみ車 ワーク　こたえ", d:"こたえと ひとこと解説。地域や 家で ちがう ものは「どちらも ○」と 書いて あります。"},
-    {cat:"koyomiP", f:"koyomi_cards.pdf", t:"季節の わっか（台紙）と カード", d:"A4の わっか台紙と、切りとって 使う 季節カード48まい・順番カード24まい。2人組や グループで「わける・ならべる・なかまはずれ・いまは いつ？」。さいごの ページに こたえと ひとこと解説。"},
-    {cat:"koyomiP", f:"koyomi_kiroku.pdf", t:"たのしみリスト・きろく用紙", d:"季節ごとの「たのしみ」を 書く 用紙と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"tanaP", f:"tana_work_mondai.pdf", t:"たなおき ワーク　問題8まい", d:"上の たなを 見て おぼえたら、紙を 折って かくし、下の たなに 品物の 名前（絵でも よい）を 書きます。2×2 → 3×3 → 置いた順番 → 何が かわった？ の 4だんかい。"},
     {cat:"tanaP", f:"tana_work_kotae.pdf", t:"たなおき ワーク　こたえ", d:"もとの 置き場所・順番・かわった 品物を 赤で。"},
     {cat:"tanaP", f:"tana_sheet.pdf", t:"たなシート（3×3・2×2）と 品物カード", d:"A4いっぱいの たなと、切りとって 使う 品物カード18まい（＋白紙カード）。2人組で「1人が 置く → 布や 紙で かくす → もう1人が もどす」。"},
@@ -3998,7 +3953,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ---------- がんばりの にわ（取り組みの ごほうび。合格シールとは べつ） ----------
      たね🌱 は「やったこと」で ふえる：1問 とくごとに 1、まちがいを おさらいで なおしたら 2、ふくしゅうの日に 合格したら 5、その日 はじめて 取り組んだら 3。
      たねが ふえると にわの 木が そだち、脳くんの きせかえが ふえる（見た目だけの ごほうび） */
-  const GP_STAGE = [[0,"たね"],[30,"め"],[80,"ふたば"],[150,"はっぱ"],[250,"つぼみ"],[400,"はな"],[600,"こだち"],[850,"木"],[1150,"実のなる木"],[1500,"大きな木"]];
+  const GP_STAGE = [[0,"たね"],[30,"め"],[80,"ふたば"],[150,"はっぱ"],[250,"つぼみ"],[400,"はな"],[600,"さくらの わかぎ"],[850,"さくらの木"],[1150,"まんかいの さくら"],[1500,"大きな さくら"]];
   const GP_SKINS = [
     {id:"",       lv:0, name:"いつもの 脳くん", skin:null},
     {id:"wakaba", lv:2, name:"わかば脳くん",   skin:{o:"#43a047", b:"#c8e6c9", w:"#81c784"}},
@@ -4108,15 +4063,53 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       ${l1>l0?`<div class="gpup">🎉 にわの 木が「${GP_STAGE[l1][1]}」に そだった！${sk?`<br>きせかえ「${sk.name}」が つかえるように なったよ`:""}</div>`:""}<button class="mini" data-garden="1">🌳 にわを 見る</button></div>`;
   }
   function gardenSVG(l){
-    const h = 18 + l*9, leaves = Math.max(0, l-1), fl = l>=5, fr = l>=8;
-    let g = `<rect x="0" y="150" width="240" height="30" fill="#a5d6a7"/><ellipse cx="120" cy="152" rx="40" ry="8" fill="#8d6e63"/>`;
-    if (l===0) return g + `<ellipse cx="120" cy="147" rx="7" ry="5" fill="#795548"/>`;
-    g += `<path d="M120 150 V${150-h}" stroke="${l>=6?"#6d4c41":"#66bb6a"}" stroke-width="${l>=6?10:4}" stroke-linecap="round"/>`;
-    for (let i=0;i<leaves;i++){ const y = 150 - h*(0.35+0.6*i/Math.max(1,leaves)), d = i%2?1:-1; g += `<ellipse cx="${120+d*16}" cy="${y}" rx="${l>=6?26:14}" ry="${l>=6?16:7}" fill="#66bb6a" transform="rotate(${d*-25} ${120+d*16} ${y})"/>`; }
-    if (l>=6) g += `<circle cx="120" cy="${150-h}" r="${30+l*3}" fill="#81c784"/>`;
-    if (fl) for (let i=0;i<Math.min(6,l-3);i++){ const a = i*1.1, x = 120+Math.cos(a)*(l>=6?24:10), y = 150-h+Math.sin(a)*(l>=6?20:6); g += `<circle cx="${x}" cy="${y}" r="5" fill="#f48fb1"/><circle cx="${x}" cy="${y}" r="2" fill="#fff176"/>`; }
-    if (fr) for (let i=0;i<5;i++){ const x = 100+i*10, y = 150-h+10+(i%2)*14; g += `<circle cx="${x}" cy="${y}" r="5" fill="#e53935"/>`; }
-    if (l===4) g += `<ellipse cx="120" cy="${150-h-4}" rx="6" ry="9" fill="#f48fb1"/>`;
+    // オリジナルの 桜の木（青空 → 満開）。乱数は 固定（毎回 同じ 形）
+    let sd = 7; const R = () => (sd = (sd*9301+49297)%233280)/233280;
+    const sky = `<defs><linearGradient id="gpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5f5"/><stop offset=".75" stop-color="#e3f2fd"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <radialGradient id="gpBok"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></radialGradient>
+      <g id="gpFl"><g fill="#fff" fill-opacity=".9">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-2.2" rx="1.5" ry="2.3" transform="rotate(${a})"/>`).join("")}</g><circle r=".8" fill="#f06292"/></g>
+      <ellipse id="gpPt" rx="2.2" ry="1.3" fill="#f8bbd0"/></defs>`;
+    let g = sky + `<rect width="240" height="180" fill="url(#gpSky)"/>`;
+    [[38,30,22],[70,18,14],[196,40,26],[160,22,12]].forEach(([x,y,r])=> g += `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gpBok)"/>`);
+    g += `<path d="M0 156 Q60 148 120 152 T240 154 V180 H0Z" fill="#c5e1a5"/><path d="M0 164 Q80 158 160 163 T240 162 V180 H0Z" fill="#aed581"/>`;
+    if (l===0) return g + `<ellipse cx="120" cy="155" rx="22" ry="5" fill="#8d6e63"/><ellipse cx="120" cy="152" rx="6" ry="4.5" fill="#795548"/><path d="M117 150 q3 -2 6 0" stroke="#a1887f" fill="none"/>`;
+    if (l <= 4){ // め → ふたば → はっぱ → つぼみ（小さな なえぎ）
+      const h = [0,14,24,40,52][l];
+      g += `<ellipse cx="120" cy="155" rx="22" ry="5" fill="#8d6e63"/><path d="M120 154 C119 ${154-h*.5} 121 ${154-h*.8} 120 ${154-h}" stroke="#7cb342" stroke-width="${l>=3?3:2.2}" fill="none" stroke-linecap="round"/>`;
+      const leaf = (x,y,a,s) => `<path d="M0 0 C${4*s} ${-5*s} ${11*s} ${-4*s} ${13*s} 0 C${11*s} ${4*s} ${4*s} ${5*s} 0 0Z" fill="#8bc34a" stroke="#689f38" stroke-width=".6" transform="translate(${x} ${y}) rotate(${a})"/>`;
+      if (l===1) g += leaf(120,154-h,-70,.6);
+      if (l>=2){ g += leaf(120,154-h,-150,.8) + leaf(120,154-h,-30,.8); }
+      if (l>=3){ g += leaf(120,154-h*.55,-160,1) + leaf(120,154-h*.7,-20,1); }
+      if (l===4){ g += `<g transform="translate(120 ${150-h})"><ellipse rx="4" ry="6" fill="#f48fb1"/><path d="M-4 3 Q0 8 4 3" fill="#7cb342"/></g><g transform="translate(108 ${158-h})"><ellipse rx="2.6" ry="4" fill="#f8bbd0"/></g><g transform="translate(131 ${160-h})"><ellipse rx="2.6" ry="4" fill="#f8bbd0"/></g>`; }
+      return g;
+    }
+    // はな（5）→ こだち（6）→ さくらの木（7）→ まんかい（8）→ 大きな さくら（9）
+    const sc = [0,0,0,0,0,.38,.55,.72,.88,1][l], cx = 120, base = 160;
+    const T = (x,y) => `${(cx+(x-120)*sc).toFixed(1)} ${(base-(base-y)*sc).toFixed(1)}`;
+    g += `<ellipse cx="${cx}" cy="${base}" rx="${70*sc}" ry="${7*sc}" fill="#9ccc65" opacity=".7"/>`;
+    // 幹と 枝
+    g += `<path d="M${T(106,160)} C${T(112,140)} ${T(110,120)} ${T(112,100)} L${T(128,100)} C${T(130,120)} ${T(128,140)} ${T(136,160)}Z" fill="#5d4037"/>`;
+    const br = [[114,104,74,70],[116,102,92,52],[120,100,120,40],[124,102,150,50],[126,104,170,72],[118,112,60,96],[122,110,184,94]];
+    br.forEach(([x1,y1,x2,y2],i)=> g += `<path d="M${T(x1,y1)} Q${T((x1+x2)/2+(i%2?6:-6),(y1+y2)/2-6)} ${T(x2,y2)}" stroke="#5d4037" stroke-width="${(i<5?5:3.5)*sc}" fill="none" stroke-linecap="round"/>`);
+    g += `<path d="M${T(110,128)} h${8*sc} M${T(114,140)} h${10*sc}" stroke="#8d6e63" stroke-width="${1.2*sc}" stroke-linecap="round"/>`;
+    // 花の かたまり（樹冠）
+    const blobs = 26 + l*6, full = l>=8, density = [0,0,0,0,0,.25,.6,.85,1,1][l];
+    const col = ["#f8bbd0","#f48fb1","#fce4ec","#f6a5c0","#fad1df"];
+    let crown = "";
+    for (let i=0;i<blobs;i++){ const a = R()*Math.PI*2, rr = Math.sqrt(R()), x = 120 + Math.cos(a)*rr*72, y = 74 + Math.sin(a)*rr*40 + (R()-.5)*6, r = 9 + R()*9;
+      if (R() > density) continue; crown += `<circle cx="${T(x,y).split(" ")[0]}" cy="${T(x,y).split(" ")[1]}" r="${(r*sc).toFixed(1)}" fill="${col[i%5]}" opacity="${full?.92:.85}"/>`; }
+    if (l===5) crown = ""; // 若木：花は 少し
+    g += crown;
+    const nf = [0,0,0,0,0,7,16,26,38,46][l];
+    for (let i=0;i<nf;i++){ const a = R()*Math.PI*2, rr = Math.sqrt(R()), x = 120 + Math.cos(a)*rr*(l===5?40:70), y = (l===5?84:74) + Math.sin(a)*rr*(l===5?24:38);
+      const [px,py] = T(x,y).split(" "); g += `<use href="#gpFl" transform="translate(${px} ${py}) scale(${(sc*(l===5?2.2:1.4)).toFixed(2)})"/>`; }
+    if (l===5) for (let i=0;i<5;i++){ const [px,py] = T(80+i*20, 90+(i%2)*14).split(" "); g += `<circle cx="${px}" cy="${py}" r="${4*sc*2}" fill="#9ccc65" opacity=".8"/>`; }
+    if (l>=8){ // 花びらが まう（9は 花ふぶき）
+      const np = l===9 ? 16 : 7; let p = "";
+      for (let i=0;i<np;i++){ const x = 20 + R()*200, y = 20 + R()*130, d = 5 + R()*5, dl = -R()*d;
+        p += `<use href="#gpPt" x="${x.toFixed(0)}" y="${y.toFixed(0)}" class="gppetal" style="animation-duration:${d.toFixed(1)}s;animation-delay:${dl.toFixed(1)}s"/>`; }
+      g += p;
+    }
     return g;
   }
   function showGarden(){
@@ -6623,471 +6616,6 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
 
 
-  /* ---------- 脳くんの こよみ車（きせつの わっか） ----------
-     旬・行事・天気・生き物を 季節の わっかに わける／順に ならべる／なかまはずれ／いまは いつ？
-     まちがえたら 同じ 形の にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（ky-） */
-  /*KY_ART_START*/
-  /* こよみ車の 絵（すべて この アプリの ための オリジナル。40×40 の 中に かく） */
-  const KA = `stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
-  const kyR = (n, f) => Array.from({length:n}, (_, i) => f(i)).join("");
-  const kyEar = (x, y, a, c) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0 V-15" stroke="#8d6e63" stroke-width="1"/>${kyR(5, i => `<ellipse cx="${i%2?1.9:-1.9}" cy="${-3-i*3}" rx="1.9" ry="2.7" fill="${c}" stroke="#5a4a42" stroke-width="1"/>`)}</g>`;
-  const kyDrop = (x, y, c) => `<path d="M${x} ${y} Q${x+2.6} ${y+4} ${x} ${y+5.5} Q${x-2.6} ${y+4} ${x} ${y}Z" fill="${c||"#4fc3f7"}" ${KA} stroke-width="1.1"/>`;
-  const kyLeaf = (x, y, a, s, c) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 -10 Q7 -3 0 10 Q-7 -3 0 -10Z" fill="${c}" ${KA}/><path d="M0 -8 V9" stroke="#5a4a42" stroke-width="1"/></g>`;
-  const kyF4 = (x, y, c) => `${[[0,-2.3],[2.3,0],[0,2.3],[-2.3,0]].map(([dx,dy]) => `<circle cx="${x+dx}" cy="${y+dy}" r="2.1" fill="${c}" stroke="#5a4a42" stroke-width=".9"/>`).join("")}<circle cx="${x}" cy="${y}" r="1" fill="#f57f17"/>`;
-  const kyTree = c => `<path d="M18 38 V24 H22 V38Z" fill="#8d6e63" ${KA}/><path d="M8 25 Q2 19 7 13 Q7 5 15 5 Q20 1 25 5 Q33 5 33 13 Q38 19 32 25Z" fill="${c}" ${KA}/>`;
-  const kyKaki = c => `<path d="M7 22 Q7 11 20 11 Q33 11 33 22 Q33 33 20 33 Q7 33 7 22Z" fill="${c}" ${KA}/><path d="M13 12 L16 16 L20 13 L24 16 L27 12 Q20 9 13 12Z" fill="#558b2f" ${KA}/><path d="M20 11 V7" ${KA}/>`;
-  const kyFly = (body, wing1, wing2) => `<g>${[0,1].map(m => `<g ${m?`transform="translate(40 0) scale(-1 1)"`:""}><path d="M19 18 C12 5 3 8 4.5 15.5 C6 21 14 22 19 20Z" fill="${wing1}" ${KA}/><path d="M19 21 C11 22 8 30 12 32.5 C15 34 18 28 19.5 23Z" fill="${wing2}" ${KA}/><circle cx="10" cy="14" r="2" fill="#fff" opacity=".8"/></g>`).join("")}<ellipse cx="20" cy="21" rx="1.7" ry="8" fill="${body}"/><path d="M19.5 13 Q17 8 15 6.5 M20.5 13 Q23 8 25 6.5" fill="none" stroke="#5a4a42" stroke-width="1.2"/></g>`;
-  const kySepal = (cx, cy, angs, R, r, c) => angs.map(a => { const t = a*Math.PI/180, f = n => n.toFixed(1);
-    const tx = cx+R*Math.cos(t), ty = cy+R*Math.sin(t), lx = cx+r*Math.cos(t-.7), ly = cy+r*Math.sin(t-.7), rx = cx+r*Math.cos(t+.7), ry = cy+r*Math.sin(t+.7);
-    const m1x = cx+R*.55*Math.cos(t-.28), m1y = cy+R*.55*Math.sin(t-.28), m2x = cx+R*.55*Math.cos(t+.28), m2y = cy+R*.55*Math.sin(t+.28);
-    return `<path d="M${f(lx)} ${f(ly)} Q${f(m1x)} ${f(m1y)} ${f(tx)} ${f(ty)} Q${f(m2x)} ${f(m2y)} ${f(rx)} ${f(ry)}Z" fill="${c}" stroke="#5a4a42" stroke-width="1.2" stroke-linejoin="round"/>`; }).join("");
-  const kyHo = (x0, y0, cx, cy, x1, y1, c, n) => { const B = t => [(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1, (1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1];
-    const D = t => [2*(1-t)*(cx-x0)+2*t*(x1-cx), 2*(1-t)*(cy-y0)+2*t*(y1-cy)];
-    let g = `<path d="M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="#a1887f" stroke-width="1.3"/>`;
-    for (let i=0;i<n;i++){ const t = .42 + .58*i/(n-1), [px,py] = B(t), [dx,dy] = D(t), l = Math.hypot(dx,dy), nx = -dy/l, ny = dx/l, s = i%2 ? 1.45 : -1.45, a = Math.atan2(dy,dx)*180/Math.PI;
-      const ex = px+nx*s, ey = py+ny*s; g += `<ellipse cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" rx="2.2" ry="1.25" transform="rotate(${a.toFixed(0)} ${ex.toFixed(1)} ${ey.toFixed(1)})" fill="${c}" stroke="#5a4a42" stroke-width=".9"/>`; }
-    return g; };
-  const kyPetal = (x, y, a, s) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${s})" d="M0 4 C-4.2 1 -3.6 -3.6 -1 -3.9 L0 -2.6 L1 -3.9 C3.6 -3.6 4.2 1 0 4Z" fill="#f8bbd0" stroke="#5a4a42" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/>`;
-  const kyLeafW = (x, y, a, s, c) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 -10 Q11 -3 0 10 Q-11 -3 0 -10Z" fill="${c}" ${KA}/><path d="M0 -8 V9 M0 -2 L4 -5 M0 2 L-4 -1 M0 5 L4 2" fill="none" stroke="#5a4a42" stroke-width="1"/></g>`;
-  const kySakura = (x, y, r) => kyR(5, i => `<path transform="translate(${x} ${y}) rotate(${i*72}) scale(${r/16})" d="M0 -1 C-7 -4 -7.5 -13 -3.8 -15.5 L0 -12.8 L3.8 -15.5 C7.5 -13 7 -4 0 -1Z" fill="#ffd1e0" stroke="#5a4a42" stroke-width="${(.6*16/r).toFixed(2)}" stroke-linejoin="round"/>`) + `<circle cx="${x}" cy="${y}" r="${(r*.22).toFixed(1)}" fill="#ec407a"/>`;
-  const kyCherry = (crown, dots, extra) => `${crown?`<path d="M6 25 Q1.5 22 3.5 17 Q2 11 7.5 9.5 Q8 4 14 4.5 Q17 1.5 21.5 3 Q26 1.5 29 5 Q35 5 35 10.5 Q39.5 13.5 37 18.5 Q39 23.5 34 25.5 Q30 28.5 25 26.5 Q20 28.5 15 26.5 Q10 28.5 6 25Z" fill="${crown}" ${KA}/><path d="M20 30 Q19.5 22 14 16 M19.5 24 Q13 21 7 20 M20.5 27 Q22 20 28 14 M21 23 Q27 21 33 20 M14 16 Q12 12 13 9 M28 14 Q29 10 27 7" fill="none" stroke="#6d4c41" stroke-width="1.1" stroke-linecap="round"/>`:""}${dots||""}<path d="M13 38.5 Q17 37.5 17.6 33 L18 27 L22 27 L22.4 33 Q23 37.5 27 38.5Z" fill="#6d4c41" ${KA}/><path d="M19 30 Q20 31 21 30 M18.8 34 Q20 35 21.2 34" fill="none" stroke="#a1887f" stroke-width=".8"/>${extra||""}`;
-  const KY_ART = {
-    sakura: `${kyR(5, i => `<path transform="rotate(${i*72} 20 20)" d="M20 19.5 C13 16 12.3 6.5 16.3 3.8 L20 7 L23.7 3.8 C27.7 6.5 27 16 20 19.5Z" fill="#ffc1d6" ${KA}/><path transform="rotate(${i*72} 20 20)" d="M20 19 Q18.3 15.5 19 12.5 M20 19 Q21.7 15.5 21 12.5" fill="none" stroke="#f48fb1" stroke-width="1"/>`)}${kyR(5, i => `<path transform="rotate(${i*72+36} 20 20)" d="M20 20 V15.2" stroke="#c2185b" stroke-width=".8" stroke-linecap="round"/><circle transform="rotate(${i*72+36} 20 20)" cx="20" cy="14.8" r=".9" fill="#ffd54f"/>`)}<circle cx="20" cy="20" r="2" fill="#ec407a"/>`,
-    taiyou: `${kyR(8, i => `<path transform="rotate(${i*45} 20 20)" d="M20 2.5 V7.5" stroke="#fb8c00" stroke-width="2.6" stroke-linecap="round"/>`)}<circle cx="20" cy="20" r="9.5" fill="#ffca28" ${KA}/><circle cx="16.5" cy="17" r="2.2" fill="#fff59d"/>`,
-    momiji: `<path d="M20 3 L23 11 L28 8 L27 15 L35 13 L30 19 L37 22 L29 24 L31 30 L23 26.5 L21 33 H19 L17 26.5 L9 30 L11 24 L3 22 L10 19 L5 13 L13 15 L12 8 L17 11Z" fill="#e53935" ${KA}/><path d="M20 33 V38" stroke="#8d4a2a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 30 V12 M20 25 L11 17 M20 25 L29 17 M20 27 L10 23 M20 27 L30 23" stroke="#b71c1c" stroke-width=".9" fill="none"/>`,
-    yuki: `<circle cx="20" cy="20" r="18" fill="#e3f2fd"/>${kyR(6, i => `<path transform="rotate(${i*60} 20 20)" d="M20 20 V5 M20 10 L16.5 7 M20 10 L23.5 7 M20 15 L17 12.5 M20 15 L23 12.5" stroke="#29b6f6" stroke-width="2" stroke-linecap="round" fill="none"/>`)}<circle cx="20" cy="20" r="2.4" fill="#fff" stroke="#29b6f6" stroke-width="1.4"/>`,
-    hina: `<rect x="2.5" y="31" width="35" height="5" rx="1" fill="#e53935" ${KA}/><path d="M4 31 L8.5 18 H17.5 L20 31Z" fill="#3949ab" ${KA}/><path d="M20 31 L22.5 18 H31.5 L36 31Z" fill="#e57373" ${KA}/><path d="M24 31 L26.5 19 M32 31 L30 19" stroke="#ffeb3b" stroke-width="1.4"/><path d="M10 25 H16" stroke="#9fa8da" stroke-width="1.4"/><circle cx="13" cy="13.5" r="4.5" fill="#ffe0c2" ${KA}/><circle cx="27" cy="13.5" r="4.5" fill="#ffe0c2" ${KA}/><path d="M8.6 12.5 Q9 8.5 13 8.5 Q17 8.5 17.4 12.5 Q15 10.5 13 11 Q11 10.5 8.6 12.5Z" fill="#3e2723"/><path d="M11.5 9 Q11.5 4 14.5 3.5 Q14 6 15 9Z" fill="#3e2723"/><path d="M22.4 14 Q22 8.5 27 8.5 Q32 8.5 31.6 14 Q29 10.5 27 11 Q25 10.5 22.4 14Z" fill="#3e2723"/><path d="M24.5 8.5 L25.7 5.5 L27 7.5 L28.3 5.5 L29.5 8.5Z" fill="#ffd54f" ${KA} stroke-width="1"/>`,
-    koinobori: `<path d="M6 5 V38" ${KA} stroke-width="2.2"/><circle cx="6" cy="4" r="2.2" fill="#ffd54f" ${KA}/><path d="M7 8 H29 Q33 8 34 11.5 L37.5 8 V18 L34 14.5 Q33 18 29 18 H7Z" fill="#42a5f5" ${KA}/><circle cx="11.5" cy="12" r="2.3" fill="#fff" ${KA} stroke-width="1.1"/><circle cx="11.5" cy="12" r="1" fill="#5a4a42"/><path d="M17 10 q2.4 3 0 6 M22 10 q2.4 3 0 6 M27 10 q2.4 3 0 6" fill="none" stroke="#1565c0" stroke-width="1.1"/><path d="M7 21 H25 Q29 21 30 24 L33 21 V30 L30 27 Q29 30 25 30 H7Z" fill="#ef5350" ${KA}/><circle cx="11.5" cy="25" r="2.1" fill="#fff" ${KA} stroke-width="1.1"/><circle cx="11.5" cy="25" r=".9" fill="#5a4a42"/><path d="M17 23 q2.2 2.5 0 5 M22 23 q2.2 2.5 0 5" fill="none" stroke="#b71c1c" stroke-width="1.1"/>`,
-    randoseru: `<path d="M17 5 Q20 2.5 23 5" fill="none" ${KA}/><path d="M9 8.5 Q9 5 12.5 5 H27.5 Q31 5 31 8.5 V35 Q31 37.5 28.5 37.5 H11.5 Q9 37.5 9 35Z" fill="#e53935" ${KA}/><path d="M8.5 7.5 Q8.5 4.5 12 4.5 H28 Q31.5 4.5 31.5 7.5 V25 Q31.5 30 26.5 30 H13.5 Q8.5 30 8.5 25Z" fill="#c62828" ${KA}/><path d="M11 7.5 H29 V24.5 Q29 27.5 26 27.5 H14 Q11 27.5 11 24.5Z" fill="none" stroke="#ef9a9a" stroke-width="1" stroke-dasharray="1.6 1.4"/><rect x="17.5" y="27" width="5" height="5.5" rx="1" fill="#ffd54f" ${KA} stroke-width="1.2"/><path d="M11 34.5 H29" stroke="#fff176" stroke-width="1.8"/>`,
-    shosho: `<g transform="rotate(-8 20 18)"><rect x="9" y="3" width="23" height="28" rx="1" fill="#fffdf5" ${KA}/><rect x="11" y="5" width="19" height="24" fill="none" stroke="#e0b84a" stroke-width="1.2"/><path d="M27 9 V25 M24 9 V25 M21 12 V25 M18 9 V22" stroke="#5a4a42" stroke-width="1.1" stroke-dasharray="2 1.2"/><rect x="13" y="22" width="4" height="4" fill="#e53935"/></g><path d="M3 33 L33 26" stroke="#3e2723" stroke-width="7" stroke-linecap="round"/><path d="M3 33 L33 26" stroke="#5a4a42" stroke-width="5" stroke-linecap="round"/><path d="M16 30 L19 29.3" stroke="#e0b84a" stroke-width="5"/><ellipse cx="33.5" cy="25.9" rx="1.8" ry="3.6" transform="rotate(-13 33.5 25.9)" fill="#6d4c41" stroke="#3e2723" stroke-width="1"/>`,
-    tulip: `<path d="M20 22 V37" stroke="#43a047" stroke-width="2.4" stroke-linecap="round"/><path d="M20 35 Q9 31 10 20 Q18 24 20 33Z" fill="#66bb6a" ${KA}/><path d="M20 35 Q30 32 31 24 Q23 26 20 33Z" fill="#81c784" ${KA}/><path d="M12 8.5 L15.5 13.5 L20 6.5 L24.5 13.5 L28 8.5 V16 Q28 24 20 24 Q12 24 12 16Z" fill="#ef5350" ${KA}/>`,
-    nanohana: `<path d="M20 38 V12 M20 30 Q13 26 11 17 M20 28 Q27 24 29 16" stroke="#558b2f" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 37 Q11 36 8 30 Q15 29 20 34Z M20 37 Q29 36 32 30 Q25 29 20 34Z" fill="#7cb342" ${KA} stroke-width="1.1"/>${[[20,6.5,3.2],[16.5,10,3],[23.5,10,3],[20,12.5,3],[11,12,2.6],[8,15,2.4],[13.5,15.5,2.4],[29,11,2.6],[32,14.5,2.4],[26.5,15,2.4]].map(([x,y,r])=>kyR(4,i=>`<ellipse cx="${x}" cy="${y-r*.55}" rx="${(r*.42).toFixed(2)}" ry="${(r*.6).toFixed(2)}" transform="rotate(${i*90} ${x} ${y})" fill="#ffeb3b" stroke="#5a4a42" stroke-width=".7"/>`)+`<circle cx="${x}" cy="${y}" r=".7" fill="#f9a825"/>`).join("")}<circle cx="20" cy="3" r="1.3" fill="#c0ca33" stroke="#5a4a42" stroke-width=".7"/><circle cx="10" cy="8.6" r="1.1" fill="#c0ca33" stroke="#5a4a42" stroke-width=".7"/><circle cx="30" cy="7.6" r="1.1" fill="#c0ca33" stroke="#5a4a42" stroke-width=".7"/>`,
-    ichigo: `<path d="M20 36.5 C10 30.5 7 20 10 14 C13 10.5 27 10.5 30 14 C33 20 30 30.5 20 36.5Z" fill="#e53935" ${KA}/>${[[15,18],[20,17],[25,18],[13,23],[18,23],[23,23],[27,23],[16,28],[21,28],[25,28],[19,32.5]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".8" ry="1.2" fill="#fff59d"/>`).join("")}${kySepal(20,11.5,[200,165,130,90,50,15,-20],9,2.4,"#66bb6a")}<path d="M20 11 Q20.5 7 22.5 4.5" fill="none" stroke="#5a4a42" stroke-width="1.6" stroke-linecap="round"/>`,
-    uguisu: `<path d="M2 33 Q20 28 38 31" stroke="#8d6e63" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M29 30.3 Q30 26 32 24" stroke="#8d6e63" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M10 22 Q11 13.5 22 14 Q24 9 29 9.5 Q33 10.5 33 14.5 L36.5 15.8 L33 17 Q32 22 27 24.5 Q20 29.5 12 27.5 L5 30.5 L8.5 24.5Z" fill="#a5b45a" ${KA}/><path d="M14 21 Q20 18.5 24.5 22.5" fill="none" stroke="#5a4a42" stroke-width="1.2"/><circle cx="29.8" cy="13.6" r="1.3" fill="#5a4a42"/><path d="M27 15.5 Q29.5 17 31.5 15.8" fill="none" stroke="#fff9c4" stroke-width="1"/>${kyR(5, i => `<circle cx="${(34+2.4*Math.cos(i*1.256-1.57)).toFixed(1)}" cy="${(31.1+2.4*Math.sin(i*1.256-1.57)).toFixed(1)}" r="1.8" fill="#f8bbd0" stroke="#5a4a42" stroke-width=".8"/>`)}<circle cx="34" cy="31.1" r="1" fill="#f57f17"/><circle cx="32.3" cy="23.6" r="1.5" fill="#f48fb1" stroke="#5a4a42" stroke-width=".8"/>`,
-    chou: kyFly("#5a4a42", "#ffd54f", "#ffb74d"),
-    harukaze: `<path d="M3 14 H24 Q30 14 30 9 Q30 5 26 6" fill="none" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/><path d="M3 21 H31 Q37 21 37 26 Q37 30.5 32.5 29.5" fill="none" stroke="#81d4fa" stroke-width="2.4" stroke-linecap="round"/><path d="M6 28 H20" fill="none" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/>${kyPetal(34,10,35,1.15)}${kyPetal(13,34,-25,1.1)}${kyPetal(26,35,70,1)}${kyPetal(9,6,10,1)}`,
-    ocha: `<path d="M13 9 q-1.6 -2 0 -4 M30 21 q-1.6 -2 0 -4" fill="none" stroke="#bdbdbd" stroke-width="1.3" stroke-linecap="round"/><path d="M4 17 Q1 14 2.5 11 L6 15" fill="#a5d6a7" ${KA}/><path d="M5 18 Q5 9 14 9 Q23 9 23 18 Q23 27 14 27 Q5 27 5 18Z" fill="#a5d6a7" ${KA}/><path d="M22 17 L28 13" stroke="#5a4a42" stroke-width="3.6" stroke-linecap="round"/><path d="M22 17 L28 13" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="10" rx="5.5" ry="1.8" fill="#81c784" ${KA}/><circle cx="14" cy="7.8" r="1.6" fill="#81c784" ${KA} stroke-width="1.2"/><path d="M8 20 Q14 23 20 20" fill="none" stroke="#e8f5e9" stroke-width="1.3"/><path d="M22 24 H36 L34.2 36 Q29 38 23.8 36Z" fill="#fff8e1" ${KA}/><ellipse cx="29" cy="24" rx="7" ry="2" fill="#9ccc65" ${KA}/><path d="M23.4 30 H34.6" stroke="#a5d6a7" stroke-width="1.6"/>`,
-    suika: `<path d="M3 14 H37 Q37 33 20 33 Q3 33 3 14Z" fill="#43a047" ${KA}/><path d="M6 14 H34 Q34 29.5 20 29.5 Q6 29.5 6 14Z" fill="#ef5350"/><path d="M6 14 Q6 29.5 20 29.5 Q34 29.5 34 14" fill="none" stroke="#f1f8e9" stroke-width="1.6"/><path d="M3 14 H37" ${KA}/>${[[12,18],[18,21],[24,18],[28,22],[15,24],[22,25]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".9" ry="1.5" fill="#3e2723"/>`).join("")}`,
-    himawari: `<path d="M20 24 V38" stroke="#43a047" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33 Q11 33 9 27 Q16 26 20 31Z" fill="#66bb6a" ${KA}/>${kyR(12, i => `<ellipse cx="20" cy="6" rx="2.8" ry="5.2" transform="rotate(${i*30} 20 15.5)" fill="#ffca28" ${KA} stroke-width="1.1"/>`)}<circle cx="20" cy="15.5" r="6" fill="#8d6e63" ${KA}/>${[[18,13.5],[22,13.5],[20,16],[17.5,17.5],[22.5,17.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8" fill="#4e342e"/>`).join("")}`,
-    kakigori: `<path d="M8 25 Q9.5 9 20 9 Q30.5 9 32 25Z" fill="#fff" ${KA}/><path d="M10.5 18 Q13 10 20 10 Q27 10 29.5 18 Q26 15.5 23 17.5 Q20 15 17 17.5 Q14 15.5 10.5 18Z" fill="#ef5350"/><path d="M7 25 H33 L28 31 H12Z" fill="#b3e5fc" ${KA}/><path d="M17 31 H23 V35 H17Z" fill="#b3e5fc" ${KA}/><path d="M12.5 36 H27.5" ${KA}/><path d="M26 22 L33 12" stroke="#5a4a42" stroke-width="3" stroke-linecap="round"/><path d="M26 22 L33 12" stroke="#fff59d" stroke-width="1.4" stroke-linecap="round"/>`,
-    tanabata: `<path d="M13 38 V3" stroke="#7cb342" stroke-width="3.2" stroke-linecap="round"/><path d="M11.5 12 H14.5 M11.5 22 H14.5 M11.5 31 H14.5" stroke="#558b2f" stroke-width="1.2"/><path d="M13 8 Q22 3 30 5 Q22 9 13 8Z M13 17 Q4 13 2 15 Q6 19 13 17Z M13 19 Q24 15 34 17 Q24 22 13 19Z M13 28 Q5 25 3 27 Q7 30 13 28Z" fill="#9ccc65" ${KA} stroke-width="1.1"/><path d="M22 7 V10 M28 18 V21 M8 16 V20 M20 20 V23" stroke="#5a4a42" stroke-width=".9"/><rect x="20" y="10" width="4" height="9" fill="#f48fb1" ${KA} stroke-width="1"/><rect x="26" y="21" width="4" height="9" fill="#81d4fa" ${KA} stroke-width="1"/><rect x="6" y="20" width="4" height="9" fill="#fff176" ${KA} stroke-width="1"/><rect x="18" y="23" width="4" height="9" fill="#ce93d8" ${KA} stroke-width="1"/>`,
-    hanabi: `<rect x="1" y="1" width="38" height="38" rx="7" fill="#283593"/>${kyR(12, i => { const a = i*Math.PI/6, c = ["#ffca28","#ef5350","#81d4fa"][i%3]; return `<path d="M${(16+4*Math.cos(a)).toFixed(1)} ${(16+4*Math.sin(a)).toFixed(1)} L${(16+11*Math.cos(a)).toFixed(1)} ${(16+11*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><circle cx="${(16+13*Math.cos(a)).toFixed(1)}" cy="${(16+13*Math.sin(a)).toFixed(1)}" r="1.3" fill="${c}"/>`; })}${kyR(8, i => { const a = i*Math.PI/4; return `<circle cx="${(30+5*Math.cos(a)).toFixed(1)}" cy="${(29+5*Math.sin(a)).toFixed(1)}" r="1.1" fill="#f8bbd0"/>`; })}<circle cx="16" cy="16" r="1.6" fill="#fff"/>`,
-    furin: `<path d="M20 2 V8" ${KA}/><path d="M10.5 20 Q10.5 8 20 8 Q29.5 8 29.5 20Z" fill="#e1f5fe" ${KA}/><path d="M14 15 q2 -2.5 4 0 q2 2.5 4 0 q2 -2.5 4 0" fill="none" stroke="#ef5350" stroke-width="1.3"/><path d="M20 20 V28" stroke="#5a4a42" stroke-width="1.1"/><circle cx="20" cy="20" r="1.4" fill="#90a4ae"/><path d="M16.5 28 H23.5 V38 H16.5Z" fill="#fff59d" ${KA} stroke-width="1.2"/><path d="M18 31 H22 M18 34 H21" stroke="#f9a825" stroke-width="1"/>`,
-    umi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M2 24 H38 V30 Q38 38 30 38 H10 Q2 38 2 30Z" fill="#4fc3f7"/><path d="M2 32 Q20 27 38 33 V30 Q38 38 30 38 H10 Q2 38 2 30Z" fill="#ffe082"/><path d="M5 26.5 q2.5 -2 5 0 q2.5 2 5 0 M22 26.5 q2.5 -2 5 0 q2.5 2 5 0" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M23 11 L19 33" ${KA}/><path d="M9 14 Q20 1 36 11 Q31 9.5 27 12.5 Q22 9.5 17 13 Q13 11.5 9 14Z" fill="#ef5350" ${KA}/><path d="M17 13 Q20 7 23 4.5 M27 12.5 Q27 7 24 4.6" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="32" cy="6" r="2.4" fill="#ffca28"/>`,
-    tomorokoshi: `<path d="M20 3.5 Q28 10 27 24 Q26 32 20 35 Q14 32 13 24 Q12 10 20 3.5Z" fill="#ffd54f" ${KA}/><path d="M15 12 H25 M14 17 H26 M14 22 H26 M14.5 27 H25.5 M17 6.5 V33 M20 4 V35 M23 6.5 V33" stroke="#f9a825" stroke-width="1"/><path d="M20 37 Q7 33 8.5 14 Q14 24 20 31Z" fill="#7cb342" ${KA}/><path d="M20 37 Q33 33 31.5 14 Q26 24 20 31Z" fill="#9ccc65" ${KA}/>`,
-    tomato: `<circle cx="20" cy="22" r="13" fill="#e53935" ${KA}/><ellipse cx="14.5" cy="18" rx="2.6" ry="1.6" fill="#ffcdd2" transform="rotate(-30 14.5 18)"/>${kySepal(20,12,[0,60,120,180,240,300].map(a=>a+15),7.5,2,"#43a047")}<path d="M20 12 Q20 8 22 5.5" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round"/>`,
-    kasa: `<path d="M5 20 Q6 7 20 7 Q34 7 35 20 Q31.5 17 27.5 20 Q24 17 20 20 Q16 17 12.5 20 Q8.5 17 5 20Z" fill="#7e57c2" ${KA}/><path d="M20 7 Q15 11 12.5 20 M20 7 Q25 11 27.5 20" fill="none" stroke="#5a4a42" stroke-width="1"/><path d="M20 4 V7" ${KA}/><path d="M20 20 V32 Q20 35 17 35 Q14.5 35 14.5 32.5" fill="none" ${KA}/>${kyDrop(7,25)}${kyDrop(32,24)}${kyDrop(28,32)}${kyDrop(9,33)}`,
-    kumo: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#bbdefb"/><path d="M5 35 Q2 29 8 27 Q7 20 13.5 20 Q12.5 12 19.5 11 Q21 4 27.5 6 Q33 7 32 13.5 Q37 15.5 34 21 Q38 24.5 35 28.5 Q37 34 32 35Z" fill="#fff" ${KA}/><path d="M13.5 20 Q16 22 18 21 M19.5 11 Q22 13 24 12.5 M32 13.5 Q30 15 28 14.5" fill="none" stroke="#90caf9" stroke-width="1.2"/>`,
-    chouchin: `<path d="M20 4 Q11 9 1 9 M20 4 Q29 9 39 9" fill="none" stroke="#5a4a42" stroke-width=".9"/>${[[4,9.2],[9,8.6],[14,7],[26,7],[31,8.6],[36,9.2]].map(([x,y],i)=>`<path d="M${x} ${y} V${y+.8}" stroke="#5a4a42" stroke-width=".8"/><ellipse cx="${x}" cy="${y+2.6}" rx="1.7" ry="2.1" fill="${i%2?"#fff":"#ef5350"}" stroke="#5a4a42" stroke-width=".8"/>`).join("")}<path d="M12 12 L20 7.5 L28 12Z" fill="#8d6e63" ${KA} stroke-width="1.2"/><rect x="13" y="12" width="14" height="1.6" fill="#a1887f" stroke="#5a4a42" stroke-width=".8"/><ellipse cx="20" cy="15.6" rx="2.6" ry="2.1" fill="#c62828" stroke="#5a4a42" stroke-width=".9"/><path d="M13.5 13.6 V18 M26.5 13.6 V18" stroke="#5a4a42" stroke-width="1.2"/><rect x="11.5" y="18" width="17" height="9" fill="#fff" ${KA} stroke-width="1.2"/>${[13.5,17.5,21.5,25.5].map(x=>`<rect x="${x}" y="18.6" width="2" height="7.8" fill="#e53935"/>`).join("")}${[[7,"#42a5f5",1],[33,"#f48fb1",-1]].map(([x,c,d])=>`<g transform="translate(${x} 38) scale(.8) translate(${-x} -38)"><path d="M${x-4} 37 L${x-3} 29 Q${x} 27 ${x+3} 29 L${x+4} 37Z" fill="${c}" ${KA} stroke-width="1.2"/><rect x="${x-3.4}" y="31" width="6.8" height="1.8" fill="#ffd54f" stroke="#5a4a42" stroke-width=".7"/><path d="M${x-2} 29.5 L${x-5*d} 24.5 L${x-3*d} 21.5 M${x+2} 29.5 L${x+4*d} 27 L${x+6*d} 25" fill="none" stroke="#ffd7a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="25.5" r="3" fill="#ffe0c2" ${KA} stroke-width="1.1"/><path d="M${x-3} 25 Q${x-3} 22 ${x} 22 Q${x+3} 22 ${x+3} 25 Q${x} 23.6 ${x-3} 25Z" fill="#3e2723"/></g>`).join("")}`,
-    kuri: `<path d="M20 6 Q24 10 30 16 Q35 22 33 28 Q30 34 20 34 Q10 34 7 28 Q5 22 10 16 Q16 10 20 6Z" fill="#8d5524" ${KA}/><path d="M8 26.5 Q20 30.5 32 26.5 Q31 33 20 34 Q9 33 8 26.5Z" fill="#e0c097" ${KA}/><path d="M20 6 V3" ${KA}/><path d="M14 15 Q16 12 19 11" fill="none" stroke="#c48a55" stroke-width="1.6" stroke-linecap="round"/>${[[13,30],[18,31.5],[23,31.5],[28,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".6" fill="#a1887f"/>`).join("")}`,
-    tsukimi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#303f9f"/><circle cx="27" cy="11" r="7" fill="#fff59d" ${KA}/><path d="M35 37 Q34 25 31 17 M35 37 Q37 27 37 20" fill="none" stroke="#c5b358" stroke-width="1.3"/><path d="M31 17 q-2 3 -1 6 M37 20 q-2 2 -1.5 5" fill="none" stroke="#f0e6b0" stroke-width="2.2" stroke-linecap="round"/><path d="M5 32 H28 L26 37 H7Z" fill="#d7ccc8" ${KA}/>${[[10,29],[16.5,29],[23,29],[13.2,23.5],[19.8,23.5],[16.5,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff" ${KA} stroke-width="1.2"/>`).join("")}`,
-    imo: `<path d="M2 24 Q4 23 6 22 Q10 14 20 13.5 Q31 13 35 18.5 Q36.5 20 38.5 20.5 Q36 22.5 34.5 24 Q30 30 19 30 Q9 30 6 25.5 Q4 25 2 24Z" fill="#a63d6b" ${KA}/><path d="M11 19 Q13 18 15 19 M19 25 Q21 24 23 25 M25 18 Q27 17 29 18 M14 26 Q15.5 25.5 17 26" fill="none" stroke="#c96b95" stroke-width="1.2" stroke-linecap="round"/><ellipse cx="15" cy="17" rx="4" ry="1.3" transform="rotate(-12 15 17)" fill="#c96b95" opacity=".6"/>`,
-    sanma: `<path d="M3 21 Q12 15.5 30 18 L35 14.5 L34 20.5 L37.5 26 L31 23.5 Q12 27 3 21Z" fill="#90a4ae" ${KA}/><path d="M6 21.5 Q16 24.5 30 21.5" fill="none" stroke="#eceff1" stroke-width="2"/><path d="M5 20 Q15 16.5 28 18.6" fill="none" stroke="#546e7a" stroke-width="1.1"/><circle cx="8" cy="19.6" r="1.3" fill="#5a4a42"/><path d="M3 21 L.8 20.6" stroke="#fbc02d" stroke-width="2" stroke-linecap="round"/><path d="M6 31 Q20 35 34 31" fill="none" stroke="#cfd8dc" stroke-width="1.6" stroke-linecap="round"/>`,
-    inekari: `<path d="M13 38 Q14 27 9 20 M17 38 Q19 28 26 24" fill="none" stroke="#c0ca33" stroke-width="1.6" stroke-linecap="round"/>${kyHo(15,38,11,3,29,15,"#fbc02d",11)}${kyHo(19,38,22,10,34,26,"#f9a825",9)}`,
-    ho_ao: `${kyHo(16,38,12,18,9,8,"#c5e1a5",7)}${kyHo(20,38,20,16,22,4,"#c5e1a5",8)}${kyHo(24,38,28,18,32,9,"#c5e1a5",7)}<path d="M20 31 Q12 28 9 22 M20 31 Q28 28 31 22" fill="none" stroke="#7cb342" stroke-width="1.6" stroke-linecap="round"/>`,
-    taue: `<path d="M2 24 H38 V34 Q38 37.5 34.5 37.5 H5.5 Q2 37.5 2 34Z" fill="#81d4fa" ${KA}/><path d="M5 31 q3 -1.5 6 0 M17 33 q3 -1.5 6 0 M28 30 q3 -1.5 6 0" fill="none" stroke="#e1f5fe" stroke-width="1.2"/>${[8,16,24,32].map(x=>`<path d="M${x} 29 Q${x-3} 22 ${x-4.5} 16 M${x} 29 Q${x+1} 21 ${x+3.5} 14.5 M${x} 29 V18" stroke="#43a047" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("")}`,
-    gohan: `<path d="M14 9 q-2 -2.5 0 -5 M20 8 q-2 -2.5 0 -5 M26 9 q-2 -2.5 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.3" stroke-linecap="round"/><path d="M7 21 Q9 11.5 20 11.5 Q31 11.5 33 21Z" fill="#fff" ${KA}/><path d="M13 17 l1.5 -1 M18 15 l1.5 .6 M23 16 l1.5 -.8 M27 18 l1 1" stroke="#cfd8dc" stroke-width="1.2" stroke-linecap="round"/><path d="M6 21 H34 Q33 34 20 34 Q7 34 6 21Z" fill="#fafafa" ${KA}/><path d="M8 25 H32" stroke="#5c6bc0" stroke-width="1.8"/><path d="M15 34 L16 37 H24 L25 34" fill="#fafafa" ${KA}/>`,
-    ki_sakura: `<path d="M6 25 Q1.5 22 3.5 17 Q2 11 7.5 9.5 Q8 4 14 4.5 Q17 1.5 21.5 3 Q26 1.5 29 5 Q35 5 35 10.5 Q39.5 13.5 37 18.5 Q39 23.5 34 25.5 Q30 28.5 25 26.5 Q20 28.5 15 26.5 Q10 28.5 6 25Z" fill="#f8bbd0" ${KA}/><path d="M20 30 Q19.5 22 14 16 M19.5 24 Q13 21 7 20 M20.5 27 Q22 20 28 14 M21 23 Q27 21 33 20 M14 16 Q12 12 13 9 M28 14 Q29 10 27 7" fill="none" stroke="#6d4c41" stroke-width="1.1" stroke-linecap="round"/>${[[9,13,4,"#f48fb1"],[16,8,4.2,"#fce4ec"],[24,7,4,"#f48fb1"],[31,12,4,"#fce4ec"],[7,20,3.4,"#fce4ec"],[33,20,3.4,"#f48fb1"],[13,21,3.2,"#f48fb1"],[27,21,3.2,"#fce4ec"],[20,14,3.6,"#f8bbd0"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`).join("")}${[[10,10],[17,5.5],[25,10],[32,9],[6,16],[14,13],[22,18],[30,16],[10,23],[18,23],[34,23],[26,24]].map(([x,y],i)=>kySakura(x,y,i%3?2.3:2.8)).join("")}<path d="M13 38.5 Q17 37.5 17.6 33 L18 27 L22 27 L22.4 33 Q23 37.5 27 38.5Z" fill="#6d4c41" ${KA}/><path d="M19 30 Q20 31 21 30 M18.8 34 Q20 35 21.2 34" fill="none" stroke="#a1887f" stroke-width=".8"/><path transform="translate(35 32) rotate(30)" d="M0 1.6 C-1.7 .4 -1.4 -1.4 -.4 -1.6 L0 -1 L.4 -1.6 C1.4 -1.4 1.7 .4 0 1.6Z" fill="#f8bbd0" stroke="#5a4a42" stroke-width=".5"/><path transform="translate(6 33) rotate(-20)" d="M0 1.6 C-1.7 .4 -1.4 -1.4 -.4 -1.6 L0 -1 L.4 -1.6 C1.4 -1.4 1.7 .4 0 1.6Z" fill="#f8bbd0" stroke="#5a4a42" stroke-width=".5"/>`,
-    ki_midori: kyCherry("#81c784", `${[[9,13,4,"#66bb6a"],[16,8,4.2,"#a5d6a7"],[24,7,4,"#66bb6a"],[31,12,4,"#a5d6a7"],[7,20,3.4,"#a5d6a7"],[33,20,3.4,"#66bb6a"],[13,21,3.2,"#66bb6a"],[27,21,3.2,"#a5d6a7"],[20,14,3.6,"#81c784"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`).join("")}${[[10,10,20],[17,6,-30],[25,10,40],[32,9,-10],[6,17,60],[14,14,-50],[22,18,10],[30,16,-40],[10,23,30],[18,23,-20],[34,22,50],[26,24,0]].map(([x,y,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 -2.6 Q1.9 0 0 2.6 Q-1.9 0 0 -2.6Z" fill="#43a047" stroke="#2e7d32" stroke-width=".5"/>`).join("")}`),
-    ki_aki: kyCherry("#ffb74d", `${[[9,13,4,"#ef6c00"],[16,8,4.2,"#ffcc80"],[24,7,4,"#e53935"],[31,12,4,"#ffcc80"],[7,20,3.4,"#e57373"],[33,20,3.4,"#ef6c00"],[13,21,3.2,"#ffa726"],[27,21,3.2,"#e53935"],[20,14,3.6,"#ffb74d"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".85"/>`).join("")}${[[10,10,20,"#e65100"],[17,6,-30,"#c62828"],[25,10,40,"#e65100"],[32,9,-10,"#c62828"],[14,14,-50,"#f57c00"],[22,18,10,"#c62828"],[30,16,-40,"#e65100"],[18,23,-20,"#f57c00"]].map(([x,y,a,c])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 -2.6 Q1.9 0 0 2.6 Q-1.9 0 0 -2.6Z" fill="${c}" stroke="#5a4a42" stroke-width=".5"/>`).join("")}`, `${kyLeaf(6,33,40,.42,"#ef6c00")}${kyLeaf(34,34,-30,.42,"#e53935")}`),
-    ki_fuyu: kyCherry("", `<path d="M20 30 Q19.5 22 14 16 M19.5 24 Q13 21 7 20 M20.5 27 Q22 20 28 14 M21 23 Q27 21 33 20 M14 16 Q12 12 13 9 M28 14 Q29 10 27 7 M14 16 Q10 14 8 11 M28 14 Q32 12 34 9 M7 20 Q5 18 4 15 M33 20 Q35 18 36 15 M13 9 L11 6 M27 7 L28 4" fill="none" stroke="#6d4c41" stroke-width="1.8" stroke-linecap="round"/>${[[11,6],[28,4],[4,15],[36,15],[8,11],[34,9]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".9" fill="#8d6e63"/>`).join("")}`, `<path d="M3 37 q3 -2 6 0 M31 37 q3 -2 6 0" fill="none" stroke="#90caf9" stroke-width="1.4" stroke-linecap="round"/>`),
-    tamago_cho: `<path d="M4 31 Q7 6 36 8 Q33 34 4 31Z" fill="#81c784" ${KA}/><path d="M5 30 Q18 20 35 9" fill="none" stroke="#388e3c" stroke-width="1.1"/><ellipse cx="22" cy="21.5" rx="2.2" ry="3" fill="#fff59d" ${KA} stroke-width="1.1"/>`,
-    aomushi: `<path d="M2 35 Q10 22 38 26 Q30 39 2 35Z" fill="#a5d6a7" ${KA}/>${[[8,27],[13,24.5],[18,23.5],[23,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8" fill="#8bc34a" ${KA} stroke-width="1.2"/>`).join("")}<circle cx="29" cy="21" r="5" fill="#9ccc65" ${KA}/><circle cx="27.5" cy="20" r=".9" fill="#5a4a42"/><circle cx="31" cy="20" r=".9" fill="#5a4a42"/><path d="M28 23 Q29.3 24 30.6 23" fill="none" stroke="#5a4a42" stroke-width=".9"/>`,
-    sanagi: `<path d="M9 2 V38" stroke="#795548" stroke-width="3" stroke-linecap="round"/><path d="M9 14 L14 10" stroke="#a1887f" stroke-width="1"/><g transform="rotate(-50 10 13)"><path d="M10 13 Q17.5 16.5 17 25 Q16.5 33 10.5 37 Q4.5 33 4 25 Q3.5 16.5 10 13Z" fill="#aed581" ${KA}/><path d="M5 21 Q10.5 23 16 21 M4.5 27 Q10.5 29 16.5 27 M6 32.5 Q10.5 34 15 32.5" fill="none" stroke="#7cb342" stroke-width="1.1"/><circle cx="8" cy="17.5" r=".9" fill="#fff59d"/><circle cx="12" cy="17.5" r=".9" fill="#fff59d"/></g>`,
-    tamago_kaeru: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M8 21 Q7 12 15 11 Q20 7 26 10 Q33 11 32.5 19 Q35 27 27 29.5 Q20 33 13 29.5 Q6 28 8 21Z" fill="#f3fbff" stroke="#cfe3ec" stroke-width="1.2"/>${[[13.5,16.5],[19.5,13.5],[25.5,15],[29,21],[23.5,21],[17.5,20.5],[12.5,23.5],[18.5,26.5],[25,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="#fff" stroke="#dbeaf0" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1.1" fill="#7a6a5a"/>`).join("")}<path d="M11 14 Q13 12 15.5 12" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`,
-    otama: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M20 20 Q26 14.5 30 20 Q33 25 38 21" fill="none" stroke="#5d4037" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="14" cy="20" rx="7.5" ry="6" fill="#5d4037" ${KA}/><circle cx="11" cy="18.5" r="1.4" fill="#fff"/><path d="M5 31 q3 -1.5 6 0 M24 9 q3 -1.5 6 0" fill="none" stroke="#81d4fa" stroke-width="1.2"/>`,
-    otama_ashi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M20 21 Q26 16 30 21 Q33 25.5 37 22.5" fill="none" stroke="#6d6a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M18 24 L20 29 L22.5 29.5 M15 25 L14.5 30 L16.5 31" fill="none" stroke="#6d6a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14" cy="20" rx="7.5" ry="6" fill="#6d6a3a" ${KA}/><circle cx="11" cy="18.5" r="1.4" fill="#fff"/>`,
-    kaeru: `<ellipse cx="20" cy="34" rx="16" ry="3.5" fill="#a5d6a7"/><path d="M9 33 Q4 32 5 28 Q8 27 11 30Z M31 33 Q36 32 35 28 Q32 27 29 30Z" fill="#66bb6a" ${KA} stroke-width="1.2"/><ellipse cx="20" cy="25" rx="12.5" ry="9" fill="#66bb6a" ${KA}/><circle cx="13" cy="15" r="4.2" fill="#66bb6a" ${KA}/><circle cx="27" cy="15" r="4.2" fill="#66bb6a" ${KA}/><circle cx="13" cy="15" r="2.3" fill="#fff"/><circle cx="27" cy="15" r="2.3" fill="#fff"/><circle cx="13.4" cy="15.4" r="1.2" fill="#3e2723"/><circle cx="26.6" cy="15.4" r="1.2" fill="#3e2723"/><path d="M14 24 Q20 28 26 24" fill="none" stroke="#2e7d32" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="20" cy="29" rx="6" ry="3" fill="#c5e1a5"/>`,
-    tane: `<path d="M2 28 Q20 24 38 28 V35 Q38 38 35 38 H5 Q2 38 2 35Z" fill="#a1887f" ${KA}/><path d="M15 27.3 Q20 31 25 27.3" fill="#6d4c41" stroke="#5a4a42" stroke-width="1"/>${[[20,21,10],[14,12,-25],[25,9,25],[19,4,-5]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 -4.6 Q2.9 -1 2.1 2 Q1 4.2 0 4.2 Q-1 4.2 -2.1 2 Q-2.9 -1 0 -4.6Z" fill="#455a64" stroke="#5a4a42" stroke-width=".8"/><path d="M-1.3 -1.5 Q-1.4 1 -.9 3 M1.3 -1.5 Q1.4 1 .9 3" fill="none" stroke="#eceff1" stroke-width=".8"/></g>`).join("")}`,
-    me: `<path d="M2 28 Q20 23 38 28 V35 Q38 38 35 38 H5 Q2 38 2 35Z" fill="#a1887f" ${KA}/><path d="M20 27 V17" stroke="#43a047" stroke-width="2.2" stroke-linecap="round"/><path d="M20 18 Q12 18 10 11 Q18 10 20 18Z" fill="#81c784" ${KA}/><path d="M20 18 Q28 18 30 11 Q22 10 20 18Z" fill="#66bb6a" ${KA}/>`,
-    himawari_tane: `<path d="M24 38 Q26 22 20 14" fill="none" stroke="#7cb342" stroke-width="2.4" stroke-linecap="round"/>${kyLeaf(29,29,50,.7,"#9e9d24")}<g transform="rotate(35 16 17)">${kyR(10, i => `<ellipse cx="16" cy="7.5" rx="2.2" ry="4" transform="rotate(${i*36} 16 17)" fill="#d4a017" ${KA} stroke-width="1"/>`)}<circle cx="16" cy="17" r="7.5" fill="#6d4c41" ${KA}/><path d="M11 14 L21 20 M11 20 L21 14 M10 17 H22 M16 10 V24" stroke="#a1887f" stroke-width=".8"/></g>`,
-    kaki_hana: `${kyLeaf(9,27,-50,1.05,"#7cb342")}${kyLeaf(31,28,50,1,"#8bc34a")}<path d="M20 12 L24 20 L20 28 L16 20Z M12 20 L20 16 L28 20 L20 24Z" fill="#558b2f" ${KA} stroke-width="1.2"/>${kyR(4, i => `<path transform="rotate(${i*90+45} 20 20)" d="M20 20 Q15 14 20 10 Q25 14 20 20Z" fill="#fff9e1" ${KA} stroke-width="1.1"/>`)}<circle cx="20" cy="20" r="2" fill="#e6ee9c" ${KA} stroke-width="1"/>`,
-    kaki_ao: kyKaki("#9ccc65"),
-    kaki: kyKaki("#fb8c00"),
-    hoshigaki: `<path d="M20 2 V38" stroke="#bcaaa4" stroke-width="1.4"/><path d="M8 3 H32" stroke="#795548" stroke-width="2.6" stroke-linecap="round"/>${[9,20,31].map(y=>`<path d="M14 ${y+4} Q13.5 ${y-1} 20 ${y-1.5} Q26.5 ${y-1} 26 ${y+4} Q25 ${y+8.5} 20 ${y+8.5} Q15 ${y+8.5} 14 ${y+4}Z" fill="#bf5b1f" ${KA}/><path d="M16.5 ${y+2} Q18 ${y+4} 17 ${y+6} M23 ${y+2} Q22 ${y+4} 23.5 ${y+6}" fill="none" stroke="#8d3e12" stroke-width="1"/><path d="M17.5 ${y-1.2} L20 ${y+.8} L22.5 ${y-1.2}" fill="#5d4037" stroke="#5a4a42" stroke-width=".8"/>`).join("")}`,
-    kinoko: `<path d="M15.5 21 Q14.5 30 13.5 35.5 H26.5 Q25.5 30 24.5 21Z" fill="#fff3e0" ${KA}/><path d="M17 25 Q20 26.5 23 25" fill="none" stroke="#d7ccc8" stroke-width="1.1"/><path d="M4.5 21 Q5.5 6.5 20 6.5 Q34.5 6.5 35.5 21 Q20 25 4.5 21Z" fill="#8d6e63" ${KA}/><path d="M12 13 l2 1.5 M20 10 l.5 2 M27 13 l-2 1.5 M17 17 l-1 1 M24 17 l1 1" stroke="#d7ccc8" stroke-width="1.6" stroke-linecap="round"/>`,
-    budou: `<path d="M20 10 V4" ${KA}/><path d="M21 6 Q28 .5 34 4.5 Q28 11 21 6Z" fill="#7cb342" ${KA}/>${[[12,13],[20,12],[28,13],[16,19.5],[24,19.5],[10.5,19.5],[29.5,19.5],[20,26],[13,26],[27,26],[16.5,32],[23.5,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#7b1fa2" ${KA} stroke-width="1.2"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1" fill="#ce93d8"/>`).join("")}`,
-    ochiba: `${kyLeafW(14,15,-35,1.3,"#ef6c00")}${kyLeafW(27,26,40,1.2,"#a1662f")}<path d="M33 6 q-2 2 0 4 M6 31 q-2 2 0 4" fill="none" stroke="#bdbdbd" stroke-width="1.2" stroke-linecap="round"/>`,
-    kimono: `<path d="M6 37.5 L6.8 24 Q8 20 12 20 Q16 20 17.2 24 L18 37.5Z" fill="#f8bbd0" ${KA} stroke-width="1.2"/><path d="M6.8 22.5 L3.5 30 L6.5 31 Z M17.2 22.5 L20.5 30 L17.5 31Z" fill="#f48fb1" ${KA} stroke-width="1.1"/><path d="M10 20.3 L12 24 L14 20.3" fill="none" stroke="#e53935" stroke-width="1.1"/><rect x="6.6" y="25" width="10.8" height="3" fill="#ffd54f" stroke="#5a4a42" stroke-width="1"/>${[[9,32],[14.5,34],[11,36]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.1" fill="#fff" stroke="#e57373" stroke-width=".6"/>`).join("")}<path d="M3.2 30 L2 37.5 H4.2 L5 30Z" fill="#e53935" stroke="#5a4a42" stroke-width=".8"/><path d="M2.8 33 H4.6" stroke="#fff" stroke-width="1"/><circle cx="12" cy="15" r="4.6" fill="#ffe0c2" ${KA} stroke-width="1.2"/><path d="M7.3 15 Q7 9.5 12 9.5 Q17 9.5 16.7 15 Q14.5 12 12 12.6 Q9.5 12 7.3 15Z" fill="#3e2723"/><circle cx="12" cy="9" r="2" fill="#3e2723"/><circle cx="15.5" cy="10.3" r="1.5" fill="#ef5350" stroke="#5a4a42" stroke-width=".6"/><circle cx="10.5" cy="15.6" r=".6" fill="#5a4a42"/><circle cx="13.5" cy="15.6" r=".6" fill="#5a4a42"/><path d="M22.5 37.5 L23.5 27 H32.5 L33.5 37.5Z" fill="#455a64" ${KA} stroke-width="1.2"/><path d="M26 27 V37.5 M30 27 V37.5 M28 27 V37.5" stroke="#90a4ae" stroke-width=".7"/><path d="M28 27 V37" stroke="#263238" stroke-width="1"/><path d="M22 28 L23 21.5 Q24.5 19.5 28 19.5 Q31.5 19.5 33 21.5 L34 28 L31 28 L30 23 L28 26 L26 23 L25 28Z" fill="#78909c" ${KA} stroke-width="1.2"/><path d="M26 20 L28 23.5 L30 20" fill="#fff" stroke="#5a4a42" stroke-width=".8"/><path d="M28 24 V26.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="28" cy="24" r="1.2" fill="#fff" stroke="#5a4a42" stroke-width=".6"/><circle cx="28" cy="15" r="4.6" fill="#ffe0c2" ${KA} stroke-width="1.2"/><path d="M23.3 14.5 Q23.5 9.6 28 9.6 Q32.5 9.6 32.7 14.5 Q30.5 11.8 28 12.4 Q25.5 11.8 23.3 14.5Z" fill="#3e2723"/><circle cx="26.5" cy="15.6" r=".6" fill="#5a4a42"/><circle cx="29.5" cy="15.6" r=".6" fill="#5a4a42"/><path d="M5.5 37.8 H10.5 M13.5 37.8 H18.5 M22.5 37.8 H27 M29 37.8 H33.5" stroke="#5a4a42" stroke-width="1.4" stroke-linecap="round"/>`,
-    undokai: `<rect x="1" y="31" width="38" height="8" rx="2" fill="#d7a86e"/><path d="M1 35 H39" stroke="#fff" stroke-width="1.3"/>${[["M20 21 L25 26 L23.5 32","M20 21 L14 25.5 L9 24"],["M21 13 L26 16 L30.5 12","M21 13 L15.5 16.5 L12 13.5"]].flat().map(d=>`<path d="${d}" fill="none" stroke="#5a4a42" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#ffd7a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`).join("")}<path d="M21.5 12 L20 21" stroke="#5a4a42" stroke-width="7.4" stroke-linecap="round"/><path d="M21.5 12 L20 21" stroke="#fff" stroke-width="5.4" stroke-linecap="round"/><path d="M17.3 20 H22.6 L23 23.5 H17Z" fill="#1e88e5" ${KA} stroke-width="1.2"/><path d="M29 9.5 L33.5 14" stroke="#5a4a42" stroke-width="3.8" stroke-linecap="round"/><path d="M29 9.5 L33.5 14" stroke="#ef5350" stroke-width="2.2" stroke-linecap="round"/><circle cx="23" cy="6.5" r="4" fill="#ffd7a8" ${KA}/><path d="M19.2 5.4 Q23 3.8 26.8 5.4" fill="none" stroke="#e53935" stroke-width="1.9"/><path d="M19.3 5.5 L16 3.8 M19.3 5.5 L16.3 7.4" stroke="#e53935" stroke-width="1.4" stroke-linecap="round"/><circle cx="24.6" cy="6.8" r=".7" fill="#5a4a42"/><path d="M4 12 H9 M2.5 17 H7.5 M4 22 H8" stroke="#bdbdbd" stroke-width="1.3" stroke-linecap="round"/>`,
-    nashi: `<circle cx="20" cy="22" r="13" fill="#e6c36a" ${KA}/>${[[14,18],[19,15],[25,17],[12,24],[18,22],[24,23],[28,26],[16,29],[22,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#a67c2e"/>`).join("")}<path d="M20 10 Q19.5 7 21 4.5" fill="none" ${KA}/><path d="M21 6.5 Q26 3 31 5.5 Q26 10 21 6.5Z" fill="#7cb342" ${KA}/>`,
-    yuzuyu: `<path d="M10 9 q-2 -3 0 -6 M20 8 q-2 -3 0 -6 M30 9 q-2 -3 0 -6" fill="none" stroke="#bdbdbd" stroke-width="1.5" stroke-linecap="round"/><path d="M2 14 Q2 11 5 11 H35 Q38 11 38 14 V34 Q38 37 35 37 H5 Q2 37 2 34Z" fill="#d7b98e" ${KA}/><path d="M5 14 H35 V26 H5Z" fill="#81d4fa" stroke="#5a4a42" stroke-width="1.2"/><path d="M2 31.5 H38 M14 26 V37 M26 26 V37" stroke="#b08a5a" stroke-width="1"/>${[[10,19,3.6],[19,17.5,3.8],[28.5,19.5,3.6],[14.5,23,3.1],[24,23.2,3.1]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y+r*.75}" rx="${r+1.8}" ry="1.1" fill="none" stroke="#e1f5fe" stroke-width="1"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fdd835" stroke="#5a4a42" stroke-width="1.2"/><circle cx="${x-1.2}" cy="${y-1.2}" r=".9" fill="#fff9c4"/><path d="M${x} ${y-r} q2 -2.2 4 -1 q-2 1.4 -4 1z" fill="#66bb6a" stroke="#5a4a42" stroke-width=".8"/>`).join("")}`,
-    yukidaruma: `<ellipse cx="20" cy="36" rx="15" ry="3" fill="#e3f2fd"/><circle cx="20" cy="27" r="9" fill="#fff" ${KA}/><circle cx="20" cy="14" r="6.5" fill="#fff" ${KA}/><path d="M14.5 9.5 L16 3.5 H24 L25.5 9.5Z" fill="#e53935" ${KA}/><circle cx="17.7" cy="13.5" r=".9" fill="#5a4a42"/><circle cx="22.3" cy="13.5" r=".9" fill="#5a4a42"/><path d="M20 15 L23 16 L20 17Z" fill="#ff7043"/><path d="M14 19.5 Q20 22 26 19.5" fill="none" stroke="#1e88e5" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="25" r="1" fill="#5a4a42"/><circle cx="20" cy="29" r="1" fill="#5a4a42"/><path d="M11 25 L5 21 M29 25 L35 21" stroke="#795548" stroke-width="1.6" stroke-linecap="round"/>`,
-    mikan: `<circle cx="20" cy="22" r="13" fill="#ffa726" ${KA}/>${[[14,18],[24,16],[27,25],[16,28],[20,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#ef6c00"/>`).join("")}<ellipse cx="14" cy="16.5" rx="2.6" ry="1.5" fill="#ffe0b2" transform="rotate(-35 14 16.5)"/><path d="M20 9.5 Q24 3 30.5 5 Q27 10.5 20 9.5Z" fill="#66bb6a" ${KA}/><circle cx="20" cy="9.5" r="1.4" fill="#558b2f"/>`,
-    kadomatsu: `<path d="M13 30 V14 L18 10 V30Z" fill="#8bc34a" ${KA}/><ellipse cx="15.5" cy="12" rx="2.8" ry="1.1" transform="rotate(-38 15.5 12)" fill="#e8f5e9" stroke="#5a4a42" stroke-width="1"/><path d="M18 30 V6 L23 2 V30Z" fill="#7cb342" ${KA}/><ellipse cx="20.5" cy="4" rx="2.8" ry="1.1" transform="rotate(-38 20.5 4)" fill="#e8f5e9" stroke="#5a4a42" stroke-width="1"/><path d="M23 30 V17 L28 13 V30Z" fill="#8bc34a" ${KA}/><ellipse cx="25.5" cy="15" rx="2.8" ry="1.1" transform="rotate(-38 25.5 15)" fill="#e8f5e9" stroke="#5a4a42" stroke-width="1"/><path d="M13 22 H28 M13 26 H28" stroke="#689f38" stroke-width=".9"/>${[[8,25,-20],[32,25,20],[11,22,-40],[29,22,40]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">${kyR(5,i=>`<path d="M0 0 L${(-4+i*2).toFixed(1)} -6" stroke="#2e7d32" stroke-width="1.5" stroke-linecap="round"/>`)}</g>`).join("")}<path d="M8 27 H32 V37 Q20 39 8 37Z" fill="#e6c98f" ${KA}/><path d="M8 30.5 H32 M8 34 H32" stroke="#8d6e63" stroke-width="1.6"/><path d="M10 27.5 V37 M14 27.5 V37.8 M18 27.5 V38 M22 27.5 V38 M26 27.5 V37.8 M30 27.5 V37" stroke="#c9a96b" stroke-width=".7"/>`,
-    masu: `<path d="M7 20 L12 14 H37 L32 20Z" fill="#f0d39b" ${KA}/><path d="M9.5 19 L12.8 15.2 H34 L30.8 19Z" fill="#c99d55"/>${[[14,17],[18,16.5],[22,17.3],[26,16.4],[29,17.5],[16,18.3],[24,18.4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff3d6" stroke="#5a4a42" stroke-width=".7"/>`).join("")}<path d="M7 20 H32 V35 H7Z" fill="#e0b97a" ${KA}/><path d="M32 20 L37 14 V29 L32 35Z" fill="#c99d55" ${KA}/><path d="M10 24 H29" stroke="#c99d55" stroke-width="1"/>${[[9,8],[14,5],[34,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff3d6" stroke="#5a4a42" stroke-width=".7"/>`).join("")}`,
-    soba: `<path d="M4 20 H36 Q35 33 20 33 Q5 33 4 20Z" fill="#3e2723" ${KA}/><path d="M14 33 L15 36.5 H25 L26 33" fill="#3e2723" ${KA}/><path d="M7 24 Q20 27 33 24" fill="none" stroke="#c62828" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="16" ry="4.5" fill="#a1785a" ${KA}/><path d="M7 20 q2 -1.6 4 0 t4 0 t4 0 t4 0 t4 0 t4 0 M9 22 q2 -1.4 4 0 t4 0 t4 0 t4 0 t4 0" fill="none" stroke="#6d5a4a" stroke-width="1.3"/><path d="M11 18.5 Q17 13.5 24 17.5 Q26 19 24 20.5 Q17 22 11 18.5Z" fill="#ffca6b" ${KA} stroke-width="1.2"/><path d="M24 17.5 L28 14 L27 18.5Z" fill="#ef5350" stroke="#5a4a42" stroke-width="1"/><path d="M13 18 l1 -1 M16 17 l1 -1.2 M19 16.6 l1 -1" stroke="#e0a040" stroke-width=".9"/><path d="M27 21.5 Q30.5 19.5 33 21.5 Z" fill="#f8bbd0" stroke="#5a4a42" stroke-width=".9"/><circle cx="10" cy="21.5" r="1.1" fill="#9ccc65"/><circle cx="29" cy="18.2" r="1.1" fill="#9ccc65"/><circle cx="7.5" cy="19.5" r="1" fill="#9ccc65"/><path d="M6 13 L37 7 M6.5 15 L37.5 9" stroke="#a1887f" stroke-width="1.8" stroke-linecap="round"/>`,
-    tree: `<rect x="17.5" y="31" width="5" height="6" fill="#8d6e63" ${KA}/><path d="M20 6 L29 16 H24.5 L32 25 H26.5 L34 32 H6 L13.5 25 H8 L15.5 16 H11Z" fill="#43a047" ${KA}/><path d="M20 1.5 L21.3 4.6 L24.6 4.8 L22 6.9 L22.9 10.1 L20 8.3 L17.1 10.1 L18 6.9 L15.4 4.8 L18.7 4.6Z" fill="#ffd54f" ${KA} stroke-width="1"/>${[[17,15,"#ef5350"],[23,20,"#42a5f5"],[14,24,"#ffca28"],[26,28,"#ef5350"],[19,29,"#ab47bc"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="${c}" stroke="#5a4a42" stroke-width=".8"/>`).join("")}`,
-    tebukuro: `<g transform="translate(9 -2)"><path d="M8 34 V18 Q8 9 15 9 Q21 9 21 17 V20 Q24 17 26 19 Q27 21 23 26 V34Z" fill="#42a5f5" ${KA}/><rect x="7" y="31" width="17" height="5" rx="1.5" fill="#fff" ${KA}/></g><path d="M5 37 V21 Q5 12 12 12 Q18 12 18 20 V23 Q21 20 23 22 Q24 24 20 29 V37Z" fill="#ef5350" ${KA}/><rect x="4" y="34" width="17" height="4.5" rx="1.5" fill="#fff" ${KA}/><path d="M7 21 H16 M7 25 H16" stroke="#ffcdd2" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>`,
-    hakusai: `<path d="M20 38 Q9 36 8 25 Q7 17 9 12 Q14 11 15 16 Q15 26 20 38Z" fill="#fffde7" ${KA}/><path d="M9 12 Q6 7 10 5 Q12 2 15 4 Q17 6 16 9 Q17 14 15 18 Q13 13 9 12Z" fill="#8bc34a" ${KA}/><path d="M20 38 Q31 36 32 25 Q33 17 31 12 Q26 11 25 16 Q25 26 20 38Z" fill="#fffde7" ${KA}/><path d="M31 12 Q34 7 30 5 Q28 2 25 4 Q23 6 24 9 Q23 14 25 18 Q27 13 31 12Z" fill="#8bc34a" ${KA}/><path d="M20 38 Q14 30 15 18 Q16 10 20 9 Q24 10 25 18 Q26 30 20 38Z" fill="#fffef2" ${KA}/><path d="M15.2 17 Q14.5 10 17 6 Q18.5 2.5 20 4 Q21.5 2.5 23 6 Q25.5 10 24.8 17 Q22 14 20 15.5 Q18 14 15.2 17Z" fill="#9ccc65" ${KA}/><path d="M20 18 V35 M11 18 Q12 27 16 33 M29 18 Q28 27 24 33" fill="none" stroke="#e6ee9c" stroke-width="1.2"/><path d="M17.5 8 Q18.5 7 19.5 8 M21 10 Q22 9 23 10" fill="none" stroke="#558b2f" stroke-width=".9"/>`,
-    nabe: `<path d="M13 8 q-2 -2.5 0 -5 M20 7 q-2 -2.5 0 -5 M27 8 q-2 -2.5 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.4" stroke-linecap="round"/><path d="M3 22 Q2 18 6 19 M37 22 Q38 18 34 19" fill="none" ${KA}/><path d="M5 21 Q5 34 20 34 Q35 34 35 21Z" fill="#6d4c41" ${KA}/><path d="M4.5 21 Q6 11 20 11 Q34 11 35.5 21Z" fill="#8d6e63" ${KA}/><circle cx="20" cy="10" r="2.6" fill="#6d4c41" ${KA}/>${[[10,27],[16,29],[24,29],[30,27],[20,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1" fill="#efebe9"/>`).join("")}`,
-    tsurara: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e3f2fd"/><path d="M2 6 Q2 2 6 2 H34 Q38 2 38 6 V10 H2Z" fill="#8d6e63" ${KA}/>${[[6,20],[12,30],[18,22],[24,34],[30,25],[35,17]].map(([x,b])=>`<path d="M${x-2.6} 10 L${x} ${b} L${x+2.6} 10Z" fill="#b3e5fc" ${KA} stroke-width="1.1"/>`).join("")}`,
-    hagoita: `<g transform="rotate(-18 18 20)"><path d="M10 3 H26 Q27.5 3 27.5 4.5 V25 Q27.5 27 25 27.5 L21 28.5 V37 Q21 38.5 18 38.5 Q15 38.5 15 37 V28.5 L11 27.5 Q8.5 27 8.5 25 V4.5 Q8.5 3 10 3Z" fill="#f5d6a0" ${KA}/><path d="M11 6 H25 V24 H11Z" fill="#fff" stroke="#e0b84a" stroke-width="1"/>${kyR(5, i => `<circle cx="${(18+2.4*Math.cos(i*1.256-1.57)).toFixed(1)}" cy="${(13+2.4*Math.sin(i*1.256-1.57)).toFixed(1)}" r="1.9" fill="#ef5350" stroke="#5a4a42" stroke-width=".7"/>`)}<circle cx="18" cy="13" r="1.1" fill="#ffd54f"/><path d="M12 21 Q15 18 18 21 T24 21" fill="none" stroke="#42a5f5" stroke-width="1.4"/><path d="M15 31 H21 M15 34 H21" stroke="#e53935" stroke-width="1.2"/></g><circle cx="32" cy="27" r="2.6" fill="#3e2723" stroke="#5a4a42" stroke-width="1"/><path d="M32 25 L28.5 18.5 Q30 17.5 31.5 19 Z M32 25 L32.5 17.5 Q34.5 17.5 34.5 19.5 Z M32 25 L36.5 19.5 Q38 21 36.5 22.5 Z" stroke="#5a4a42" stroke-width=".9" stroke-linejoin="round"/><path d="M32 25 L28.5 18.5 Q30 17.5 31.5 19 Z" fill="#ef5350"/><path d="M32 25 L32.5 17.5 Q34.5 17.5 34.5 19.5 Z" fill="#ffd54f"/><path d="M32 25 L36.5 19.5 Q38 21 36.5 22.5 Z" fill="#42a5f5"/>`,
-    tonbo: `<path d="M17 13 L6 7 Q3 7 4 10 L16 15Z M17 15.5 L5 17.5 Q3 19 5 20 L17 17Z M23 13 L34 7 Q37 7 36 10 L24 15Z M23 15.5 L35 17.5 Q37 19 35 20 L23 17Z" fill="#e3f2fd" stroke="#90a4ae" stroke-width="1.1" stroke-linejoin="round"/><path d="M20 15 V37" stroke="#5a4a42" stroke-width="3.6" stroke-linecap="round"/><path d="M20 15 V37" stroke="#e53935" stroke-width="2" stroke-linecap="round"/><path d="M18.8 21 H21.2 M18.8 25 H21.2 M18.8 29 H21.2 M18.8 33 H21.2" stroke="#b71c1c" stroke-width=".8"/><ellipse cx="20" cy="14.5" rx="2.6" ry="3" fill="#ef5350" ${KA} stroke-width="1.2"/><circle cx="17.6" cy="10.5" r="2.6" fill="#c62828" ${KA} stroke-width="1.2"/><circle cx="22.4" cy="10.5" r="2.6" fill="#c62828" ${KA} stroke-width="1.2"/><circle cx="17" cy="9.8" r=".8" fill="#fff"/><circle cx="21.8" cy="9.8" r=".8" fill="#fff"/>`,
-  };
-  /*KY_ART_END*/
-  const kyPic = (k, cls) => `<svg class="kypic ${cls||""}" viewBox="0 0 40 40" aria-hidden="true">${KY_ART[k]||""}</svg>`;
-  const KY_S = [["春","sakura","#ffd6e4","#e2668f"],["夏","taiyou","#cfe8ff","#3d8bd4"],["秋","momiji","#ffd9b3","#d9782b"],["冬","yuki","#f7f9fc","#7a8ca3"]];
-  // [名前, 絵, 季節(0春 1夏 2秋 3冬), しゅるい, ひとこと, ほかに ○に する 季節]
-  const KY_ITEMS = [
-    ["さくら","sakura",0,"しぜん","3〜4月に さく。花見を する"],
-    ["ひなまつり","hina",0,"行事","3月3日。女の子の すこやかな 成長を ねがう"],
-    ["こどもの日","koinobori",0,"行事","5月5日。こいのぼりを かざる"],
-    ["入学式","randoseru",0,"くらし","4月。新しい 学年が はじまる"],
-    ["卒業式","shosho",0,"くらし","3月に 多い"],
-    ["チューリップ","tulip",0,"しぜん","4月ごろ さく"],
-    ["菜の花","nanohana",0,"しぜん","3〜4月。黄色い 花ばたけ"],
-    ["いちご","ichigo",0,"旬","外の 畑では 春が 旬。ハウスの いちごは 冬から 店に ならぶ",[3]],
-    ["うぐいすの 声","uguisu",0,"生き物","2〜3月ごろから「ホーホケキョ」と 鳴く"],
-    ["ちょうちょ","chou",0,"生き物","春に よく 見かける（夏にも とぶ）",[1]],
-    ["春一番","harukaze",0,"天気","立春の あと、はじめて ふく 強い 南風"],
-    ["新茶・茶つみ","ocha",0,"くらし","5月はじめ（八十八夜）ごろ"],
-    ["すいか","suika",1,"旬","7〜8月が 旬"],
-    ["ひまわり","himawari",1,"しぜん","7〜8月に さく"],
-    ["かき氷","kakigori",1,"くらし","あつい 日の おやつ"],
-    ["七夕","tanabata",1,"行事","7月7日。たんざくに ねがいごとを 書く（8月に する 地方も ある）"],
-    ["花火大会","hanabi",1,"行事","夏の 夜の 楽しみ"],
-    ["風りん","furin",1,"くらし","音で すずしさを 感じる"],
-    ["海水浴","umi",1,"くらし","7〜8月"],
-    ["とうもろこし","tomorokoshi",1,"旬","6〜9月が 旬"],
-    ["トマト","tomato",1,"旬","外の 畑では 夏が 旬"],
-    ["つゆ（梅雨）","kasa",1,"天気","6〜7月の 長雨（北海道には ほとんど ない）"],
-    ["入道雲","kumo",1,"天気","夏の 午後に もくもく 高く のびる 雲。夕立を ふらせる"],
-    ["ぼんおどり","chouchin",1,"行事","8月の お盆の ころ"],
-    ["もみじ","momiji",2,"しぜん","10〜11月ごろ 赤く 色づく"],
-    ["くり","kuri",2,"旬","9〜10月が 旬"],
-    ["お月見","tsukimi",2,"行事","9月ごろの 十五夜。だんごと すすきを かざる"],
-    ["さつまいも","imo",2,"旬","秋に とれる（冬の 焼きいもも おなじみ）",[3]],
-    ["さんま","sanma",2,"旬","9〜10月が 旬"],
-    ["稲かり","inekari",2,"くらし","9〜10月。お米の とりいれ"],
-    ["きのこ","kinoko",2,"旬","秋に 多く とれる"],
-    ["ぶどう","budou",2,"旬","8〜10月が 旬（夏の おわりから）",[1]],
-    ["落ち葉","ochiba",2,"しぜん","10〜11月。木の 葉が 落ちる"],
-    ["七五三","kimono",2,"行事","11月15日ごろ。子どもの 成長を いわう"],
-    ["運動会","undokai",2,"くらし","秋に 多い（春に する 学校も ある）",[0]],
-    ["なし（梨）","nashi",2,"旬","8〜10月が 旬",[1]],
-    ["ゆず湯","yuzuyu",3,"行事","冬至（12月22日ごろ）に ゆずを うかべた おふろに 入る"],
-    ["雪だるま","yukidaruma",3,"くらし","雪の 日の あそび"],
-    ["みかん","mikan",3,"旬","11〜1月が 旬"],
-    ["お正月","kadomatsu",3,"行事","1月1日。門松を かざって 新しい 年を むかえる"],
-    ["節分","masu",3,"行事","2月3日ごろ。豆まき「おには そと、ふくは うち」"],
-    ["年こしそば","soba",3,"行事","12月31日（大みそか）に 食べる"],
-    ["クリスマス","tree",3,"行事","12月25日"],
-    ["手ぶくろ","tebukuro",3,"くらし","さむい 日に 手を あたためる"],
-    ["白菜","hakusai",3,"旬","11〜2月が 旬。なべ料理に"],
-    ["なべ料理","nabe",3,"くらし","さむい 日の 夕ごはん"],
-    ["雪","yuki",3,"天気","冬に ふる（北国では 春まで のこる）"],
-    ["羽根つき","hagoita",3,"行事","お正月の あそび。羽子板で 羽根を つきあう"],
-  ];
-  const KY_GROW = [
-    ["お米が できるまで",[["田植え","taue"],["青い 穂が 出る","ho_ao"],["稲かり","inekari"],["新米を 食べる","gohan"]]],
-    ["大きな さくらの 木の 春・夏・秋・冬",[["花が さく","ki_sakura"],["緑の 葉が しげる","ki_midori"],["葉が 色づく","ki_aki"],["葉が 落ちて 枝だけ","ki_fuyu"]]],
-    ["ちょうの そだち",[["たまご","tamago_cho"],["あおむし","aomushi"],["さなぎ","sanagi"],["ちょう","chou"]]],
-    ["かえるの そだち",[["たまご","tamago_kaeru"],["おたまじゃくし","otama"],["足が はえる","otama_ashi"],["かえる","kaeru"]]],
-    ["ひまわりの そだち",[["たねを まく","tane"],["芽が 出る","me"],["花が さく","himawari"],["たねが できる","himawari_tane"]]],
-    ["かきの 実が できるまで",[["白い 花が さく","kaki_hana"],["青い 実","kaki_ao"],["だいだい色の 実","kaki"],["ほしがき","hoshigaki"]]],
-  ];
-  const KY_CAL = [["お正月","kadomatsu",1],["節分","masu",2],["ひなまつり","hina",3],["入学式","randoseru",4],["こどもの日","koinobori",5],["つゆ入り","kasa",6],
-    ["七夕","tanabata",7],["ぼんおどり","chouchin",8],["お月見","tsukimi",9],["七五三","kimono",11],["クリスマス","tree",12]];
-  const KY_KOYOMI = [["大寒","tsurara",1,"1月20日ごろ。いちばん さむい ころ"],["立春","me",2,"2月4日ごろ。こよみの 上で 春の はじまり"],
-    ["春分","sakura",3,"3月21日ごろ。昼と 夜の 長さが ほぼ 同じ"],["夏至","taiyou",6,"6月21日ごろ。昼が いちばん 長い"],
-    ["立秋","tonbo",8,"8月8日ごろ。こよみの 上で 秋の はじまり"],["秋分","tsukimi",9,"9月23日ごろ。昼と 夜の 長さが ほぼ 同じ"],
-    ["立冬","ochiba",11,"11月7日ごろ。こよみの 上で 冬の はじまり"],["冬至","yuzuyu",12,"12月22日ごろ。昼が いちばん 短い"]];
-  const KY_LV = [
-    ["夏と 冬に わける","sort2"],["4つの 季節に わける","sort4"],["そだつ・うつりかわる 順番","grow"],
-    ["1年の 行事を 月の 順に","cal"],["こよみ（二十四節気）を 順に","koyomi"],["なかまはずれ","odd"],["きょうの こよみ車（まぜて 5分）","mix"],
-  ];
-  const KY_MIX = ["now","sort4","grow","odd","cal"];
-  const KY_TIPS = ["「食べもの・行事・天気」の どれかな？と 考えると わけやすいよ","その ころ、外は あつい？ さむい？ と 思い出してみよう",
-    "カレンダーの 月を 思いうかべると 順番が わかりやすいよ","家の 人に「むかしは どうだった？」と 聞いてみよう"];
-  var ky = null;
-  const kySeasonOf = m => [3,3,0,0,0,1,1,1,2,2,2,3][m-1];
-  function kyOpt(){ const o = loadEx().kyOpt || {}; return {voice: !!o.voice, memo: o.memo!==false}; }
-  const kyShuf = a => a.slice().sort(()=>Math.random()-.5);
-  const kyOk = (it, s) => it[2]===s || (it[5]||[]).includes(s);
-  const kyPure = s => KY_ITEMS.filter(x=>x[2]===s && !x[5]);
-  function kySeasonTag(s){ const S_ = KY_S[s]; return `<span class="kyst" style="background:${S_[2]};border-color:${S_[3]}">${kyPic(S_[1],"s")}${S_[0]}</span>`; }
-  function koyomiMenuHTML(){
-    const ex = loadEx(), best = ex.kyBest || {}, o = kyOpt(), list = (ex.kyList||[]).slice(-12).reverse();
-    const seg = (key, vals) => vals.map(([v,t])=>`<button data-kyo="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
-    return `<div class="qzlist">${msDueBanner("ky-")}<div class="qzset"><b>${icon("koyomi",26)} 脳くんの こよみ車 ― きせつの わっか</b><p class="qznote">旬の 食べもの・行事・天気・生き物を、春・夏・秋・冬の わっかに わけたり、順番に ならべたり します。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
-      <div class="qzsteps">${KY_LV.map((l,i)=>`<button data-kyl="${i}">${i===KY_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("ky-"+i)}</button>`).join("")}</div></div>
-      <div class="qzset"><b>せってい</b>
-      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
-      <div class="tnopt"><span>思い出ひとこと</span>${seg("memo",[[true,"あり"],[false,"なし"]])}</div>
-      <p class="qznote">時間の せいげんは ありません。「いちご」「運動会」のように 地域や 家で ちがう ものは、どちらに おいても ○ です。「思い出ひとこと」は ⭐きょうの こよみ車の さいごに 出ます（正解は ありません）。</p></div>
-      <div class="qzset"><b>🌼 きせつの たのしみリスト</b>${list.length ? `<ul class="kylist">${list.map(x=>`<li>${kySeasonTag(x.s)} ${String(x.t).replace(/[<>&"]/g,"")}<small>${x.d}</small><button class="mini" data-kydel="${x.id}">けす</button></li>`).join("")}</ul>` : `<p class="qznote">⭐きょうの こよみ車の さいごに 書いた「思い出ひとこと」が ここに たまります。季節ごとの 楽しみを ふやしていこう。</p>`}</div></div>`;
-  }
-  function bindKoyomiMenu(root){
-    root.querySelectorAll("[data-kyl]").forEach(b=>b.onclick=()=>kyStart(+b.dataset.kyl));
-    root.querySelectorAll("[data-kyo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.kyo.split(":"); const ex = loadEx();
-      ex.kyOpt = Object.assign({}, ex.kyOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = koyomiMenuHTML(); bindKoyomiMenu(root); });
-    root.querySelectorAll("[data-kydel]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.kyList = (ex.kyList||[]).filter(x=>String(x.id)!==b.dataset.kydel); saveEx(ex); root.innerHTML = koyomiMenuHTML(); bindKoyomiMenu(root); });
-  }
-  function kyStart(lv){
-    const o = kyOpt(); ky = {lv, kind:KY_LV[lv][1], voice:o.voice, memo:o.memo, round:0, ok:0, rounds:5, type:null};
-    openQuizShell(`こよみ車　${KY_LV[lv][0]}`); kyRound();
-  }
-  function kyHead(say, mood){
-    const rv = $("qzBody").dataset.rv==="1";
-    return `${mood==="none"?"":`<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div>`}<div class="qzsay" id="kySay">${say}</div>
-      <div class="mmprog">${ky.round+1} / ${ky.rounds}　｜　せいかい ${ky.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
-  }
-  const kySay = t => { if (ky && ky.voice) speak(t.replace(/<[^>]+>/g,""), 0.95); };
-  function kyRound(){
-    if (!(ky.review && ky.type)) ky.type = ky.kind==="mix" ? KY_MIX[ky.round % KY_MIX.length] : ky.kind;
-    Object.assign(ky, {miss:false, sel:null, put:{}, seq:[]});
-    const t = ky.type;
-    if (t==="sort2" || t==="sort4"){
-      const ss = t==="sort2" ? [1,3] : [0,1,2,3], n = t==="sort2" ? 4 : 5;
-      let pick = []; ss.forEach(s=>pick.push(kyShuf(KY_ITEMS.filter(x=>x[2]===s))[0]));
-      pick = pick.concat(kyShuf(KY_ITEMS.filter(x=>ss.includes(x[2]) && !pick.includes(x))).slice(0, n-pick.length));
-      ky.q = {ss, cards:kyShuf(pick)}; return kySortAsk();
-    }
-    if (t==="grow"){ const g = KY_GROW[rint(0,KY_GROW.length-1)]; ky.q = {title:g[0], order:g[1], cards:kyShuf(g[1].map((x,i)=>i))}; }
-    if (t==="cal" || t==="koyomi"){ const src = t==="cal" ? KY_CAL : KY_KOYOMI, ord = kyShuf(src).slice(0,4).sort((a,b)=>a[2]-b[2]);
-      ky.q = {title: t==="cal" ? "1月から 順に ならべよう" : "こよみの 順に（1月から）", order:ord.map(x=>[x[0],x[1],x[2],x[3]]), cards:kyShuf([0,1,2,3])}; }
-    if (t==="grow" || t==="cal" || t==="koyomi"){ while (ky.q.cards.every((c,i)=>c===i)) ky.q.cards = kyShuf(ky.q.cards); return kySeqAsk(); }
-    if (t==="odd"){ const s = rint(0,3), o = kyShuf([0,1,2,3].filter(x=>x!==s))[0], three = kyShuf(kyPure(s)).slice(0,3), one = kyShuf(kyPure(o))[0];
-      ky.q = {s, one, cards:kyShuf(three.concat([one]))}; return kyPickAsk("なかまはずれは どれ？ 1つだけ ちがう 季節の ものが あるよ"); }
-    if (t==="now"){ const m = new Date().getMonth()+1, s = kySeasonOf(m), right = kyShuf(kyPure(s))[0];
-      const others = kyShuf([0,1,2,3].filter(x=>x!==s)).slice(0,2).map(x=>kyShuf(kyPure(x))[0]);
-      ky.q = {s, m, one:right, cards:kyShuf([right].concat(others))}; return kyPickAsk(`きょうは ${m}月。外は どんなかな？ いまの 季節に 合うのは どれ？`); }
-  }
-  const kyCardHTML = (it, attr, cls) => `<button class="kycard ${cls||""}" ${attr}>${kyPic(it[1])}<small>${it[0]}</small></button>`;
-  /* わける */
-  function kySortAsk(say){
-    const q = ky.q, left = q.cards.map((c,i)=>i).filter(i=>ky.put[i]==null);
-    if (ky.sel==null && left.length===1) ky.sel = left[0];
-    const head = say || (ky.sel!=null ? `「${q.cards[ky.sel][0]}」は どの 季節？ わっかを タップ` : "カードを えらんで、季節の わっかに 入れよう");
-    $("qzBody").innerHTML = kyHead(head, "none") + kyRing(q.ss, s=>q.cards.map((c,i)=>i).filter(i=>ky.put[i]===s).map(i=>`<span class="kychip" data-kyback="${i}">${kyPic(q.cards[i][1],"s")}${q.cards[i][0]}</span>`).join(""))
-      + `<div class="kytray">${left.map(i=>kyCardHTML(q.cards[i], `data-kyc="${i}"`, ky.sel===i?"on":"")).join("") || `<span class="tnok">ぜんぶ 入れたね！</span>`}</div>
-      <div class="tnact">${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
-    $("qzBody").querySelectorAll("[data-kyc]").forEach(b=>b.onclick=()=>{ ky.sel = +b.dataset.kyc; kySay(q.cards[ky.sel][0]); kySortAsk(); });
-    $("qzBody").querySelectorAll("[data-kys]").forEach(b=>b.onclick=e=>{ const bk = e.target.closest("[data-kyback]");
-      if (bk && ky.sel==null){ const i = +bk.dataset.kyback; delete ky.put[i]; ky.sel = i; return kySortAsk(`「${q.cards[i][0]}」を 手に もどしたよ`); }
-      if (ky.sel==null) return kySortAsk("さきに 下の カードを えらんでね");
-      ky.put[ky.sel] = +b.dataset.kys; ky.sel = null; qzTone([[620,0,.06]]); kySortAsk(); });
-    if ($("kyCheck")) $("kyCheck").onclick = ()=>{
-      const wrong = q.cards.filter((c,i)=>!kyOk(c, ky.put[i])), good = !wrong.length;
-      const alt = q.cards.filter((c,i)=>c[5] && ky.put[i]!==c[2] && kyOk(c, ky.put[i]));
-      const notes = q.cards.map((c,i)=>{ const ok = kyOk(c, ky.put[i]); return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} ${kyPic(c[1],"s")} <b>${c[0]}</b> → ${kySeasonTag(c[2])}${c[5]&&q.ss.includes(c[5][0])?`（${KY_S[c[5][0]][0]}も ○）`:""}<br><small>${c[4]}</small></li>`; }).join("");
-      kyResult(good, good ? (alt.length ? `せいかい！「${alt[0][0]}」は 地域や 家で ちがうから どちらも ○` : "せいかい！ ぜんぶ ぴったり") : `おしい！ ${q.cards.length-wrong.length}まい できたよ`, `<ul class="kynotes">${notes}</ul>`);
-    };
-    kySay(head);
-  }
-  function kyRing(ss, inner){
-    if (ss.length===2) return `<div class="kyring two">${ss.map(s=>`<div class="kyq" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${kyPic(KY_S[s][1],"s")}${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
-    return `<div class="kyring">${[0,1,3,2].map(s=>`<div class="kyq q${s}" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${kyPic(KY_S[s][1],"s")}${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
-  }
-  /* 順番 */
-  function kySeqAsk(say){
-    const q = ky.q, it = i => q.order[i], left = q.cards.filter(i=>!ky.seq.includes(i));
-    const head = say || (q.title + (ky.seq.length ? `　…${ky.seq.length+1}ばんめは？` : "。1ばんめから タップしよう"));
-    $("qzBody").innerHTML = kyHead(head) + `<div class="kyseq">${[0,1,2,3].map(j=>{ const i = ky.seq[j]; return `<div class="kyslot">${i!=null?`${kyPic(it(i)[1])}<small>${it(i)[0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join(`<span class="kyarr">→</span>`)}</div>
-      <div class="kytray">${left.map(i=>kyCardHTML(it(i), `data-kyq="${i}"`)).join("") || `<span class="tnok">ぜんぶ ならべたね！</span>`}</div>
-      <div class="tnact">${ky.seq.length?`<button id="kyUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
-    $("qzBody").querySelectorAll("[data-kyq]").forEach(b=>b.onclick=()=>{ ky.seq.push(+b.dataset.kyq); kySay(it(+b.dataset.kyq)[0]); qzTone([[560+ky.seq.length*60,0,.06]]); kySeqAsk(); });
-    if ($("kyUndo")) $("kyUndo").onclick = ()=>{ ky.seq.pop(); kySeqAsk(); };
-    if ($("kyCheck")) $("kyCheck").onclick = ()=>{
-      const good = ky.seq.every((i,j)=>i===j), cal = ky.type!=="grow";
-      const ans = q.order.map((x,j)=>`<div class="kyslot ${ky.seq[j]===j?"right":"fix"}">${kyPic(x[1])}<small>${x[0]}${cal?`<br><b>${x[2]}月</b>`:""}</small></div>`).join(`<span class="kyarr">→</span>`);
-      const notes = ky.type==="koyomi" ? `<ul class="kynotes">${q.order.map(x=>`<li>${kyPic(x[1],"s")} <b>${x[0]}</b>　<small>${x[3]}</small></li>`).join("")}</ul>` : "";
-      kyResult(good, good ? "せいかい！ 順番 ばっちり" : "おしい！ ただしい 順番は こうだよ", `<div class="kyseq">${ans}</div>${notes}`);
-    };
-    if (!ky.seq.length) kySay(head);
-  }
-  /* 1つ えらぶ（なかまはずれ・いまは いつ？） */
-  function kyPickAsk(say){
-    const q = ky.q;
-    $("qzBody").innerHTML = kyHead(say) + `<div class="kytray big">${q.cards.map((c,i)=>kyCardHTML(c, `data-kyp="${i}"`)).join("")}</div>`;
-    $("qzBody").querySelectorAll("[data-kyp]").forEach(b=>b.onclick=()=>{
-      const c = q.cards[+b.dataset.kyp], good = c===q.one;
-      const notes = `<ul class="kynotes">${q.cards.map(x=>`<li class="${x===q.one?"ok":""}">${x===q.one?"👉":"・"} ${kyPic(x[1],"s")} <b>${x[0]}</b> → ${kySeasonTag(x[2])}<br><small>${x[4]}</small></li>`).join("")}</ul>`;
-      const msg = ky.type==="now" ? (good ? `せいかい！ ${q.m}月は ${KY_S[q.s][0]}。「${q.one[0]}」が ぴったり` : `${q.m}月は ${KY_S[q.s][0]}。いまに 合うのは「${q.one[0]}」だよ`)
-        : (good ? `せいかい！「${q.one[0]}」だけ ${KY_S[q.one[2]][0]}。ほかは ${KY_S[q.s][0]}` : `なかまはずれは「${q.one[0]}」（${KY_S[q.one[2]][0]}）。ほかは ${KY_S[q.s][0]}だよ`);
-      kyResult(good, msg, notes);
-    });
-    kySay(say);
-  }
-  function kyResult(good, msg, body){
-    ky.miss = !good; if (good){ ky.ok++; confetti(); }
-    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
-    $("qzBody").innerHTML = kyHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${KY_TIPS[rint(0,KY_TIPS.length-1)]}</p>`)
-      + `<div class="row" style="justify-content:center"><button class="primary big" id="kyNext">${rvLabel(ky)}</button></div>`;
-    kySay(msg);
-    $("kyNext").onclick = ()=>{ if (rvAdvance(ky)) return kyEnd(); kyRound(); };
-  }
-  function kyEnd(){
-    const ex = loadEx(); ex.kyBest = ex.kyBest || {}; const l = ky.lv, sc = `${ky.ok}/${ky.rounds}`;
-    if (!ex.kyBest[l] || ky.ok > +ex.kyBest[l].split("/")[0]) ex.kyBest[l] = sc; saveEx(ex);
-    const perfect = ky.ok===ky.rounds, s = kySeasonOf(new Date().getMonth()+1), memo = ky.kind==="mix" && ky.memo;
-    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
-      <p>${ky.rounds}問中 <b>${ky.ok}</b>問 一度でせいかい</p>${msEndHTML("ky-"+l, ky.ok>=ky.rounds-1, ky.rounds, ky.fixes)}
-      ${memo?`<div class="kymemo"><b>🌼 思い出ひとこと</b>（正解は ありません）<p>あなたの 家の「${KY_S[s][0]}」と いえば？ 楽しみに していることや、むかしの 思い出を 1行で。</p>
-        <input id="kyMemoIn" maxlength="60" placeholder="れい：${["さくらもちを 食べる","川で あそんだ","くりごはんを たく","こたつで みかん"][s]}"><button class="primary" id="kyMemoSave">たのしみリストに のせる</button><div id="kyMemoMsg"></div></div>`:""}
-      <p>外に 出たら、${KY_S[s][0]}を 1つ さがしてみよう（におい・音・食べもの・空）。</p>
-      <div class="row" style="justify-content:center"><button class="primary" id="kyAgain">🔁 にた問題で もう1セット</button>${l<KY_LV.length-1?`<button id="kyUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
-    if (perfect) confetti();
-    if (memo) $("kyMemoSave").onclick = ()=>{ const t = $("kyMemoIn").value.trim(); if (!t) return; const e = loadEx(); e.kyList = (e.kyList||[]).concat([{id:Date.now(), s, t, d:today()}]).slice(-40); saveEx(e);
-      $("kyMemoMsg").textContent = "のせたよ！ メニューの「きせつの たのしみリスト」で 見られます"; $("kyMemoSave").disabled = true; };
-    $("kyAgain").onclick = ()=>kyStart(l); if ($("kyUp")) $("kyUp").onclick = ()=>kyStart(l+1);
-    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="koyomi") renderModes(); };
-  }
-
-  /* ---------- 分野から えらぶ（ホームの ナビ） ----------
-     教材（トピック）ごとに 1まいの カード。カードの「聞く／プリント／アプリ」から 今までの 画面（CATS）を ひらく。
-     教材を 足すときは、NAV_TOPICS に 1行 足すだけ。ms は くりかえし学習の 記ろくの 頭の文字 */
-  const NAV_FIELDS = [
-    {id:"kiku",   name:"聞く・見る",     icon:"listen",  sub:"注意力"},
-    {id:"keisan", name:"計算・数",       icon:"calc",    sub:"たし算〜分数・割合"},
-    {id:"kokugo", name:"国語",           icon:"kokugo",  sub:"漢字・読む・書く"},
-    {id:"kioku",  name:"記憶",           icon:"tana",    sub:"ワーキングメモリ"},
-    {id:"chishiki",name:"知識",          icon:"chizu",   sub:"社会・理科"},
-    {id:"kangae", name:"考える・対話",   icon:"vsai",    sub:"対戦・やりとり"},
-    {id:"karada", name:"からだと脳",     icon:"body",    sub:"うごいて 答える"},
-    {id:"sensei", name:"先生・保護者用", icon:"sheets",  sub:"用紙・答え・講師用"},
-  ];
-  // e＝はじめて　k＝小学生　o＝大人・高齢者
-  const NAV_TOPICS = [
-    {id:"kiki",    f:"kiku",   name:"聞いて 書き写す", sub:"数字・ひらがな・ことばを 聞いて 書く", t:"eko", listen:"listen"},
-    {id:"tenbyo",  f:"kiku",   name:"見てうつす・点つなぎ", sub:"お手本を 見て 点を つなぐ", t:"eko", print:"tenbyo"},
-    {id:"calc",    f:"keisan", g:"たし算・ひき算・暗算", name:"計算れんしゅう", sub:"読み上げ計算・百ます・工夫して解く・暗算クイズ", t:"ko", listen:"calc", print:"calcP", app:"calcQ", ms:["qz-calc_"]},
-    {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
-    {id:"nurie",   f:"keisan", g:"たし算・ひき算・暗算", name:"計算ぬりえ", sub:"計算して ぬると 絵が うかぶ", t:"eko", print:"nurie"},
-    {id:"kurai",   f:"keisan", g:"たし算・ひき算・暗算", name:"くらいのはこ", tag:"2〜4年", sub:"くり上がり・小数・わり算の 筆算", t:"k", print:"kuraiP", app:"kurai", ms:["kb-"]},
-    {id:"area",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"九九を面積で", tag:"2〜3年", sub:"ならべる・分ける・長方形", t:"k", app:"area", ms:["ar-"]},
-    {id:"origami", f:"keisan", g:"かけ算・わり算・分数・割合", name:"折り紙で分数", tag:"3〜4年", sub:"折って ひらいて 色を ぬる", t:"k", print:"origamiP", app:"origami", ms:["og-"]},
-    {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
-    {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
-    {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
-    {id:"write",   f:"kokugo", g:"書く", name:"文を つくる・書く", sub:"詩・作文・じぶんを 見つめる 文", t:"ko", listen:"write", print:"writeP"},
-    {id:"sakubun", f:"kokugo", g:"書く", name:"三つのことば 作文", sub:"ことばガチャ・おりたたみ リレー作文", t:"k", print:"sakubunP", app:"gacha"},
-    {id:"shosha",  f:"kokugo", g:"書く", name:"書写×計算・ことば遊び", sub:"暗号・交互・さかさ 書写", t:"ko", print:"shosha"},
-    {id:"memo",    f:"kioku",  name:"記憶×計算（頭のメモ帳）", sub:"計算しながら こたえを おぼえて おく", t:"ko", app:"memo"},
-    {id:"tana",    f:"kioku",  name:"脳くんの たなおき", sub:"どこに おいた？ 場所・順番・何が かわった", t:"eko", print:"tanaP", app:"tana", ms:["tn-"]},
-    {id:"ijin",    f:"chishiki", g:"社会", name:"偉人当てクイズ・年表", sub:"ヒント3つで 当てる", t:"ko", print:"ijin", app:"ijinQ", ms:["qz-ijin"]},
-    {id:"chizu",   f:"chishiki", g:"社会", name:"地図記号", sub:"記号と 意味", t:"ko", print:"chizu", app:"chizuQ", ms:["qz-chizu"]},
-    {id:"tenki",   f:"chishiki", g:"理科", name:"天気記号", sub:"記号と 天気", t:"ko", print:"tenki", app:"tenkiQ", ms:["qz-tenki"]},
-    {id:"seiza",   f:"chishiki", g:"理科", name:"星座", sub:"星座の 形と 名前", t:"ko", print:"seiza", app:"seizaQ", ms:["qz-seiza"]},
-    {id:"genso",   f:"chishiki", g:"理科", name:"元素・周期表", sub:"元素記号と なかま", t:"ko", print:"genso", app:"gensoQ", ms:["qz-genso"]},
-    {id:"koyomi",  f:"chishiki", g:"生活", name:"脳くんの こよみ車", sub:"旬・行事・天気を 季節の わっかに", t:"eko", print:"koyomiP", app:"koyomiQ", ms:["ky-"]},
-    {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
-    {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
-    {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
-    {id:"sheets",  f:"sensei", name:"用紙・答え・講師用", sub:"白紙の 用紙・答え・指導用テキスト", t:"eko", print:"sheets"},
-  ];
-  const NAV_MODES = [["listen","🎧 聞く","l"],["print","📄 プリント","p"],["app","📱 アプリ","a"]];
-  const NAV_TGT = [["all","だれでも"],["e","はじめて"],["k","小学生"],["o","大人・高齢者"]];
-  const navTopic = id => NAV_TOPICS.find(t=>t.id===id);
-  function navOwner(msId){ let best = null, bl = 0;   // 記ろくの id → どの 教材か（いちばん長く 合う 頭の文字）
-    NAV_TOPICS.forEach(t=>(t.ms||[]).forEach(p=>{ if (msId.startsWith(p) && p.length>bl){ best = t; bl = p.length; } })); return best; }
-  function navMs(){ const ms = loadEx().ms || {}, due = {}, done = {};
-    Object.keys(ms).forEach(k=>{ const t = navOwner(k); if (!t) return; const s = msState(k); if (s.due) due[t.id] = (due[t.id]||0)+1; if (s.done) done[t.id] = (done[t.id]||0)+1; });
-    return {due, done}; }
-  function navCatTopic(catId){ for (const t of NAV_TOPICS) for (const [m] of NAV_MODES) if (t[m]===catId) return [t, m]; return [null, null]; }
-  let NV = {v:"home", m:"all", t:"all"}; try { Object.assign(NV, JSON.parse(localStorage.getItem("kikutore_nav")||"{}")); } catch(e){} NV.q = "";
-  const navSave = () => { try { localStorage.setItem("kikutore_nav", JSON.stringify(NV)); } catch(e){} };
-  function navRecent(catId){ const ex = loadEx(); ex.recent = [catId].concat((ex.recent||[]).filter(x=>x!==catId)).slice(0,3); saveEx(ex); }
-  function navOpen(catId){
-    if (running || !catOf(catId)) return;
-    S.kind = catOf(catId).kind; chooseCat(catId); openPick();
-  }
-  /* さがす：名前・説明・分野のほかに、この ことばでも 見つかる（ひらがな・カタカナ・漢字 どれでも） */
-  const NAV_KW = {
-    kiki:"ききうつし 書き写す かきうつし 聞く きく 数字 すうじ ひらがな カタカナ ローマ字 ことば 聞き取り ききとり 注意 ちゅうい",
-    tenbyo:"てんびょう 点描 点つなぎ てんつなぎ 見てうつす みてうつす 立体 りったい 図形 ずけい 眼球運動 目の運動",
-    calc:"けいさん 計算 たしざん たし算 足し算 ひきざん ひき算 引き算 かけざん かけ算 暗算 あんざん 百ます ひゃくます 100ます 工夫 くふう 読み上げ",
-    cherry:"さくらんぼ さくらんぼ算 くりあがり くり上がり くりさがり くり下がり 10をつくる のこりポケット たしざん ひきざん",
-    nurie:"ぬりえ ぬり絵 計算ぬりえ けいさん 50ます 100ます 百ます 絵",
-    kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
-    area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
-    origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
-    wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
-    kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
-    kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
-    write:"さくぶん 作文 詩 し 書く かく 文 ぶん じぶん 自分 ふりかえり 学問のすすめ 対話 てつがく 哲学",
-    sakubun:"さくぶん 作文 三つのことば みっつのことば ガチャ リレー作文 つなぎことば 文をつくる",
-    shosha:"しょしゃ 書写 暗号 あんごう 交互 こうご さかさ しりとり ことばあそび ことば遊び",
-    memo:"きおく 記憶 メモ メモ帳 ワーキングメモリ 計算 けいさん おぼえる",
-    tana:"たなおき 棚 たな 記憶 きおく 場所 ばしょ 置き忘れ おきわすれ どこにおいた 順番 じゅんばん 何がかわった ワーキングメモリ",
-    ijin:"いじん 偉人 歴史 れきし 年表 ねんぴょう 人物 じんぶつ 社会",
-    chizu:"ちず 地図 地図記号 ちずきごう 記号 社会",
-    tenki:"てんき 天気 天気記号 てんききごう 雨 晴れ 理科",
-    seiza:"せいざ 星座 星 ほし 理科",
-    koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
-    genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
-    vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
-    battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
-    body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
-    sheets:"ようし 用紙 こたえ 答え 解答 講師 先生 指導 白紙",
-  };
-  const navNorm = s => (s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・、。（）()「」]/g, "");
-  function navFind(q){
-    const words = (q||"").normalize("NFKC").split(/[\s　]+/).map(navNorm).filter(Boolean); if (!words.length) return [];
-    return NAV_TOPICS.map(t=>{ const f = NAV_FIELDS.find(x=>x.id===t.f), hay = navNorm([t.name, t.sub, t.tag, f.name, NAV_KW[t.id]].join(" ")), nm = navNorm(t.name);
-      if (!words.every(w=>hay.includes(w))) return null; return [t, words.some(w=>nm.includes(w)) ? 0 : 1]; }).filter(Boolean).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-  }
-  const navEasy = () => document.body.classList.contains("easy");
-  function navChip(t, label, cls, attr){ return `<button class="nvchip ${cls||""}" ${attr}>${label}<small>${t}</small></button>`; }
-  function navCard(t, st, showField){
-    const fav = loadEx().fav || [], f = NAV_FIELDS.find(x=>x.id===t.f);
-    return `<div class="nvcard" id="nvc-${t.id}"><div class="nvct"><b>${t.name}</b>${t.tag?`<span class="nvtag">${t.tag}</span>`:""}${showField?`<span class="nvtag fld">${f.name}</span>`:""}
-        <span class="nvst">${st.due[t.id]?`<span class="msb due">🔁ふくしゅう</span>`:st.done[t.id]?`<span class="msb done">🏅定着 ${st.done[t.id]}</span>`:""}</span>
-        <button class="nvfav ${fav.includes(t.id)?"on":""}" data-nvfav="${t.id}" aria-label="お気に入り">${fav.includes(t.id)?"★":"☆"}</button></div>
-        <p>${t.sub}</p><div class="nvmd">${NAV_MODES.map(([m,l,c])=>t[m]?`<button class="${c}" data-nvo="${t[m]}">${l}</button>`:`<span></span>`).join("")}</div></div>`;
-  }
-  function navResults(){
-    const r = $("nvRes"), hb = $("nvHomeBody"); if (!r) return;
-    const q = NV.q || "", list = navFind(q);
-    if (hb) hb.style.display = q.trim() && list.length ? "none" : "";
-    r.innerHTML = !q.trim() ? "" : list.length ? `<h2 class="nvh">「${q.replace(/[<>&"]/g,"")}」の 教材　${list.length}こ</h2>${list.map(t=>navCard(t, navMs(), true)).join("")}`
-      : `<p class="nvnone">「${q.replace(/[<>&"]/g,"")}」は 見つかりませんでした。<br>ちがう ことば（れい：たしざん、くく、かんじ、ちず）で さがすか、下の 分野から えらんでね。</p>`;
-  }
-  function renderNav(){
-    const box = $("nav"); if (!box) return;
-    const st = navMs(), {due} = st, ex = loadEx(), easy = navEasy();
-    if (NV.v==="home" || !NAV_FIELDS.find(f=>f.id===NV.v)){
-      const dueH = Object.keys(due).map(id=>{ const t = navTopic(id); return navChip("ふくしゅうの日", `🔁 ${t.name}${due[id]>1?`（${due[id]}）`:""}`, "due", `data-nvt="${id}"`); }).join("");
-      const recH = easy ? "" : (ex.recent||[]).filter(catOf).map(c=>{ const [t, m] = navCatTopic(c); if (!t) return ""; const md = NAV_MODES.find(x=>x[0]===m);
-        return navChip(md[1], `▶ ${t.name}`, "", `data-nvo="${c}"`); }).join("");
-      const favH = easy ? "" : (ex.fav||[]).map(navTopic).filter(Boolean).map(t=>navChip(NAV_FIELDS.find(f=>f.id===t.f).name, `★ ${t.name}`, "fav", `data-nvt="${t.id}"`)).join("");
-      box.innerHTML = `${easy ? "" : `<div class="nvsrch"><input id="nvQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="🔍 さがす（れい：わり算、九九、漢字、ちず）" value="${(NV.q||"").replace(/"/g,"&quot;")}"></div><div id="nvRes"></div>`}
-        <div id="nvHomeBody">${dueH||recH ? `<h2 class="nvh">🔁 きょうの ふくしゅう${easy?"":"・つづき"}</h2><div class="nvrow">${dueH}${recH}</div>` : ""}
-        ${favH ? `<h2 class="nvh">★ お気に入り</h2><div class="nvrow">${favH}</div>` : ""}
-        <h2 class="nvh">分野から えらぶ</h2><div class="nvgrid">${NAV_FIELDS.map(f=>{ const ts = NAV_TOPICS.filter(t=>t.f===f.id), d = ts.reduce((s,t)=>s+(due[t.id]||0),0);
-          return `<button data-nvf="${f.id}"><span class="ci">${icon(f.icon, easy?44:34)}</span><span><b>${f.name}</b><small>${ts.length}こ　${f.sub}</small></span>${d?`<i class="nvbd">🔁${d}</i>`:""}</button>`; }).join("")}</div></div>
-        <button class="nveasy ${easy?"on":""}" data-nveasy="1">👓 かんたん表示（字を 大きく）：<b>${easy?"ON":"OFF"}</b></button>
-        ${easy ? "" : `<button class="nvold" data-nvold="1">⇄ 前の えらび方（どう取り組む？ から えらぶ）</button>`}`;
-      const q = $("nvQ");
-      if (q){ q.oninput = ()=>{ NV.q = q.value; navResults(); }; q.onkeydown = e=>{ if (e.key==="Enter") q.blur(); }; navResults(); }
-    } else {
-      const f = NAV_FIELDS.find(x=>x.id===NV.v), m = easy ? "all" : NV.m, tg = easy ? "all" : NV.t;
-      const allTs = NAV_TOPICS.filter(t=>t.f===f.id), ts = allTs.filter(t=>(m==="all" || t[m]) && (tg==="all" || t.t.includes(tg)));
-      const modeChips = [["all","ぜんぶ"]].concat(NAV_MODES.filter(([x])=>allTs.some(t=>t[x])).map(x=>[x[0],x[1]]));
-      const groups = []; ts.forEach(t=>{ const g = t.g||""; let G = groups.find(x=>x[0]===g); if (!G) groups.push(G = [g, []]); G[1].push(t); });
-      box.innerHTML = `<div class="nvback"><button data-nvhome="1">← ホーム</button><b>${icon(f.icon, easy?32:26)} ${f.name}</b><small>${allTs.length}こ</small></div>
-        ${easy ? "" : `${modeChips.length>2?`<div class="nvfil">${modeChips.map(([x,l])=>`<button data-nvm="${x}" class="${m===x?"on":""}">${l}</button>`).join("")}</div>`:""}
-        <div class="nvfil">${NAV_TGT.map(([x,l])=>`<button data-nvtg="${x}" class="${tg===x?"on":""}">${l}</button>`).join("")}</div>`}
-        ${groups.map(([g,list])=>`${g?`<h3 class="nvg">${g}</h3>`:""}${list.map(t=>navCard(t, st)).join("")}`).join("") || `<p class="nvnone">この 絞りこみに 合う 教材は ありません。「ぜんぶ」「だれでも」に もどしてね。</p>`}
-        <button class="nvold" data-nvhome="1">← ホームに もどる</button>`;
-      if (NV.hl){ const el = $("nvc-"+NV.hl); NV.hl = null; if (el){ el.classList.add("hl"); setTimeout(()=>el.scrollIntoView({block:"center", behavior:"smooth"}), 50); } }
-    }
-    box.onclick = e=>{ const b = e.target.closest && e.target.closest("button"); if (!b || !box.contains(b)) return; const d = b.dataset;
-      if (d.nvf){ NV.v = d.nvf; NV.m = "all"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
-      else if (d.nvhome){ NV.v = "home"; navSave(); renderNav(); box.scrollIntoView({block:"start"}); }
-      else if (d.nvt){ const t = navTopic(d.nvt); NV.v = t.f; NV.m = "all"; NV.t = "all"; NV.hl = t.id; navSave(); renderNav(); }
-      else if (d.nvo) navOpen(d.nvo);
-      else if (d.nvm){ NV.m = d.nvm; navSave(); renderNav(); }
-      else if (d.nvtg){ NV.t = d.nvtg; navSave(); renderNav(); }
-      else if (d.nvfav){ const ex = loadEx(), id = d.nvfav; ex.fav = ex.fav||[]; ex.fav = ex.fav.includes(id) ? ex.fav.filter(x=>x!==id) : ex.fav.concat([id]); saveEx(ex);
-        if ($("nvRes") && (NV.q||"").trim()) navResults(); else renderNav(); }
-      else if (d.nveasy) navEasySet(!navEasy());
-      else if (d.nvold) navStyle(true);
-    };
-  }
-  function navEasySet(on){ document.body.classList.toggle("easy", on); try { localStorage.setItem("kikutore_easy", on?"1":"0"); } catch(e){} renderNav(); }
-  function navStyle(old){ document.body.classList.toggle("oldnav", old); try { localStorage.setItem("kikutore_oldnav", old?"1":"0"); } catch(e){} if (!old) renderNav(); }
   function renderKinds(){
     $("kinds").innerHTML = KINDS.map(k=>`<button data-kind="${k.id}" class="${k.id===S.kind?"on":""}"><b>${icon(k.icon,34)} ${k.name}</b><small>${k.sub}</small></button>`).join("");
     document.querySelectorAll("#kinds button").forEach(b=>b.onclick=()=>{ if (running) return; chooseKind(b.dataset.kind); });
@@ -7103,14 +6631,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (!c.doc && !c.f(modeObj())) selectMode(modesOf(c)[0].id);
     save(); renderKinds(); renderCats(); renderModes(); setKindClass(); setButtons();
   }
+  const catName = c => isSensei() ? c.name : c.name.replace("・答え・講師用","");
   function renderCats(){
-    $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${icon(c.icon,30)}</span><span class="cn">${c.name}</span></button>`).join("");
+    $("cats").innerHTML = CATS.filter(c=>c.kind===S.kind).map(c=>`<button data-cat="${c.id}" class="${c.id===S.cat?"on":""}"><span class="ci">${icon(c.icon,30)}</span><span class="cn">${catName(c)}</span></button>`).join("");
     document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{ if (running) return; chooseCat(b.dataset.cat); openPick(); });
   }
   /* ジャンルを押したら、教材の一覧を下から浮かび上がらせる */
   function openPick(){
-    const c = catOf(S.cat); navRecent(S.cat);
-    $("pickTitle").innerHTML = `${icon(c.icon,24)} ${c.name}`;
+    const c = catOf(S.cat);
+    $("pickTitle").innerHTML = `${icon(c.icon,24)} ${catName(c)}`;
     document.body.classList.add("pickopen"); $("pick").scrollTop = 0;
   }
   function closePick(){ document.body.classList.remove("pickopen"); }
@@ -7131,12 +6660,10 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   setInterval(foldSummary, 1000); foldSummary();
   { const w = $("voiceWarn"); if (w){ w.classList.add("clip"); w.onclick = ()=>w.classList.remove("clip"); } }
   function renderModes(){
-    renderNav();
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
-    if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
@@ -7156,7 +6683,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       bindQuizMenu($("docList"));
     } else if (c.doc){
       $("modesAll").innerHTML = "";
-      $("docList").innerHTML = DOCS.filter(d=>d.cat===c.id).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
+      $("docList").innerHTML = DOCS.filter(d=>d.cat===c.id && (isSensei() || !isTeachDoc(d))).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
         <div class="row"><button class="primary" data-view="${d.f}">📖 見る</button><button data-send="${d.f}">📤 アプリに送る（印刷）</button>${isIOS?`<button data-safari="${d.f}">🧭 Safariで ひらく</button>`:""}</div></div>`).join("");
       document.querySelectorAll("#docList [data-view]").forEach(b=>b.onclick=()=>openPdfViewer(b.dataset.view));
       document.querySelectorAll("#docList [data-send]").forEach(b=>b.onclick=()=>sharePdfFile(b.dataset.send));
@@ -7187,7 +6714,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   function refreshModeUI(){
     document.querySelectorAll("#modesAll button").forEach(b=>b.classList.toggle("on", b.dataset.mode===S.mode));
     const m = modeObj(), c = catOf(S.cat) || CATS[0], k = KINDS.find(k=>k.id===S.kind);
-    $("curMode").innerHTML = `<span class="cm-cat">${icon(k.icon,18)} ${k.name} ＞ ${icon(c.icon,18)} ${c.name}</span><b>${m.name}</b><small>${m.sub}</small>`;
+    $("curMode").innerHTML = `<span class="cm-cat">${icon(k.icon,18)} ${k.name} ＞ ${icon(c.icon,18)} ${catName(c)}</span><b>${m.name}</b><small>${m.sub}</small>`;
     $("runHead").textContent = S.kind==="print" ? "問題番号" : "読み上げる";
   }
 
@@ -7217,7 +6744,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   $("nextBtn").onclick = ()=>{ creWaiting = false; };
   $("closeBtn").onclick = ()=>{ if (synth) synth.cancel(); speak(creItem().closing, 1.0); };
   $("sigTest").onclick = ()=>playSignal();
-  $("printAnswerBtn").onclick = ()=>printSheet("answer");
+  $("printAnswerBtn").onclick = ()=>{ if (isSensei()) printSheet("answer"); };
+  $("senseiBtn").onclick = senseiDialog; applySensei();
+  (async()=>{ try { const q = new URLSearchParams(location.search).get("sensei"); if (q && await senseiHash(q)===SENSEI_H){ localStorage.setItem("kikutore_sensei", SENSEI_H); applySensei(); renderCats(); } } catch(e){} })();
   $("printBlankBtn").onclick = ()=>printSheet(S.kind==="print" && isCre() ? "work" : "blank");
 
   if (!MODES.find(m=>m.id===S.mode)) S.mode = "num";
@@ -7227,8 +6756,6 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   $("ksRange").addEventListener("change", setButtons);
   if (!KINDS.find(k=>k.id===S.kind)) S.kind = "listen";
   if (!catOf(S.cat) || catOf(S.cat).kind!==S.kind || (!catOf(S.cat).doc && !catOf(S.cat).f(modeObj()))) S.cat = (CATS.find(c=>c.kind===S.kind && !c.doc && c.f(modeObj())) || CATS.find(c=>c.kind===S.kind)).id;
-  try { document.body.classList.toggle("oldnav", localStorage.getItem("kikutore_oldnav")==="1"); document.body.classList.toggle("easy", localStorage.getItem("kikutore_easy")==="1"); } catch(e){}
-  $("toNewNav").onclick = ()=>navStyle(false);
   renderKinds(); renderCats(); renderModes(); setKindClass(); refreshSpeed();
   pdfAutoSelect();
   new MutationObserver(()=>{ $("barPos").textContent = $("pos").textContent; }).observe($("pos"), {childList:true, characterData:true, subtree:true}); fillCre(); build(); setButtons(); updateStatus();
