@@ -480,6 +480,7 @@
   .kyslot{width:70px;min-height:82px;border:2px dashed #e2a7bb;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff}
   .kyslot i{font-style:normal;font-size:22px;color:#e2a7bb;font-weight:800}.kyslot.right{border:2px solid #4caf50;background:#eef9ee}.kyslot.fix{border:2px solid #ff9800;background:#fff5e6}
   .kyarr{color:#c2185b;font-weight:800}
+  .kypic{width:46px;height:46px;display:block}.kypic.s{width:20px;height:20px;display:inline-block;vertical-align:-5px;margin-right:2px}.kytray.big .kypic{width:62px;height:62px}.kyslot .kypic{width:44px;height:44px}.kyq b .kypic.s{width:24px;height:24px;vertical-align:-6px}.kychip .kypic.s{width:16px;height:16px;vertical-align:-3px}
   .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
@@ -718,7 +719,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.35.0</span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.36.0</span></p>
 </header>
 
 <main>
@@ -6625,72 +6626,159 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ---------- 脳くんの こよみ車（きせつの わっか） ----------
      旬・行事・天気・生き物を 季節の わっかに わける／順に ならべる／なかまはずれ／いまは いつ？
      まちがえたら 同じ 形の にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（ky-） */
-  const KY_S = [["春","🌸","#ffd6e4","#e2668f"],["夏","☀️","#cfe8ff","#3d8bd4"],["秋","🍁","#ffd9b3","#d9782b"],["冬","❄️","#f7f9fc","#7a8ca3"]];
+  /*KY_ART_START*/
+  /* こよみ車の 絵（すべて この アプリの ための オリジナル。40×40 の 中に かく） */
+  const KA = `stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+  const kyR = (n, f) => Array.from({length:n}, (_, i) => f(i)).join("");
+  const kyEar = (x, y, a, c) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0 V-15" stroke="#8d6e63" stroke-width="1"/>${kyR(5, i => `<ellipse cx="${i%2?1.9:-1.9}" cy="${-3-i*3}" rx="1.9" ry="2.7" fill="${c}" stroke="#5a4a42" stroke-width="1"/>`)}</g>`;
+  const kyDrop = (x, y, c) => `<path d="M${x} ${y} Q${x+2.6} ${y+4} ${x} ${y+5.5} Q${x-2.6} ${y+4} ${x} ${y}Z" fill="${c||"#4fc3f7"}" ${KA} stroke-width="1.1"/>`;
+  const kyLeaf = (x, y, a, s, c) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 -10 Q7 -3 0 10 Q-7 -3 0 -10Z" fill="${c}" ${KA}/><path d="M0 -8 V9" stroke="#5a4a42" stroke-width="1"/></g>`;
+  const kyF4 = (x, y, c) => `${[[0,-2.3],[2.3,0],[0,2.3],[-2.3,0]].map(([dx,dy]) => `<circle cx="${x+dx}" cy="${y+dy}" r="2.1" fill="${c}" stroke="#5a4a42" stroke-width=".9"/>`).join("")}<circle cx="${x}" cy="${y}" r="1" fill="#f57f17"/>`;
+  const kyTree = c => `<path d="M18 38 V24 H22 V38Z" fill="#8d6e63" ${KA}/><path d="M8 25 Q2 19 7 13 Q7 5 15 5 Q20 1 25 5 Q33 5 33 13 Q38 19 32 25Z" fill="${c}" ${KA}/>`;
+  const kyKaki = c => `<path d="M7 22 Q7 11 20 11 Q33 11 33 22 Q33 33 20 33 Q7 33 7 22Z" fill="${c}" ${KA}/><path d="M13 12 L16 16 L20 13 L24 16 L27 12 Q20 9 13 12Z" fill="#558b2f" ${KA}/><path d="M20 11 V7" ${KA}/>`;
+  const kyFly = (body, wing1, wing2) => `<g>${[0,1].map(m => `<g ${m?`transform="translate(40 0) scale(-1 1)"`:""}><path d="M19 18 C12 5 3 8 4.5 15.5 C6 21 14 22 19 20Z" fill="${wing1}" ${KA}/><path d="M19 21 C11 22 8 30 12 32.5 C15 34 18 28 19.5 23Z" fill="${wing2}" ${KA}/><circle cx="10" cy="14" r="2" fill="#fff" opacity=".8"/></g>`).join("")}<ellipse cx="20" cy="21" rx="1.7" ry="8" fill="${body}"/><path d="M19.5 13 Q17 8 15 6.5 M20.5 13 Q23 8 25 6.5" fill="none" stroke="#5a4a42" stroke-width="1.2"/></g>`;
+  const KY_ART = {
+    sakura: `${kyR(5, i => `<path transform="rotate(${i*72} 20 20)" d="M20 19 C13.5 15 13.5 5.5 17.5 4.5 L20 7.5 L22.5 4.5 C26.5 5.5 26.5 15 20 19Z" fill="#ffc1d6" ${KA}/>`)}<circle cx="20" cy="20" r="3" fill="#ffd54f" ${KA}/>`,
+    taiyou: `${kyR(8, i => `<path transform="rotate(${i*45} 20 20)" d="M20 2.5 V7.5" stroke="#fb8c00" stroke-width="2.6" stroke-linecap="round"/>`)}<circle cx="20" cy="20" r="9.5" fill="#ffca28" ${KA}/><circle cx="16.5" cy="17" r="2.2" fill="#fff59d"/>`,
+    momiji: `<path d="M20 3 L23 11 L28 8 L27 15 L35 13 L30 19 L37 22 L29 24 L31 30 L23 26.5 L21 33 H19 L17 26.5 L9 30 L11 24 L3 22 L10 19 L5 13 L13 15 L12 8 L17 11Z" fill="#e53935" ${KA}/><path d="M20 33 V38" stroke="#8d4a2a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 30 V12 M20 25 L11 17 M20 25 L29 17 M20 27 L10 23 M20 27 L30 23" stroke="#b71c1c" stroke-width=".9" fill="none"/>`,
+    yuki: `<circle cx="20" cy="20" r="18" fill="#e3f2fd"/>${kyR(6, i => `<path transform="rotate(${i*60} 20 20)" d="M20 20 V5 M20 10 L16.5 7 M20 10 L23.5 7 M20 15 L17 12.5 M20 15 L23 12.5" stroke="#29b6f6" stroke-width="2" stroke-linecap="round" fill="none"/>`)}<circle cx="20" cy="20" r="2.4" fill="#fff" stroke="#29b6f6" stroke-width="1.4"/>`,
+    hina: `<rect x="2.5" y="31" width="35" height="5" rx="1" fill="#e53935" ${KA}/><path d="M4 31 L8.5 18 H17.5 L20 31Z" fill="#3949ab" ${KA}/><path d="M20 31 L22.5 18 H31.5 L36 31Z" fill="#e57373" ${KA}/><path d="M24 31 L26.5 19 M32 31 L30 19" stroke="#ffeb3b" stroke-width="1.4"/><path d="M10 25 H16" stroke="#9fa8da" stroke-width="1.4"/><circle cx="13" cy="13.5" r="4.5" fill="#ffe0c2" ${KA}/><circle cx="27" cy="13.5" r="4.5" fill="#ffe0c2" ${KA}/><path d="M8.6 12.5 Q9 8.5 13 8.5 Q17 8.5 17.4 12.5 Q15 10.5 13 11 Q11 10.5 8.6 12.5Z" fill="#3e2723"/><path d="M11.5 9 Q11.5 4 14.5 3.5 Q14 6 15 9Z" fill="#3e2723"/><path d="M22.4 14 Q22 8.5 27 8.5 Q32 8.5 31.6 14 Q29 10.5 27 11 Q25 10.5 22.4 14Z" fill="#3e2723"/><path d="M24.5 8.5 L25.7 5.5 L27 7.5 L28.3 5.5 L29.5 8.5Z" fill="#ffd54f" ${KA} stroke-width="1"/>`,
+    koinobori: `<path d="M6 5 V38" ${KA} stroke-width="2.2"/><circle cx="6" cy="4" r="2.2" fill="#ffd54f" ${KA}/><path d="M7 8 H29 Q33 8 34 11.5 L37.5 8 V18 L34 14.5 Q33 18 29 18 H7Z" fill="#42a5f5" ${KA}/><circle cx="11.5" cy="12" r="2.3" fill="#fff" ${KA} stroke-width="1.1"/><circle cx="11.5" cy="12" r="1" fill="#5a4a42"/><path d="M17 10 q2.4 3 0 6 M22 10 q2.4 3 0 6 M27 10 q2.4 3 0 6" fill="none" stroke="#1565c0" stroke-width="1.1"/><path d="M7 21 H25 Q29 21 30 24 L33 21 V30 L30 27 Q29 30 25 30 H7Z" fill="#ef5350" ${KA}/><circle cx="11.5" cy="25" r="2.1" fill="#fff" ${KA} stroke-width="1.1"/><circle cx="11.5" cy="25" r=".9" fill="#5a4a42"/><path d="M17 23 q2.2 2.5 0 5 M22 23 q2.2 2.5 0 5" fill="none" stroke="#b71c1c" stroke-width="1.1"/>`,
+    randoseru: `<path d="M14 9 Q14 3.5 20 3.5 Q26 3.5 26 9" fill="none" ${KA} stroke-width="2"/><rect x="8.5" y="8.5" width="23" height="27" rx="6" fill="#e53935" ${KA}/><path d="M8.5 15 Q8.5 8.5 15 8.5 H25 Q31.5 8.5 31.5 15 V25 H8.5Z" fill="#c62828" ${KA}/><rect x="17.5" y="22" width="5" height="6" rx="1" fill="#ffd54f" ${KA}/><path d="M11 31 H29" stroke="#ef9a9a" stroke-width="1.2"/>`,
+    shosho: `<g transform="rotate(-25 20 20)"><rect x="4" y="15" width="31" height="10" rx="5" fill="#fff8e1" ${KA}/><ellipse cx="34.5" cy="20" rx="2.6" ry="5" fill="#fff" ${KA}/><circle cx="34.5" cy="20" r="1.2" fill="#e0d6b8"/><rect x="17" y="15" width="5" height="10" fill="#e53935" ${KA}/><path d="M18.5 25 L15.5 33 M20.5 25 L23.5 33" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/></g>`,
+    tulip: `<path d="M20 22 V37" stroke="#43a047" stroke-width="2.4" stroke-linecap="round"/><path d="M20 35 Q9 31 10 20 Q18 24 20 33Z" fill="#66bb6a" ${KA}/><path d="M20 35 Q30 32 31 24 Q23 26 20 33Z" fill="#81c784" ${KA}/><path d="M12 8.5 L15.5 13.5 L20 6.5 L24.5 13.5 L28 8.5 V16 Q28 24 20 24 Q12 24 12 16Z" fill="#ef5350" ${KA}/><path d="M20 10 V22" stroke="#c62828" stroke-width="1"/>`,
+    nanohana: `<path d="M12 38 Q12 26 10 16 M20 38 V10 M28 38 Q28 26 30 17" stroke="#558b2f" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 30 Q12 28 13 22 Q19 25 20 30Z M20 26 Q28 25 28 19 Q22 21 20 26Z" fill="#7cb342" ${KA} stroke-width="1.1"/>${kyF4(10,12,"#ffee58")}${kyF4(15,8,"#ffee58")}${kyF4(20,5,"#ffee58")}${kyF4(25,9,"#ffee58")}${kyF4(30,13,"#ffee58")}${kyF4(20,12.5,"#fdd835")}`,
+    ichigo: `<path d="M20 36 C10 30 7 20 10 14 C13 10 27 10 30 14 C33 20 30 30 20 36Z" fill="#e53935" ${KA}/>${[[15,17],[20,16],[25,17],[13,22],[18,22],[23,22],[27,22],[16,27],[21,27],[25,27],[19,32]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".8" ry="1.2" fill="#fff59d"/>`).join("")}<path d="M11.5 13 L15.5 9 L17.5 12 L20 7 L22.5 12 L24.5 9 L28.5 13 Q20 16 11.5 13Z" fill="#66bb6a" ${KA}/><path d="M20 8 V4" ${KA}/>`,
+    uguisu: `<path d="M2 33 Q20 28 38 31" stroke="#8d6e63" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M10 22 Q11 13.5 22 14 Q24 9 29 9.5 Q33 10.5 33 14.5 L36.5 15.8 L33 17 Q32 22 27 24.5 Q20 29.5 12 27.5 L5 30.5 L8.5 24.5Z" fill="#a5b45a" ${KA}/><path d="M14 21 Q20 18.5 24.5 22.5" fill="none" stroke="#5a4a42" stroke-width="1.2"/><circle cx="29.8" cy="13.6" r="1.3" fill="#5a4a42"/><path d="M27 15.5 Q29.5 17 31.5 15.8" fill="none" stroke="#fff9c4" stroke-width="1"/>${kyR(5, i => `<circle cx="${8+2.3*Math.cos(i*1.256)}" cy="${30.5+2.3*Math.sin(i*1.256)}" r="1.7" fill="#f8bbd0" stroke="#5a4a42" stroke-width=".8"/>`)}<circle cx="8" cy="30.5" r=".9" fill="#f57f17"/>`,
+    chou: kyFly("#5a4a42", "#ffd54f", "#ffb74d"),
+    harukaze: `<path d="M3 14 H24 Q30 14 30 9 Q30 5 26 6" fill="none" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/><path d="M3 21 H31 Q37 21 37 26 Q37 30.5 32.5 29.5" fill="none" stroke="#81d4fa" stroke-width="2.4" stroke-linecap="round"/><path d="M6 28 H20" fill="none" stroke="#4fc3f7" stroke-width="2.4" stroke-linecap="round"/>${[[34,10,30],[14,34,-20],[26,35,60],[9,8,10]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.6" transform="rotate(${a} ${x} ${y})" fill="#f8bbd0" ${KA} stroke-width="1"/>`).join("")}`,
+    ocha: `<path d="M13 9 q-2 -2.5 0 -5 M18 9 q-2 -2.5 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.4" stroke-linecap="round"/><path d="M6 13 H28 L25.5 33 Q17 36 8.5 33Z" fill="#e8f0e0" ${KA}/><ellipse cx="17" cy="13" rx="11" ry="3" fill="#9ccc65" ${KA}/><path d="M9 24 H25" stroke="#a5d6a7" stroke-width="2"/><path d="M27 12 Q31 3 38 5 Q35.5 13 27 12Z" fill="#66bb6a" ${KA}/><path d="M28 11 Q32 7 36.5 5.8" fill="none" stroke="#2e7d32" stroke-width="1"/>`,
+    suika: `<path d="M3 14 H37 Q37 33 20 33 Q3 33 3 14Z" fill="#43a047" ${KA}/><path d="M6 14 H34 Q34 29.5 20 29.5 Q6 29.5 6 14Z" fill="#ef5350"/><path d="M6 14 Q6 29.5 20 29.5 Q34 29.5 34 14" fill="none" stroke="#f1f8e9" stroke-width="1.6"/><path d="M3 14 H37" ${KA}/>${[[12,18],[18,21],[24,18],[28,22],[15,24],[22,25]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".9" ry="1.5" fill="#3e2723"/>`).join("")}`,
+    himawari: `<path d="M20 24 V38" stroke="#43a047" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33 Q11 33 9 27 Q16 26 20 31Z" fill="#66bb6a" ${KA}/>${kyR(12, i => `<ellipse cx="20" cy="6" rx="2.8" ry="5.2" transform="rotate(${i*30} 20 15.5)" fill="#ffca28" ${KA} stroke-width="1.1"/>`)}<circle cx="20" cy="15.5" r="6" fill="#8d6e63" ${KA}/>${[[18,13.5],[22,13.5],[20,16],[17.5,17.5],[22.5,17.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8" fill="#4e342e"/>`).join("")}`,
+    kakigori: `<path d="M20 4 V9" stroke="#5a4a42" stroke-width="1.2"/><path d="M20 4 H27 V8.5 H20Z" fill="#fff" ${KA} stroke-width="1.1"/><path d="M21.5 6.3 q1.2 -1.4 2.4 0 q1.2 1.4 2.4 0" fill="none" stroke="#42a5f5" stroke-width="1"/><path d="M8 25 Q9.5 9 20 9 Q30.5 9 32 25Z" fill="#fff" ${KA}/><path d="M10.5 18 Q13 10 20 10 Q27 10 29.5 18 Q26 15.5 23 17.5 Q20 15 17 17.5 Q14 15.5 10.5 18Z" fill="#ef5350"/><path d="M7 25 H33 L28 31 H12Z" fill="#b3e5fc" ${KA}/><path d="M17 31 H23 V35 H17Z" fill="#b3e5fc" ${KA}/><path d="M12.5 36 H27.5" ${KA}/>`,
+    tanabata: `<path d="M13 38 V3" stroke="#7cb342" stroke-width="3.2" stroke-linecap="round"/><path d="M11.5 12 H14.5 M11.5 22 H14.5 M11.5 31 H14.5" stroke="#558b2f" stroke-width="1.2"/><path d="M13 8 Q22 3 30 5 Q22 9 13 8Z M13 17 Q4 13 2 15 Q6 19 13 17Z M13 19 Q24 15 34 17 Q24 22 13 19Z M13 28 Q5 25 3 27 Q7 30 13 28Z" fill="#9ccc65" ${KA} stroke-width="1.1"/><path d="M22 7 V10 M28 18 V21 M8 16 V20 M20 20 V23" stroke="#5a4a42" stroke-width=".9"/><rect x="20" y="10" width="4" height="9" fill="#f48fb1" ${KA} stroke-width="1"/><rect x="26" y="21" width="4" height="9" fill="#81d4fa" ${KA} stroke-width="1"/><rect x="6" y="20" width="4" height="9" fill="#fff176" ${KA} stroke-width="1"/><rect x="18" y="23" width="4" height="9" fill="#ce93d8" ${KA} stroke-width="1"/>`,
+    hanabi: `<circle cx="20" cy="20" r="19" fill="#283593"/>${kyR(12, i => { const a = i*Math.PI/6, c = ["#ffca28","#ef5350","#81d4fa"][i%3]; return `<path d="M${(16+4*Math.cos(a)).toFixed(1)} ${(16+4*Math.sin(a)).toFixed(1)} L${(16+11*Math.cos(a)).toFixed(1)} ${(16+11*Math.sin(a)).toFixed(1)}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/><circle cx="${(16+13*Math.cos(a)).toFixed(1)}" cy="${(16+13*Math.sin(a)).toFixed(1)}" r="1.3" fill="${c}"/>`; })}${kyR(8, i => { const a = i*Math.PI/4; return `<circle cx="${(30+5*Math.cos(a)).toFixed(1)}" cy="${(29+5*Math.sin(a)).toFixed(1)}" r="1.1" fill="#f8bbd0"/>`; })}<circle cx="16" cy="16" r="1.6" fill="#fff"/>`,
+    furin: `<path d="M20 2 V8" ${KA}/><path d="M10.5 20 Q10.5 8 20 8 Q29.5 8 29.5 20Z" fill="#e1f5fe" ${KA}/><path d="M14 15 q2 -2.5 4 0 q2 2.5 4 0 q2 -2.5 4 0" fill="none" stroke="#ef5350" stroke-width="1.3"/><path d="M20 20 V28" stroke="#5a4a42" stroke-width="1.1"/><circle cx="20" cy="20" r="1.4" fill="#90a4ae"/><path d="M16.5 28 H23.5 V38 H16.5Z" fill="#fff59d" ${KA} stroke-width="1.2"/><path d="M18 31 H22 M18 34 H21" stroke="#f9a825" stroke-width="1"/>`,
+    umi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M2 24 H38 V30 Q38 38 30 38 H10 Q2 38 2 30Z" fill="#4fc3f7"/><path d="M2 32 Q20 27 38 33 V30 Q38 38 30 38 H10 Q2 38 2 30Z" fill="#ffe082"/><path d="M5 26.5 q2.5 -2 5 0 q2.5 2 5 0 M22 26.5 q2.5 -2 5 0 q2.5 2 5 0" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M23 11 L19 33" ${KA}/><path d="M9 14 Q20 1 36 11 Q31 9.5 27 12.5 Q22 9.5 17 13 Q13 11.5 9 14Z" fill="#ef5350" ${KA}/><path d="M17 13 Q20 7 23 4.5 M27 12.5 Q27 7 24 4.6" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="32" cy="6" r="2.4" fill="#ffca28"/>`,
+    tomorokoshi: `<path d="M20 3.5 Q28 10 27 24 Q26 32 20 35 Q14 32 13 24 Q12 10 20 3.5Z" fill="#ffd54f" ${KA}/><path d="M15 12 H25 M14 17 H26 M14 22 H26 M14.5 27 H25.5 M17 6.5 V33 M20 4 V35 M23 6.5 V33" stroke="#f9a825" stroke-width="1"/><path d="M20 37 Q7 33 8.5 14 Q14 24 20 31Z" fill="#7cb342" ${KA}/><path d="M20 37 Q33 33 31.5 14 Q26 24 20 31Z" fill="#9ccc65" ${KA}/>`,
+    tomato: `<circle cx="20" cy="22" r="13" fill="#e53935" ${KA}/><ellipse cx="14.5" cy="18" rx="2.6" ry="1.6" fill="#ffcdd2" transform="rotate(-30 14.5 18)"/><path d="M12.5 12 L16.5 13.8 L20 9 L23.5 13.8 L27.5 12 L24.5 16 Q20 17.5 15.5 16Z" fill="#43a047" ${KA}/><path d="M20 10 V5.5" ${KA}/>`,
+    kasa: `<path d="M5 20 Q6 7 20 7 Q34 7 35 20 Q31.5 17 27.5 20 Q24 17 20 20 Q16 17 12.5 20 Q8.5 17 5 20Z" fill="#7e57c2" ${KA}/><path d="M20 7 Q15 11 12.5 20 M20 7 Q25 11 27.5 20" fill="none" stroke="#5a4a42" stroke-width="1"/><path d="M20 4 V7" ${KA}/><path d="M20 20 V32 Q20 35 17 35 Q14.5 35 14.5 32.5" fill="none" ${KA}/>${kyDrop(7,25)}${kyDrop(32,24)}${kyDrop(28,32)}${kyDrop(9,33)}`,
+    kumo: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#bbdefb"/><path d="M5 35 Q2 29 8 27 Q7 20 13.5 20 Q12.5 12 19.5 11 Q21 4 27.5 6 Q33 7 32 13.5 Q37 15.5 34 21 Q38 24.5 35 28.5 Q37 34 32 35Z" fill="#fff" ${KA}/><path d="M13.5 20 Q16 22 18 21 M19.5 11 Q22 13 24 12.5 M32 13.5 Q30 15 28 14.5" fill="none" stroke="#90caf9" stroke-width="1.2"/>`,
+    chouchin: `<path d="M20 1 V4" ${KA}/><rect x="14.5" y="4" width="11" height="4" rx="1" fill="#424242" ${KA} stroke-width="1"/><rect x="14.5" y="33" width="11" height="4" rx="1" fill="#424242" ${KA} stroke-width="1"/><ellipse cx="20" cy="20.5" rx="11.5" ry="13" fill="#ef5350" ${KA}/><path d="M9.5 14.5 Q20 12.5 30.5 14.5 M8.5 20.5 H31.5 M9.5 26.5 Q20 28.5 30.5 26.5" fill="none" stroke="#b71c1c" stroke-width="1"/><ellipse cx="15" cy="17" rx="2" ry="4" fill="#ffcdd2" opacity=".7"/>`,
+    kuri: `<path d="M20 6 Q24 10 30 16 Q35 22 33 28 Q30 34 20 34 Q10 34 7 28 Q5 22 10 16 Q16 10 20 6Z" fill="#8d5524" ${KA}/><path d="M8 26.5 Q20 30.5 32 26.5 Q31 33 20 34 Q9 33 8 26.5Z" fill="#e0c097" ${KA}/><path d="M20 6 V3" ${KA}/><path d="M14 15 Q16 12 19 11" fill="none" stroke="#c48a55" stroke-width="1.6" stroke-linecap="round"/>${[[13,30],[18,31.5],[23,31.5],[28,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".6" fill="#a1887f"/>`).join("")}`,
+    tsukimi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#303f9f"/><circle cx="27" cy="11" r="7" fill="#fff59d" ${KA}/><path d="M35 37 Q34 25 31 17 M35 37 Q37 27 37 20" fill="none" stroke="#c5b358" stroke-width="1.3"/><path d="M31 17 q-2 3 -1 6 M37 20 q-2 2 -1.5 5" fill="none" stroke="#f0e6b0" stroke-width="2.2" stroke-linecap="round"/><path d="M5 32 H28 L26 37 H7Z" fill="#d7ccc8" ${KA}/>${[[10,29],[16.5,29],[23,29],[13.2,23.5],[19.8,23.5],[16.5,18]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#fff" ${KA} stroke-width="1.2"/>`).join("")}`,
+    imo: `<path d="M3 24 Q6 13 20 12.5 Q31 12 35 17 Q34 29 20 30 Q7 31 3 24Z" fill="#8e44ad" ${KA}/><ellipse cx="33.5" cy="21.5" rx="2.6" ry="5.2" transform="rotate(-15 33.5 21.5)" fill="#ffe082" ${KA}/><path d="M3 24 Q1 26 1 29" fill="none" ${KA}/><path d="M11 18 Q13 17 15 18 M18 25 Q20 24 22 25 M24 17 Q26 16 28 17" fill="none" stroke="#b37fc9" stroke-width="1.2"/>`,
+    sanma: `<path d="M3 21 Q12 15.5 30 18 L35 14.5 L34 20.5 L37.5 26 L31 23.5 Q12 27 3 21Z" fill="#90a4ae" ${KA}/><path d="M6 21.5 Q16 24.5 30 21.5" fill="none" stroke="#eceff1" stroke-width="2"/><path d="M5 20 Q15 16.5 28 18.6" fill="none" stroke="#546e7a" stroke-width="1.1"/><circle cx="8" cy="19.6" r="1.3" fill="#5a4a42"/><path d="M3 21 L.8 20.6" stroke="#fbc02d" stroke-width="2" stroke-linecap="round"/><path d="M6 31 Q20 35 34 31" fill="none" stroke="#cfd8dc" stroke-width="1.6" stroke-linecap="round"/>`,
+    inekari: `<path d="M18 38 Q15 20 8 15 M20 38 Q20 16 25 10 M22 38 Q28 22 33 18" fill="none" stroke="#c9a227" stroke-width="1.6"/>${kyEar(8,15,-160,"#fbc02d")}${kyEar(25,10,155,"#fbc02d")}${kyEar(33,18,175,"#fbc02d")}<path d="M16.5 31 Q20 33 23.5 31" fill="none" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/>`,
+    ho_ao: `<path d="M20 38 Q18 26 12 17 M20 38 V12 M20 38 Q22 26 28 17" fill="none" stroke="#558b2f" stroke-width="1.6"/>${kyEar(12,17,-25,"#c5e1a5")}${kyEar(20,12,0,"#c5e1a5")}${kyEar(28,17,25,"#c5e1a5")}<path d="M20 30 Q11 28 9 22 M20 30 Q29 28 31 22" fill="none" stroke="#7cb342" stroke-width="1.6" stroke-linecap="round"/>`,
+    taue: `<path d="M2 24 H38 V34 Q38 37.5 34.5 37.5 H5.5 Q2 37.5 2 34Z" fill="#81d4fa" ${KA}/><path d="M5 31 q3 -1.5 6 0 M17 33 q3 -1.5 6 0 M28 30 q3 -1.5 6 0" fill="none" stroke="#e1f5fe" stroke-width="1.2"/>${[8,16,24,32].map(x=>`<path d="M${x} 29 Q${x-3} 22 ${x-4.5} 16 M${x} 29 Q${x+1} 21 ${x+3.5} 14.5 M${x} 29 V18" stroke="#43a047" stroke-width="1.8" fill="none" stroke-linecap="round"/>`).join("")}`,
+    gohan: `<path d="M14 9 q-2 -2.5 0 -5 M20 8 q-2 -2.5 0 -5 M26 9 q-2 -2.5 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.3" stroke-linecap="round"/><path d="M7 21 Q9 11.5 20 11.5 Q31 11.5 33 21Z" fill="#fff" ${KA}/><path d="M13 17 l1.5 -1 M18 15 l1.5 .6 M23 16 l1.5 -.8 M27 18 l1 1" stroke="#cfd8dc" stroke-width="1.2" stroke-linecap="round"/><path d="M6 21 H34 Q33 34 20 34 Q7 34 6 21Z" fill="#fafafa" ${KA}/><path d="M8 25 H32" stroke="#5c6bc0" stroke-width="1.8"/><path d="M15 34 L16 37 H24 L25 34" fill="#fafafa" ${KA}/>`,
+    ki_sakura: `${kyTree("#f8bbd0")}${[[12,12],[19,8],[27,11],[15,19],[23,17],[30,20],[10,21]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff" stroke="#ec407a" stroke-width=".8"/>`).join("")}`,
+    ki_midori: `${kyTree("#66bb6a")}<path d="M12 14 Q14 11 17 11 M24 20 Q27 19 29 16" fill="none" stroke="#a5d6a7" stroke-width="1.4" stroke-linecap="round"/>`,
+    ki_aki: `${kyTree("#ffa726")}<path d="M12 14 Q14 11 17 11 M24 20 Q27 19 29 16" fill="none" stroke="#ffe0b2" stroke-width="1.4" stroke-linecap="round"/>${kyLeaf(8,33,40,.45,"#ef6c00")}${kyLeaf(31,35,-30,.45,"#e53935")}`,
+    ki_fuyu: `<path d="M18 38 V22 Q12 18 8 9 M20 24 V5 M22 22 Q28 17 32 9 M20 15 Q24 12 26 7 M19 17 Q14 14 13 9 M10 13 L6 11 M30 12 L34 11" fill="none" stroke="#795548" stroke-width="2.2" stroke-linecap="round"/><path d="M17 38 H23" stroke="#795548" stroke-width="3" stroke-linecap="round"/><path d="M4 34 q3 -2 6 0 M28 32 q3 -2 6 0" fill="none" stroke="#90caf9" stroke-width="1.4" stroke-linecap="round"/>`,
+    tamago_cho: `<path d="M4 31 Q7 6 36 8 Q33 34 4 31Z" fill="#81c784" ${KA}/><path d="M5 30 Q18 20 35 9" fill="none" stroke="#388e3c" stroke-width="1.1"/><ellipse cx="22" cy="21.5" rx="2.2" ry="3" fill="#fff59d" ${KA} stroke-width="1.1"/>`,
+    aomushi: `<path d="M2 35 Q10 22 38 26 Q30 39 2 35Z" fill="#a5d6a7" ${KA}/>${[[8,27],[13,24.5],[18,23.5],[23,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8" fill="#8bc34a" ${KA} stroke-width="1.2"/>`).join("")}<circle cx="29" cy="21" r="5" fill="#9ccc65" ${KA}/><circle cx="27.5" cy="20" r=".9" fill="#5a4a42"/><circle cx="31" cy="20" r=".9" fill="#5a4a42"/><path d="M28 23 Q29.3 24 30.6 23" fill="none" stroke="#5a4a42" stroke-width=".9"/>`,
+    sanagi: `<path d="M38 4 Q28 4 20 7" fill="none" stroke="#795548" stroke-width="2.4" stroke-linecap="round"/><path d="M20 7 V9" stroke="#bdbdbd" stroke-width="1"/><path d="M20 9 Q27.5 14 26.5 23 Q25.5 31.5 20 36 Q14.5 31.5 13.5 23 Q12.5 14 20 9Z" fill="#aed581" ${KA}/><path d="M15 19 Q20 21 25 19 M14.5 25 Q20 27 25.5 25 M16 30.5 Q20 32 24 30.5" fill="none" stroke="#7cb342" stroke-width="1.1"/><circle cx="18" cy="15" r=".9" fill="#fff59d"/><circle cx="22" cy="15" r=".9" fill="#fff59d"/>`,
+    tamago_kaeru: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/>${[[10,12],[17,10],[24,12],[31,15],[13,19],[20,17],[27,20],[10,26],[17,25],[24,27],[31,24],[19,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#f5f5f5" stroke="#90a4ae" stroke-width="1"/><circle cx="${x}" cy="${y}" r="1.1" fill="#3e2723"/>`).join("")}`,
+    otama: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M20 20 Q26 14.5 30 20 Q33 25 38 21" fill="none" stroke="#5d4037" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="14" cy="20" rx="7.5" ry="6" fill="#5d4037" ${KA}/><circle cx="11" cy="18.5" r="1.4" fill="#fff"/><path d="M5 31 q3 -1.5 6 0 M24 9 q3 -1.5 6 0" fill="none" stroke="#81d4fa" stroke-width="1.2"/>`,
+    otama_ashi: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e1f5fe"/><path d="M20 21 Q26 16 30 21 Q33 25.5 37 22.5" fill="none" stroke="#6d6a3a" stroke-width="2.4" stroke-linecap="round"/><path d="M18 24 L20 29 L22.5 29.5 M15 25 L14.5 30 L16.5 31" fill="none" stroke="#6d6a3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14" cy="20" rx="7.5" ry="6" fill="#6d6a3a" ${KA}/><circle cx="11" cy="18.5" r="1.4" fill="#fff"/>`,
+    kaeru: `<ellipse cx="20" cy="34" rx="16" ry="3.5" fill="#a5d6a7"/><path d="M9 33 Q4 32 5 28 Q8 27 11 30Z M31 33 Q36 32 35 28 Q32 27 29 30Z" fill="#66bb6a" ${KA} stroke-width="1.2"/><ellipse cx="20" cy="25" rx="12.5" ry="9" fill="#66bb6a" ${KA}/><circle cx="13" cy="15" r="4.2" fill="#66bb6a" ${KA}/><circle cx="27" cy="15" r="4.2" fill="#66bb6a" ${KA}/><circle cx="13" cy="15" r="2.3" fill="#fff"/><circle cx="27" cy="15" r="2.3" fill="#fff"/><circle cx="13.4" cy="15.4" r="1.2" fill="#3e2723"/><circle cx="26.6" cy="15.4" r="1.2" fill="#3e2723"/><path d="M14 24 Q20 28 26 24" fill="none" stroke="#2e7d32" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="20" cy="29" rx="6" ry="3" fill="#c5e1a5"/>`,
+    tane: `<path d="M2 28 Q20 24 38 28 V35 Q38 38 35 38 H5 Q2 38 2 35Z" fill="#a1887f" ${KA}/><path d="M17 27.5 Q20 30 23 27.5" fill="none" stroke="#6d4c41" stroke-width="1.4"/>${[[20,21,10],[15,12,-20],[25,9,25],[20,4,0]].map(([x,y,a])=>`<g transform="rotate(${a} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="2" ry="3.4" fill="#4e342e" stroke="#5a4a42" stroke-width=".8"/><path d="M${x} ${y-3} V${y+3}" stroke="#d7ccc8" stroke-width=".8"/></g>`).join("")}`,
+    me: `<path d="M2 28 Q20 23 38 28 V35 Q38 38 35 38 H5 Q2 38 2 35Z" fill="#a1887f" ${KA}/><path d="M20 27 V17" stroke="#43a047" stroke-width="2.2" stroke-linecap="round"/><path d="M20 18 Q12 18 10 11 Q18 10 20 18Z" fill="#81c784" ${KA}/><path d="M20 18 Q28 18 30 11 Q22 10 20 18Z" fill="#66bb6a" ${KA}/>`,
+    himawari_tane: `<path d="M24 38 Q26 22 20 14" fill="none" stroke="#7cb342" stroke-width="2.4" stroke-linecap="round"/>${kyLeaf(29,29,50,.7,"#9e9d24")}<g transform="rotate(35 16 17)">${kyR(10, i => `<ellipse cx="16" cy="7.5" rx="2.2" ry="4" transform="rotate(${i*36} 16 17)" fill="#d4a017" ${KA} stroke-width="1"/>`)}<circle cx="16" cy="17" r="7.5" fill="#6d4c41" ${KA}/><path d="M11 14 L21 20 M11 20 L21 14 M10 17 H22 M16 10 V24" stroke="#a1887f" stroke-width=".8"/></g>`,
+    kaki_hana: `${kyLeaf(9,27,-50,1.05,"#7cb342")}${kyLeaf(31,28,50,1,"#8bc34a")}<path d="M20 12 L24 20 L20 28 L16 20Z M12 20 L20 16 L28 20 L20 24Z" fill="#558b2f" ${KA} stroke-width="1.2"/>${kyR(4, i => `<path transform="rotate(${i*90+45} 20 20)" d="M20 20 Q15 14 20 10 Q25 14 20 20Z" fill="#fff9e1" ${KA} stroke-width="1.1"/>`)}<circle cx="20" cy="20" r="2" fill="#e6ee9c" ${KA} stroke-width="1"/>`,
+    kaki_ao: kyKaki("#9ccc65"),
+    kaki: kyKaki("#fb8c00"),
+    hoshigaki: `<path d="M20 2 V38" stroke="#bcaaa4" stroke-width="1.4"/><path d="M8 3 H32" stroke="#795548" stroke-width="2.6" stroke-linecap="round"/>${[9,20,31].map(y=>`<path d="M14 ${y+4} Q13.5 ${y-1} 20 ${y-1.5} Q26.5 ${y-1} 26 ${y+4} Q25 ${y+8.5} 20 ${y+8.5} Q15 ${y+8.5} 14 ${y+4}Z" fill="#bf5b1f" ${KA}/><path d="M16.5 ${y+2} Q18 ${y+4} 17 ${y+6} M23 ${y+2} Q22 ${y+4} 23.5 ${y+6}" fill="none" stroke="#8d3e12" stroke-width="1"/><path d="M17.5 ${y-1.2} L20 ${y+.8} L22.5 ${y-1.2}" fill="#5d4037" stroke="#5a4a42" stroke-width=".8"/>`).join("")}`,
+    kinoko: `<path d="M15.5 21 Q14.5 30 13.5 35.5 H26.5 Q25.5 30 24.5 21Z" fill="#fff3e0" ${KA}/><path d="M17 25 Q20 26.5 23 25" fill="none" stroke="#d7ccc8" stroke-width="1.1"/><path d="M4.5 21 Q5.5 6.5 20 6.5 Q34.5 6.5 35.5 21 Q20 25 4.5 21Z" fill="#8d6e63" ${KA}/><path d="M12 13 l2 1.5 M20 10 l.5 2 M27 13 l-2 1.5 M17 17 l-1 1 M24 17 l1 1" stroke="#d7ccc8" stroke-width="1.6" stroke-linecap="round"/>`,
+    budou: `<path d="M20 10 V4" ${KA}/><path d="M21 6 Q28 .5 34 4.5 Q28 11 21 6Z" fill="#7cb342" ${KA}/>${[[12,13],[20,12],[28,13],[16,19.5],[24,19.5],[10.5,19.5],[29.5,19.5],[20,26],[13,26],[27,26],[16.5,32],[23.5,32]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#7b1fa2" ${KA} stroke-width="1.2"/><circle cx="${x-1.3}" cy="${y-1.3}" r="1" fill="#ce93d8"/>`).join("")}`,
+    ochiba: `${kyLeaf(14,15,-35,1.25,"#ef6c00")}${kyLeaf(27,26,40,1.15,"#a1662f")}<path d="M32 6 q-2 2 0 4 M6 30 q-2 2 0 4" fill="none" stroke="#bdbdbd" stroke-width="1.2" stroke-linecap="round"/>`,
+    kimono: `<path d="M5 11 L14 7 H26 L35 11 L37 20 H29 V37 H11 V20 H3Z" fill="#ec407a" ${KA}/><path d="M14 7 L20 18 L26 7" fill="none" ${KA}/><path d="M15.6 7 L20 15 L24.4 7" fill="none" stroke="#fff" stroke-width="1.6"/><rect x="11" y="19" width="18" height="5" fill="#ffd54f" ${KA}/><path d="M18 24 L16 30 M22 24 L24 30" stroke="#ef5350" stroke-width="1.6" stroke-linecap="round"/>${[[14,29],[25,32],[8,14],[32,15],[19,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join("")}`,
+    undokai: `<path d="M2 6 Q20 13 38 6" fill="none" ${KA} stroke-width="1.2"/>${[[6,7.6,"#ef5350"],[12,9.6,"#42a5f5"],[18,10.6,"#ffca28"],[24,10.5,"#66bb6a"],[30,9.4,"#ab47bc"],[35,7.6,"#ef5350"]].map(([x,y,c])=>`<path d="M${x-2.5} ${y-.4} L${x+2.5} ${y+.4} L${x} ${y+6}Z" fill="${c}" ${KA} stroke-width="1"/>`).join("")}<circle cx="13" cy="28" r="6.5" fill="#e53935" ${KA}/><circle cx="27" cy="28" r="6.5" fill="#fff" ${KA}/><path d="M9 26 Q13 23 17 26 M23 26 Q27 23 31 26" fill="none" stroke="#5a4a42" stroke-width=".8" opacity=".5"/>`,
+    nashi: `<circle cx="20" cy="22" r="13" fill="#e6c36a" ${KA}/>${[[14,18],[19,15],[25,17],[12,24],[18,22],[24,23],[28,26],[16,29],[22,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#a67c2e"/>`).join("")}<path d="M20 10 Q19.5 7 21 4.5" fill="none" ${KA}/><path d="M21 6.5 Q26 3 31 5.5 Q26 10 21 6.5Z" fill="#7cb342" ${KA}/>`,
+    yuzuyu: `<path d="M12 12 q-2 -3 0 -6 q2 -3 0 -5 M20 11 q-2 -3 0 -6 q2 -3 0 -5 M28 12 q-2 -3 0 -6 q2 -3 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.4" stroke-linecap="round"/><path d="M4 20 H36 L33 34 Q20 37 7 34Z" fill="#c8a165" ${KA}/><path d="M5.5 26 Q20 28.5 34.5 26 M6.5 31 Q20 33.5 33.5 31" fill="none" stroke="#8d6e63" stroke-width="1.4"/><ellipse cx="20" cy="20" rx="16" ry="4" fill="#b3e5fc" ${KA}/><circle cx="13" cy="19.5" r="3.2" fill="#fdd835" ${KA} stroke-width="1.2"/><circle cx="21" cy="21" r="3.2" fill="#fdd835" ${KA} stroke-width="1.2"/><circle cx="28" cy="18.8" r="3" fill="#fdd835" ${KA} stroke-width="1.2"/>`,
+    yukidaruma: `<ellipse cx="20" cy="36" rx="15" ry="3" fill="#e3f2fd"/><circle cx="20" cy="27" r="9" fill="#fff" ${KA}/><circle cx="20" cy="14" r="6.5" fill="#fff" ${KA}/><path d="M14.5 9.5 L16 3.5 H24 L25.5 9.5Z" fill="#e53935" ${KA}/><circle cx="17.7" cy="13.5" r=".9" fill="#5a4a42"/><circle cx="22.3" cy="13.5" r=".9" fill="#5a4a42"/><path d="M20 15 L23 16 L20 17Z" fill="#ff7043"/><path d="M14 19.5 Q20 22 26 19.5" fill="none" stroke="#1e88e5" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="25" r="1" fill="#5a4a42"/><circle cx="20" cy="29" r="1" fill="#5a4a42"/><path d="M11 25 L5 21 M29 25 L35 21" stroke="#795548" stroke-width="1.6" stroke-linecap="round"/>`,
+    mikan: `<circle cx="20" cy="22" r="13" fill="#ffa726" ${KA}/>${[[14,18],[24,16],[27,25],[16,28],[20,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".7" fill="#ef6c00"/>`).join("")}<ellipse cx="14" cy="16.5" rx="2.6" ry="1.5" fill="#ffe0b2" transform="rotate(-35 14 16.5)"/><path d="M20 9.5 Q24 3 30.5 5 Q27 10.5 20 9.5Z" fill="#66bb6a" ${KA}/><circle cx="20" cy="9.5" r="1.4" fill="#558b2f"/>`,
+    kadomatsu: `<path d="M5 22 Q3 16 8 14 Q8 19 11 21Z M35 22 Q37 16 32 14 Q32 19 29 21Z" fill="#2e7d32" ${KA} stroke-width="1"/><path d="M12 27 V12 L17.5 9 V27Z" fill="#8bc34a" ${KA}/><path d="M17.5 27 V5 L23 2 V27Z" fill="#7cb342" ${KA}/><path d="M23 27 V14 L28.5 11 V27Z" fill="#8bc34a" ${KA}/><path d="M12.5 12.3 L17 10 M18 5.3 L22.5 3 M23.5 14.3 L28 12" stroke="#e8f5e9" stroke-width="1.4"/><path d="M8 26 H32 L30 37 H10Z" fill="#d7b98e" ${KA}/><path d="M9 30 H31 M9.6 33.5 H30.4" stroke="#8d6e63" stroke-width="1.3"/><circle cx="31" cy="25" r="2" fill="#ef5350" ${KA} stroke-width="1"/>`,
+    masu: `<path d="M7 20 L12 14 H37 L32 20Z" fill="#f0d39b" ${KA}/><path d="M9.5 19 L12.8 15.2 H34 L30.8 19Z" fill="#c99d55"/>${[[14,17],[18,16.5],[22,17.3],[26,16.4],[29,17.5],[16,18.3],[24,18.4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff3d6" stroke="#5a4a42" stroke-width=".7"/>`).join("")}<path d="M7 20 H32 V35 H7Z" fill="#e0b97a" ${KA}/><path d="M32 20 L37 14 V29 L32 35Z" fill="#c99d55" ${KA}/><path d="M10 24 H29" stroke="#c99d55" stroke-width="1"/>${[[9,8],[14,5],[34,7]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff3d6" stroke="#5a4a42" stroke-width=".7"/>`).join("")}`,
+    soba: `<path d="M24 18 L35 3 M27 18.5 L38 5" stroke="#a1887f" stroke-width="2" stroke-linecap="round"/><path d="M4 20 H36 Q35 33 20 33 Q5 33 4 20Z" fill="#c62828" ${KA}/><path d="M14 33 L15 36.5 H25 L26 33" fill="#c62828" ${KA}/><ellipse cx="20" cy="20" rx="16" ry="4" fill="#8d6e63" ${KA}/><path d="M9 20 q2 -2 4 0 t4 0 t4 0 t4 0 t4 0 M11 22 q2 -1.5 4 0 t4 0 t4 0 t4 0" fill="none" stroke="#d7b98e" stroke-width="1.1"/><circle cx="14" cy="18.5" r="1" fill="#9ccc65"/><circle cx="25" cy="18.3" r="1" fill="#9ccc65"/><circle cx="20" cy="22" r="1" fill="#9ccc65"/>`,
+    tree: `<rect x="17.5" y="31" width="5" height="6" fill="#8d6e63" ${KA}/><path d="M20 6 L29 16 H24.5 L32 25 H26.5 L34 32 H6 L13.5 25 H8 L15.5 16 H11Z" fill="#43a047" ${KA}/><path d="M20 1.5 L21.3 4.6 L24.6 4.8 L22 6.9 L22.9 10.1 L20 8.3 L17.1 10.1 L18 6.9 L15.4 4.8 L18.7 4.6Z" fill="#ffd54f" ${KA} stroke-width="1"/>${[[17,15,"#ef5350"],[23,20,"#42a5f5"],[14,24,"#ffca28"],[26,28,"#ef5350"],[19,29,"#ab47bc"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="${c}" stroke="#5a4a42" stroke-width=".8"/>`).join("")}`,
+    tebukuro: `<g transform="translate(9 -2)"><path d="M8 34 V18 Q8 9 15 9 Q21 9 21 17 V20 Q24 17 26 19 Q27 21 23 26 V34Z" fill="#42a5f5" ${KA}/><rect x="7" y="31" width="17" height="5" rx="1.5" fill="#fff" ${KA}/></g><path d="M5 37 V21 Q5 12 12 12 Q18 12 18 20 V23 Q21 20 23 22 Q24 24 20 29 V37Z" fill="#ef5350" ${KA}/><rect x="4" y="34" width="17" height="4.5" rx="1.5" fill="#fff" ${KA}/><path d="M7 21 H16 M7 25 H16" stroke="#ffcdd2" stroke-width="1.4" stroke-dasharray="1.5 1.5"/>`,
+    hakusai: `<path d="M20 37 Q10 35 9.5 24 Q7 15 10 10 Q10.5 5.5 14 6.5 Q15 2.5 19 4 Q22 1 25.5 4.5 Q29.5 3.5 30 8.5 Q33 13 30.5 24 Q30 35 20 37Z" fill="#7cb342" ${KA}/><path d="M12 11 Q14 9 16 11 M18 8 Q20 6 22 8 M24 10 Q26 8 28 10" fill="none" stroke="#33691e" stroke-width="1"/><path d="M15 12 Q17 18 15.5 25 M25 12 Q23 18 24.5 25 M20 9 V25" fill="none" stroke="#f1f8e9" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 25 Q12 35.5 20 37 Q28 35.5 29.5 25 Q20 29.5 10.5 25Z" fill="#fffde7" ${KA}/><path d="M16 28 V35 M20 29 V36.5 M24 28 V35" stroke="#e6ee9c" stroke-width="1.2"/>`,
+    nabe: `<path d="M13 8 q-2 -2.5 0 -5 M20 7 q-2 -2.5 0 -5 M27 8 q-2 -2.5 0 -5" fill="none" stroke="#bdbdbd" stroke-width="1.4" stroke-linecap="round"/><path d="M3 22 Q2 18 6 19 M37 22 Q38 18 34 19" fill="none" ${KA}/><path d="M5 21 Q5 34 20 34 Q35 34 35 21Z" fill="#6d4c41" ${KA}/><path d="M4.5 21 Q6 11 20 11 Q34 11 35.5 21Z" fill="#8d6e63" ${KA}/><circle cx="20" cy="10" r="2.6" fill="#6d4c41" ${KA}/>${[[10,27],[16,29],[24,29],[30,27],[20,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1" fill="#efebe9"/>`).join("")}`,
+    nengajo: `<rect x="8" y="3" width="24" height="34" rx="1.5" fill="#fff" ${KA}/><rect x="23" y="6" width="6" height="7" fill="none" stroke="#e53935" stroke-width="1.1"/><path d="M12 7 H20 M12 10 H18" stroke="#e53935" stroke-width="1"/><circle cx="20" cy="27" r="5" fill="#e53935"/><path d="M10 31 q2.5 -2 5 0 t5 0 t5 0 t5 0 M10 34 q2.5 -2 5 0 t5 0 t5 0 t5 0" fill="none" stroke="#42a5f5" stroke-width="1.2"/><path d="M14 17 H26" stroke="#ffca28" stroke-width="2" stroke-linecap="round"/>`,
+    tsurara: `<rect x="2" y="2" width="36" height="36" rx="8" fill="#e3f2fd"/><path d="M2 6 Q2 2 6 2 H34 Q38 2 38 6 V10 H2Z" fill="#8d6e63" ${KA}/>${[[6,20],[12,30],[18,22],[24,34],[30,25],[35,17]].map(([x,b])=>`<path d="M${x-2.6} 10 L${x} ${b} L${x+2.6} 10Z" fill="#b3e5fc" ${KA} stroke-width="1.1"/>`).join("")}`,
+    aoba: `<path d="M3 30 Q18 26 26 30 Q32 33 36 29 Q38 26 35 24" fill="none" stroke="#81d4fa" stroke-width="2.2" stroke-linecap="round"/><path d="M5 22 H17" stroke="#81d4fa" stroke-width="2.2" stroke-linecap="round"/>${kyLeaf(14,12,-60,1.1,"#66bb6a")}${kyLeaf(28,14,30,1,"#9ccc65")}`,
+  };
+  /*KY_ART_END*/
+  const kyPic = (k, cls) => `<svg class="kypic ${cls||""}" viewBox="0 0 40 40" aria-hidden="true">${KY_ART[k]||""}</svg>`;
+  const KY_S = [["春","sakura","#ffd6e4","#e2668f"],["夏","taiyou","#cfe8ff","#3d8bd4"],["秋","momiji","#ffd9b3","#d9782b"],["冬","yuki","#f7f9fc","#7a8ca3"]];
   // [名前, 絵, 季節(0春 1夏 2秋 3冬), しゅるい, ひとこと, ほかに ○に する 季節]
   const KY_ITEMS = [
-    ["さくら","🌸",0,"しぜん","3〜4月に さく。花見を する"],
-    ["ひなまつり","🎎",0,"行事","3月3日。女の子の すこやかな 成長を ねがう"],
-    ["こどもの日","🎏",0,"行事","5月5日。こいのぼりを かざる"],
-    ["入学式","🎒",0,"くらし","4月。新しい 学年が はじまる"],
-    ["卒業式","🎓",0,"くらし","3月に 多い"],
-    ["チューリップ","🌷",0,"しぜん","4月ごろ さく"],
-    ["菜の花","🌼",0,"しぜん","3〜4月。黄色い 花ばたけ"],
-    ["いちご","🍓",0,"旬","外の 畑では 春が 旬。ハウスの いちごは 冬から 店に ならぶ",[3]],
-    ["うぐいすの 声","🐦",0,"生き物","2〜3月ごろから「ホーホケキョ」と 鳴く"],
-    ["ちょうちょ","🦋",0,"生き物","春に よく 見かける（夏にも とぶ）",[1]],
-    ["春一番","🌬️",0,"天気","立春の あと、はじめて ふく 強い 南風"],
-    ["新茶・茶つみ","🍵",0,"くらし","5月はじめ（八十八夜）ごろ"],
-    ["すいか","🍉",1,"旬","7〜8月が 旬"],
-    ["ひまわり","🌻",1,"しぜん","7〜8月に さく"],
-    ["かき氷","🍧",1,"くらし","あつい 日の おやつ"],
-    ["七夕","🎋",1,"行事","7月7日。たんざくに ねがいごとを 書く（8月に する 地方も ある）"],
-    ["花火大会","🎆",1,"行事","夏の 夜の 楽しみ"],
-    ["風りん","🎐",1,"くらし","音で すずしさを 感じる"],
-    ["海水浴","🏖️",1,"くらし","7〜8月"],
-    ["とうもろこし","🌽",1,"旬","6〜9月が 旬"],
-    ["トマト","🍅",1,"旬","外の 畑では 夏が 旬"],
-    ["つゆ（梅雨）","☔",1,"天気","6〜7月の 長雨（北海道には ほとんど ない）"],
-    ["入道雲","☁️",1,"天気","夏の 午後に もくもく 高く のびる 雲。夕立を ふらせる"],
-    ["ぼんおどり","🏮",1,"行事","8月の お盆の ころ"],
-    ["もみじ","🍁",2,"しぜん","10〜11月ごろ 赤く 色づく"],
-    ["くり","🌰",2,"旬","9〜10月が 旬"],
-    ["お月見","🎑",2,"行事","9月ごろの 十五夜。だんごと すすきを かざる"],
-    ["さつまいも","🍠",2,"旬","秋に とれる（冬の 焼きいもも おなじみ）",[3]],
-    ["さんま","🐟",2,"旬","9〜10月が 旬"],
-    ["稲かり","🌾",2,"くらし","9〜10月。お米の とりいれ"],
-    ["きのこ","🍄",2,"旬","秋に 多く とれる"],
-    ["ぶどう","🍇",2,"旬","8〜10月が 旬（夏の おわりから）",[1]],
-    ["落ち葉","🍂",2,"しぜん","10〜11月。木の 葉が 落ちる"],
-    ["七五三","👘",2,"行事","11月15日ごろ。子どもの 成長を いわう"],
-    ["運動会","🏃",2,"くらし","秋に 多い（春に する 学校も ある）",[0]],
-    ["なし（梨）","🍐",2,"旬","8〜10月が 旬",[1]],
-    ["ゆず湯","♨️",3,"行事","冬至（12月22日ごろ）に ゆずを うかべた おふろに 入る"],
-    ["雪だるま","⛄",3,"くらし","雪の 日の あそび"],
-    ["みかん","🍊",3,"旬","11〜1月が 旬"],
-    ["お正月","🎍",3,"行事","1月1日。門松を かざって 新しい 年を むかえる"],
-    ["節分","👹",3,"行事","2月3日ごろ。豆まき「おには そと、ふくは うち」"],
-    ["年こしそば","🍜",3,"行事","12月31日（大みそか）に 食べる"],
-    ["クリスマス","🎄",3,"行事","12月25日"],
-    ["手ぶくろ","🧤",3,"くらし","さむい 日に 手を あたためる"],
-    ["白菜","🥬",3,"旬","11〜2月が 旬。なべ料理に"],
-    ["なべ料理","🍲",3,"くらし","さむい 日の 夕ごはん"],
-    ["雪","❄️",3,"天気","冬に ふる（北国では 春まで のこる）"],
-    ["年賀状","📮",3,"くらし","お正月に とどく あいさつの はがき"],
+    ["さくら","sakura",0,"しぜん","3〜4月に さく。花見を する"],
+    ["ひなまつり","hina",0,"行事","3月3日。女の子の すこやかな 成長を ねがう"],
+    ["こどもの日","koinobori",0,"行事","5月5日。こいのぼりを かざる"],
+    ["入学式","randoseru",0,"くらし","4月。新しい 学年が はじまる"],
+    ["卒業式","shosho",0,"くらし","3月に 多い"],
+    ["チューリップ","tulip",0,"しぜん","4月ごろ さく"],
+    ["菜の花","nanohana",0,"しぜん","3〜4月。黄色い 花ばたけ"],
+    ["いちご","ichigo",0,"旬","外の 畑では 春が 旬。ハウスの いちごは 冬から 店に ならぶ",[3]],
+    ["うぐいすの 声","uguisu",0,"生き物","2〜3月ごろから「ホーホケキョ」と 鳴く"],
+    ["ちょうちょ","chou",0,"生き物","春に よく 見かける（夏にも とぶ）",[1]],
+    ["春一番","harukaze",0,"天気","立春の あと、はじめて ふく 強い 南風"],
+    ["新茶・茶つみ","ocha",0,"くらし","5月はじめ（八十八夜）ごろ"],
+    ["すいか","suika",1,"旬","7〜8月が 旬"],
+    ["ひまわり","himawari",1,"しぜん","7〜8月に さく"],
+    ["かき氷","kakigori",1,"くらし","あつい 日の おやつ"],
+    ["七夕","tanabata",1,"行事","7月7日。たんざくに ねがいごとを 書く（8月に する 地方も ある）"],
+    ["花火大会","hanabi",1,"行事","夏の 夜の 楽しみ"],
+    ["風りん","furin",1,"くらし","音で すずしさを 感じる"],
+    ["海水浴","umi",1,"くらし","7〜8月"],
+    ["とうもろこし","tomorokoshi",1,"旬","6〜9月が 旬"],
+    ["トマト","tomato",1,"旬","外の 畑では 夏が 旬"],
+    ["つゆ（梅雨）","kasa",1,"天気","6〜7月の 長雨（北海道には ほとんど ない）"],
+    ["入道雲","kumo",1,"天気","夏の 午後に もくもく 高く のびる 雲。夕立を ふらせる"],
+    ["ぼんおどり","chouchin",1,"行事","8月の お盆の ころ"],
+    ["もみじ","momiji",2,"しぜん","10〜11月ごろ 赤く 色づく"],
+    ["くり","kuri",2,"旬","9〜10月が 旬"],
+    ["お月見","tsukimi",2,"行事","9月ごろの 十五夜。だんごと すすきを かざる"],
+    ["さつまいも","imo",2,"旬","秋に とれる（冬の 焼きいもも おなじみ）",[3]],
+    ["さんま","sanma",2,"旬","9〜10月が 旬"],
+    ["稲かり","inekari",2,"くらし","9〜10月。お米の とりいれ"],
+    ["きのこ","kinoko",2,"旬","秋に 多く とれる"],
+    ["ぶどう","budou",2,"旬","8〜10月が 旬（夏の おわりから）",[1]],
+    ["落ち葉","ochiba",2,"しぜん","10〜11月。木の 葉が 落ちる"],
+    ["七五三","kimono",2,"行事","11月15日ごろ。子どもの 成長を いわう"],
+    ["運動会","undokai",2,"くらし","秋に 多い（春に する 学校も ある）",[0]],
+    ["なし（梨）","nashi",2,"旬","8〜10月が 旬",[1]],
+    ["ゆず湯","yuzuyu",3,"行事","冬至（12月22日ごろ）に ゆずを うかべた おふろに 入る"],
+    ["雪だるま","yukidaruma",3,"くらし","雪の 日の あそび"],
+    ["みかん","mikan",3,"旬","11〜1月が 旬"],
+    ["お正月","kadomatsu",3,"行事","1月1日。門松を かざって 新しい 年を むかえる"],
+    ["節分","masu",3,"行事","2月3日ごろ。豆まき「おには そと、ふくは うち」"],
+    ["年こしそば","soba",3,"行事","12月31日（大みそか）に 食べる"],
+    ["クリスマス","tree",3,"行事","12月25日"],
+    ["手ぶくろ","tebukuro",3,"くらし","さむい 日に 手を あたためる"],
+    ["白菜","hakusai",3,"旬","11〜2月が 旬。なべ料理に"],
+    ["なべ料理","nabe",3,"くらし","さむい 日の 夕ごはん"],
+    ["雪","yuki",3,"天気","冬に ふる（北国では 春まで のこる）"],
+    ["年賀状","nengajo",3,"くらし","お正月に とどく あいさつの はがき"],
   ];
   const KY_GROW = [
-    ["お米が できるまで",[["田植え","🌱"],["青い 穂が 出る","🌿"],["稲かり","🌾"],["新米を 食べる","🍚"]]],
-    ["さくらの 木の 1年",[["花が さく","🌸"],["緑の 葉が しげる","🌳"],["葉が 色づく","🍂"],["葉が 落ちて 枝だけ","🌬️"]]],
-    ["ちょうの そだち",[["たまご","🥚"],["あおむし","🐛"],["さなぎ","💤"],["ちょう","🦋"]]],
-    ["かえるの そだち",[["たまご","🥚"],["おたまじゃくし","〰️"],["足が はえる","🦵"],["かえる","🐸"]]],
-    ["ひまわりの そだち",[["たねを まく","🤲"],["芽が 出る","🌱"],["花が さく","🌻"],["たねが できる","🌻"]]],
-    ["かきの 実の 1年",[["白い 花が さく","🌼"],["青い 実","🟢"],["だいだい色の 実","🟠"],["ほしがき","🧡"]]],
+    ["お米が できるまで",[["田植え","taue"],["青い 穂が 出る","ho_ao"],["稲かり","inekari"],["新米を 食べる","gohan"]]],
+    ["さくらの 木の 1年",[["花が さく","ki_sakura"],["緑の 葉が しげる","ki_midori"],["葉が 色づく","ki_aki"],["葉が 落ちて 枝だけ","ki_fuyu"]]],
+    ["ちょうの そだち",[["たまご","tamago_cho"],["あおむし","aomushi"],["さなぎ","sanagi"],["ちょう","chou"]]],
+    ["かえるの そだち",[["たまご","tamago_kaeru"],["おたまじゃくし","otama"],["足が はえる","otama_ashi"],["かえる","kaeru"]]],
+    ["ひまわりの そだち",[["たねを まく","tane"],["芽が 出る","me"],["花が さく","himawari"],["たねが できる","himawari_tane"]]],
+    ["かきの 実の 1年",[["白い 花が さく","kaki_hana"],["青い 実","kaki_ao"],["だいだい色の 実","kaki"],["ほしがき","hoshigaki"]]],
   ];
-  const KY_CAL = [["お正月","🎍",1],["節分","👹",2],["ひなまつり","🎎",3],["入学式","🎒",4],["こどもの日","🎏",5],["つゆ入り","☔",6],
-    ["七夕","🎋",7],["ぼんおどり","🏮",8],["お月見","🎑",9],["七五三","👘",11],["クリスマス","🎄",12]];
-  const KY_KOYOMI = [["大寒","🥶",1,"1月20日ごろ。いちばん さむい ころ"],["立春","🌱",2,"2月4日ごろ。こよみの 上で 春の はじまり"],
-    ["春分","🌸",3,"3月21日ごろ。昼と 夜の 長さが ほぼ 同じ"],["夏至","☀️",6,"6月21日ごろ。昼が いちばん 長い"],
-    ["立秋","🍃",8,"8月8日ごろ。こよみの 上で 秋の はじまり"],["秋分","🎑",9,"9月23日ごろ。昼と 夜の 長さが ほぼ 同じ"],
-    ["立冬","🍂",11,"11月7日ごろ。こよみの 上で 冬の はじまり"],["冬至","♨️",12,"12月22日ごろ。昼が いちばん 短い"]];
+  const KY_CAL = [["お正月","kadomatsu",1],["節分","masu",2],["ひなまつり","hina",3],["入学式","randoseru",4],["こどもの日","koinobori",5],["つゆ入り","kasa",6],
+    ["七夕","tanabata",7],["ぼんおどり","chouchin",8],["お月見","tsukimi",9],["七五三","kimono",11],["クリスマス","tree",12]];
+  const KY_KOYOMI = [["大寒","tsurara",1,"1月20日ごろ。いちばん さむい ころ"],["立春","me",2,"2月4日ごろ。こよみの 上で 春の はじまり"],
+    ["春分","sakura",3,"3月21日ごろ。昼と 夜の 長さが ほぼ 同じ"],["夏至","taiyou",6,"6月21日ごろ。昼が いちばん 長い"],
+    ["立秋","aoba",8,"8月8日ごろ。こよみの 上で 秋の はじまり"],["秋分","tsukimi",9,"9月23日ごろ。昼と 夜の 長さが ほぼ 同じ"],
+    ["立冬","ochiba",11,"11月7日ごろ。こよみの 上で 冬の はじまり"],["冬至","yuzuyu",12,"12月22日ごろ。昼が いちばん 短い"]];
   const KY_LV = [
     ["夏と 冬に わける","sort2"],["4つの 季節に わける","sort4"],["そだつ・うつりかわる 順番","grow"],
     ["1年の 行事を 月の 順に","cal"],["こよみ（二十四節気）を 順に","koyomi"],["なかまはずれ","odd"],["きょうの こよみ車（まぜて 5分）","mix"],
@@ -6704,11 +6792,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   const kyShuf = a => a.slice().sort(()=>Math.random()-.5);
   const kyOk = (it, s) => it[2]===s || (it[5]||[]).includes(s);
   const kyPure = s => KY_ITEMS.filter(x=>x[2]===s && !x[5]);
-  function kySeasonTag(s){ const S_ = KY_S[s]; return `<span class="kyst" style="background:${S_[2]};border-color:${S_[3]}">${S_[1]} ${S_[0]}</span>`; }
+  function kySeasonTag(s){ const S_ = KY_S[s]; return `<span class="kyst" style="background:${S_[2]};border-color:${S_[3]}">${kyPic(S_[1],"s")}${S_[0]}</span>`; }
   function koyomiMenuHTML(){
     const ex = loadEx(), best = ex.kyBest || {}, o = kyOpt(), list = (ex.kyList||[]).slice(-12).reverse();
     const seg = (key, vals) => vals.map(([v,t])=>`<button data-kyo="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
-    return `<div class="qzlist">${msDueBanner("ky-")}<div class="qzset"><b>🎡 脳くんの こよみ車 ― きせつの わっか</b><p class="qznote">旬の 食べもの・行事・天気・生き物を、春・夏・秋・冬の わっかに わけたり、順番に ならべたり します。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
+    return `<div class="qzlist">${msDueBanner("ky-")}<div class="qzset"><b>${icon("koyomi",26)} 脳くんの こよみ車 ― きせつの わっか</b><p class="qznote">旬の 食べもの・行事・天気・生き物を、春・夏・秋・冬の わっかに わけたり、順番に ならべたり します。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
       <div class="qzsteps">${KY_LV.map((l,i)=>`<button data-kyl="${i}">${i===KY_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("ky-"+i)}</button>`).join("")}</div></div>
       <div class="qzset"><b>せってい</b>
       <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
@@ -6724,7 +6812,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function kyStart(lv){
     const o = kyOpt(); ky = {lv, kind:KY_LV[lv][1], voice:o.voice, memo:o.memo, round:0, ok:0, rounds:5, type:null};
-    openQuizShell(`🎡 こよみ車　${KY_LV[lv][0]}`); kyRound();
+    openQuizShell(`こよみ車　${KY_LV[lv][0]}`); kyRound();
   }
   function kyHead(say, mood){
     const rv = $("qzBody").dataset.rv==="1";
@@ -6752,13 +6840,13 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       const others = kyShuf([0,1,2,3].filter(x=>x!==s)).slice(0,2).map(x=>kyShuf(kyPure(x))[0]);
       ky.q = {s, m, one:right, cards:kyShuf([right].concat(others))}; return kyPickAsk(`きょうは ${m}月。外は どんなかな？ いまの 季節に 合うのは どれ？`); }
   }
-  const kyCardHTML = (it, attr, cls) => `<button class="kycard ${cls||""}" ${attr}><span class="kye">${it[1]}</span><small>${it[0]}</small></button>`;
+  const kyCardHTML = (it, attr, cls) => `<button class="kycard ${cls||""}" ${attr}>${kyPic(it[1])}<small>${it[0]}</small></button>`;
   /* わける */
   function kySortAsk(say){
     const q = ky.q, left = q.cards.map((c,i)=>i).filter(i=>ky.put[i]==null);
     if (ky.sel==null && left.length===1) ky.sel = left[0];
     const head = say || (ky.sel!=null ? `「${q.cards[ky.sel][0]}」は どの 季節？ わっかを タップ` : "カードを えらんで、季節の わっかに 入れよう");
-    $("qzBody").innerHTML = kyHead(head, "none") + kyRing(q.ss, s=>q.cards.map((c,i)=>i).filter(i=>ky.put[i]===s).map(i=>`<span class="kychip" data-kyback="${i}">${q.cards[i][1]}${q.cards[i][0]}</span>`).join(""))
+    $("qzBody").innerHTML = kyHead(head, "none") + kyRing(q.ss, s=>q.cards.map((c,i)=>i).filter(i=>ky.put[i]===s).map(i=>`<span class="kychip" data-kyback="${i}">${kyPic(q.cards[i][1],"s")}${q.cards[i][0]}</span>`).join(""))
       + `<div class="kytray">${left.map(i=>kyCardHTML(q.cards[i], `data-kyc="${i}"`, ky.sel===i?"on":"")).join("") || `<span class="tnok">ぜんぶ 入れたね！</span>`}</div>
       <div class="tnact">${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
     $("qzBody").querySelectorAll("[data-kyc]").forEach(b=>b.onclick=()=>{ ky.sel = +b.dataset.kyc; kySay(q.cards[ky.sel][0]); kySortAsk(); });
@@ -6769,28 +6857,28 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if ($("kyCheck")) $("kyCheck").onclick = ()=>{
       const wrong = q.cards.filter((c,i)=>!kyOk(c, ky.put[i])), good = !wrong.length;
       const alt = q.cards.filter((c,i)=>c[5] && ky.put[i]!==c[2] && kyOk(c, ky.put[i]));
-      const notes = q.cards.map((c,i)=>{ const ok = kyOk(c, ky.put[i]); return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} ${c[1]} <b>${c[0]}</b> → ${kySeasonTag(c[2])}${c[5]&&q.ss.includes(c[5][0])?`（${KY_S[c[5][0]][0]}も ○）`:""}<br><small>${c[4]}</small></li>`; }).join("");
+      const notes = q.cards.map((c,i)=>{ const ok = kyOk(c, ky.put[i]); return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} ${kyPic(c[1],"s")} <b>${c[0]}</b> → ${kySeasonTag(c[2])}${c[5]&&q.ss.includes(c[5][0])?`（${KY_S[c[5][0]][0]}も ○）`:""}<br><small>${c[4]}</small></li>`; }).join("");
       kyResult(good, good ? (alt.length ? `せいかい！「${alt[0][0]}」は 地域や 家で ちがうから どちらも ○` : "せいかい！ ぜんぶ ぴったり") : `おしい！ ${q.cards.length-wrong.length}まい できたよ`, `<ul class="kynotes">${notes}</ul>`);
     };
     kySay(head);
   }
   function kyRing(ss, inner){
-    if (ss.length===2) return `<div class="kyring two">${ss.map(s=>`<div class="kyq" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${KY_S[s][1]} ${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
-    return `<div class="kyring">${[0,1,3,2].map(s=>`<div class="kyq q${s}" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${KY_S[s][1]} ${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
+    if (ss.length===2) return `<div class="kyring two">${ss.map(s=>`<div class="kyq" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${kyPic(KY_S[s][1],"s")}${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
+    return `<div class="kyring">${[0,1,3,2].map(s=>`<div class="kyq q${s}" data-kys="${s}" style="background:${KY_S[s][2]};border-color:${KY_S[s][3]}"><b>${kyPic(KY_S[s][1],"s")}${KY_S[s][0]}</b><div class="kyin">${inner(s)}</div></div>`).join("")}<div class="kycenter">${mascotSVG("normal")}</div></div>`;
   }
   /* 順番 */
   function kySeqAsk(say){
     const q = ky.q, it = i => q.order[i], left = q.cards.filter(i=>!ky.seq.includes(i));
     const head = say || (q.title + (ky.seq.length ? `　…${ky.seq.length+1}ばんめは？` : "。1ばんめから タップしよう"));
-    $("qzBody").innerHTML = kyHead(head) + `<div class="kyseq">${[0,1,2,3].map(j=>{ const i = ky.seq[j]; return `<div class="kyslot">${i!=null?`<span class="kye">${it(i)[1]}</span><small>${it(i)[0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join(`<span class="kyarr">→</span>`)}</div>
+    $("qzBody").innerHTML = kyHead(head) + `<div class="kyseq">${[0,1,2,3].map(j=>{ const i = ky.seq[j]; return `<div class="kyslot">${i!=null?`${kyPic(it(i)[1])}<small>${it(i)[0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join(`<span class="kyarr">→</span>`)}</div>
       <div class="kytray">${left.map(i=>kyCardHTML(it(i), `data-kyq="${i}"`)).join("") || `<span class="tnok">ぜんぶ ならべたね！</span>`}</div>
       <div class="tnact">${ky.seq.length?`<button id="kyUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="kyCheck">こたえあわせ</button>`:""}</div>`;
     $("qzBody").querySelectorAll("[data-kyq]").forEach(b=>b.onclick=()=>{ ky.seq.push(+b.dataset.kyq); kySay(it(+b.dataset.kyq)[0]); qzTone([[560+ky.seq.length*60,0,.06]]); kySeqAsk(); });
     if ($("kyUndo")) $("kyUndo").onclick = ()=>{ ky.seq.pop(); kySeqAsk(); };
     if ($("kyCheck")) $("kyCheck").onclick = ()=>{
       const good = ky.seq.every((i,j)=>i===j), cal = ky.type!=="grow";
-      const ans = q.order.map((x,j)=>`<div class="kyslot ${ky.seq[j]===j?"right":"fix"}"><span class="kye">${x[1]}</span><small>${x[0]}${cal?`<br><b>${x[2]}月</b>`:""}</small></div>`).join(`<span class="kyarr">→</span>`);
-      const notes = ky.type==="koyomi" ? `<ul class="kynotes">${q.order.map(x=>`<li>${x[1]} <b>${x[0]}</b>　<small>${x[3]}</small></li>`).join("")}</ul>` : "";
+      const ans = q.order.map((x,j)=>`<div class="kyslot ${ky.seq[j]===j?"right":"fix"}">${kyPic(x[1])}<small>${x[0]}${cal?`<br><b>${x[2]}月</b>`:""}</small></div>`).join(`<span class="kyarr">→</span>`);
+      const notes = ky.type==="koyomi" ? `<ul class="kynotes">${q.order.map(x=>`<li>${kyPic(x[1],"s")} <b>${x[0]}</b>　<small>${x[3]}</small></li>`).join("")}</ul>` : "";
       kyResult(good, good ? "せいかい！ 順番 ばっちり" : "おしい！ ただしい 順番は こうだよ", `<div class="kyseq">${ans}</div>${notes}`);
     };
     if (!ky.seq.length) kySay(head);
@@ -6801,7 +6889,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzBody").innerHTML = kyHead(say) + `<div class="kytray big">${q.cards.map((c,i)=>kyCardHTML(c, `data-kyp="${i}"`)).join("")}</div>`;
     $("qzBody").querySelectorAll("[data-kyp]").forEach(b=>b.onclick=()=>{
       const c = q.cards[+b.dataset.kyp], good = c===q.one;
-      const notes = `<ul class="kynotes">${q.cards.map(x=>`<li class="${x===q.one?"ok":""}">${x===q.one?"👉":"・"} ${x[1]} <b>${x[0]}</b> → ${kySeasonTag(x[2])}<br><small>${x[4]}</small></li>`).join("")}</ul>`;
+      const notes = `<ul class="kynotes">${q.cards.map(x=>`<li class="${x===q.one?"ok":""}">${x===q.one?"👉":"・"} ${kyPic(x[1],"s")} <b>${x[0]}</b> → ${kySeasonTag(x[2])}<br><small>${x[4]}</small></li>`).join("")}</ul>`;
       const msg = ky.type==="now" ? (good ? `せいかい！ ${q.m}月は ${KY_S[q.s][0]}。「${q.one[0]}」が ぴったり` : `${q.m}月は ${KY_S[q.s][0]}。いまに 合うのは「${q.one[0]}」だよ`)
         : (good ? `せいかい！「${q.one[0]}」だけ ${KY_S[q.one[2]][0]}。ほかは ${KY_S[q.s][0]}` : `なかまはずれは「${q.one[0]}」（${KY_S[q.one[2]][0]}）。ほかは ${KY_S[q.s][0]}だよ`);
       kyResult(good, msg, notes);
