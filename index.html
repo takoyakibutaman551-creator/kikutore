@@ -488,6 +488,18 @@
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
   .kymemo input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:6px 0;border:2px solid #ffd35c;border-radius:8px}
+  /* どれが なかまはずれ？ */
+  .nkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:8px auto}
+  .nkcard{position:relative;min-height:116px;padding:8px 4px 6px;border-radius:14px;background:#fff;border:3px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a4a42}
+  .nkcard.on{border-color:#e2668f;background:#ffe3ec;color:#5a4a42;box-shadow:0 3px 8px rgba(226,102,143,.3)}
+  .nkcard.done{border-color:#4caf50;background:#eef9ee}
+  .nkcard small{font-size:15px;font-weight:700}.nkpic{width:58px;height:58px}.nkshape{width:72px;height:72px}
+  .nkword{font-size:28px;font-weight:800;letter-spacing:.04em;line-height:1.3}.nknum{font-size:46px;font-weight:800;line-height:1.1}
+  .nklab{position:absolute;top:4px;left:9px;font-style:normal;font-weight:800;color:#c2185b;font-size:18px}
+  .nkok{font-size:12.5px;color:#2f7d32;font-weight:700;line-height:1.3;margin-top:3px;text-align:center}
+  .nkrs{display:flex;flex-direction:column;gap:7px;max-width:360px;margin:8px auto}
+  .nkrs button{font-size:16px;padding:11px 12px;border-radius:12px;border:2px solid #c5cae9;background:#f5f7ff;text-align:left;color:#283593;line-height:1.4}
+  .nkrs button b{font-size:17px}.nksay{font-size:16.5px;line-height:1.5}
   .kylist{list-style:none;padding:0;margin:6px 0}.kylist li{padding:5px 0;border-bottom:1px dashed #eee;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.kylist small{color:#999;margin-left:auto}
   .tntip{text-align:center;font-size:13px;color:#6b5b62;margin:4px 12px}.tnok{font-size:14px;color:#2f8a2f;padding:12px}
   .tnopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tnopt span{font-size:13px;min-width:64px}.tnopt button{font-size:13px;padding:6px 10px}.tnopt button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
@@ -722,7 +734,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.37.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.38.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -985,6 +997,7 @@ const ICONS = {
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
+  naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
   ijin: bg("#f3ebff")+`<path d="M11 41 q13 -12 26 0" fill="#8fb3ff" ${L}/><circle cx="24" cy="25" r="9" fill="#ffe0c2" ${L}/><path d="M15 22 q9 -10 18 0 q-9 -4 -18 0z" fill="#3b3b4f" ${L} stroke-width="1.4"/><rect x="21.5" y="10" width="5" height="6" rx="2" fill="#3b3b4f" ${L} stroke-width="1.4"/>${face(24,27,.7)}<circle cx="38" cy="12" r="6" fill="#fff" ${L} stroke-width="1.6"/><text x="38" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#e2668f" font-family="sans-serif">?</text>`,
   genso: bg("#e3f7f1")+`<path d="M19 9 h10 M21 9 v10 l-8 15 a3 3 0 0 0 3 5 h16 a3 3 0 0 0 3 -5 l-8 -15 v-10" fill="#fff" ${L}/><path d="M15.5 30 h17 l2.3 4.5 a2 2 0 0 1 -1.8 2.5 h-18 a2 2 0 0 1 -1.8 -2.5z" fill="#7fd9c0"/>${face(24,32,.6)}<circle cx="34" cy="14" r="2.2" fill="#7fd9c0" ${L} stroke-width="1.3"/><circle cx="37" cy="21" r="1.5" fill="#ffd25e" ${L} stroke-width="1.2"/>`,
@@ -3822,6 +3835,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
+    {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
@@ -3856,10 +3870,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
+    {id:"naka",    kind:"app",    icon:"naka",   name:"脳くんの どれが なかまはずれ？", doc:true, quiz:"naka"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
+    {cat:"nakaP", f:"naka_mondai.pdf", t:"どれが なかまはずれ？ ワーク　問題6まい", d:"4つの どれを えらんでも「〇〇だけ △△」と 理由が 書けます。4つ ぜんぶの 理由を 書こう。色・形 → くらしの もの → ことばの 字 → 数 →「ほんとうに だけ？」○×。"},
+    {cat:"nakaP", f:"naka_kotae.pdf", t:"どれが なかまはずれ？ ワーク　こたえ", d:"理由の れいと ○×の こたえ。4つの 中で その1つだけに あてはまれば、れい と ちがう 理由でも ○です。"},
+    {cat:"nakaP", f:"naka_pair.pdf", t:"2人組の 話し方カード・じぶんで 作る 用紙・きろく用紙", d:"「わたしは ○を えらびます。なぜなら…」「ほんとうに だけ？」の 話し方カードと、4つとも 正解に なる 問題を じぶんで 作る 用紙、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"koyomiP", f:"koyomi_mondai.pdf", t:"こよみ車 ワーク　問題6まい", d:"夏と冬に わける → 4つの 季節 → そだつ 順番 → 行事を 月の 順に → こよみ（二十四節気）→ なかまはずれ。カードの 名前を わっかに 書きこみます。"},
     {cat:"koyomiP", f:"koyomi_kotae.pdf", t:"こよみ車 ワーク　こたえ", d:"こたえと ひとこと解説。地域や 家で ちがう ものは「どちらも ○」と 書いて あります。"},
     {cat:"koyomiP", f:"koyomi_cards.pdf", t:"季節の わっか（台紙）と カード", d:"A4の わっか台紙と、切りとって 使う 季節カード48まい・順番カード24まい。2人組や グループで「わける・ならべる・なかまはずれ・いまは いつ？」。さいごの ページに こたえと ひとこと解説。"},
@@ -6998,6 +7016,238 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="koyomi") renderModes(); };
   }
 
+  /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
+     4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
+     理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
+     合格は 日を あけて（1日→3日→7日）4回で 定着（nk-）。問題・絵・文は すべて この アプリの ための オリジナル */
+  const NK_LV = [
+    ["見て わかる（色・形・大きさ）","shape"],
+    ["くらしの もの","life"],
+    ["ことばの 字と 音","word"],
+    ["数の なかまはずれ","num"],
+    ["ミックス","mix"],
+  ];
+  const NK_TIPS = ["「だけ」は とても 強い ことば。ほかの 3まいを 1まいずつ 見て「ほんとうに ちがう？」と たしかめよう",
+    "色・形・大きさ・使い方・場所・季節・名前の 字…。見る ところを かえると、ちがう 理由が 見つかるよ",
+    "まよったら、ほかの 3まいに 同じ ところが ないか、指で さして たしかめよう",
+    "人と ちがう 理由を 見つけるのも 大事な 力。「ぼくは ここが ちがうと 思う」と 言ってみよう"];
+  const NK_ART = {
+    houki:`<path d="M30 3 L19 23" stroke="#8d6e63" stroke-width="3.2" stroke-linecap="round"/><path d="M15 21 L24 25.5 L22 37 Q12 38.5 5.5 32.5 Z" fill="#ffd54f" stroke="#5a4a42" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 31.5 L15.5 25 M13.5 35 L18.2 26.5 M17.5 36.5 L20.5 27.5" stroke="#c9a227" stroke-width="1.2" stroke-linecap="round"/><path d="M15 21 L24 25.5" stroke="#e53935" stroke-width="2.6" stroke-linecap="round"/>`,
+  };
+  /* くらしの もの：[名前, 絵, 正しい理由, そのわけ, わな, わけ, まちがい, わけ] */
+  const NK_LIFE = [
+    [["えんぴつ","tn:enpitsu","使うと だんだん 短く なる","ほかの 3つは 使っても 短く ならないね","手に もって 使う","はさみも スプーンも ほうきも、手に もって 使うよ","口に 入れて 使う","口に 入れるのは スプーンだね"],
+     ["はさみ","tn:hasami","2まいの 刃が 動いて 切る","ほかの 3つは 切る 道具では ないね","台所でも 使う ことが ある","スプーンも 台所で 使うよ","そうじに 使う","そうじに 使うのは ほうきだね"],
+     ["スプーン","tn:supuun","口に 入れて 使う","えんぴつ・はさみ・ほうきは 口に 入れないね","金ぞくで できている ことが 多い","はさみの 刃も 金ぞくだよ","紙を 切る","紙を 切るのは はさみだね"],
+     ["ほうき","nk:houki","そうじに 使う","ほかの 3つは そうじの 道具では ないね","細長い 形","えんぴつも 細長いよ","使うと 短く なる","短く なるのは えんぴつだね"]],
+    [["りんご","tn:ringo","名前に「ん」が 入る","いちご・トマト・バナナには「ん」が ないね","くだもの","いちごも バナナも くだものとして 売られるよ","皮を 手で むいて 食べる","手で むいて 食べるのは バナナだね"],
+     ["いちご","ky:ichigo","表面に つぶつぶ（たね）が ある","ほかの 3つの 表面には つぶつぶが ないね","赤い","りんごも トマトも 赤いよ","名前が カタカナ","カタカナは トマトと バナナだね"],
+     ["トマト","ky:tomato","やさいとして 売られる","ほかの 3つは くだものとして 売られるね","名前が カタカナ","バナナも カタカナだよ","黄色い","黄色いのは バナナだね"],
+     ["バナナ","tn:banana","赤くない（黄色）","りんご・いちご・トマトは 赤いね","あまい","りんごも いちごも あまいよ","やさいとして 売られる","やさいとして 売られるのは トマトだね"]],
+    [["みかん","ky:mikan","冬が 旬","ぶどうと かきは 秋、すいかは 夏が 旬だね","オレンジ色","かきも オレンジ色だよ","小さな つぶが ふさに なっている","ふさに なるのは ぶどうだね"],
+     ["ぶどう","ky:budou","小さな つぶが ふさに なっている","ほかの 3つは 1こずつ なるね","たねが ある ことが ある","すいかも かきも たねが あるよ","オレンジ色","オレンジ色は みかんと かきだね"],
+     ["すいか","ky:suika","地面の 上で そだつ","みかんと かきは 木に、ぶどうは たなに 高く なるね","あまい","ほかの 3つも あまいよ","木に なる","すいかは 地面の 上で そだつよ"],
+     ["かき","ky:kaki","漢字 1字で 書ける（柿）","みかんは 蜜柑、ぶどうは 葡萄、すいかは 西瓜。どれも 2字だね","秋が 旬","ぶどうも 秋が 旬だよ","冬が 旬","冬が 旬なのは みかんだね"]],
+    [["かさ","tn:kasa","体に つけないで、手に もつ","くつ・てぶくろ・ぼうしは 体に つけるね","外で 使う","くつも てぶくろも ぼうしも 外で 使うよ","頭に かぶる","頭に かぶるのは ぼうしだね"],
+     ["くつ","tn:kutsu","足に はく","ほかの 3つは 足に はかないね","2つで 1組","てぶくろも 2つで 1組だよ","手に はめる","手に はめるのは てぶくろだね"],
+     ["てぶくろ","ky:tebukuro","手に はめる","ほかの 3つは 手に はめないね","2つで 1組","くつも 2つで 1組だよ","足に はく","足に はくのは くつだね"],
+     ["ぼうし","tn:boushi","頭に かぶる","ほかの 3つは 頭に かぶらないね","身に つける","くつも てぶくろも 身に つけるよ","2つで 1組","ぼうしは 1つ。2つで 1組は くつと てぶくろだね"]],
+    [["とけい","tn:tokei","はりが 回る","ほかの 3つには はりが ないね","電池や 電気で 動く","でんわも 電気で 動くよ","紙で できている","紙で できているのは ほんと てがみだね"],
+     ["でんわ","tn:denwa","声で 話せる","ほかの 3つでは 声で 話せないね","遠くの 人に 気持ちを つたえられる","てがみでも つたえられるよ","ページを めくる","ページを めくるのは ほんだね"],
+     ["ほん","tn:hon","ページを めくって 読む","ほかの 3つには ページが ないね","紙で できている","てがみも 紙だよ","声で 話せる","声で 話せるのは でんわだね"],
+     ["てがみ","tn:tegami","ポストに 入れて 送る","ほかの 3つは ポストに 入れないね","字が 書いて ある","ほんにも 字が 書いて あるよ","電池で 動く","電池で 動くのは とけいや でんわだね"]],
+    [["お正月","ky:kadomatsu","1年の はじめ（1月）に ある","ひなまつりは 3月、こどもの日は 5月、クリスマスは 12月だね","家に かざりを かざる","ほかの 3つも かざりを かざるよ","こいのぼりを かざる","こいのぼりは こどもの日だね"],
+     ["ひなまつり","ky:hina","3月3日に ある","ほかの 3つは 3月では ないね","子どもの 成長を いわう","こどもの日も 子どもの 成長を いわうよ","12月に ある","12月は クリスマスだね"],
+     ["こどもの日","ky:koinobori","こいのぼりを かざる","ほかの 3つでは こいのぼりを かざらないね","月と 日が 同じ 数字（5月5日）","ひなまつり（3月3日）も お正月（1月1日）も 同じ 数字だよ","1月に ある","1月は お正月だね"],
+     ["クリスマス","ky:tree","名前が カタカナ（外国から つたわった）","ほかの 3つは ひらがなや 漢字で 書くね","家族で いわう ことが 多い","ほかの 3つも 家族で いわうよ","3月に ある","3月は ひなまつりだね"]],
+    [["ひまわり","ky:himawari","夏に さく","ほかの 3つは 春に さくね","黄色い 花","なのはなも 黄色い 花だよ","木に さく","木に さくのは さくらだね"],
+     ["チューリップ","ky:tulip","名前が カタカナ","ほかの 3つは ひらがなで 書くね","春に さく","さくらも なのはなも 春に さくよ","夏に さく","夏に さくのは ひまわりだね"],
+     ["さくら","ky:sakura","木に さく 花","ほかの 3つは 草の 花だね","春に さく","チューリップも なのはなも 春に さくよ","黄色い 花","黄色いのは ひまわりと なのはなだね"],
+     ["なのはな","ky:nanohana","つぼみや 葉を 食べる ことが ある","おひたしや あえものに するね","黄色い 花","ひまわりも 黄色い 花だよ","名前が カタカナ","カタカナは チューリップだね"]],
+    [["くり","ky:kuri","木に なる","ほかの 3つは 畑で そだつね","秋が 旬","いもも 秋が 旬だよ","土の 中に できる","土の 中に できるのは いもだね"],
+     ["いも","ky:imo","土の 中に できる","ほかの 3つは 土の 上に できるね","やいて 食べる ことが ある","くりも とうもろこしも やいて 食べるよ","木に なる","木に なるのは くりだね"],
+     ["はくさい","ky:hakusai","葉っぱを 食べる","ほかの 3つは 葉っぱを 食べないね","畑で そだつ","いもも とうもろこしも 畑で そだつよ","黄色い つぶが ならんで いる","黄色い つぶが ならんで いるのは とうもろこしだね"],
+     ["とうもろこし","ky:tomorokoshi","黄色い つぶが ならんで いる","ほかの 3つには つぶが ないね","畑で そだつ","はくさいも いもも 畑で そだつよ","葉っぱを 食べる","葉っぱを 食べるのは はくさいだね"]],
+    [["コップ","tn:koppu","のみものを 入れる","ほかの 3つには のみものを 入れないね","毎日 使う","ほかの 3つも 毎日 使うよ","ドアを あける","ドアを あけるのは かぎだね"],
+     ["はブラシ","tn:haburashi","毛が ある","ほかの 3つには 毛が ないね","洗面所で 使う","コップも 洗面所で うがいに 使うよ","お金を 入れる","お金を 入れるのは さいふだね"],
+     ["さいふ","tn:saifu","お金を 入れる","ほかの 3つには お金を 入れないね","出かける ときに もって いく","かぎも もって いくよ","毛が ある","毛が あるのは はブラシだね"],
+     ["かぎ","tn:kagi","ドアを あけしめ する","ほかの 3つでは ドアを あけられないね","小さくて ポケットに 入る","さいふも ポケットに 入るよ","のみものを 入れる","のみものを 入れるのは コップだね"]],
+    [["たいよう","ky:taiyou","自分で 光って いる","ほかの 3つは 自分では 光らないね","空に 見える","くもも 空に 見えるよ","冬だけ 見られる","冬だけなのは ゆきだるまや つららだね"],
+     ["くも","ky:kumo","雨を ふらせる ことが ある","ほかの 3つは 雨を ふらせないね","空に うかんで いる","たいようも 空に あるよ","人が 作る","人が 作るのは ゆきだるまだね"],
+     ["ゆきだるま","ky:yukidaruma","人が 作る","ほかの 3つは 自然に できるね","冬に 見られる","つららも 冬に 見られるよ","空に うかぶ","空に うかぶのは たいようと くもだね"],
+     ["つらら","ky:tsurara","やねから さがって いる","ほかの 3つは さがって いないね","こおりや 雪で できて いる","ゆきだるまも 雪で できて いるよ","自分で 光る","自分で 光るのは たいようだね"]],
+  ];
+  const NK_WORDS = ["りんご","みかん","すいか","いちご","ぶどう","もも","かき","ごはん","おにぎり","たまご","とうふ","うどん","そば","さかな","にんじん","だいこん","ねぎ","かぼちゃ","きゅうり","じゃがいも",
+    "ほうき","かさ","くつ","ぼうし","はさみ","えんぴつ","つくえ","いす","ふとん","まくら","でんわ","とけい","めがね","きっぷ","ざっし","しんぶん","がっこう","びょういん","ちゃわん","おちゃ",
+    "パン","バナナ","トマト","ピアノ","テレビ","ラジオ","カメラ","バス","タクシー","ケーキ","プリン","ジュース","コーヒー","ノート","ペン","ボール","ラーメン","カレー","サッカー","スプーン","コップ","ベッド","パジャマ","メロン","ドア"];
+  const NK_COL = [["赤い","#e53935"],["青い","#1e88e5"],["黄色い","#fbc02d"],["みどり色","#43a047"]];
+  const NK_SHP = [["丸い","c"],["三角","t"],["四角","s"],["星の 形","st"]];
+  const NK_LAB = ["ア","イ","ウ","エ"];
+  var nk = null;
+  function nkOpt(){ const o = loadEx().nkOpt || {}; return {three: o.three!==false, voice: !!o.voice}; }
+  const nkShuf = a => { const b = a.slice(); for (let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]]; } return b; };
+  const nkOne = a => a[Math.floor(Math.random()*a.length)];
+  function nkPic(src){ const [w,k] = src.split(":");
+    const art = w==="tn" ? ((TN_ITEMS.find(x=>x[0]===k)||[])[2]||"") : w==="ky" ? (KY_ART[k]||"") : (NK_ART[k]||"");
+    return `<svg class="nkpic" viewBox="0 0 40 40" aria-hidden="true">${art}</svg>`; }
+  function nkShapeSVG(x){
+    const col = NK_COL[x.c][1], r = x.z ? 23 : 13, f = x.f ? col : "#fff", sw = x.f ? 1.6 : 4, st = x.f ? "#5a4a42" : col;
+    const at = `fill="${f}" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round"`;
+    const sh = NK_SHP[x.s][1]; let g;
+    if (sh==="c") g = `<circle cx="30" cy="30" r="${r}" ${at}/>`;
+    else if (sh==="s") g = `<rect x="${30-r*.86}" y="${30-r*.86}" width="${r*1.72}" height="${r*1.72}" rx="2" ${at}/>`;
+    else if (sh==="t") g = `<path d="M30 ${30-r} L${30+r*.98} ${30+r*.8} L${30-r*.98} ${30+r*.8} Z" ${at}/>`;
+    else { const p = []; for (let i=0;i<10;i++){ const a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; p.push(`${(30+rr*Math.cos(a)).toFixed(1)} ${(30+rr*Math.sin(a)).toFixed(1)}`); } g = `<path d="M${p.join(" L")} Z" ${at}/>`; }
+    return `<svg class="nkshape" viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`;
+  }
+  /* 見て わかる：4まいとも「1か所だけ ちがう」ように 作る（色・形・大きさ・ぬり方） */
+  function nkShapeCards(){
+    let c0, c1; do { [c0, c1] = nkShuf([0,1,2,3]); } while ((c0===0&&c1===3)||(c0===3&&c1===0));   // 赤と みどりの 組は さける
+    const [s0, s1] = nkShuf([0,1,2,3]), base = {c:c0, s:s0, z:1, f:1}, alt = {c:c1, s:s1, z:0, f:0}, keys = nkShuf(["c","s","z","f"]);
+    return keys.map(k=>{ const x = Object.assign({}, base, {[k]:alt[k]});
+      return {x, props:[NK_COL[x.c][0], NK_SHP[x.s][0], x.z?"大きい":"小さい", x.f?"中まで ぬって ある":"中が 白い"]}; });
+  }
+  function nkWordProps(w){
+    const p = [], ch = [...w];
+    p.push(/^[ァ-ヶー]+$/.test(w) ? "カタカナで 書く" : "ひらがなで 書く");
+    p.push(`${ch.length}字で 書く`);
+    p.push(/[がぎぐげござじずぜぞだぢづでどばびぶべぼガギグゲゴザジズゼゾダヂヅデドバビブベボヴ]/.test(w) ? "「゛」の つく 字が ある" : "「゛」の つく 字が ない");
+    if (/[ぱぴぷぺぽパピプペポ]/.test(w)) p.push("「゜」の つく 字が ある");
+    p.push(/[んン]/.test(w) ? "「ん」が ある" : "「ん」が ない");
+    if (/[っゃゅょぁぃぅぇぉッャュョァィゥェォ]/.test(w)) p.push("小さい 字（っ・ゃ など）が ある");
+    if (/ー/.test(w)) p.push("のばす「ー」が ある");
+    return p;
+  }
+  const NK_SQ = [4,9,16,25,36,49], nkPrime = n => { if (n<2) return false; for (let i=2;i*i<=n;i++) if (n%i===0) return false; return true; };
+  function nkNumProps(n){
+    const p = [n%2 ? "奇数" : "偶数（2で わりきれる）", n<10 ? "一けた" : "二けた"];
+    if (n%3===0) p.push("3で わりきれる");
+    if (n%5===0) p.push("5で わりきれる");
+    if (n%10===0) p.push("10で わりきれる");
+    if (NK_SQ.includes(n)) p.push("同じ 数を 2回 かけた 数（4＝2×2 など）");
+    if (n>10 && n%11===0) p.push("2つの 数字が 同じ（ぞろ目）");
+    if (nkPrime(n)) p.push("1と その数でしか わりきれない");
+    return p;
+  }
+  /* 4まいの「性質」から、正しい理由・わな・まちがいを えらぶ（どの カードにも 3つ そろう ときだけ 使う） */
+  const nkQ = t => t.includes("「") ? `『${t}』` : `「${t}」`, nkS = t => nkQ(t.replace(/（[^）]*）$/,""));
+  function nkFromProps(cards){
+    const P = cards.map(c=>c.props), all = [...new Set(P.flat())], out = [], usedT = [], usedN = [];
+    const pick = (a, used) => { const f = a.filter(x=>!used.includes(x)), x = nkOne(f.length ? f : a); used.push(x); return x; };
+    for (let i=0;i<4;i++){
+      const others = [0,1,2,3].filter(j=>j!==i);
+      const uniq = P[i].filter(p=>others.every(j=>!P[j].includes(p))), shared = P[i].filter(p=>others.some(j=>P[j].includes(p))), lack = all.filter(p=>!P[i].includes(p));
+      if (!uniq.length || !shared.length || !lack.length) return null;
+      const ok = nkOne(uniq), tr = pick(shared, usedT), ngs = lack.filter(p=>P.filter(q=>q.includes(p)).length===1), ng = pick(ngs.length ? ngs : lack, usedN);
+      const who = others.filter(j=>P[j].includes(tr)).map(j=>cards[j].n).join("・"), owner = [0,1,2,3].filter(j=>P[j].includes(ng)).map(j=>cards[j].n);
+      out.push(Object.assign({}, cards[i], {ok:[ok, `ほかの 3まいは ${nkS(ok)}に あてはまらないね`], trap:[tr, `${nkS(tr)}に あてはまるのは ${cards[i].n}だけ じゃないよ。${who}も そうだね`],
+        ng:[ng, `${cards[i].n}は ${nkS(ng)}に あてはまらないね${owner.length ? `。あてはまるのは ${owner.join("・")}だよ` : ""}`]}));
+    }
+    return out;
+  }
+  function nkMake(type){
+    let q = null;
+    if (type==="life"){
+      if (nk.used.length >= NK_LIFE.length) nk.used = [];
+      const i = nkOne(NK_LIFE.map((s,j)=>j).filter(j=>!nk.used.includes(j))); nk.used.push(i);
+      q = nkShuf(NK_LIFE[i]).map(a=>({n:a[0], show:nkPic(a[1]), ok:[a[2],a[3]], trap:[a[4],a[5]], ng:[a[6],a[7]]}));
+    } else {
+      for (let t=0; t<600 && !q; t++){
+        let cards;
+        if (type==="shape") cards = nkShapeCards().map((c,i)=>({n:NK_LAB[i], lab:true, show:nkShapeSVG(c.x), props:c.props}));
+        else if (type==="word") cards = nkShuf(NK_WORDS).slice(0,4).map(w=>({n:w, show:`<span class="nkword">${w}</span>`, props:nkWordProps(w)}));
+        else { const ns = nkShuf(Array.from({length:49},(_,i)=>i+2)).slice(0,4).sort((a,b)=>a-b); cards = ns.map(n=>({n:String(n), show:`<span class="nknum">${n}</span>`, props:nkNumProps(n)})); }
+        q = nkFromProps(cards);
+      }
+    }
+    q.forEach(c=>{ c.rs = nkShuf((nk.three ? ["ok","trap","ng"] : ["ok","ng"]).map(k=>({k, t:c[k][0], why:c[k][1]}))); });
+    return q;
+  }
+  function nakaMenuHTML(){
+    const ex = loadEx(), best = ex.nkBest || {}, o = nkOpt(), mine = (ex.nkMine||[]).slice(-12).reverse();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-nko="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    const esc = s => String(s).replace(/[<>&"]/g,"");
+    return `<div class="qzlist">${msDueBanner("nk-")}<div class="qzset"><b>${icon("naka",26)} 脳くんの どれが なかまはずれ？ ― ぜんぶ 正解に できるかな</b><p class="qznote">4まいの カードの どれを えらんでも「〇〇だけ △△」と 理由が 言えます。4まい ぜんぶの 理由を 見つけたら クリア。理由カードには「ほかにも あてはまる」わなも あるよ。「ほんとうに それだけ？」と たしかめよう。まちがえたら にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格で 定着です。</p>
+      <div class="qzsteps">${NK_LV.map((l,i)=>`<button data-nkl="${i}">${i===NK_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("nk-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>理由カード</span>${seg("three",[[true,"3まい（わなあり）"],[false,"2まい（やさしい）"]])}</div>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。「2まい」は 正しい理由と まちがいだけ（わななし）。なれたら「3まい」に してみよう。</p></div>
+      <div class="qzset"><b>💭 じぶんの 見方ノート</b>${mine.length ? `<ul class="kylist">${mine.map(x=>`<li>${esc(x.t)}<small>${x.d}</small><button class="mini" data-nkdel="${x.id}">けす</button></li>`).join("")}</ul>` : `<p class="qznote">1問 おわるごとに、じぶんで 見つけた ほかの 理由を 書けます（正解は ありません）。書いた ものが ここに たまります。</p>`}</div></div>`;
+  }
+  function bindNakaMenu(root){
+    root.querySelectorAll("[data-nkl]").forEach(b=>b.onclick=()=>nkStart(+b.dataset.nkl));
+    root.querySelectorAll("[data-nko]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.nko.split(":"); const ex = loadEx();
+      ex.nkOpt = Object.assign({}, ex.nkOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = nakaMenuHTML(); bindNakaMenu(root); });
+    root.querySelectorAll("[data-nkdel]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.nkMine = (ex.nkMine||[]).filter(x=>String(x.id)!==b.dataset.nkdel); saveEx(ex); root.innerHTML = nakaMenuHTML(); bindNakaMenu(root); });
+  }
+  function nkStart(lv){
+    const o = nkOpt(); nk = {lv, kind:NK_LV[lv][1], three:o.three, voice:o.voice, round:0, ok:0, rounds:3, type:null, used:[]};
+    openQuizShell(`なかまはずれ　${NK_LV[lv][0]}`); nkRound();
+  }
+  const nkSay = t => { if (nk && nk.voice) speak(String(t).replace(/<[^>]+>/g,"").replace(/[⭕❌🤔✨]/g,""), 0.95); };
+  function nkHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1", n = Object.keys(nk.found||{}).length;
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay nksay" id="nkSay">${say}</div>
+      <div class="mmprog">${nk.round+1} / ${nk.rounds}　｜　見つけた 理由 ${"●".repeat(n)}${"○".repeat(4-n)}　｜　せいかい ${nk.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function nkRound(){
+    if (!(nk.review && nk.type)) nk.type = nk.kind==="mix" ? nkOne(["shape","life","word","num"]) : nk.kind;
+    Object.assign(nk, {miss:false, sel:null, found:{}, tried:{}});
+    nk.q = nkMake(nk.type); nkAsk();
+  }
+  function nkCards(){
+    return `<div class="nkgrid">${nk.q.map((c,i)=>{ const f = nk.found[i];
+      return `<button class="nkcard ${f?"done":""} ${nk.sel===i?"on":""}" data-nkc="${i}">${c.lab?`<i class="nklab">${c.n}</i>`:""}${c.show}${/nkpic/.test(c.show)?`<small>${c.n}</small>`:""}${f?`<span class="nkok">✓ ${c.n}だけ ${c.ok[0]}</span>`:""}</button>`; }).join("")}</div>`;
+  }
+  function nkAsk(say, mood){
+    const i = nk.sel, c = i!=null ? nk.q[i] : null;
+    const head = say || (c ? `「${c.n}」だけ ちがう ところは？ 理由を えらぼう` : Object.keys(nk.found).length ? "つぎの 1まいを えらぼう" : "どれか 1まい えらんで、なかまはずれに できる 理由を さがそう");
+    const rs = c && !nk.found[i] ? c.rs.filter(r=>!nk.tried[i+":"+r.k]) : [];
+    $("qzBody").innerHTML = nkHead(head, mood) + nkCards()
+      + (rs.length ? `<div class="nkrs">${rs.map(r=>`<button data-nkr="${r.k}">${c.n}だけ　<b>${r.t}</b></button>`).join("")}</div>` : "");
+    $("qzBody").querySelectorAll("[data-nkc]").forEach(b=>b.onclick=()=>{ const j = +b.dataset.nkc;
+      if (nk.found[j]) return nkAsk(`「${nk.q[j].n}」は もう 見つけたね。ほかの カードを えらぼう`);
+      nk.sel = j; qzTone([[600,0,.05]]); nkAsk(); nkSay(`${nk.q[j].n}だけ ちがう ところは？`); });
+    $("qzBody").querySelectorAll("[data-nkr]").forEach(b=>b.onclick=()=>nkPick(b.dataset.nkr));
+    if (say) nkSay(say);
+  }
+  function nkPick(k){
+    const i = nk.sel, c = nk.q[i], r = c.rs.find(x=>x.k===k);
+    if (k==="ok"){
+      nk.found[i] = 1; nk.sel = null; qzTone([[660,0,.1],[880,.08,.15]]);
+      if (Object.keys(nk.found).length===4) return nkResult();
+      return nkAsk(`⭕ そう！ ${c.n}だけ ${r.t}。${r.why}`, "happy");
+    }
+    nk.miss = true; nk.tried[i+":"+k] = 1; qzTone([[440,0,.12],[392,.12,.18]]);
+    nkAsk(k==="trap" ? `🤔 ほんとうに「だけ」？ ${r.why}` : `❌ ${r.why}`, "oops");
+  }
+  function nkResult(){
+    const good = !nk.miss; if (good){ nk.ok++; confetti(); }
+    const msg = good ? ["4まい ぜんぶ 正解に できたね！ 見方を かえる 名人","すごい！ どれも なかまはずれに なれたね","ぜんぶ 見つけた！「だけ」の たしかめも ばっちり"][nk.ok%3] : "4まい ぜんぶ 見つけたね！ わなに 気づけると もっと 強く なるよ";
+    $("qzBody").innerHTML = nkHead(msg, good?"dance":"happy")
+      + `<ul class="kynotes">${nk.q.map(c=>`<li class="ok">✓ <b>${c.n}</b>だけ ${c.ok[0]}<br><small>${c.ok[1]}</small></li>`).join("")}</ul>${good?"":`<p class="tntip">💡 ${nkOne(NK_TIPS)}</p>`}
+      <div class="kymemo"><b>💭 じぶんの 見方</b>（書かなくても よい・正解は ありません）<p>ほかにも「〇〇だけ △△」が 見つかったら 書いてみよう。</p>
+      <input id="nkMineIn" maxlength="60" placeholder="れい：${nk.q[0].n}だけ …"><button class="primary" id="nkMineSave">見方ノートに のせる</button><div id="nkMineMsg"></div></div>
+      <div class="row" style="justify-content:center"><button class="primary big" id="nkNext">${rvLabel(nk)}</button></div>`;
+    nkSay(msg);
+    $("nkMineSave").onclick = ()=>{ const t = $("nkMineIn").value.trim(); if (!t) return; const e = loadEx(); e.nkMine = (e.nkMine||[]).concat([{id:Date.now(), t, d:today()}]).slice(-40); saveEx(e);
+      $("nkMineMsg").textContent = "のせたよ！ メニューの「じぶんの 見方ノート」で 見られます"; $("nkMineSave").disabled = true; };
+    $("nkNext").onclick = ()=>{ if (rvAdvance(nk)) return nkEnd(); nkRound(); };
+  }
+  function nkEnd(){
+    const ex = loadEx(); ex.nkBest = ex.nkBest || {}; const l = nk.lv, sc = `${nk.ok}/${nk.rounds}`;
+    if (!ex.nkBest[l] || nk.ok > +ex.nkBest[l].split("/")[0]) ex.nkBest[l] = sc; saveEx(ex);
+    const perfect = nk.ok===nk.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${nk.rounds}問中 <b>${nk.ok}</b>問 わなに かからず ぜんぶ 正解</p>${msEndHTML("nk-"+l, nk.ok>=nk.rounds-1, nk.rounds, nk.fixes)}
+      <p>家でも、テーブルの 上の 4つの ものを 見て「〇〇だけ」を さがしてみよう。家族と 理由を 言いあうと、人の 見方の ちがいが わかって おもしろいよ。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="nkAgain">🔁 にた問題で もう1セット</button>${l<NK_LV.length-1?`<button id="nkUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("nkAgain").onclick = ()=>nkStart(l); if ($("nkUp")) $("nkUp").onclick = ()=>nkStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="naka") renderModes(); };
+  }
+
   /* ---------- 分野から えらぶ（ホームの ナビ） ----------
      教材（トピック）ごとに 1まいの カード。カードの「聞く／プリント／アプリ」から 今までの 画面（CATS）を ひらく。
      教材を 足すときは、NAV_TOPICS に 1行 足すだけ。ms は くりかえし学習の 記ろくの 頭の文字 */
@@ -7035,6 +7285,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"seiza",   f:"chishiki", g:"理科", name:"星座", sub:"星座の 形と 名前", t:"ko", print:"seiza", app:"seizaQ", ms:["qz-seiza"]},
     {id:"genso",   f:"chishiki", g:"理科", name:"元素・周期表", sub:"元素記号と なかま", t:"ko", print:"genso", app:"gensoQ", ms:["qz-genso"]},
     {id:"koyomi",  f:"chishiki", g:"生活", name:"脳くんの こよみ車", sub:"旬・行事・天気を 季節の わっかに", t:"eko", print:"koyomiP", app:"koyomiQ", ms:["ky-"]},
+    {id:"naka",    f:"kangae", name:"どれが なかまはずれ？", sub:"4つとも 正解に できる。理由を 言って「だけ」を たしかめる", t:"eko", print:"nakaP", app:"naka", ms:["nk-"]},
     {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
     {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
@@ -7080,6 +7331,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     seiza:"せいざ 星座 星 ほし 理科",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
+    naka:"なかまはずれ 仲間はずれ なかま 仲間 りゆう 理由 みかた 見方 かんがえる 考える クリティカルシンキング てつがくたいわ 哲学対話 くらべる 比べる",
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
     body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
@@ -7201,6 +7453,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
+    if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
