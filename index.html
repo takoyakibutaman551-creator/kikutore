@@ -502,6 +502,17 @@
   .nkrs button b{font-size:17px}.nksay{font-size:16.5px;line-height:1.5}
   .kylist{list-style:none;padding:0;margin:6px 0}.kylist li{padding:5px 0;border-bottom:1px dashed #eee;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.kylist small{color:#999;margin-left:auto}
   .tntip{text-align:center;font-size:13px;color:#6b5b62;margin:4px 12px}.tnok{font-size:14px;color:#2f8a2f;padding:12px}
+  .stmat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:7px;max-width:320px;margin:6px auto;padding:9px;background:#eceff1;border-radius:12px;box-shadow:inset 0 0 0 3px #b0bec5}
+  .stcell{position:relative;aspect-ratio:1/1;background:var(--c);border:none;border-radius:10px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;color:#3c2832;overflow:hidden}
+  .stcell .stnum{background:#fff;border-radius:999px;width:46%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1}
+  .stcell small{font-size:11px;font-weight:700;background:rgba(255,255,255,.85);border-radius:6px;padding:0 4px;margin-top:3px}
+  .stcell:disabled{opacity:1;cursor:default}.stcell.trail{box-shadow:0 0 0 3px #fff inset}.stcell.stnow{box-shadow:0 0 0 4px #3c2832}
+  .stcell.right{box-shadow:0 0 0 4px #2e7d32}.stcell.fix{animation:tnglow .8s ease-in-out infinite alternate;box-shadow:0 0 0 4px #ff6f00}.stcell.bad{opacity:.4}.stcell.put{box-shadow:0 0 0 4px #3c2832 inset}
+  .stnk{width:62%;animation:mmpop .45s ease}.stnk svg{width:100%;height:auto;display:block}
+  .stno{position:absolute;top:4px;left:5px;font-style:normal;font-size:13px;font-weight:800;color:#fff;background:#3c2832;border-radius:999px;min-width:20px;line-height:20px;text-align:center}
+  .stwalk{text-align:center;font-size:16px;line-height:1.7;margin:8px 12px;padding:10px;background:#fff8e1;border-radius:12px;color:#5a4a42}
+  .stmood{display:flex;justify-content:center;gap:6px;margin:10px 0}.stmood button{font-size:30px;padding:6px 8px;border-radius:12px;background:#fff;border:2px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;min-width:54px}.stmood small{font-size:13px}
+  .stmoodr{background:#f3f9ff;border-radius:10px;padding:8px;font-size:15px}
   .tnopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.tnopt span{font-size:13px;min-width:64px}.tnopt button{font-size:13px;padding:6px 10px}.tnopt button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .msdue{background:#fff1e0;border:2px solid #ffb877;border-radius:12px;padding:6px 10px;margin:0 0 8px;font-size:14px;color:#8a4a00}.msdue span{display:block;font-size:11.5px}
   .msnote{background:#f2fbf4;border-radius:10px;padding:6px 10px;font-size:13.5px;color:#2b6b45;line-height:1.6}
@@ -734,7 +745,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.38.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.39.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1006,6 +1017,7 @@ const ICONS = {
   seiza: bg("#e6e9ff")+`<path d="M24 9 l4 9 l9.5 1 l-7 6.5 l2 9.5 l-8.5 -5 l-8.5 5 l2 -9.5 l-7 -6.5 l9.5 -1z" fill="#ffd25e" ${L}/>${face(24,24,.6)}<circle cx="38" cy="36" r="1.8" fill="#8fb3ff"/><circle cx="10" cy="34" r="1.4" fill="#8fb3ff"/>`,
   memo: bg("#fff1e0")+`<rect x="11" y="9" width="22" height="28" rx="3" fill="#fff" ${L}/><path d="M15 16 h14 M15 21 h10" ${L} stroke-width="1.6"/><text x="22" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="#e2668f" font-family="sans-serif">3+5</text><circle cx="35" cy="13" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(35,14,.45)}`,
   kurai: bg("#fff4dc")+`<rect x="6" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><rect x="25" y="16" width="17" height="22" rx="2" fill="#fff" ${L}/><circle cx="14.5" cy="27" r="5.5" fill="#d98b4e" stroke="#9a5a26" stroke-width="1.4"/><circle cx="30.5" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="37" cy="23" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><circle cx="33.5" cy="31" r="3.6" fill="#eef1f4" stroke="#9aa3ad" stroke-width="1.2"/><path d="M6 12 h36" ${L} stroke-width="1.6"/>`,
+  step: bg("#eaf6ff")+`${[0,1,2].map(r=>[0,1,2].map(q=>`<rect x="${8+q*11}" y="${8+r*11}" width="10" height="10" rx="2" fill="${["#ef5350","#ff9800","#fdd835","#f48fb1","#43a047","#4fc3f7","#8e24aa","#1e63c8","#8d6e63"][r*3+q]}" opacity=".85" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M13 35 L24 24 L35 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 4"/><circle cx="35" cy="13" r="4" fill="#ffb3cb" ${L} stroke-width="1.4"/>`,
   tana: bg("#f3ebe4")+`<rect x="8" y="8" width="32" height="32" rx="2" fill="#bcaaa4" ${L}/><path d="M8 18.7 H40 M8 29.3 H40 M18.7 8 V40 M29.3 8 V40" ${L} stroke-width="1.4"/><circle cx="13.4" cy="13.4" r="3.2" fill="#ef5350"/><circle cx="34.6" cy="24" r="3.2" fill="#ffd54f"/><rect x="21" y="31.5" width="6" height="5.5" fill="#42a5f5"/>`,
   area: bg("#e6f0ff")+`${[0,1,2].map(i=>[0,1,2,3].map(j=>`<rect x="${9+j*7.5}" y="${13+i*7.5}" width="6.5" height="6.5" rx="1" fill="${j<2?"#ff8fb1":"#8fc7ff"}" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M9 38 h31" ${L} stroke-width="1.4"/>`,
   sakubun: bg("#fff0f5")+`<rect x="8" y="10" width="11" height="15" rx="2" fill="#ffd1e0" ${L}/><rect x="19" y="10" width="11" height="15" rx="2" fill="#d6e8ff" ${L}/><rect x="30" y="10" width="11" height="15" rx="2" fill="#d6f2e0" ${L}/><path d="M10 32 H38 M10 37 H32" ${L} stroke-width="2"/>`,
@@ -3835,6 +3847,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
+    {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
@@ -3870,11 +3883,15 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
+    {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
     {id:"naka",    kind:"app",    icon:"naka",   name:"脳くんの どれが なかまはずれ？", doc:true, quiz:"naka"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
   const DOCS = [
+    {cat:"stepP", f:"step_mat.pdf", t:"ますめマット（指用・ゆか用カード）と 進め方・きろく用紙", d:"1まいめは テーブルで 指で ふむ A4マット。2〜6まいめは ゆかに ならべる 大きな マスカード9まい（3×3に ならべて テープで とめる）。さいごに 2人組の 進め方と、1日→3日→7日の 定着きろく用紙。"},
+    {cat:"stepP", f:"step_work_mondai.pdf", t:"ますめさんぽ ワーク　問題8まい", d:"上の 道順を 見て おぼえたら、紙を 折って かくし、マットを 歩いてから、下の マスに 歩いた じゅんの 番号を 書きます。3歩 → 8歩・さかさ道まで。"},
+    {cat:"stepP", f:"step_work_kotae.pdf", t:"ますめさんぽ ワーク　こたえ", d:"道順の 番号と 問題の こたえを 赤で。"},
     {cat:"nakaP", f:"naka_mondai.pdf", t:"どれが なかまはずれ？ ワーク　問題6まい", d:"4つの どれを えらんでも「〇〇だけ △△」と 理由が 書けます。4つ ぜんぶの 理由を 書こう。色・形 → くらしの もの → ことばの 字 → 数 →「ほんとうに だけ？」○×。"},
     {cat:"nakaP", f:"naka_kotae.pdf", t:"どれが なかまはずれ？ ワーク　こたえ", d:"理由の れいと ○×の こたえ。4つの 中で その1つだけに あてはまれば、れい と ちがう 理由でも ○です。"},
     {cat:"nakaP", f:"naka_pair.pdf", t:"2人組の 話し方カード・じぶんで 作る 用紙・きろく用紙", d:"「わたしは ○を えらびます。なぜなら…」「ほんとうに だけ？」の 話し方カードと、4つとも 正解に なる 問題を じぶんで 作る 用紙、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
@@ -4276,7 +4293,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (tn){ tnClear(); tn = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (tn){ tnClear(); tn = null; } if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -6704,6 +6721,156 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
 
 
+  /* ---------- 脳くんの ますめさんぽ（道順を おぼえて 歩いて 思い出す） ----------
+     見る → 道を かくす → じぶんで 歩く（立って／すわって 足先で／画面を ゆびで）→ 思い出す 問題。
+     まちがえたら 同じ 歩数・ちがう 形の にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（st-） */
+  const ST_COL = [["あか","#ef5350"],["だいだい","#ff9800"],["きいろ","#fdd835"],["ももいろ","#f48fb1"],["みどり","#43a047"],["みずいろ","#4fc3f7"],["むらさき","#8e24aa"],["あお","#1e63c8"],["ちゃいろ","#8d6e63"]];
+  const ST_LV = [ // [名前, 歩数, まえ f／さかさ r]
+    ["3歩（はじめて）",3,"f"], ["4歩",4,"f"], ["5歩",5,"f"], ["6歩",6,"f"], ["かえり道（さかさに 歩く・4歩）",4,"r"], ["ながい 道（8歩）",8,"f"]];
+  const stId = l => "st-" + (ST_LV[l][2]==="r" ? "r" : "") + ST_LV[l][1];
+  const ST_HOW = {stand:"🧍 立って ゆかの マットを 歩く", sit:"🪑 すわって 足先で マットを ふむ", tap:"👆 画面の マスを ゆびで おす"};
+  const ST_SAY = {count:"「いち、に、さん…」と 数えながら", color:"ふむ マスの 色の 名前を 言いながら", minus:"100から 3ずつ ひきながら（100、97、94…）", none:""};
+  const ST_TIPS = ["「1から 5へ ななめ、つぎは 9」のように、道の 形を ことばに すると おぼえやすいよ",
+    "はじめと おわりの マスを まず おぼえて、あいだを つなぐ 作戦も あるよ",
+    "見ている あいだに、指で 空中に 道を かいてみよう",
+    "ゆっくりで だいじょうぶ。正しく 歩く ほうが 大切だよ"];
+  var st = null;
+  function stOpt(){ const o = loadEx().stOpt || {}; return {how: o.how || "sit", say: o.say || "count", slow: o.slow!=null ? !!o.slow : true, voice: !!o.voice, mood: !!o.mood}; }
+  function stepMenuHTML(){
+    const ex = loadEx(), best = ex.stBest || {}, o = stOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-sto="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("st-")}<div class="qzset"><b>👣 脳くんの ますめさんぽ ― 道順を おぼえて 歩こう</b><p class="qznote">脳くんが 3×3の マスを 歩きます。道順を おぼえたら、道が かくれます。じぶんで 同じ 道を 歩いて、さいごに「どこを 歩いた？」に こたえよう。ゆかや テーブルに おく マットは「プリント」に あります（マットが なくても、画面を 見ながら 足先で ふむ まねで できます）。</p>
+      <div class="qzsteps">${ST_LV.map((l,i)=>`<button data-stl="${i}">Lv${i+1}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge(stId(i))}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>歩き方</span>${seg("how",[["sit","🪑 すわって"],["stand","🧍 立って"],["tap","👆 画面を ゆびで"]])}</div>
+      <div class="tnopt"><span>歩きながら</span>${seg("say",[["count","数える"],["color","色を 言う"],["minus","100から 3ずつ ひく"],["none","なし"]])}</div>
+      <div class="tnopt"><span>見せる 速さ</span>${seg("slow",[[true,"ゆっくり"],[false,"ふつう"]])}</div>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <div class="tnopt"><span>気もちメーター</span>${seg("mood",[[true,"つかう"],[false,"つかわない"]])}</div>
+      <p class="qznote">⚠️ 立って 歩くときは、いすの せや 手すりに つかまれる 場所で。すべらない くつ下・はだしで。ふらついたら すぐ すわって「すわって」に かえよう。<br>「気もちメーター」は、はじめと おわりに いまの 気もちを 1〜5で えらびます（この 端末の 中だけに のこります）。気もちを 切りかえたい ときの 5分にも。</p></div></div>`;
+  }
+  function bindStepMenu(root){
+    root.querySelectorAll("[data-stl]").forEach(b=>b.onclick=()=>stStart(+b.dataset.stl));
+    root.querySelectorAll("[data-sto]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.sto.split(":"); const ex = loadEx();
+      ex.stOpt = Object.assign({}, ex.stOpt, {[k]: (k==="slow"||k==="voice"||k==="mood") ? v==="true" : v}); saveEx(ex); root.innerHTML = stepMenuHTML(); bindStepMenu(root); });
+  }
+  function stClear(){ if (!st) return; (st.tm||[]).forEach(clearTimeout); st.tm = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function stLater(f, ms){ const id = setTimeout(()=>{ if (st) f(); }, ms); st.tm.push(id); }
+  const stNb = c => { const r = Math.floor(c/3), q = c%3, o = []; for (let dr=-1;dr<=1;dr++) for (let dq=-1;dq<=1;dq++){ const R = r+dr, Q = q+dq; if ((dr||dq) && R>=0 && R<3 && Q>=0 && Q<3) o.push(R*3+Q); } return o; };
+  const stShape = p => p.slice(1).map((c,i)=>c-p[i]).join(",");
+  function stRoute(n, not){ // となり（ななめも）の マスへ。同じ マスは 2回 ふまない
+    for (let t=0;t<400;t++){ const p = [rint(0,8)];
+      while (p.length<n){ const nx = stNb(p[p.length-1]).filter(c=>!p.includes(c)); if (!nx.length) break; p.push(nx[rint(0,nx.length-1)]); }
+      if (p.length===n && (!not || (p.join()!==not.join() && stShape(p)!==stShape(not)))) return p; }
+    return [0,1,2,5,4,3,6,7,8].slice(0,n);
+  }
+  function stStart(lv){
+    if (st) stClear(); const o = stOpt();
+    st = Object.assign({lv, n:ST_LV[lv][1], rev:ST_LV[lv][2]==="r", round:0, ok:0, rounds:5, tm:[], path:null, mood0:null}, o);
+    openQuizShell(`👣 ますめさんぽ　Lv${lv+1}`);
+    if (st.mood) stMood(m=>{ st.mood0 = m; stRound(); }, "はじめる 前に。いまの 気もちは どれ？"); else stRound();
+  }
+  const ST_FACE = ["😣","😕","😐","🙂","😄"];
+  function stMood(next, say){
+    $("qzBody").innerHTML = `<div class="qzmascot">${mascotSVG("normal")}</div><div class="qzsay">${say}</div>
+      <div class="stmood">${ST_FACE.map((f,i)=>`<button data-stm="${i+1}">${f}<small>${i+1}</small></button>`).join("")}</div>
+      <p class="qznote" style="text-align:center">1＝つらい　3＝ふつう　5＝とても いい。せいかいは ありません。</p>`;
+    $("qzBody").querySelectorAll("[data-stm]").forEach(b=>b.onclick=()=>next(+b.dataset.stm));
+  }
+  function stMat(cells, opt={}){
+    return `<div class="stmat">${Array.from({length:9},(_,c)=>{ const x = cells[c] || {}, [nm,col] = ST_COL[c];
+      return `<button class="stcell ${x.cls||""}" data-stc="${c}" style="--c:${col}" aria-label="${c+1} ${nm}" ${opt.dis?"disabled":""}>${x.nk?`<span class="stnk">${mascotSVG("happy")}</span><small>${c+1} ${nm}</small>`:`<span class="stnum">${c+1}</span><small>${nm}</small>`}${x.badge?`<i class="stno">${x.badge}</i>`:""}</button>`; }).join("")}</div>`;
+  }
+  function stHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="stSay">${say}</div>
+      <div class="mmprog">${st.round+1} / ${st.rounds}　｜　${st.n}歩${st.rev?"（さかさ）":""}　｜　せいかい ${st.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function stRound(){
+    stClear(); const prev = st.path;
+    st.path = stRoute(st.n, st.review ? prev : null);
+    Object.assign(st, {miss:false, taps:[], phase:"show", q:null, seen:0}); stShow();
+  }
+  function stShow(){
+    const P = st.path, cells = [], wait = st.slow ? 1500 : 950; st.seen++; st.phase = "show";
+    $("qzBody").innerHTML = stHead("脳くんが 歩くよ。道順を よく見てね") + `<div id="stStage">${stMat(cells,{dis:true})}</div><div class="tnact" id="stAct"></div>`;
+    let i = 0;
+    const step = ()=>{
+      if (i < P.length){ const c = P[i]; P.slice(0,i).forEach((p,j)=>cells[p] = {badge:j+1, cls:"trail"}); cells[c] = {nk:true, badge:i+1, cls:"stnow"};
+        $("stStage").innerHTML = stMat(cells,{dis:true}); qzTone([[440+i*55,0,.09]]);
+        const t = `${i+1}歩め：${c+1}（${ST_COL[c][0]}）`; $("stSay").textContent = t; if (st.voice) speak(`${i+1}、${ST_COL[c][0]}`, 1.0);
+        i++; stLater(step, wait); }
+      else stWatch();
+    };
+    stLater(step, 600);
+  }
+  function stWatch(){
+    const P = st.path, cells = []; P.forEach((c,j)=>cells[c] = {badge:j+1, cls:"trail"});
+    $("stStage").innerHTML = stMat(cells,{dis:true});
+    $("stSay").textContent = st.rev ? "おぼえたかな？ こんどは この 道を さかさに 歩くよ" : "おぼえたかな？ 道の 形も 見てね";
+    $("stAct").innerHTML = `<button id="stAgain">👀 もう一度 見る</button><button class="primary" id="stGo">おぼえた！</button>`;
+    $("stAgain").onclick = stShow; $("stGo").onclick = stWalk;
+  }
+  function stWalk(){
+    if (!st || st.phase!=="show") return; st.phase = "walk"; stClear(); qzTone([[400,0,.15],[300,.15,.2]]);
+    const sayT = ST_SAY[st.say], dir = st.rev ? "さかさの 順に（さいごの マスから）" : "同じ 順に";
+    if (st.how==="tap"){ st.taps = []; return stTapAsk(); }
+    $("qzBody").innerHTML = stHead(`道が かくれたよ。${dir} 歩こう`) + `<div id="stStage">${stMat([], {dis:true})}</div>
+      <div class="stwalk"><b>${ST_HOW[st.how]}</b>${sayT?`<br>${sayT}`:""}<br><small>${st.how==="stand"?"⚠️ つかまれる ところで。ふらついたら すわろう":"マットが なければ、画面の マスを 見ながら 足先を うごかそう"}</small></div>
+      <div class="row" style="justify-content:center"><button class="primary big" id="stDone">歩けた！</button></div>`;
+    $("stDone").onclick = stAsk;
+  }
+  function stOrder(){ return st.rev ? st.path.slice().reverse() : st.path; }
+  function stTapAsk(say){
+    const O = stOrder(), cells = []; st.taps.forEach((c,j)=>cells[c] = {badge:j+1, cls:"put"});
+    $("qzBody").innerHTML = stHead(say || `道が かくれたよ。${st.rev?"さかさの 順に（さいごの マスから）":"同じ 順に"} マスを おそう`) + `<div id="stStage">${stMat(cells)}</div>
+      <div class="tnact"><span class="tnseq">${ST_SAY[st.say] ? ST_SAY[st.say] + " おそう" : ""}　（${st.taps.length} / ${O.length}）</span>${st.taps.length?`<button id="stUndo">↩ ひとつ もどす</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-stc]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.stc; if (st.taps.includes(c)) return stTapAsk("同じ マスは 2回 ふまないよ。「↩ ひとつ もどす」で なおせるよ");
+      st.taps.push(c); qzTone([[560+st.taps.length*40,0,.06]]); if (st.taps.length===O.length) return stTapCheck(); stTapAsk(); });
+    if ($("stUndo")) $("stUndo").onclick = ()=>{ st.taps.pop(); stTapAsk(); };
+  }
+  function stTapCheck(){
+    const O = stOrder(), good = st.taps.every((c,i)=>c===O[i]), cells = [];
+    O.forEach((c,j)=>cells[c] = {badge:j+1, cls: st.taps[j]===c ? "right" : "fix"});
+    st.taps.forEach(c=>{ if (!O.includes(c)) cells[c] = {cls:"bad"}; });
+    const k = st.taps.findIndex((c,i)=>c!==O[i]);
+    stResult(good, good ? ["せいかい！ 道順 ばっちり","すごい！ ぜんぶ 同じ 道！","せいかい！ よく おぼえていたね"][st.ok%3]
+      : `おしい！ ${k ? `${k}歩めまで せいかい。` : ""}${k+1}歩めは ${O[k]+1}（${ST_COL[O[k]][0]}）だったよ`, cells);
+  }
+  function stAsk(){
+    st.phase = "ask"; const O = stOrder(), n = O.length;
+    const kinds = ["last"]; if (n>=3) kinds.push("nth","nth"); const kind = kinds[rint(0,kinds.length-1)];
+    const k = kind==="last" ? n : rint(2, n-1);
+    st.q = {k, c:O[k-1]};
+    const lab = st.rev ? "さかさに 歩いたとき、" : "";
+    const say = kind==="last" ? `${lab}さいごに ふんだのは どの マス？` : `${lab}${k}歩めに ふんだのは どの マス？`;
+    $("qzBody").innerHTML = stHead(say) + `<div id="stStage">${stMat([])}</div><p class="qznote" style="text-align:center">マスを おして こたえよう（数字でも 色でも おなじ マスだよ）</p>`;
+    $("qzBody").querySelectorAll("[data-stc]").forEach(b=>b.onclick=()=>{ const c = +b.dataset.stc, good = c===st.q.c, cells = [];
+      O.forEach((p,j)=>cells[p] = {badge:j+1, cls: p===st.q.c ? (good?"right":"fix") : "trail"}); if (!good) cells[c] = Object.assign({}, cells[c], {cls:"bad"});
+      const ans = `${st.q.c+1}（${ST_COL[st.q.c][0]}）`;
+      stResult(good, good ? `せいかい！ ${st.q.k}歩めは ${ans}` : `${st.q.k}歩めは ${ans} だったよ。番号の じゅんに 道を たどってみよう`, cells); });
+  }
+  function stResult(good, msg, cells){
+    st.miss = !good; if (good){ st.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = stHead(msg, good?"dance":"happy") + `<div id="stStage">${stMat(cells,{dis:true})}</div>${good?"":`<p class="tntip">💡 ${ST_TIPS[rint(0,ST_TIPS.length-1)]}</p>`}
+      <div class="row" style="justify-content:center"><button class="primary big" id="stNext">${rvLabel(st)}</button></div>`;
+    $("stNext").onclick = ()=>{ if (rvAdvance(st)) return st.mood ? stMood(m=>stEnd(m), "おつかれさま。いまの 気もちは どれ？") : stEnd(); stRound(); };
+  }
+  function stEnd(mood1){
+    stClear(); const ex = loadEx(); ex.stBest = ex.stBest || {}; const l = st.lv, sc = `${st.ok}/${st.rounds}`;
+    if (!ex.stBest[l] || st.ok > +ex.stBest[l].split("/")[0]) ex.stBest[l] = sc;
+    if (st.mood0 && mood1){ ex.stMood = (ex.stMood||[]).concat([{d:today(), a:st.mood0, b:mood1}]).slice(-30); }
+    saveEx(ex);
+    const perfect = st.ok===st.rounds;
+    const md = st.mood0 && mood1 ? `<p class="stmoodr">気もちメーター：はじめ ${ST_FACE[st.mood0-1]} ${st.mood0} → いま ${ST_FACE[mood1-1]} ${mood1}${mood1>st.mood0?"<br>からだと 頭を うごかして、気もちが 少し かわったね":""}</p>` : "";
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${st.rounds}問中 <b>${st.ok}</b>問 一度で せいかい</p>${md}${msEndHTML(stId(l), st.ok>=st.rounds-1, st.rounds, st.fixes)}
+      <p>ふだんの 道でも「かどを 右、ポストを 左」と 声に 出して 歩くと、道順の 記憶の 練習に なります。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="stAg">🔁 にた問題で もう1セット</button>${l<ST_LV.length-1?`<button id="stUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("stAg").onclick = ()=>stStart(l); if ($("stUp")) $("stUp").onclick = ()=>stStart(l+1); $("qzMenu").onclick = closeQuiz;
+  }
   /* ---------- 脳くんの こよみ車（きせつの わっか） ----------
      旬・行事・天気・生き物を 季節の わっかに わける／順に ならべる／なかまはずれ／いまは いつ？
      まちがえたら 同じ 形の にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（ky-） */
@@ -7258,7 +7425,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kioku",  name:"記憶",           icon:"tana",    sub:"ワーキングメモリ"},
     {id:"chishiki",name:"知識",          icon:"chizu",   sub:"社会・理科"},
     {id:"kangae", name:"考える・対話",   icon:"vsai",    sub:"対戦・やりとり"},
-    {id:"karada", name:"からだと脳",     icon:"body",    sub:"うごいて 答える"},
+    {id:"karada", name:"からだと脳",     icon:"body",    sub:"うごいて 答える・歩いて おぼえる"},
     {id:"sensei", name:"先生・保護者用", icon:"sheets",  sub:"用紙・答え・講師用"},
   ];
   // e＝はじめて　k＝小学生　o＝大人・高齢者
@@ -7289,6 +7456,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
     {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
+    {id:"step",    f:"karada", name:"脳くんの ますめさんぽ", sub:"道順を おぼえて 歩いて 思い出す（すわっても できる）", t:"eko", print:"stepP", app:"stepQ", ms:["st-"]},
     {id:"sheets",  f:"sensei", name:"用紙・答え・講師用", sub:"白紙の 用紙・答え・指導用テキスト", t:"eko", print:"sheets"},
   ];
   const NAV_MODES = [["listen","🎧 聞く","l"],["print","📄 プリント","p"],["app","📱 アプリ","a"]];
@@ -7335,6 +7503,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
     body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
+    step:"ますめ マス ますめさんぽ さんぽ 散歩 あるく 歩く みちじゅん 道順 ステップ きおく 記憶 すわって 座って いす 椅子 デュアルタスク 二重課題 高齢者 体操 足ぶみ きもち 気持ち",
     sheets:"ようし 用紙 こたえ 答え 解答 講師 先生 指導 白紙",
   };
   const navNorm = s => (s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[\s・、。（）()「」]/g, "");
@@ -7454,6 +7623,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
+    if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
