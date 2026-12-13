@@ -488,6 +488,21 @@
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
   .kymemo input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:6px 0;border:2px solid #ffd35c;border-radius:8px}
+  /* 耳で かぞえる */
+  .mirule{text-align:center;font-size:17px;font-weight:700;color:#4a3a48;background:#fff7e0;border:2px solid #ffe08a;border-radius:12px;padding:8px 10px;margin:8px auto;max-width:400px;line-height:1.5}
+  .mirule.sm{font-size:14px;padding:5px 8px}
+  .miword{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#3a2f45;background:#fff;border:3px solid #c5cae9;border-radius:18px;max-width:320px;margin:10px auto;letter-spacing:.04em}
+  .miword.ear{font-size:64px;border-style:dashed;color:#999}.miword.pi{color:#e65100;border-color:#ffb74d;background:#fff3e0;font-size:32px}
+  .mie{font-size:56px;line-height:1.1}
+  .midots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto;max-width:360px;align-items:center}
+  .midots span{width:16px;height:16px;border-radius:50%;border:2px solid #c5cae9;background:#fff}.midots span.on{background:#7986cb;border-color:#7986cb}.misw{font-style:normal;font-size:15px}
+  .mipad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:8px auto}
+  .mipad button{font-size:34px;font-weight:800;padding:12px 0;border-radius:14px;border:3px solid #9fa8da;background:#f5f7ff;color:#283593}
+  .mians{text-align:center;font-size:16px;line-height:1.7;background:#f1f8e9;border:2px solid #aed581;border-radius:12px;padding:8px;margin:8px auto;max-width:400px}
+  .michips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px auto;max-width:420px}
+  .michip{display:inline-flex;flex-direction:column;align-items:center;font-size:16px;font-weight:700;padding:4px 10px;border-radius:999px;border:2px solid #ddd;background:#fff;color:#555;margin:2px}
+  .michip small{font-size:11px;font-weight:600}.michip.a{background:#e8f5e9;border-color:#43a047;color:#1b5e20}.michip.b{background:#e3f2fd;border-color:#1e88e5;color:#0d47a1}
+  .michip.tr{background:#fff3e0;border-color:#fb8c00;color:#e65100}.michip.x{background:#f5f5f5;border-color:#bbb;color:#888;text-decoration:line-through}.michip.pi{background:#fff8e1;border-color:#ffb300;color:#e65100}
   /* どれが なかまはずれ？ */
   .nkgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:8px auto}
   .nkcard{position:relative;min-height:116px;padding:8px 4px 6px;border-radius:14px;background:#fff;border:3px solid #f1c4d4;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a4a42}
@@ -745,7 +760,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.39.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.40.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1008,6 +1023,7 @@ const ICONS = {
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
+  mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
   ijin: bg("#f3ebff")+`<path d="M11 41 q13 -12 26 0" fill="#8fb3ff" ${L}/><circle cx="24" cy="25" r="9" fill="#ffe0c2" ${L}/><path d="M15 22 q9 -10 18 0 q-9 -4 -18 0z" fill="#3b3b4f" ${L} stroke-width="1.4"/><rect x="21.5" y="10" width="5" height="6" rx="2" fill="#3b3b4f" ${L} stroke-width="1.4"/>${face(24,27,.7)}<circle cx="38" cy="12" r="6" fill="#fff" ${L} stroke-width="1.6"/><text x="38" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#e2668f" font-family="sans-serif">?</text>`,
@@ -3848,6 +3864,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
+    {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
@@ -3884,6 +3901,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
+    {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"naka",    kind:"app",    icon:"naka",   name:"脳くんの どれが なかまはずれ？", doc:true, quiz:"naka"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
@@ -3892,6 +3910,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"stepP", f:"step_mat.pdf", t:"ますめマット（指用・ゆか用カード）と 進め方・きろく用紙", d:"1まいめは テーブルで 指で ふむ A4マット。2〜6まいめは ゆかに ならべる 大きな マスカード9まい（3×3に ならべて テープで とめる）。さいごに 2人組の 進め方と、1日→3日→7日の 定着きろく用紙。"},
     {cat:"stepP", f:"step_work_mondai.pdf", t:"ますめさんぽ ワーク　問題8まい", d:"上の 道順を 見て おぼえたら、紙を 折って かくし、マットを 歩いてから、下の マスに 歩いた じゅんの 番号を 書きます。3歩 → 8歩・さかさ道まで。"},
     {cat:"stepP", f:"step_work_kotae.pdf", t:"ますめさんぽ ワーク　こたえ", d:"道順の 番号と 問題の こたえを 赤で。"},
+    {cat:"mimiP", f:"mimi_mondai.pdf", t:"耳で かぞえる ワーク　答える 用紙（聞く 人）", d:"家族や 先生が 台本を 読み、聞く 人が 数を 書きます。Lv1〜Lv5、ぜんぶで 15問。おまけ問題「さいごに 聞こえた ことば」の らんつき。"},
+    {cat:"mimiP", f:"mimi_kotae.pdf", t:"耳で かぞえる ワーク　読み上げ台本と こたえ（読む 人）", d:"読む 人 用。1ことば 1〜2びょうの 間を あけて 読みます。「ピッ」は 手を 2回 たたいても よい。こたえと、まちがえた ときの にた問題つき。"},
+    {cat:"mimiP", f:"mimi_card.pdf", t:"数字カード・あみカード・進め方と きろく用紙", d:"0〜8の 大きな 数字カード（書かずに 見せて 答える）、あみ（なかま）カード、指おり の やり方、1→3→7日の ふくしゅう きろく用紙。"},
     {cat:"nakaP", f:"naka_mondai.pdf", t:"どれが なかまはずれ？ ワーク　問題6まい", d:"4つの どれを えらんでも「〇〇だけ △△」と 理由が 書けます。4つ ぜんぶの 理由を 書こう。色・形 → くらしの もの → ことばの 字 → 数 →「ほんとうに だけ？」○×。"},
     {cat:"nakaP", f:"naka_kotae.pdf", t:"どれが なかまはずれ？ ワーク　こたえ", d:"理由の れいと ○×の こたえ。4つの 中で その1つだけに あてはまれば、れい と ちがう 理由でも ○です。"},
     {cat:"nakaP", f:"naka_pair.pdf", t:"2人組の 話し方カード・じぶんで 作る 用紙・きろく用紙", d:"「わたしは ○を えらびます。なぜなら…」「ほんとうに だけ？」の 話し方カードと、4つとも 正解に なる 問題を じぶんで 作る 用紙、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
@@ -4293,7 +4314,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (tn){ tnClear(); tn = null; } if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (tn){ tnClear(); tn = null; } if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow"); wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -7415,6 +7436,196 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="naka") renderModes(); };
   }
 
+  /* ---------- 脳くんの 耳で かぞえる（ことばの あみ） ----------
+     脳くんが ことばを 読み上げる。ねらいの なかま（くだもの など）だけを 数えて、数字で 答える。
+     にた音の わな・ふたつの あみ・「ピッ」で ねらいが かわる。おまけに「さいごに 聞こえた〇〇は？」。
+     まちがえたら 同じ ルール・ちがう ことばの にた問題（すこし ゆっくり）（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（mi-）。
+     ことば・問題・ルールは すべて この アプリの ための オリジナル */
+  const MI_CAT = {
+    kuda:{n:"くだもの", w:[["りんご","🍎"],["みかん","🍊"],["ぶどう","🍇"],["もも","🍑"],["なし","🍐"],["いちご","🍓"],["バナナ","🍌"],["メロン","🍈"],["すいか","🍉"],["レモン","🍋"],["さくらんぼ","🍒"],["キウイ","🥝"]],
+      trap:[["りんごジュース","くだものの のみもの"],["みかんばこ","はこ"],["ぶどうパン","パン"],["ももいろ","色"],["いちごミルク","のみもの"],["メロンパン","パン"],["すいかわり","あそび"],["レモンティー","のみもの"],["バナナボート","のりもの・あそび"]]},
+    doubu:{n:"どうぶつ", w:[["いぬ","🐶"],["ねこ","🐱"],["うさぎ","🐰"],["ぞう","🐘"],["きりん","🦒"],["さる","🐒"],["くま","🐻"],["ライオン","🦁"],["パンダ","🐼"],["ぶた","🐷"],["うし","🐮"],["うま","🐴"],["ねずみ","🐭"]],
+      trap:[["うしろ","場所の ことば"],["くまで","おちばを あつめる 道具"],["ぞうきん","そうじの 布"],["ねこぜ","せなかの 形"],["いぬごや","いぬの 家"],["ぶたまん","食べもの"],["うまとび","あそび"],["さるすべり","木の 名前"],["ねずみいろ","色"]]},
+    nori:{n:"のりもの", w:[["バス","🚌"],["でんしゃ","🚃"],["ふね","🚢"],["ひこうき","✈️"],["じてんしゃ","🚲"],["タクシー","🚕"],["トラック","🚚"],["しんかんせん","🚄"],["ヨット","⛵"],["パトカー","🚓"],["きゅうきゅうしゃ","🚑"],["ヘリコプター","🚁"]],
+      trap:[["バスタオル","タオル"],["バスてい","のりばの 場所"],["ひこうきぐも","くも"],["でんしゃごっこ","あそび"],["タクシーのりば","のりばの 場所"],["じてんしゃおきば","おく 場所"],["ふねのえ","絵"],["トラックきょうそう","かけっこ"]]},
+    yasai:{n:"やさい", w:[["にんじん","🥕"],["だいこん",""],["キャベツ","🥬"],["トマト","🍅"],["なす","🍆"],["きゅうり","🥒"],["ピーマン","🫑"],["とうもろこし","🌽"],["じゃがいも","🥔"],["たまねぎ","🧅"],["ブロッコリー","🥦"],["ごぼう",""]], trap:[]},
+  };
+  const MI_FILL = [["いす","🪑"],["つくえ",""],["くつ","👟"],["かさ","☂️"],["ぼうし","👒"],["ほん","📕"],["えんぴつ","✏️"],["とけい","⏰"],["はさみ","✂️"],["まくら",""],["めがね","👓"],["ボール","⚽"],["ふうせん","🎈"],["テレビ","📺"],["ラジオ","📻"],["でんわ","☎️"],["ノート","📓"],["てぶくろ","🧤"],["くつした","🧦"],["はブラシ","🪥"],["せっけん","🧼"],["たいこ","🥁"],["ピアノ","🎹"],["ほうき","🧹"],["ふとん",""],["まど",""]];
+  const MI_LV = [ // [名前, せつめい, しゅるい]
+    ["はじめて（6こ）","ことばは 6こ。ひとつの なかまを 数える","one0"],
+    ["ひとつの あみ","ことばは 10こ くらい。ひとつの なかまを 数える","one"],
+    ["にた音の わな","「メロンパン」は くだもの？ にている ことばは 数えない","trap"],
+    ["ふたつの あみ","ふたつの なかまを べつべつに 数える","two"],
+    ["ピッで かわる","「ピッ」が なったら、数える なかまが かわる","sw"],
+  ];
+  const MI_SPD = [["とても ゆっくり",.72,1500],["ゆっくり",.88,1000],["ふつう",1.02,620]];
+  const MI_TIPS = ["指を 1本ずつ おりながら 聞いても いいよ。からだを 使うと 数を わすれにくい",
+    "聞く 前に「くだもの、くだもの」と 心の 中で となえて、あみを はっておこう",
+    "にている ことばは、さいごまで 聞いてから 決めよう。「メロン…パン」なら パンだね",
+    "ピッの あとは、あみを かけかえる。前の なかまは もう 数えないよ",
+    "まちがえても だいじょうぶ。どこで 数が ずれたか、下の ことばを 見て たしかめよう"];
+  var mi = null;
+  function miOpt(){ const o = loadEx().miOpt || {}; return {spd: o.spd!=null ? +o.spd : 1, show: o.show || "none", bonus: o.bonus!==false}; }
+  const miShuf = a => { const b = a.slice(); for (let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]]; } return b; };
+  const miOne = a => a[Math.floor(Math.random()*a.length)];
+  const miR = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+  function miMenuHTML(){
+    const ex = loadEx(), best = ex.miBest || {}, o = miOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-mio="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("mi-")}<div class="qzset"><b>${icon("mimi",26)} 脳くんの 耳で かぞえる ― ことばの あみ</b><p class="qznote">脳くんが ことばを 読み上げます。きょうの「あみ」（くだもの・どうぶつ など）に 入る ことばだけを 数えて、数字で 答えよう。1セット 5問・5分 くらい。<br>まちがえたら、すぐに にた問題（すこし ゆっくり）。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${MI_LV.map((l,i)=>`<button data-mil="${i}">Lv${i+1}　${l[0]}<small>${l[1]}</small>${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("mi-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読む 速さ</span>${seg("spd",MI_SPD.map((s,i)=>[i,s[0]]))}</div>
+      <div class="tnopt"><span>画面に</span>${seg("show",[["none","出さない（耳だけ）"],["word","字を 出す"],["pic","字と 絵を 出す"]])}</div>
+      <div class="tnopt"><span>おまけ問題</span>${seg("bonus",[[true,"あり（さいごの ことば）"],[false,"なし"]])}</div>
+      <p class="qznote">はじめての 人・高齢の 方は「とても ゆっくり」から。「字と 絵」は ことばの 意味を たしかめながら できます。なれたら「耳だけ」に しよう（耳の 力が いちばん きたえられます）。<br>👂 音が 聞こえるか、先に たしかめよう：<button class="mini" id="miTest">🔊 ためしに 聞く</button></p></div></div>`;
+  }
+  function bindMimiMenu(root){
+    root.querySelectorAll("[data-mil]").forEach(b=>b.onclick=()=>miStart(+b.dataset.mil));
+    root.querySelectorAll("[data-mio]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.mio.split(":"); const ex = loadEx();
+      ex.miOpt = Object.assign({}, ex.miOpt, {[k]: k==="spd" ? +v : k==="bonus" ? v==="true" : v}); saveEx(ex); root.innerHTML = miMenuHTML(); bindMimiMenu(root); });
+    const t = root.querySelector("#miTest"); if (t) t.onclick = ()=>{ const o = miOpt(); speak("りんご、いす、ねこ。聞こえたかな？", MI_SPD[o.spd][1]); };
+  }
+  function miStart(lv){
+    const o = miOpt(); if (!window.speechSynthesis && o.show==="none") o.show = "word";
+    mi = Object.assign({lv, kind:MI_LV[lv][2], round:0, ok:0, rounds:5, gen:0, cats:null, last:null}, o);
+    openQuizShell(`👂 耳で かぞえる　Lv${lv+1}`); miRound();
+  }
+  /* 問題を 作る：items = [{w, e, c:"A"|"B"|"trap"|"", sw:true(ピッ)}] */
+  function miMake(){
+    const k = mi.kind, keys = Object.keys(MI_CAT), trapKeys = keys.filter(x=>MI_CAT[x].trap.length);
+    let A, B = null;
+    if (mi.review && mi.cats){ [A, B] = mi.cats; }
+    else { A = miOne(k==="trap" ? trapKeys : keys.filter(x=>!mi.last || x!==mi.last[0] || keys.length<2)); if (k==="two"||k==="sw") B = miOne(keys.filter(x=>x!==A)); }
+    mi.cats = [A, B];
+    const take = (arr, n, not) => miShuf(arr.filter(x=>!(not||[]).includes(x[0]))).slice(0, n);
+    const it = (x, c) => ({w:x[0], e:x[1]||"", c});
+    let items = [], ans, sub = null;
+    if (k==="one0" || k==="one" || k==="trap"){
+      const n = k==="one0" ? 6 : k==="one" ? miR(9,10) : miR(10,11), t = k==="one0" ? miR(2,3) : k==="one" ? miR(2,5) : miR(2,4), tr = k==="trap" ? miR(2,3) : 0;
+      items = take(MI_CAT[A].w, t).map(x=>it(x,"A")).concat(take(MI_CAT[A].trap, tr).map(x=>({w:x[0], e:"", c:"trap", why:x[1]})), take(MI_FILL, n-t-tr).map(x=>it(x,"")));
+      items = miShuf(items); ans = t;
+      if (k==="trap" && items[0].c==="trap") items.push(items.shift());   // わなは さいしょに しない
+    } else if (k==="two"){
+      const n = miR(10,12), a = miR(1,4), b = miR(1,4);
+      items = miShuf(take(MI_CAT[A].w, a).map(x=>it(x,"A")).concat(take(MI_CAT[B].w, b).map(x=>it(x,"B")), take(MI_FILL, n-a-b).map(x=>it(x,""))));
+      ans = [a, b];
+    } else {   // sw：前半は A、ピッの あとは B
+      const a = miR(1,3), b = miR(1,3), dB = miR(0,1), dA = miR(0,1), n1 = miR(5,6), n2 = miR(5,6);
+      const As = take(MI_CAT[A].w, a+dA), Bs = take(MI_CAT[B].w, b+dB), F = take(MI_FILL, n1+n2);
+      const p1 = miShuf(As.slice(0,a).map(x=>it(x,"A")).concat(Bs.slice(b).map(x=>it(x,"xB")), F.slice(0, Math.max(1,n1-a-dB)).map(x=>it(x,""))));
+      const p2 = miShuf(Bs.slice(0,b).map(x=>it(x,"B")).concat(As.slice(a).map(x=>it(x,"xA")), F.slice(n1, n1+Math.max(1,n2-b-dA)).map(x=>it(x,""))));
+      p2[0].sw = true; items = p1.concat(p2); ans = a + b; sub = [a, b];
+    }
+    mi.last = mi.cats;
+    /* おまけ：さいごに 聞こえた〇〇は？ */
+    let bonus = null;
+    if (mi.bonus){
+      const bc = k==="sw" ? "B" : k==="two" ? miOne(["A","B"]) : "A", cat = bc==="A" ? A : B, heard = items.filter(x=>x.c===bc).map(x=>x.w);
+      if (heard.length){
+        const right = heard[heard.length-1], earlier = heard.slice(0,-1), unheard = MI_CAT[cat].w.map(x=>x[0]).filter(w=>!items.some(y=>y.w===w));
+        const opts = [right].concat(miShuf(earlier).slice(0,1)); while (opts.length<3) opts.push(unheard.splice(Math.floor(Math.random()*unheard.length),1)[0]);
+        bonus = {cat, right, opts:miShuf(opts)};
+      }
+    }
+    return {items, ans, sub, bonus, A, B};
+  }
+  const miRule = q => mi.kind==="two" ? `「${MI_CAT[q.A].n}」と「${MI_CAT[q.B].n}」を べつべつに 数えてね`
+    : mi.kind==="sw" ? `はじめは「${MI_CAT[q.A].n}」。🔔ピッが なったら「${MI_CAT[q.B].n}」を 数えてね（ぜんぶで いくつ？）`
+    : mi.kind==="trap" ? `「${MI_CAT[q.A].n}」だけ 数えてね。にている ことば（わな）に 気をつけて`
+    : `「${MI_CAT[q.A].n}」は いくつ あるかな？`;
+  function miHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="miSay">${say}</div>
+      <div class="mmprog">${mi.round+1} / ${mi.rounds}　｜　せいかい ${mi.ok}${rv?"　｜　🔁 にた問題（ゆっくり）":""}</div>`;
+  }
+  function miRound(){
+    mi.gen++; Object.assign(mi, {miss:false, replay:0, step:0, got:[]});
+    mi.q = miMake();
+    const q = mi.q;
+    $("qzBody").innerHTML = miHead(`きょうの あみは <b>${q.B && mi.kind==="sw" ? MI_CAT[q.A].n+" → "+MI_CAT[q.B].n : q.B ? MI_CAT[q.A].n+" と "+MI_CAT[q.B].n : MI_CAT[q.A].n}</b>`)
+      + `<div class="mirule">${miRule(q)}</div><p class="tntip">💡 ${miOne(MI_TIPS)}</p>
+      <div class="row" style="justify-content:center"><button class="primary big" id="miGo">▶ 聞く</button></div>`;
+    $("miGo").onclick = ()=>miPlay();
+  }
+  function miSpd(){ const s = MI_SPD[Math.max(0, mi.spd - (mi.review ? 1 : 0))]; return {rate:s[1], gap:s[2] + (mi.review && mi.spd===0 ? 300 : 0)}; }
+  const miWait = ms => new Promise(r=>setTimeout(r, ms));
+  async function miPlay(){
+    const g = ++mi.gen, q = mi.q, sp = miSpd(), alive = () => mi && mi.gen===g;
+    const dots = i => `<div class="midots">${q.items.map((x,j)=>`${x.sw?`<i class="misw">🔔</i>`:""}<span class="${j<i?"on":""}"></span>`).join("")}</div>`;
+    const card = x => mi.show==="none" ? `<div class="miword ear">👂</div>` : `<div class="miword">${mi.show==="pic" && x.e ? `<span class="mie">${x.e}</span>` : ""}${x.w}</div>`;
+    $("qzBody").innerHTML = miHead("よく 聞いてね…") + `<div class="mirule sm">${miRule(q)}</div><div id="miStage"><div class="miword ear">👂</div></div><div id="miDots">${dots(0)}</div>`;
+    await speak(mi.kind==="sw" ? `はじめは、${MI_CAT[q.A].n}。` : mi.kind==="two" ? `${MI_CAT[q.A].n}と、${MI_CAT[q.B].n}。` : `${MI_CAT[q.A].n}。`, sp.rate);
+    if (!alive()) return; await miWait(700);
+    for (let i=0; i<q.items.length; i++){
+      if (!alive()) return; const x = q.items[i];
+      if (x.sw){ $("miStage").innerHTML = `<div class="miword pi">🔔 ピッ！</div>`; qzTone([[1320,0,.18],[1320,.25,.18]]); await miWait(900); if (!alive()) return;
+        if (mi.show!=="none"){ $("miStage").innerHTML = `<div class="miword pi">${MI_CAT[q.B].n}に かわった！</div>`; await miWait(700); } }
+      $("miStage").innerHTML = card(x); $("miDots").innerHTML = dots(i+1);
+      await speak(x.w, sp.rate); if (!alive()) return;
+      await miWait(sp.gap);
+    }
+    if (!alive()) return; mi.step = 0; miAsk();
+  }
+  function miPad(label){
+    return `<div class="mirule">${label}</div><div class="mipad">${Array.from({length:9},(_,i)=>`<button data-mip="${i}">${i}</button>`).join("")}</div>`;
+  }
+  function miAsk(){
+    const q = mi.q, k = mi.kind;
+    const label = k==="two" ? (mi.step===0 ? `「${MI_CAT[q.A].n}」は いくつ？` : `「${MI_CAT[q.B].n}」は いくつ？`)
+      : k==="sw" ? `ピッの 前の「${MI_CAT[q.A].n}」と ピッの あとの「${MI_CAT[q.B].n}」、ぜんぶで いくつ？` : `「${MI_CAT[q.A].n}」は いくつ あった？`;
+    $("qzBody").innerHTML = miHead(mi.step===0 ? "いくつ あったかな？" : "つぎは こっち")
+      + miPad(label) + (mi.replay ? "" : `<div class="row" style="justify-content:center"><button id="miRe">🔁 もう1回 聞く（1回だけ）</button></div>`);
+    $("qzBody").querySelectorAll("[data-mip]").forEach(b=>b.onclick=()=>{ qzTone([[600,0,.05]]); mi.got.push(+b.dataset.mip);
+      if (k==="two" && mi.step===0){ mi.step = 1; return miAsk(); }
+      if (mi.q.bonus) return miBonus(); miResult(); });
+    if ($("miRe")) $("miRe").onclick = ()=>{ mi.replay = 1; mi.got = []; mi.step = 0; miPlay(); };
+    speak(label.replace(/[「」]/g,""), MI_SPD[mi.spd][1]);
+  }
+  function miBonus(){
+    const b = mi.q.bonus;
+    $("qzBody").innerHTML = miHead("おまけの 1問") + `<div class="mirule">さいごに 聞こえた「${MI_CAT[b.cat].n}」は どれ？</div>
+      <div class="nkrs">${b.opts.map(o=>`<button data-mib="${o}"><b>${o}</b></button>`).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-mib]").forEach(x=>x.onclick=()=>{ mi.bAns = x.dataset.mib; miResult(); });
+    speak(`さいごに 聞こえた ${MI_CAT[b.cat].n}は どれ？`, MI_SPD[mi.spd][1]);
+  }
+  function miResult(){
+    const q = mi.q, k = mi.kind, A = MI_CAT[q.A].n, B = q.B ? MI_CAT[q.B].n : "";
+    const cOk = k==="two" ? (mi.got[0]===q.ans[0] && mi.got[1]===q.ans[1]) : mi.got[0]===q.ans;
+    const bOk = !q.bonus || mi.bAns===q.bonus.right, good = cOk && bOk;
+    mi.miss = !good; if (good){ mi.ok++; qzTone([[660,0,.1],[880,.08,.15]]); } else qzTone([[440,0,.12],[392,.12,.18]]);
+    const lst = c => q.items.filter(x=>x.c===c).map(x=>x.w).join("・");
+    const ansTxt = k==="two" ? `${A} <b>${q.ans[0]}</b>こ（${lst("A")}）、${B} <b>${q.ans[1]}</b>こ（${lst("B")}）`
+      : k==="sw" ? `ピッの 前の ${A} <b>${q.sub[0]}</b>こ（${lst("A")}）＋ ピッの あとの ${B} <b>${q.sub[1]}</b>こ（${lst("B")}）＝ <b>${q.ans}</b>こ`
+      : `${A}は <b>${q.ans}</b>こ（${lst("A")}）`;
+    const yours = k==="two" ? `${mi.got[0]}こ と ${mi.got[1]}こ` : `${mi.got[0]}こ`;
+    const chip = x => { const cls = x.c==="A" ? "a" : x.c==="B" ? "b" : x.c==="trap" ? "tr" : x.c ? "x" : "";
+      const tag = x.c==="trap" ? `<small>わな：${x.why}</small>` : x.c==="xA" ? `<small>ピッの あと（数えない）</small>` : x.c==="xB" ? `<small>ピッの 前（数えない）</small>` : "";
+      return `${x.sw?`<span class="michip pi">🔔ピッ</span>`:""}<span class="michip ${cls}">${x.w}${tag}</span>`; };
+    const say = good ? miOne(["⭕ せいかい！ よく 聞けたね","⭕ ばっちり！ 耳の あみに ぜんぶ かかったね","⭕ せいかい！ さいごまで 集中できたね"])
+      : !cOk ? `🤔 おしい！ ${yours} と 答えたね。下の ことばで たしかめよう` : `🤔 数は せいかい！ おまけは「${q.bonus.right}」だったよ`;
+    $("qzBody").innerHTML = miHead(say, good?"dance":"oops")
+      + `<div class="mians">${ansTxt}${q.bonus?`<br>さいごの ${MI_CAT[q.bonus.cat].n}：<b>${q.bonus.right}</b> ${bOk?"⭕":"（あなた："+mi.bAns+"）"}`:""}</div>
+      <div class="michips">${q.items.map(chip).join("")}</div>
+      <p class="qznote" style="text-align:center"><span class="michip a">${A}</span>${B?`<span class="michip b">${B}</span>`:""}${k==="trap"?`<span class="michip tr">わな</span>`:""} ＝ 色の ついた ことば</p>
+      ${good ? "" : `<p class="tntip">💡 ${miOne(MI_TIPS)}</p>`}
+      <div class="row" style="justify-content:center"><button class="primary big" id="miNext">${rvLabel(mi)}</button></div>`;
+    speak(say.replace(/[⭕🤔]/g,"").replace(/。.*$/,""), MI_SPD[mi.spd][1]);
+    $("miNext").onclick = ()=>{ try { speechSynthesis.cancel(); } catch(e){} if (rvAdvance(mi)) return miEnd(); miRound(); };
+  }
+  function miEnd(){
+    const ex = loadEx(); ex.miBest = ex.miBest || {}; const l = mi.lv, sc = `${mi.ok}/${mi.rounds}`;
+    if (!ex.miBest[l] || mi.ok > +ex.miBest[l].split("/")[0]) ex.miBest[l] = sc; saveEx(ex);
+    const perfect = mi.ok===mi.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${mi.rounds}問中 <b>${mi.ok}</b>問 せいかい</p>${msEndHTML("mi-"+l, mi.ok>=mi.rounds-1, mi.rounds, mi.fixes)}
+      <p>家でも できるよ。家族に ことばを 10こ 読んでもらって「どうぶつは いくつ？」。テレビや ラジオで「天気」と いう ことばが 何回 出るか 数えるのも 耳の トレーニングに なるよ。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="miAgain">🔁 にた問題で もう1セット</button>${l<MI_LV.length-1?`<button id="miUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("miAgain").onclick = ()=>miStart(l); if ($("miUp")) $("miUp").onclick = ()=>miStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="mimi") renderModes(); };
+  }
+
   /* ---------- 分野から えらぶ（ホームの ナビ） ----------
      教材（トピック）ごとに 1まいの カード。カードの「聞く／プリント／アプリ」から 今までの 画面（CATS）を ひらく。
      教材を 足すときは、NAV_TOPICS に 1行 足すだけ。ms は くりかえし学習の 記ろくの 頭の文字 */
@@ -7431,6 +7642,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   // e＝はじめて　k＝小学生　o＝大人・高齢者
   const NAV_TOPICS = [
     {id:"kiki",    f:"kiku",   name:"聞いて 書き写す", sub:"数字・ひらがな・ことばを 聞いて 書く", t:"eko", listen:"listen"},
+    {id:"mimi",    f:"kiku",   name:"脳くんの 耳で かぞえる", sub:"なかまの ことばだけ 聞いて 数える・にた音の わな・ピッで ルールが かわる", t:"eko", print:"mimiP", app:"mimiQ", ms:["mi-"]},
     {id:"tenbyo",  f:"kiku",   name:"見てうつす・点つなぎ", sub:"お手本を 見て 点を つなぐ", t:"eko", print:"tenbyo"},
     {id:"calc",    f:"keisan", g:"たし算・ひき算・暗算", name:"計算れんしゅう", sub:"読み上げ計算・百ます・工夫して解く・暗算クイズ", t:"ko", listen:"calc", print:"calcP", app:"calcQ", ms:["qz-calc_"]},
     {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
@@ -7499,6 +7711,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     seiza:"せいざ 星座 星 ほし 理科",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
+    mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
     naka:"なかまはずれ 仲間はずれ なかま 仲間 りゆう 理由 みかた 見方 かんがえる 考える クリティカルシンキング てつがくたいわ 哲学対話 くらべる 比べる",
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
@@ -7622,6 +7835,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
+    if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
