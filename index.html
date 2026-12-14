@@ -488,6 +488,15 @@
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
   .kymemo input{width:100%;box-sizing:border-box;font-size:16px;padding:8px;margin:6px 0;border:2px solid #ffd35c;border-radius:8px}
+  /* めもり あて */
+  .mrq{text-align:center;font-size:18px;line-height:1.6;color:#3c2832;margin:4px auto 2px;max-width:460px}
+  .mrq .mrbig{font-size:30px;color:#c2185b}.mrq .ogfrac{font-size:26px;color:#c2185b}.mrq .mini{vertical-align:middle}
+  .mrbox{max-width:620px;margin:4px auto;background:#fffdf7;border:2px solid #f3e3c3;border-radius:14px;padding:4px 2px}
+  .mrsvg{display:block;width:100%;height:auto;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .mrnudge{display:flex;justify-content:center;gap:8px;margin:10px auto;max-width:460px}
+  .mrnudge button{font-size:20px;padding:12px 0;min-width:52px;border-radius:14px;background:#fff;border:2px solid #f1c4d4}
+  .mrnudge button.primary{flex:1;font-size:20px;font-weight:800;background:#ff8fb1;color:#fff;border-color:#ff8fb1}
+  .mrnudge button:disabled{opacity:.45}
   /* 耳で かぞえる */
   .mirule{text-align:center;font-size:17px;font-weight:700;color:#4a3a48;background:#fff7e0;border:2px solid #ffe08a;border-radius:12px;padding:8px 10px;margin:8px auto;max-width:400px;line-height:1.5}
   .mirule.sm{font-size:14px;padding:5px 8px}
@@ -760,7 +769,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.40.1　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.41.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1023,6 +1032,7 @@ const ICONS = {
   kokugo: bg("#ffe6e6")+`<rect x="12" y="10" width="24" height="29" rx="3" fill="#fff" ${L}/><path d="M12 16 h24" ${L} stroke-width="1.6"/><text x="24" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#e0567f" font-family="sans-serif">あ</text><g transform="rotate(30 37 30)"><rect x="34" y="22" width="5" height="14" rx="1" fill="#7cc6ff" ${L} stroke-width="2"/><path d="M34 36 l2.5 4 l2.5 -4" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   vs: bg("#fff0d9")+`<circle cx="15" cy="21" r="8" fill="#ffb3cb" ${L}/>${face(15,22,.6)}<circle cx="33" cy="21" r="8" fill="#9fd8ff" ${L}/>${face(33,22,.6)}<text x="24" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#e0567f" font-family="sans-serif">VS</text><path d="M21 9 l3 -4 l3 4" fill="none" ${L} stroke-width="1.6"/>`,
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
+  memori: bg("#e9f7ef")+`<path d="M8 32 H40" ${L}/><path d="M8 27 V37 M40 27 V37" ${L}/><path d="M16 30 V34 M24 30 V34 M32 30 V34" ${L} stroke-width="1.6"/><path d="M28 32 V11" ${L} stroke-width="2"/><path d="M28 11 L38 14.5 L28 18Z" fill="#ff8fb1" ${L} stroke-width="1.8"/>`,
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
@@ -3872,6 +3882,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
+    {id:"memoriP", kind:"print",  icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true},
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
@@ -3901,6 +3912,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"battle",  kind:"app",    icon:"vs",     name:"対戦する", doc:true, quiz:"battle"},
     {id:"kurai",   kind:"app",    icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算）", doc:true, quiz:"kurai"},
     {id:"origami", kind:"app",    icon:"origami", name:"折り紙で分数", doc:true, quiz:"origami"},
+    {id:"memori",  kind:"app",    icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true, quiz:"memori"},
     {id:"wari",    kind:"app",    icon:"wari",    name:"おみせの わりびきシール", doc:true, quiz:"wari"},
     {id:"kanji",   kind:"app",    icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true, quiz:"kanji"},
     {id:"gacha",   kind:"app",    icon:"sakubun", name:"三つのことば ガチャ（作文）", doc:true, quiz:"gacha"},
@@ -3918,6 +3930,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"stepP", f:"step_mat.pdf", t:"ますめマット（指用・ゆか用カード）と 進め方・きろく用紙", d:"1まいめは テーブルで 指で ふむ A4マット。2〜6まいめは ゆかに ならべる 大きな マスカード9まい（3×3に ならべて テープで とめる）。さいごに 2人組の 進め方と、1日→3日→7日の 定着きろく用紙。"},
     {cat:"stepP", f:"step_work_mondai.pdf", t:"ますめさんぽ ワーク　問題8まい", d:"上の 道順を 見て おぼえたら、紙を 折って かくし、マットを 歩いてから、下の マスに 歩いた じゅんの 番号を 書きます。3歩 → 8歩・さかさ道まで。"},
     {cat:"stepP", f:"step_work_kotae.pdf", t:"ますめさんぽ ワーク　こたえ", d:"道順の 番号と 問題の こたえを 赤で。"},
+    {cat:"memoriP", f:"memori_mondai.pdf", t:"めもり あて ワーク　問題6まい", d:"0〜10・0〜100・0〜1000・ものさし（ヒントの めもり 1つ）・だいたい計算・小数と分数 を 1まいずつ。線の 上に ↓を 書き入れる。さいごに「どうやって 見当を つけた？」の らん。"},
+    {cat:"memoriP", f:"memori_kotae.pdf", t:"めもり あて ワーク　こたえ", d:"正しい 場所を 赤い ▲で。ゆるす はば（このくらい ずれても 合格）を うすい 赤で しめします。"},
+    {cat:"memoriP", f:"memori_seikatsu.pdf", t:"くらしの だいたい ノート（大人・高齢の 方・回復の とちゅうの 方）", d:"買いもの・時間・歩いた きょりを、先に 線の 上で 見当 → あとで 本当の 数と くらべる。金額は 書かずに 線だけで 考えても よい。"},
     {cat:"mimiP", f:"mimi_mondai.pdf", t:"耳で かぞえる ワーク　答える 用紙（聞く 人）", d:"家族や 先生が 台本を 読み、聞く 人が 数を 書きます。Lv1〜Lv5、ぜんぶで 15問。おまけ問題「さいごに 聞こえた ことば」の らんつき。"},
     {cat:"mimiP", f:"mimi_kotae.pdf", t:"耳で かぞえる ワーク　読み上げ台本と こたえ（読む 人）", d:"読む 人 用。1ことば 1〜2びょうの 間を あけて 読みます。「ピッ」は 手を 2回 たたいても よい。こたえと、まちがえた ときの にた問題つき。"},
     {cat:"mimiP", f:"mimi_card.pdf", t:"数字カード・あみカード・進め方と きろく用紙", d:"0〜8の 大きな 数字カード（書かずに 見せて 答える）、あみ（なかま）カード、指おり の やり方、1→3→7日の ふくしゅう きろく用紙。"},
@@ -5740,6 +5755,191 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       <div class="row" style="justify-content:center"><button class="primary" id="wrAgain">🔁 にた問題で もう1セット</button>${l<WR_LV.length-1?`<button id="wrUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
     if (perfect) confetti();
     $("wrAgain").onclick = ()=>wrStart(l); if ($("wrUp")) $("wrUp").onclick = ()=>wrStart(l+1); $("qzMenu").onclick = closeQuiz;
+  }
+
+  /* ---------- 脳くんの めもり あて（数直線で だいたいを 当てる） ----------
+     両はしに 数が ある 線の 上に、数の 場所を 旗で しめす。計算は 先に「だいたい」の 場所に 旗を 立ててから、正しい 答えを 入れる。
+     ずれが 大きいと、その場で にた問題（rvLabel / rvAdvance）。合格は 日を あけて 4回で 定着（mm-）。
+     問題・線・ことばは すべて この アプリの ための オリジナル */
+  const MR_LV = [ // [id, 名前, せつめい]
+    ["p10","0〜10","めもりを 数えて 場所を 当てる"],
+    ["p20","0〜20","5ずつの めもりを たよりに"],
+    ["p100","0〜100","10ずつの めもり。さいごの 2問は ヒントの めもり 1つだけ"],
+    ["p1000","0〜1000","大きな 数。まん中（500）を 考えよう"],
+    ["c100","だいたい計算（2けた）","先に だいたいの 場所に 旗、あとで きちんと 計算"],
+    ["c1000","だいたい いくら？（買いもの）","2つ かうと だいたい いくら？"],
+    ["dec","小数（0〜1）","0.1が 10こで 1"],
+    ["frac","分数（0〜1）","1を いくつに 分けた いくつぶん？"],
+    ["mix","5分コース（まぜて）","めもりの的 4問・ものさし 2問・だいたい計算 2問"],
+  ];
+  const MR_GOODS = [["パン",98,248],["ぎゅうにゅう",148,228],["たまご",198,298],["とうふ",58,128],["バナナ",98,198],["お茶",88,158],["ノート",118,248],["せっけん",98,198],["りんご",128,258],["おべんとう",398,598],["はブラシ",158,298],["のり",198,398],["みかん",198,398],["ヨーグルト",98,178]];
+  const MR_TIPS = ["まず まん中を 見つけよう。まん中より 大きい？ 小さい？",
+    "めもりが 少ない ときは、線を 心の 中で 2つ・4つに 分けてみよう",
+    "だいたい計算は、数を きりの よい 数（10・100）に してから たすと はやいよ",
+    "旗は 指で ひっぱって うごかせる。◀ ▶ で こまかく なおせるよ",
+    "ずれても だいじょうぶ。正しい 場所との ずれを 見ると、つぎは もっと 近づくよ"];
+  let mro = null;
+  function mrOpt(){ const o = loadEx().mrOpt || {}; return {wide: !!o.wide}; }
+  const mrGcd = (a,b) => b ? mrGcd(b, a%b) : a;
+  function mrTxt(q, v){   // 線の 上の 字
+    if (q.k==="frac"){ if (v<=0) return "0"; if (v>=1) return "1"; for (const d of [2,3,4,5,6,8,10]){ const n = Math.round(v*d); if (Math.abs(n/d-v)<1e-6){ const g = mrGcd(n,d); return `${n/g}/${d/g}`; } } }
+    return q.k==="dec" ? String(+v.toFixed(2)) : String(Math.round(v));
+  }
+  function mrHTML(q, v){ const t = mrTxt(q, v); if (t.includes("/")){ const [n,d] = t.split("/"); return ogFrac(n, d); } return t; }
+  function mrSay(q, v){ const t = mrTxt(q, v); if (t.includes("/")){ const [n,d] = t.split("/"); return `${d}ぶんの${n}`; } return t; }
+  function mrLine(k, mono){
+    const L = {p10:{lo:0,hi:10,tk:1,tol:.5}, p20:{lo:0,hi:20,tk:5,tol:1}, p100:{lo:0,hi:100,tk:10,tol:4}, p1000:{lo:0,hi:1000,tk:100,tol:40},
+      c100:{lo:0,hi:200,tk:10,tol:15,lab:[100]}, c1000:{lo:0,hi:1000,tk:100,tol:60,lab:[500]}, dec:{lo:0,hi:1,tk:.1,tol:.05}, frac:{lo:0,hi:1,tk:0,tol:.05}}[k];
+    const o = Object.assign({ticks:[], labels:(L.lab||[]).slice(), hint:null, mono}, L);
+    if (mono){ o.tol = L.tol*1.4; o.hint = {p10:5, p20:10, p100:[50,25,75][rint(0,2)], p1000:[500,250,750][rint(0,2)], dec:.5, frac:.5}[k]; }
+    else if (L.tk) for (let x=L.lo+L.tk; x<L.hi-1e-9; x+=L.tk) o.ticks.push(+x.toFixed(4));
+    if (mrOpt().wide) o.tol *= 1.5;
+    o.step = (o.hi-o.lo)/100; return o;
+  }
+  /* 問題を 作る。review の ときは 同じ 線・にた 大きさの 数 */
+  function mrGen(id, bi, last, review){
+    let k = id, mono = false;
+    if (id==="mix"){ k = bi<6 ? "p100" : "c100"; mono = bi>=4 && bi<6; }
+    else if (!id.startsWith("c")) mono = bi>=4;
+    if (review && last){ k = last.k; mono = last.mono; }
+    const q = Object.assign({k, type:k.startsWith("c")?"calc":"place"}, mrLine(k, mono)), span = q.hi-q.lo;
+    const good = v => !last || (v!==last.v && (!review || Math.abs(v-last.v) <= span*.3));
+    for (let t=0;t<300;t++){
+      if (q.type==="place"){
+        let v, n, d;
+        if (k==="p10") v = rint(1,9);
+        else if (k==="p20") v = rint(1,19);
+        else if (k==="p100") v = rint(3,97);
+        else if (k==="p1000") v = rint(3,97)*10;
+        else if (k==="dec") v = rint(1,9)/10;
+        else { [n,d] = [[1,2],[1,4],[3,4],[1,3],[2,3],[1,5],[2,5],[3,5],[4,5],[1,8],[3,8],[5,8],[7,8],[1,10],[7,10]][rint(0,14)]; v = n/d; }
+        if (q.hint!=null && Math.abs(v-q.hint)<1e-9) continue;
+        if ((k==="p100" && v%10===0) || (k==="p1000" && v%100===0) || (k==="p20" && !mono && v%5===0 && t<200)) continue;
+        if (!good(v)) continue;
+        if (k==="frac" && !mono) for (let i=1;i<d;i++) q.ticks.push(i/d);
+        q.v = v; q.qh = `<b class="mrbig">${mrHTML(q,v)}</b> は どこ？`; q.sp = `${mrSay(q,v)}は どこ？`; return q;
+      }
+      if (k==="c100"){
+        const plus = rint(0,2)>0, a = plus ? rint(12,98) : rint(61,189), b = plus ? rint(12,98) : rint(12,a-12), v = plus ? a+b : a-b;
+        if (v>195 || v<5 || a%10===0 || b%10===0 || !good(v)) continue;
+        const ra = Math.round(a/10)*10, rb = Math.round(b/10)*10, op = plus ? "＋" : "−";
+        Object.assign(q, {v, a, b, op, est: plus ? ra+rb : ra-rb, ra, rb, qh:`<b class="mrbig">${a} ${op} ${b}</b> は だいたい いくつ？`, sp:`${a} ${plus?"たす":"ひく"} ${b}は だいたい いくつ？`, unit:""});
+        return q;
+      }
+      const [g1, g2] = (()=>{ const s = MR_GOODS.slice(); const i = rint(0,s.length-1), x = s.splice(i,1)[0]; return [x, s[rint(0,s.length-1)]]; })();
+      const pr = g => { const lo = Math.ceil((g[1]-8)/10), hi = Math.floor((g[2]-8)/10); return rint(lo,hi)*10+8; };
+      const a = pr(g1), b = pr(g2), v = a+b; if (v>960 || !good(v)) continue;
+      const ra = Math.round(a/100)*100, rb = Math.round(b/100)*100;
+      Object.assign(q, {v, a, b, op:"＋", est:ra+rb, ra, rb, unit:"円",
+        qh:`${g1[0]} <b>${a}円</b> と ${g2[0]} <b>${b}円</b>。<br>あわせて <b class="mrbig">だいたい いくら？</b>`, sp:`${g1[0]} ${a}円と、${g2[0]} ${b}円。あわせて だいたい いくら？`});
+      return q;
+    }
+    return mrGen(id, bi, null, false);
+  }
+  const mrX = (q, v) => 90 + (v-q.lo)/(q.hi-q.lo)*820;
+  function mrSVG(q){
+    const X = v => mrX(q,v).toFixed(1), y = 92, done = mro.phase==="done";
+    let s = `<rect x="0" y="0" width="1000" height="190" fill="#fff" fill-opacity="0"/>`;
+    if (done && mro.pick!=null){ const a = Math.min(mrX(q,mro.pick), mrX(q,q.v)), b = Math.max(mrX(q,mro.pick), mrX(q,q.v)); s += `<rect x="${a}" y="${y-9}" width="${Math.max(2,b-a)}" height="18" rx="6" fill="#ffb74d" opacity=".55"/>`; }
+    s += `<line x1="90" y1="${y}" x2="910" y2="${y}" stroke="#3c2832" stroke-width="6" stroke-linecap="round"/>`;
+    q.ticks.forEach(v=> s += `<line x1="${X(v)}" y1="${y-13}" x2="${X(v)}" y2="${y+13}" stroke="#8a7a86" stroke-width="3"/>`);
+    q.labels.forEach(v=> s += `<line x1="${X(v)}" y1="${y-18}" x2="${X(v)}" y2="${y+18}" stroke="#8a7a86" stroke-width="4"/><text x="${X(v)}" y="${y+52}" font-size="30" font-weight="700" text-anchor="middle" fill="#8a7a86">${mrTxt(q,v)}</text>`);
+    [q.lo, q.hi].forEach(v=> s += `<line x1="${X(v)}" y1="${y-24}" x2="${X(v)}" y2="${y+24}" stroke="#3c2832" stroke-width="6" stroke-linecap="round"/><text x="${X(v)}" y="${y+60}" font-size="42" font-weight="800" text-anchor="middle" fill="#3c2832">${mrTxt(q,v)}</text>`);
+    if (q.hint!=null) s += `<line x1="${X(q.hint)}" y1="${y-28}" x2="${X(q.hint)}" y2="${y+28}" stroke="#1e88e5" stroke-width="6" stroke-linecap="round"/><text x="${X(q.hint)}" y="${y+60}" font-size="36" font-weight="800" text-anchor="middle" fill="#1e88e5">${mrTxt(q,q.hint)}</text>`;
+    if (done) s += `<path d="M${X(q.v)} ${y+6} l-15 26 h30z" fill="#43a047"/><text x="${X(q.v)}" y="${y+92}" font-size="36" font-weight="900" text-anchor="middle" fill="#2e7d32">${mrTxt(q,q.v)}</text>`;
+    const px = mro.pick==null ? 0 : mrX(q, mro.pick);
+    s += `<g id="mrFlag" transform="translate(${px.toFixed(1)} 0)" style="${mro.pick==null?"display:none":""}"><line x1="0" y1="${y}" x2="0" y2="${y-80}" stroke="#c2185b" stroke-width="5" stroke-linecap="round"/><path d="M0 ${y-80} l50 15 l-50 15z" fill="#ff8fb1" stroke="#c2185b" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="${y}" r="7" fill="#c2185b"/></g>`;
+    return `<svg viewBox="0 0 1000 190" class="mrsvg" id="mrSvg">${s}</svg>`;
+  }
+  function mrSetPick(v){
+    const q = mro.q; v = Math.max(q.lo, Math.min(q.hi, v)); v = Math.round(v/q.step)*q.step; mro.pick = +v.toFixed(4);
+    const f = $("mrFlag"); if (f){ f.style.display = ""; f.setAttribute("transform", `translate(${mrX(q, mro.pick).toFixed(1)} 0)`); }
+    const ok = $("mrOk"); if (ok) ok.disabled = false;
+  }
+  function mrBindLine(){
+    const svg = $("mrSvg"); if (!svg || mro.phase!=="est") return; let down = false;
+    const at = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left)/r.width*1000; mrSetPick(mro.q.lo + (px-90)/820*(mro.q.hi-mro.q.lo)); };
+    svg.onpointerdown = e => { down = true; try { svg.setPointerCapture(e.pointerId); } catch(_){} at(e); e.preventDefault(); };
+    svg.onpointermove = e => { if (down) at(e); };
+    svg.onpointerup = svg.onpointercancel = () => { down = false; };
+  }
+  function mrMenuHTML(){
+    const ex = loadEx(), best = ex.mrBest || {}, o = mrOpt();
+    return `<div class="qzlist">${msDueBanner("mm-")}<div class="qzset"><b>${icon("memori",26)} 脳くんの めもり あて</b>
+      <p class="qznote">両はしに 数が ある 線（数直線）の 上で、数の 場所を 当てます。線を タップすると 脳くんの 旗が 立ちます（指で ひっぱる・◀ ▶ でも うごかせます）。「ここ！」で 正しい 場所と くらべます。だいたい計算では、先に 答えの だいたいの 場所に 旗を 立ててから、きちんと 計算します。<br>ずれが 大きいと、その場で にた問題が 出ます。合格したら 日を あけて（1日→3日→7日）4回 合格で 定着です。</p>
+      <p class="qznote">💡 ${MR_TIPS[Math.floor(Math.random()*MR_TIPS.length)]}</p></div>
+      <div class="qzset"><div class="qzsteps">${MR_LV.map(([id,t,d],i)=>`<button data-mrl="${i}">Lv${i+1}　${t}<small>${d}${best[id]?`　ベスト ${best[id]}`:""}</small>${msBadge("mm-"+id)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b><div class="tnopt"><span>ゆるす はば</span><button data-mro="0" class="${o.wide?"":"on"}">ふつう</button><button data-mro="1" class="${o.wide?"on":""}">ひろい（はじめて・高齢の 方）</button></div>
+      <p class="qznote">時間の せいげんは ありません。🔊 で 問題を 読み上げます。</p></div></div>`;
+  }
+  function bindMemoriMenu(root){
+    root.querySelectorAll("[data-mrl]").forEach(b=>b.onclick=()=>mrStart(+b.dataset.mrl));
+    root.querySelectorAll("[data-mro]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.mrOpt = {wide: b.dataset.mro==="1"}; saveEx(ex); root.innerHTML = mrMenuHTML(); bindMemoriMenu(root); });
+  }
+  function mrStart(lv){ const id = MR_LV[lv][0]; mro = {lv, id, round:0, bi:0, rounds: id==="mix" ? 8 : id.startsWith("c") ? 5 : 6, ok:0, last:null}; openQuizShell(`📏 めもり あて　Lv${lv+1} ${MR_LV[lv][1]}`); mrRound(); }
+  function mrRound(){
+    const q = mrGen(mro.id, mro.bi, mro.last, mro.review); if (!mro.review) mro.bi++;
+    mro.last = q; Object.assign(mro, {q, pick:null, phase:"est", inp:"", miss:false, wrong:0, estR:null});
+    mrDraw("normal", q.type==="calc" ? "計算する 前に、だいたいの 場所に 旗を 立てよう" : q.hint!=null ? "青い めもりを ものさしに しよう" : "線を タップして 旗を 立てよう");
+  }
+  function mrDraw(mood, say){
+    const q = mro.q, ph = mro.phase;
+    const qh = ph==="num" ? `<b class="mrbig">${q.a} ${q.op} ${q.b} ＝</b>` : q.qh;
+    const ctl = ph==="est" ? `<div class="mrnudge"><button data-mn="-10" aria-label="大きく 左へ">◀◀</button><button data-mn="-1" aria-label="左へ">◀</button><button class="primary" id="mrOk" ${mro.pick==null?"disabled":""}>ここ！</button><button data-mn="1" aria-label="右へ">▶</button><button data-mn="10" aria-label="大きく 右へ">▶▶</button></div>`
+      : ph==="num" ? `<div class="mmans"><span class="mmlabel">きちんと 計算しよう</span><span class="mmin" id="mmIn">${mro.inp||"　"}</span><span>${q.unit}</span></div>
+        <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-rk="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>`
+      : `<div class="kbact"><button class="primary big" id="mrNext">${rvLabel(mro)}</button></div>`;
+    $("qzBody").innerHTML = `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood)}</div><div class="qzsay">${say||""}</div>
+      <div class="mmprog">${mro.round+1} / ${mro.rounds}　｜　せいかい ${mro.ok}${mro.review?"　｜　🔁 にた問題":""}</div>
+      <div class="mrq">${qh} <button class="mini" id="mrSpk" aria-label="読み上げ">🔊</button></div>
+      <div class="mrbox">${mrSVG(q)}</div>${ctl}`;
+    $("mrSpk").onclick = ()=>speak(ph==="num" ? `${q.a} ${q.op==="＋"?"たす":"ひく"} ${q.b}は？` : q.sp, .9);
+    mrBindLine();
+    $("qzBody").querySelectorAll("[data-mn]").forEach(b=>b.onclick=()=>{ const p = mro.pick==null ? (q.lo+q.hi)/2 : mro.pick + (+b.dataset.mn)*q.step; mrSetPick(p); });
+    if (ph==="est") $("mrOk").onclick = mrCheck;
+    if (ph==="num") $("qzBody").querySelectorAll("[data-rk]").forEach(x=>x.onclick=()=>{ const k = x.dataset.rk;
+      if (k==="⌫") mro.inp = mro.inp.slice(0,-1); else if (k==="OK"){ if (mro.inp!=="") mrNum(+mro.inp); return; } else if (mro.inp.length<4) mro.inp += k;
+      $("mmIn").textContent = mro.inp || "　"; });
+    if (ph==="done") $("mrNext").onclick = ()=>{ if (rvAdvance(mro)) return mrEnd(); mrRound(); };
+  }
+  function mrTip(q){
+    if (q.k==="frac"){ const t = mrTxt(q,q.v).split("/"); return `${mrHTML(q,q.v)}は、0から1までを ${t[1]}こに 分けた ${t[0]}こぶん。`; }
+    const m = q.hint!=null ? q.hint : (q.lo+q.hi)/2, nm = q.hint!=null ? `青い めもりの ${mrTxt(q,m)}` : `まん中が ${mrTxt(q,m)}`;
+    return `${nm}。${mrHTML(q,q.v)}は それより ${q.v>m?"大きいから 右":"小さいから 左"}だね。`;
+  }
+  function mrCheck(){
+    if (mro.pick==null) return;
+    const q = mro.q, d = Math.abs(mro.pick - q.v), r = d<=q.tol*.5+1e-9 ? 2 : d<=q.tol+1e-9 ? 1 : 0, dir = mro.pick < q.v ? "右（大きい ほう）" : "左（小さい ほう）";
+    if (q.type==="calc"){
+      mro.estR = r; if (!r) mro.miss = true; mro.phase = "num"; qzTone(r ? [[700,0,.08]] : [[400,0,.12]]);
+      return mrDraw(r ? "happy" : "oops", r ? `いい 見当！ では、きちんと 計算しよう` : `${q.a}は だいたい ${q.ra}、${q.b}は だいたい ${q.rb}。だから だいたい ${q.est}。では、きちんと 計算しよう`);
+    }
+    mro.phase = "done";
+    if (r){ if (!mro.miss) mro.ok++; qzTone([[660,0,.12],[880,.1,.2]]); if (r===2) confetti();
+      return mrDraw(r===2 ? "dance" : "happy", r===2 ? `ぴったり！ ${mrHTML(q,q.v)}は ここ` : `いいね！ ほとんど ぴったり。緑の △が ${mrHTML(q,q.v)}`); }
+    mro.miss = true; qzTone([[300,0,.2]]);
+    mrDraw("oops", d<=q.tol*2.5 ? `おしい！ もう すこし ${dir}。${mrTip(q)}` : `緑の △が ${mrHTML(q,q.v)}。${mrTip(q)}`);
+  }
+  function mrNum(v){
+    const q = mro.q; mro.inp = "";
+    if (v===q.v){
+      mro.phase = "done"; if (!mro.miss) mro.ok++; qzTone([[660,0,.12],[880,.1,.2]]); if (!mro.miss) confetti();
+      const fd = Math.abs(mro.pick - q.v);
+      return mrDraw(mro.miss ? "happy" : "dance", `${q.a} ${q.op} ${q.b} ＝ <b>${q.v}${q.unit}</b>！ ${fd<=q.tol ? "旗の 見当と ちかいね！" : "旗との ずれ（オレンジ）を 見てみよう。つぎは 近づけるよ"}`);
+    }
+    mro.miss = true; mro.wrong++; qzTone([[300,0,.2]]);
+    const far = Math.abs(v - q.v) > q.tol*2;
+    mrDraw("oops", mro.wrong>=3 ? `こたえは ${q.v}。入れてみよう` : far ? `おしい！ だいたい ${q.est}に なるはずだよ。${v}は 遠すぎるね。もう一度` : `おしい！ ${q.op==="＋"?"くり上がり":"くり下がり"}に 気を つけて、もう一度`);
+  }
+  function mrEnd(){
+    const ex = loadEx(); ex.mrBest = ex.mrBest || {}; const id = mro.id, sc = `${mro.ok}/${mro.rounds}`;
+    if (!ex.mrBest[id] || mro.ok > +ex.mrBest[id].split("/")[0]) ex.mrBest[id] = sc; saveEx(ex);
+    const l = mro.lv, perfect = mro.ok===mro.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${mro.rounds}問中 <b>${mro.ok}</b>問 一度で 近くに 当てた</p>${msEndHTML("mm-"+id, mro.ok>=mro.rounds-1, mro.rounds, mro.fixes)}<p>買いものの とき「だいたい いくら？」と 先に 考えてから レジに ならんでみよう！</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="mrAgain">🔁 にた問題で もう1セット</button>${l<MR_LV.length-1?`<button id="mrUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("mrAgain").onclick = ()=>mrStart(l); if ($("mrUp")) $("mrUp").onclick = ()=>mrStart(l+1); $("qzMenu").onclick = closeQuiz;
   }
 
   /* ---------- 漢字れんしゅう（1〜6年・1026字）：書きじゅんを見る → なぞる → ミニテスト ---------- */
@@ -7664,6 +7864,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
     {id:"nurie",   f:"keisan", g:"たし算・ひき算・暗算", name:"計算ぬりえ", sub:"計算して ぬると 絵が うかぶ", t:"eko", print:"nurie"},
     {id:"kurai",   f:"keisan", g:"たし算・ひき算・暗算", name:"くらいのはこ", tag:"2〜4年", sub:"くり上がり・小数・わり算の 筆算", t:"k", print:"kuraiP", app:"kurai", ms:["kb-"]},
+    {id:"memori",  f:"keisan", g:"たし算・ひき算・暗算", name:"脳くんの めもり あて", tag:"1〜6年・大人", sub:"数直線で だいたいを 当てる・見当を つけてから 計算", t:"eko", print:"memoriP", app:"memori", ms:["mm-"]},
     {id:"area",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"九九を面積で", tag:"2〜3年", sub:"ならべる・分ける・長方形", t:"k", app:"area", ms:["ar-"]},
     {id:"origami", f:"keisan", g:"かけ算・わり算・分数・割合", name:"折り紙で分数", tag:"3〜4年", sub:"折って ひらいて 色を ぬる", t:"k", print:"origamiP", app:"origami", ms:["og-"]},
     {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
@@ -7709,6 +7910,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     tenbyo:"てんびょう 点描 点つなぎ てんつなぎ 見てうつす みてうつす 立体 りったい 図形 ずけい 眼球運動 目の運動",
     calc:"けいさん 計算 たしざん たし算 足し算 ひきざん ひき算 引き算 かけざん かけ算 暗算 あんざん 百ます ひゃくます 100ます 工夫 くふう 読み上げ",
     cherry:"さくらんぼ さくらんぼ算 くりあがり くり上がり くりさがり くり下がり 10をつくる のこりポケット たしざん ひきざん",
+    memori:"めもり 目盛り 目もり めもりあて すうちょくせん 数直線 だいたい 見積もり みつもり がいすう 概数 けんとう 見当 およそ 小数 しょうすう 分数 ぶんすう 買い物 かいもの",
     nurie:"ぬりえ ぬり絵 計算ぬりえ けいさん 50ます 100ます 百ます 絵",
     kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
     area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
@@ -7855,6 +8057,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
+    if (c.quiz==="memori"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mrMenuHTML(); bindMemoriMenu($("docList")); } else
     if (c.quiz==="wari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = wariMenuHTML(); bindWariMenu($("docList")); } else
     if (c.quiz==="origami"){
       $("modesAll").innerHTML = ""; $("docList").innerHTML = oriMenuHTML(); bindOriMenu($("docList"));
