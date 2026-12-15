@@ -564,7 +564,7 @@
   .ckv{width:100px;height:26px}.ckv path{stroke:#8a8f98;stroke-width:4;fill:none;stroke-linecap:round}
   .cksq{display:flex;gap:10px}.cks{display:inline-flex;align-items:center;justify-content:center;width:50px;height:46px;border-radius:10px;border:3px solid #9aa0a8;background:#fff;font-size:22px}
   .cks.bl{border-color:#3d8bd9;background:#eef6ff}.cks.or{border-color:#ff8a1a;background:#fff3e0}.cks .ckb{border:none;background:transparent;box-shadow:none;min-width:1em}
-  .cks.now,.cks:has(.cur){box-shadow:0 0 0 4px rgba(255,79,136,.25)}.cks.tenring{border-radius:10px}
+  .cks.ckcur,.cks:has(.cur){box-shadow:0 0 0 4px rgba(255,79,136,.25)}.cks.tenring{border-radius:10px}
   .tenf i.need{border:2.5px dashed #d8a800;background:#fff6c7}.tenf i.nb{background:#c9d3de;border-color:#8a97a6}
   .ckfr{position:relative;display:inline-block;padding:8px 12px;border-radius:16px;border:4px solid transparent;margin:8px auto 2px}
   .ckfr .tenf{margin:0}.ckfr.ten{border-color:#e53935;box-shadow:0 0 0 5px rgba(229,57,53,.14)}
@@ -577,6 +577,18 @@
   .ckdots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;min-height:30px}.ckdots i{width:30px;height:30px;border-radius:50%;border:2px solid}
   .ckdots i.nb{background:#c9d3de;border-color:#8a97a6}.ckdots i.or{background:#ffc58a;border-color:#ff8a1a}
   .ckrl{font-size:16px;font-weight:800;color:#556}.ckrl.or{color:#c25e00}.ck10t{color:#e53935}
+  .ckplus2{font-size:30px;font-weight:900;color:#ff8a1a;line-height:1;margin:4px 0 2px}.ckplus2.ckhot{font-size:38px}
+  .ckleft{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:6px;border:3px solid #ff8a1a;background:#fff3e0;border-radius:14px;padding:16px 14px 6px;margin:6px auto 4px}
+  .ckleft .ckll{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#ff8a1a;color:#fff;font-size:14px;font-weight:900;padding:0 12px;border-radius:999px;white-space:nowrap;line-height:1.7}
+  .ckdots2{display:grid;gap:6px;justify-content:center}.ckdots2 i{width:30px;height:30px;border-radius:50%;background:#ffc58a;border:2px solid #ff8a1a}
+  .cklc{font-size:26px;font-weight:900;color:#c25e00;line-height:1.1}
+  .ckleft.ckhot{animation:ckglow .9s ease-in-out infinite alternate}@keyframes ckglow{to{box-shadow:0 0 0 7px rgba(255,138,26,.35)}}
+  .ckleft.anim{animation:ckcapin .5s ease-out var(--d) both}
+  .ckfin{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:4px auto 0;padding:4px 12px;border-radius:12px;border:3px solid transparent}
+  .ckfin.ckhot{border-color:#ff8a1a;background:#fff8ef;font-size:28px}.ckfin.ok{border-color:#8bd77d;background:#f3fff0}
+  .ckfinl{width:100%;font-size:13px;font-weight:900;color:#c25e00;text-align:center}
+  .ckfb{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:8px;border:3px solid;line-height:1.3}.ckfb.red{border-color:#e53935;color:#e53935}.ckfb.or{border-color:#ff8a1a;color:#c25e00;background:#fff3e0}
+  @media (prefers-reduced-motion:reduce){.ckleft.ckhot,.ckleft.anim{animation:none}}
   .ckexp{position:relative}.cka{display:inline-block;position:relative;z-index:1}
   .ckcap{position:absolute;border:4px solid #e53935;border-radius:999px;pointer-events:none;box-shadow:0 0 0 4px rgba(229,57,53,.14);background:rgba(229,57,53,.05)}
   .ckcapt{position:absolute;background:#e53935;color:#fff;font-size:18px;font-weight:900;border-radius:9px;padding:0 7px;line-height:1.55;pointer-events:none}
@@ -793,7 +805,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.43.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.44.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -4460,18 +4472,27 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const c = q.ck, ci = qz.ci || 0, done = qz.done, a = c.a, b = c.b, c0 = c.k[0], c1 = c.k[1], sum = c.k[2];
     const anim = qz.ckAnim; qz.ckAnim = null;            // 空らんが すすんだ ときだけ うごかす（数字を おすたびには うごかさない）
     const made = done || ci >= 1, leftKnown = done || ci >= 2, step = 0.45;
-    const split = `<span class="ckn2 sp">${b}<svg class="ckv" viewBox="0 0 120 30" aria-hidden="true"><path d="M60 3 L22 28 M60 3 L98 28"/></svg><span class="cksq"><span class="cks bl${ci===0&&!done?" now":""}">${B(0)}</span><span class="cks or${ci===1&&!done?" now":""}">${B(1)}</span></span></span>`;
+    const split = `<span class="ckn2 sp">${b}<svg class="ckv" viewBox="0 0 120 30" aria-hidden="true"><path d="M60 3 L22 28 M60 3 L98 28"/></svg><span class="cksq"><span class="cks bl${ci===0&&!done?" ckcur":""}">${B(0)}</span><span class="cks or${ci===1&&!done?" ckcur":""}">${B(1)}</span></span></span>`;
     const cells = Array.from({length:10},(_,i)=> i<a ? `<i class="on"></i>`
       : made ? `<i class="bl${anim===1?" mv":""}"${anim===1?` style="animation-delay:${((i-a)*step).toFixed(2)}s"`:""}></i>`
       : `<i class="need"></i>`).join("");
     const frame = `<div class="ckfr${made?" ten":""}${anim===1?" anim":""}" style="--d:${(c0*step+0.15).toFixed(2)}s"><div class="tenf">${cells}</div>${made?`<span class="ck10">10</span>`:""}</div>`;
     const restN = made ? c1 : b;
-    const row = `<div class="ckrow"><div class="ckdots">${Array.from({length:restN},()=>`<i class="${made?"or":"nb"}"></i>`).join("")}</div>
-      <span class="ckrl${made?" or":""}">${made ? `のこり ${leftKnown?c1:"？"}` : `${b} こ`}</span></div>`;
-    const tip = [`${a} は あと いくつで 10？ あいている マスを かぞえよう`, `10が できた！ のこりの オレンジは いくつ？（${b} は ${c0} と □）`, `10 と ${c1} で いくつ？`][ci];
+    /* ver 3.44.0：10を つくった あとの のこりは、10の わくの すぐ 下の オレンジの「のこり」わくに 大きく 出し、
+       さいごの だんかいでは「10 ＋ のこり」を たす ことを はっきり 見せる */
+    const dots = n => Array.from({length:n},()=>`<i class="or"></i>`).join("");
+    const lastStep = !done && ci === 2;
+    const row = made
+      ? `<div class="ckplus2${lastStep?" ckhot":""}" aria-hidden="true">＋</div>
+         <div class="ckleft${lastStep?" ckhot":""}${anim===1?" anim":""}" style="--d:${(c0*step+0.5).toFixed(2)}s"><span class="ckll">のこり</span>
+           <div class="ckdots2" style="grid-template-columns:repeat(${Math.min(c1,5)},30px)">${dots(c1)}</div>
+           <span class="cklc">${leftKnown ? `${c1}` : "？"}</span></div>`
+      : `<div class="ckrow"><div class="ckdots">${Array.from({length:b},()=>`<i class="nb"></i>`).join("")}</div><span class="ckrl">${b} こ</span></div>`;
+    const tip = [`${a} は あと いくつで 10？ あいている マスを かぞえよう`, `10が できた！ のこりの オレンジは いくつ？（${b} は ${c0} と □）`, `さいごに 10 と のこりの ${c1} を たそう`][ci];
     if (made) requestAnimationFrame(()=>ckTenRing(anim===1 ? c0*step+0.15 : -1));
+    const fin = `<div class="ckfin${lastStep?" ckhot":""}${done?" ok":""}">${leftKnown?`<span class="ckfinl">さいごに たす</span>`:""}<b class="ckfb red">10</b> ＋ ${leftKnown?`<b class="ckfb or">${c1}</b>`:"□"} ＝ ${done?`<b class="ckm">${sum}</b>`:"□"}</div>`;
     return `<div class="ckexp"><span class="cka">${a}</span> ＋ ${split} ＝ ${B(2,true)}</div>${frame}${row}
-      <div class="cksub"><div>${a} ＋ ${made?`<b class="ckm blt">${c0}</b>`:"□"} ＝ <b class="ck10t">10</b></div><div><b class="ck10t">10</b> ＋ ${leftKnown?`<b class="ckm ort">${c1}</b>`:"□"} ＝ ${done?`<b class="ckm">${sum}</b>`:"□"}</div></div>
+      <div class="cksub"><div>${a} ＋ ${made?`<b class="ckm blt">${c0}</b>`:"□"} ＝ <b class="ck10t">10</b></div>${fin}</div>
       ${done ? "" : `<div class="cktip">${tip}</div>`}`;
   }
   /* のこりポケット：③じどう ④じぶんで ⑤色なし ⑥あたまのメモ */
@@ -4504,7 +4525,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       if (c.t==="full") qz.ckAnim = qz.ci;
       qzTone([[700,0,.08]]); $("ckArea").innerHTML = ckHTML(q);
       $("qzBody").querySelector(".qzsay").textContent = ["いいね！","そう！","その調子！"][qz.ci % 3];
-      if (c.t==="full"){ const t = qz.ci===1 ? `10が できた！ ${c.a}と${c.k[0]}で 10` : qz.ci===2 ? `のこりは ${c.k[1]}。10と ${c.k[1]}で？` : "";
+      if (c.t==="full"){ const t = qz.ci===1 ? `10が できた！ ${c.a}と${c.k[0]}で 10` : qz.ci===2 ? `のこりは ${c.k[1]}。さいごに 10と ${c.k[1]}を たそう` : "";
         if (t){ $("qzBody").querySelector(".qzsay").textContent = t; speak(t, 0.95); } }
       if (c.t==="fullp"){ const R = c.r, k = {}; R.forEach((r,i)=>k[r] = c.k[i]); const nx = R[qz.ci], done = R[qz.ci-1];
         let t = "";
