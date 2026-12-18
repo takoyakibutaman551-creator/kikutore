@@ -484,6 +484,11 @@
   .kyslot i{font-style:normal;font-size:22px;color:#e2a7bb;font-weight:800}.kyslot.right{border:2px solid #4caf50;background:#eef9ee}.kyslot.fix{border:2px solid #ff9800;background:#fff5e6}
   .kyarr{color:#c2185b;font-weight:800}
   .kypic{width:46px;height:46px;display:block}.kypic.s{width:20px;height:20px;display:inline-block;vertical-align:-5px;margin-right:2px}.kytray.big .kypic{width:62px;height:62px}.kyslot .kypic{width:44px;height:44px}.kyq b .kypic.s{width:24px;height:24px;vertical-align:-6px}.kychip .kypic.s{width:16px;height:16px;vertical-align:-3px}
+  .mtseq{gap:1px}.mtseq .kyslot{width:62px;min-height:78px}.mtseq .kyslot small{font-size:11.5px}.mtseq .kyarr{font-size:14px}
+  .kycard.on small{color:#5a4a42}.kycard.fixc{width:64px;border-style:dashed;border-color:#e0b45a;background:#fffaf0;pointer-events:none}.kycard.fixc small{font-size:12px;font-weight:700}
+  .mtgoal{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto}.mtitem{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border:2px solid #e0b45a;border-radius:14px;background:#fffaf0;color:#5a4a42}.mtitem .kypic{width:66px;height:66px}
+  .mtq{font-size:34px;font-weight:800;color:#e0b45a;width:64px;height:64px;border:2px dashed #e0b45a;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .mtnote{max-width:380px;margin:6px auto;font-size:14px;background:#fffaf0;border-radius:10px;padding:6px 10px}
   .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
@@ -847,7 +852,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.47.1　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.48.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1132,6 +1137,7 @@ const ICONS = {
   origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
   tap: bg("#e6f7ee")+`<rect x="15" y="7" width="18" height="34" rx="4" fill="#fff" ${L}/><circle cx="24" cy="22" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,23,.6)}<path d="M21 36 h6" ${L} stroke-width="1.8"/><path d="M36 30 l3 -2 M37 35 h3.5 M10 30 l-3 -2" ${L} stroke-width="1.6"/>`,
   book: bg("#fff0d9")+`<path d="M24 16 c-4 -3 -10 -3 -14 -1 v20 c4 -2 10 -2 14 1 z" fill="#fff" ${L}/><path d="M24 16 c4 -3 10 -3 14 -1 v20 c-4 -2 -10 -2 -14 1 z" fill="#fff6e0" ${L}/>${face(17,25,.65)}<path d="M28 21 h6 M28 25 h6 M28 29 h4" ${L} stroke-width="1.5"/>`,
+  moto: bg("#fff6e0")+`<path d="M12 40 V16" stroke="#b8893a" stroke-width="1.6"/>${[0,1,2,3].map(k=>`<ellipse cx="${k%2?14.5:9.5}" cy="${30-k*4.5}" rx="2.6" ry="4" fill="#e6bf5c" stroke="#8d6a2a" stroke-width="1" transform="rotate(${k%2?25:-25} ${k%2?14.5:9.5} ${30-k*4.5})"/>`).join("")}<path d="M20 22 h6 m-2.5 -3 l3 3 l-3 3" stroke="#5a4a42" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 36 Q26 20 35 19 Q44 20 43 36 Z" fill="#e0a458" ${L}/>${face(35,29,.55)}`,
   koyomi: bg("#fff0e6")+`<circle cx="24" cy="24" r="15" fill="#fff" ${L}/><path d="M24 9 A15 15 0 0 1 39 24 L24 24Z" fill="#9fd0ff"/><path d="M39 24 A15 15 0 0 1 24 39 L24 24Z" fill="#ffc08a"/><path d="M24 39 A15 15 0 0 1 9 24 L24 24Z" fill="#e8eef6"/><path d="M9 24 A15 15 0 0 1 24 9 L24 24Z" fill="#ffb3cb"/><circle cx="24" cy="24" r="15" fill="none" ${L}/><circle cx="24" cy="24" r="6.5" fill="#ffb3cb" ${L} stroke-width="1.6"/>${face(24,24.5,.55)}`,
 };
 const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]||""}</svg>`;
@@ -3970,6 +3976,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"seiretsuP",kind:"print", icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
+    {id:"motoP",   kind:"print",  icon:"moto",    name:"脳くんと もとを たどろう（どこから きたの？）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
@@ -4004,6 +4011,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
+    {id:"moto",    kind:"app",    icon:"moto",   name:"脳くんと もとを たどろう（どこから きたの？）", doc:true, quiz:"moto"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
@@ -4035,6 +4043,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"koyomiP", f:"koyomi_kotae.pdf", t:"こよみ車 ワーク　こたえ", d:"こたえと ひとこと解説。地域や 家で ちがう ものは「どちらも ○」と 書いて あります。"},
     {cat:"koyomiP", f:"koyomi_cards.pdf", t:"季節の わっか（台紙）と カード", d:"A4の わっか台紙と、切りとって 使う 季節カード48まい・順番カード24まい。2人組や グループで「わける・ならべる・なかまはずれ・いまは いつ？」。さいごの ページに こたえと ひとこと解説。"},
     {cat:"koyomiP", f:"koyomi_kiroku.pdf", t:"たのしみリスト・きろく用紙", d:"季節ごとの「たのしみ」を 書く 用紙と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
+    {cat:"motoP", f:"moto_mondai.pdf", t:"もとを たどろう ワーク　問題6まい", d:"もとと 線で むすぶ → できるまでの 順番 → 見て おぼえて 折って かくし、できあがりから さかのぼる → おなじ もと なかま → じぶんで たどる（家の 台所で）。"},
+    {cat:"motoP", f:"moto_kotae.pdf", t:"もとを たどろう ワーク　こたえ", d:"こたえと ひとこと解説。まちがえた ときに 出す「にた問題」の れいつき。"},
+    {cat:"motoP", f:"moto_cards.pdf", t:"工程カード・ならべ用紙・きろく用紙", d:"切りとって 使う 物・もと・工程の 絵カード（7しゅるい）と、カードを おく ならべ用紙（→ と ←）、2人組の 進め方、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"tanaP", f:"tana_work_mondai.pdf", t:"たなおき ワーク　問題8まい", d:"上の たなを 見て おぼえたら、紙を 折って かくし、下の たなに 品物の 名前（絵でも よい）を 書きます。2×2 → 3×3 → 置いた順番 → 何が かわった？ の 4だんかい。"},
     {cat:"tanaP", f:"tana_work_kotae.pdf", t:"たなおき ワーク　こたえ", d:"もとの 置き場所・順番・かわった 品物を 赤で。"},
     {cat:"tanaP", f:"tana_sheet.pdf", t:"たなシート（3×3・2×2）と 品物カード", d:"A4いっぱいの たなと、切りとって 使う 品物カード18まい（＋白紙カード）。2人組で「1人が 置く → 布や 紙で かくす → もう1人が もどす」。"},
@@ -4431,7 +4442,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -7552,6 +7563,262 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="koyomi") renderModes(); };
   }
 
+  /* ---------- 脳くんと もとを たどろう（どこから きたの？） ----------
+     くらしの 物が「何から・どんな 順で」できるかを、もとへ さかのぼって たどる。
+     もとは どれ？・できるまでの じゅんばん・さかのぼり（見て かくして 逆の 順に）・おなじ もと なかま。
+     まちがえたら にた問題（同じ もとの 別の 物を 先に）（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（mt-）。
+     問題・絵・文は すべて この アプリの ための オリジナル。肉・魚の 加工は 入れない */
+  /*MT_ART_START*/
+  const mtSteam = (x, y) => `<path d="M${x} ${y} q-2 -3 0 -6 q2 -3 0 -6 M${x+6} ${y} q-2 -3 0 -6 q2 -3 0 -6" fill="none" stroke="#9fb3c8" stroke-width="1.4" stroke-linecap="round"/>`;
+  const mtBowl = (c, top) => `${top||""}<path d="M6 21 H34 Q33 33 20 34 Q7 33 6 21Z" fill="${c}" ${KA}/><path d="M15 34 H25 V37 H15Z" fill="${c}" ${KA}/>`;
+  const mtJar = (fill, lid) => `<rect x="13" y="7" width="14" height="5" rx="1.5" fill="${lid||"#ef9a9a"}" ${KA}/><path d="M11 13 H29 V33 Q29 36 26 36 H14 Q11 36 11 33Z" fill="#eef7fb" ${KA}/><path d="M12.5 19 H27.5 V32.5 Q27.5 34.5 25.5 34.5 H14.5 Q12.5 34.5 12.5 32.5Z" fill="${fill}"/>`;
+  const mtWheat = (x, y, a) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0 V-24" stroke="#b8893a" stroke-width="1.3"/>${kyR(4, i => `<ellipse cx="${i%2?2.3:-2.3}" cy="${-11-i*3.3}" rx="2" ry="3.3" fill="#e6bf5c" stroke="#8d6a2a" stroke-width=".9" transform="rotate(${i%2?25:-25} ${i%2?2.3:-2.3} ${-11-i*3.3})"/>`)}<path d="M0 -24 V-30 M2.3 -22 L5 -27 M-2.3 -22 L-5 -27" stroke="#b8893a" stroke-width=".8"/></g>`;
+  const MT_ART = {
+    /* もと */
+    ine: `<path d="M4 37 H36" stroke="#8d6e63" stroke-width="1.6"/>${kyR(3, i => `<path d="M${13+i*7} 37 Q${12+i*7} 24 ${15+i*7} 14" fill="none" stroke="#7cb342" stroke-width="1.6"/>`)}${kyR(3, i => kyR(5, k => `<ellipse cx="${16+i*7+k*1.6}" cy="${12+k*3}" rx="1.8" ry="2.5" fill="#f2c84b" stroke="#8d6a2a" stroke-width=".8"/>`))}`,
+    komugi: `${mtWheat(14,37,-14)}${mtWheat(20,38,0)}${mtWheat(26,37,14)}`,
+    daizu: `<path d="M6 22 Q6 13 14 13 Q20 13 22 17 Q26 12 31 14 Q36 17 34 24 Q31 30 22 28 Q12 31 8 27Z" fill="#9ccc65" ${KA}/><circle cx="13" cy="20" r="3.5" fill="#c5e1a5" stroke="#5a4a42" stroke-width=".9"/><circle cx="21" cy="21" r="3.5" fill="#c5e1a5" stroke="#5a4a42" stroke-width=".9"/><circle cx="29" cy="20" r="3.3" fill="#c5e1a5" stroke="#5a4a42" stroke-width=".9"/>${kyR(3, i => `<ellipse cx="${12+i*8}" cy="35" rx="3.6" ry="3" fill="#f3d9a0" ${KA} stroke-width="1"/>`)}`,
+    gyunyu: `<path d="M14 6 H26 V10 Q31 13 31 19 V35 Q31 37 29 37 H11 Q9 37 9 35 V19 Q9 13 14 10Z" fill="#fff" ${KA}/><rect x="13.5" y="4" width="13" height="4" rx="1.2" fill="#64b5f6" ${KA}/><path d="M9 22 H31 V31 H9Z" fill="#e3f2fd"/><path d="M12 24 q3 -1 4 2 q-1 3 -4 2Z M24 25 q4 -1 4 3 q-3 2 -5 -1Z" fill="#5a4a42"/><path d="M9 22 H31 M9 31 H31" stroke="#5a4a42" stroke-width="1.2"/>`,
+    hitsuji: `${kyR(7, i => `<circle cx="${10+i*3.5}" cy="${i%2?16:20}" r="5" fill="#fff" ${KA} stroke-width="1.2"/>`)}<ellipse cx="20" cy="22" rx="13" ry="7.5" fill="#fff" ${KA} stroke-width="1.2"/><path d="M12 28 V36 M17 29 V36 M24 29 V36 M29 28 V36" stroke="#5a4a42" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="33" cy="17" rx="4.5" ry="5.5" fill="#6d5a50" ${KA} stroke-width="1"/><circle cx="34" cy="16" r=".9" fill="#fff"/><path d="M30 13 q-3 -1 -3 2" fill="#6d5a50" ${KA} stroke-width="1"/>`,
+    ki: kyTree("#81c784"),
+    chaba: `${kyLeaf(14,22,-30,1.25,"#66bb6a")}${kyLeaf(26,20,25,1.25,"#43a047")}${kyLeaf(20,14,0,.9,"#9ccc65")}<path d="M20 38 V24" stroke="#6d4c41" stroke-width="1.6"/>`,
+    wata: `<path d="M20 38 V27" stroke="#6d4c41" stroke-width="1.6"/><path d="M12 28 Q20 34 28 28 L25 25 H15Z" fill="#a1887f" ${KA} stroke-width="1.1"/>${[[14,19],[26,19],[20,13],[20,22],[13,25],[27,25]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5.5" fill="#fff" ${KA} stroke-width="1.1"/>`).join("")}`,
+    /* できた 物 */
+    mochi: `<ellipse cx="20" cy="33" rx="16" ry="4" fill="#e0e0e0" ${KA}/><path d="M7 29 Q7 20 20 20 Q33 20 33 29 Q33 33 20 33 Q7 33 7 29Z" fill="#fff" ${KA}/><path d="M11 21 Q11 13 20 13 Q29 13 29 20 Q27 22 20 22 Q13 22 11 21Z" fill="#fff" ${KA}/><path d="M15 16 q2 -1 4 0" stroke="#e0e0e0" stroke-width="1.2" fill="none"/>`,
+    pan: `<path d="M5 30 Q4 15 20 14 Q36 15 35 30 V33 Q35 35 33 35 H7 Q5 35 5 33Z" fill="#e0a458" ${KA}/><path d="M12 19 l3 4 M19 17 l3 4 M26 18 l3 4" stroke="#a86a2a" stroke-width="1.4" stroke-linecap="round"/>`,
+    udon: `${mtBowl("#ffcc80", `<path d="M9 21 Q12 12 14 21 M14 21 Q17 11 20 21 M20 21 Q23 12 26 21 M26 21 Q29 13 31 21" fill="none" stroke="#f5f0e0" stroke-width="2.4"/><path d="M9 21 Q12 12 14 21 M14 21 Q17 11 20 21 M20 21 Q23 12 26 21 M26 21 Q29 13 31 21" fill="none" stroke="#c9b98f" stroke-width=".7"/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/><path d="M30 6 L22 20 M34 7 L25 21" stroke="#a1887f" stroke-width="1.8" stroke-linecap="round"/>`,
+    tofu: `<ellipse cx="20" cy="32" rx="17" ry="5" fill="#90caf9" ${KA}/><path d="M9 18 L22 14 L32 18 L19 22Z" fill="#fffdf5" ${KA}/><path d="M9 18 V28 L19 32 V22Z" fill="#f3efe0" ${KA}/><path d="M19 22 L32 18 V28 L19 32Z" fill="#ebe5d0" ${KA}/>`,
+    miso: `${mtBowl("#d7a86e", `<path d="M8 21 Q20 13 32 21Z" fill="#b5793d" ${KA}/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/>`,
+    natto: `${mtBowl("#fff", `${kyR(6, i => `<ellipse cx="${10+i*4}" cy="${i%2?17:19}" rx="2.6" ry="2.1" fill="#c99a52" stroke="#5a4a42" stroke-width=".8"/>`)}<path d="M12 15 q4 -9 9 -2 q5 -8 9 1" fill="none" stroke="#d9cbb0" stroke-width="1"/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/>`,
+    kinako: `<ellipse cx="20" cy="31" rx="15" ry="5" fill="#fff" ${KA}/><path d="M8 30 Q12 19 20 18 Q28 19 32 30 Q20 33 8 30Z" fill="#e8c77e" ${KA} stroke-width="1.2"/>${kyR(5, i => `<circle cx="${13+i*3.5}" cy="${25+(i%2)}" r=".6" fill="#b08a3e"/>`)}`,
+    butter: `<ellipse cx="20" cy="31" rx="16" ry="5" fill="#fff" ${KA}/><path d="M9 21 L24 17 L33 21 L18 25Z" fill="#fff59d" ${KA}/><path d="M9 21 V27 L18 31 V25Z" fill="#fff176" ${KA}/><path d="M18 25 L33 21 V27 L18 31Z" fill="#ffee58" ${KA}/>`,
+    cheese: `<path d="M5 28 L33 15 L36 20 V31 L8 35 L5 33Z" fill="#ffd54f" ${KA}/><path d="M5 28 L36 20" stroke="#5a4a42" stroke-width="1.2"/><circle cx="14" cy="30" r="2" fill="#ffb300"/><circle cx="25" cy="28" r="2.6" fill="#ffb300"/><circle cx="31" cy="25" r="1.4" fill="#ffb300"/><circle cx="21" cy="24" r="1.3" fill="#ffb300"/>`,
+    yogurt: `<path d="M10 14 H30 L27 36 H13Z" fill="#fff" ${KA}/><path d="M10 14 H30" stroke="#5a4a42" stroke-width="1.6"/><path d="M11 21 H29.2 L28.5 26 H11.6Z" fill="#f8bbd0"/><path d="M11 14 Q15 9 20 12 Q25 9 29 14" fill="#fffdf8" ${KA} stroke-width="1.1"/><path d="M26 4 L22 13" stroke="#90a4ae" stroke-width="2" stroke-linecap="round"/>`,
+    sweater: `<path d="M13 8 Q20 12 27 8 L37 15 L33 22 L29 19 V36 H11 V19 L7 22 L3 15Z" fill="#ef9a9a" ${KA}/><path d="M13 8 Q20 13 27 8" fill="none" stroke="#5a4a42" stroke-width="1.6"/><path d="M11 32 H29" stroke="#c62828" stroke-width="1" stroke-dasharray="1.5 1.5"/><path d="M15 22 l2 3 l2 -3 l2 3 l2 -3 l2 3" fill="none" stroke="#fff" stroke-width="1.3"/>`,
+    note: `<rect x="9" y="5" width="23" height="31" rx="2" fill="#90caf9" ${KA}/><rect x="13" y="9" width="16" height="7" rx="1" fill="#fff" ${KA} stroke-width="1"/><path d="M9 5 V36" stroke="#1e63c8" stroke-width="3"/><path d="M14 22 H28 M14 26 H28 M14 30 H28" stroke="#e3f2fd" stroke-width="1.2"/>`,
+    jam: `${mtJar("#e53950","#ffffff")}<rect x="14" y="22" width="12" height="7" rx="1.5" fill="#fff" stroke="#5a4a42" stroke-width=".9"/><path d="M18 25.5 q2 -3 4 0 q-2 2.5 -4 0Z" fill="#e53950"/><path d="M13 9.5 h14" stroke="#ef5350" stroke-width="1" stroke-dasharray="2 1.5"/>`,
+    shio: `<ellipse cx="20" cy="32" rx="16" ry="5" fill="#bcaaa4" ${KA}/><path d="M7 31 Q11 18 20 16 Q29 18 33 31 Q20 34 7 31Z" fill="#fff" ${KA} stroke-width="1.2"/>${kyR(6, i => `<rect x="${12+i*3}" y="${24+(i%3)}" width="1.4" height="1.4" fill="#cfd8dc"/>`)}`,
+    popcorn: `<path d="M10 17 H30 L27 37 H13Z" fill="#fff" ${KA}/><path d="M14 17 L16 37 M20 17 V37 M26 17 L24 37" stroke="#e53935" stroke-width="2.4"/><path d="M10 17 H30 L27 37 H13Z" fill="none" ${KA}/>${[[12,14],[17,11],[22,12],[27,14],[15,6],[22,6],[19,15]].map(([x,y]) => `<path d="M${x-3} ${y} q0 -3 3 -3 q3 0 3 3 q2 3 -1 4 h-4 q-3 -1 -1 -4Z" fill="#fff8e1" stroke="#5a4a42" stroke-width=".9"/>`).join("")}`,
+    tshirt: `<path d="M14 7 Q20 11 26 7 L37 13 L33 20 L29 18 V35 H11 V18 L7 20 L3 13Z" fill="#fff" ${KA}/><path d="M14 7 Q20 12 26 7" fill="none" stroke="#5a4a42" stroke-width="1.6"/><circle cx="20" cy="23" r="4" fill="#a5d6a7"/>`,
+    /* できるまでの 工程 */
+    kome: `${mtBowl("#e1f5fe", kyR(9, i => `<ellipse cx="${11+(i%5)*4.5}" cy="${i<5?19:15}" rx="2.1" ry="1.4" fill="#fff" stroke="#9e9e9e" stroke-width=".7"/>`))}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/>`,
+    kama: `${mtSteam(17,10)}<ellipse cx="20" cy="14" rx="12" ry="3" fill="#a1887f" ${KA}/><rect x="18" y="9.5" width="4" height="3" rx="1" fill="#6d4c41"/><path d="M6 18 H34 L33 31 Q32 35 20 35 Q8 35 7 31Z" fill="#5d4037" ${KA}/><path d="M3 18 H37" stroke="#5a4a42" stroke-width="2.5" stroke-linecap="round"/>`,
+    mizu: `${mtBowl("#e0f2f1", `<path d="M7.5 25 Q20 22 32.5 25 Q31 33 20 33 Q9 33 7.5 25Z" fill="#81d4fa"/>${kyR(3, i => `<ellipse cx="${14+i*6}" cy="27" rx="2.5" ry="2" fill="#f3d9a0" stroke="#5a4a42" stroke-width=".8"/>`)}`)}${kyDrop(20,5)}`,
+    seiro: `${mtSteam(15,10)}<ellipse cx="20" cy="15" rx="14" ry="4" fill="#d7b98c" ${KA}/><path d="M6 15 V30 Q20 35 34 30 V15" fill="#e8cfa4" ${KA}/><path d="M6 22 Q20 27 34 22" fill="none" stroke="#a88655" stroke-width="1.1"/><path d="M6 15 Q20 20 34 15" fill="none" stroke="#5a4a42" stroke-width="1.2"/>`,
+    usu: `<path d="M9 22 H31 L28 37 H12Z" fill="#a1887f" ${KA}/><ellipse cx="20" cy="22" rx="11" ry="3.5" fill="#8d6e63" ${KA}/><ellipse cx="20" cy="22" rx="7" ry="2" fill="#fff"/><path d="M27 4 L22 17" stroke="#8d6e63" stroke-width="2.4" stroke-linecap="round"/><rect x="15" y="14" width="13" height="5" rx="2.4" fill="#bcaaa4" ${KA} transform="rotate(20 21 16)"/>`,
+    marume: `<ellipse cx="20" cy="33" rx="17" ry="3.5" fill="#d7ccc8" ${KA}/>${[[10,27],[20,27],[30,27],[15,20],[25,20]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="4" fill="#fff" ${KA} stroke-width="1.2"/>`).join("")}`,
+    kona: `${mtBowl("#ffe0b2", `<path d="M9 21 Q14 12 20 12 Q26 12 31 21Z" fill="#fffdf6" ${KA} stroke-width="1.2"/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/>`,
+    koneru: `<ellipse cx="20" cy="33" rx="17" ry="3.5" fill="#bcaaa4" ${KA}/><path d="M8 29 Q7 17 20 16 Q33 17 32 29 Q20 33 8 29Z" fill="#fff3d6" ${KA}/><path d="M13 24 q4 -3 7 0 q3 3 7 0" fill="none" stroke="#d9c39a" stroke-width="1.3"/>`,
+    yaku: `<rect x="5" y="8" width="30" height="27" rx="3" fill="#cfd8dc" ${KA}/><rect x="9" y="15" width="22" height="16" rx="2" fill="#ffcc80" ${KA}/><path d="M13 27 Q13 20 20 20 Q27 20 27 27Z" fill="#e0a458" ${KA} stroke-width="1"/><circle cx="11" cy="11.5" r="1.4" fill="#5a4a42"/><circle cx="16" cy="11.5" r="1.4" fill="#5a4a42"/>`,
+    menbou: `<path d="M4 27 L36 23 V31 L4 35Z" fill="#fff3d6" ${KA}/><path d="M12 26 V34 M20 25 V33 M28 24 V32" stroke="#d9c39a" stroke-width="1"/><rect x="5" y="13" width="30" height="6" rx="3" fill="#d7b98c" ${KA} transform="rotate(-8 20 16)"/>`,
+    suri: `<path d="M5 18 H35 Q33 35 20 35 Q7 35 5 18Z" fill="#ffab91" ${KA}/><path d="M8 18 Q20 31 32 18" fill="#fff3e0" ${KA} stroke-width="1"/>${kyR(4, i => `<path d="M${12+i*5} 20 L${14+i*4} 27" stroke="#d9a07a" stroke-width=".8"/>`)}<path d="M27 3 L19 25" stroke="#a1887f" stroke-width="3" stroke-linecap="round"/>`,
+    shiboru: `<path d="M13 5 H27 L29 18 Q20 24 11 18Z" fill="#fffdf5" ${KA}/><path d="M17 5 Q20 9 23 5" stroke="#5a4a42" stroke-width="1" fill="none"/>${kyDrop(17,21,"#fffde7")}${kyDrop(23,22,"#fffde7")}${mtBowl("#90caf9", `<path d="M7.5 25 Q20 23 32.5 25" fill="none" stroke="#fffde7" stroke-width="2"/>`)}`,
+    katame: `<path d="M6 16 L20 12 L34 16 V30 L20 34 L6 30Z" fill="#ffe0b2" ${KA}/><path d="M6 16 L20 20 L34 16 M20 20 V34" stroke="#5a4a42" stroke-width="1.2" fill="none"/><path d="M9 18 L20 21 V31 L9 28Z" fill="#fffdf5"/><path d="M20 21 L31 18 V28 L20 31Z" fill="#f3efe0"/>`,
+    mazeru: `${mtBowl("#c5e1a5", `<path d="M10 21 Q20 15 30 21" fill="#f3d9a0" ${KA} stroke-width="1"/><path d="M14 18 q3 -2 6 0 q3 2 6 0" fill="none" stroke="#a88655" stroke-width="1"/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/><path d="M31 3 L22 18" stroke="#8d6e63" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="21" cy="19" rx="2.6" ry="1.6" fill="#8d6e63"/>`,
+    taru: `<path d="M9 8 Q6 22 9 36 H31 Q34 22 31 8Z" fill="#d7a86e" ${KA}/><path d="M7.6 14 H32.4 M7.3 30 H32.7" stroke="#6d4c41" stroke-width="2.4"/><ellipse cx="20" cy="8" rx="11" ry="2.5" fill="#bcaaa4" ${KA} stroke-width="1.2"/><path d="M16 8 V36 M24 8 V36" stroke="#a87a45" stroke-width=".8"/>`,
+    nekasu: `<rect x="6" y="16" width="28" height="19" rx="3" fill="#ffccbc" ${KA}/><path d="M4 16 Q20 10 36 16" fill="#ffab91" ${KA}/><circle cx="20" cy="26" r="5.5" fill="#fff" ${KA} stroke-width="1.2"/><path d="M20 23 V26 H22.5" stroke="#5a4a42" stroke-width="1.2" fill="none"/><path d="M28 8 h4 l-4 4 h4 M23 4 h3 l-3 3 h3" stroke="#7986cb" stroke-width="1.2" fill="none"/>`,
+    iru: `<ellipse cx="17" cy="24" rx="13" ry="6" fill="#455a64" ${KA}/><ellipse cx="17" cy="23" rx="10.5" ry="4.2" fill="#607d8b"/>${kyR(5, i => `<ellipse cx="${10+i*3.5}" cy="${23+(i%2?-1:1)}" rx="1.8" ry="1.5" fill="#d9a85a" stroke="#5a4a42" stroke-width=".6"/>`)}<path d="M30 22 L38 19" stroke="#5a4a42" stroke-width="3" stroke-linecap="round"/>`,
+    baketsu: `<path d="M9 15 H31 L28 36 H12Z" fill="#cfd8dc" ${KA}/><ellipse cx="20" cy="15" rx="11" ry="3" fill="#fff" ${KA}/><path d="M9 15 Q20 2 31 15" fill="none" stroke="#5a4a42" stroke-width="1.3"/>${kyDrop(20,19,"#fff")}`,
+    cream: `${mtBowl("#bbdefb", `<path d="M9 21 Q11 14 16 15 Q18 10 23 13 Q28 12 31 21Z" fill="#fffdf6" ${KA} stroke-width="1.2"/>`)}<path d="M6 21 H34" stroke="#5a4a42" stroke-width="1.6"/><path d="M31 6 Q27 12 24 15" stroke="#90a4ae" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+    bin: `<g transform="rotate(-12 20 22)">${mtJar("#fffde7","#90a4ae")}</g><path d="M4 14 q-2 4 0 8 M36 18 q2 4 0 8 M2 24 q-1 2 0 4 M38 10 q1 2 0 4" fill="none" stroke="#7986cb" stroke-width="1.3" stroke-linecap="round"/>`,
+    hasami: `<circle cx="11" cy="31" r="4.5" fill="none" stroke="#e57373" stroke-width="2.4"/><circle cx="21" cy="33" r="4.5" fill="none" stroke="#e57373" stroke-width="2.4"/><path d="M14 28 L33 7 M18 29.5 L35 11" stroke="#90a4ae" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.5" cy="23.5" r="1.3" fill="#5a4a42"/>${kyR(3, i => `<circle cx="${30-i*2}" cy="${24+i*4}" r="2.8" fill="#fff" stroke="#5a4a42" stroke-width=".9"/>`)}`,
+    arau: `${mtBowl("#b3e5fc", `<path d="M7.5 25 Q20 22 32.5 25" fill="none" stroke="#4fc3f7" stroke-width="2"/>`)}${[[13,16,3],[20,11,4],[27,15,3],[24,6,2],[15,8,2]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e1f5fe" stroke="#4fc3f7" stroke-width="1"/>`).join("")}`,
+    ito: `<circle cx="18" cy="22" r="11" fill="#ffcc80" ${KA}/><path d="M9 17 Q18 22 27 16 M8 24 Q18 29 28 22 M11 30 Q18 22 24 12" fill="none" stroke="#e09a4f" stroke-width="1.2"/><path d="M28 27 Q34 30 33 36" fill="none" stroke="#e09a4f" stroke-width="1.6"/>`,
+    amu: `<path d="M8 22 H32 V35 H8Z" fill="#ef9a9a" ${KA}/>${kyR(5, i => `<path d="M${10+i*4.4} 25 l2 3 l2 -3 M${10+i*4.4} 30 l2 3 l2 -3" fill="none" stroke="#fff" stroke-width="1"/>`)}<path d="M6 4 L22 24 M34 4 L18 24" stroke="#a1887f" stroke-width="2.2" stroke-linecap="round"/><circle cx="6" cy="4" r="2" fill="#ffd54f"/><circle cx="34" cy="4" r="2" fill="#ffd54f"/>`,
+    chip: `${[[9,30,0],[17,33,20],[26,31,-15],[13,23,35],[22,24,-10],[30,24,25],[18,16,10]].map(([x,y,a]) => `<rect x="${x-3.5}" y="${y-2.5}" width="7" height="5" rx="1" fill="#d7a86e" stroke="#5a4a42" stroke-width="1" transform="rotate(${a} ${x} ${y})"/>`).join("")}`,
+    suku: `<path d="M4 26 Q20 22 36 26 V33 Q20 37 4 33Z" fill="#b3e5fc" ${KA}/><rect x="8" y="10" width="24" height="15" rx="1" fill="#fffdf5" stroke="#8d6e63" stroke-width="2.2"/><path d="M12 10 V25 M16 10 V25 M20 10 V25 M24 10 V25 M28 10 V25" stroke="#d7ccc8" stroke-width=".7"/>${kyDrop(14,27)}${kyDrop(26,27)}`,
+    kawa: `<g transform="translate(-3 -3) scale(.9)">${kyKaki("#ffcc80")}</g><path d="M27 27 q8 1 7 7 q-2 4 -7 2 q-4 -2 -2 -5" fill="none" stroke="#ef8a3c" stroke-width="3" stroke-linecap="round"/>`,
+    tsurusu: `<path d="M4 6 H36" stroke="#8d6e63" stroke-width="2.4" stroke-linecap="round"/>${[10,20,30].map(x => `<path d="M${x} 6 V36" stroke="#a1887f" stroke-width=".9"/>${[13,24].map(y => `<ellipse cx="${x}" cy="${y+3}" rx="3.6" ry="4" fill="#ef8a3c" stroke="#5a4a42" stroke-width="1"/><path d="M${x-2} ${y-.5} h4" stroke="#558b2f" stroke-width="1.4"/>`).join("")}`).join("")}`,
+    momu: `<rect x="4" y="24" width="32" height="10" rx="2" fill="#d7b98c" ${KA}/>${[[11,22],[18,21],[25,22],[30,20],[14,17]].map(([x,y]) => `<path d="M${x-4} ${y} q4 -4 8 0 q-4 3 -8 0Z" fill="#558b2f" stroke="#33691e" stroke-width=".9" transform="rotate(${x%3*15-10} ${x} ${y})"/>`).join("")}`,
+    kumu: `<path d="M3 30 Q10 26 17 30 T31 30 T38 30 V38 H3Z" fill="#4fc3f7" ${KA} stroke-width="1.2"/><path d="M11 10 H29 L27 26 H13Z" fill="#a1887f" ${KA}/><ellipse cx="20" cy="10" rx="9" ry="2.4" fill="#81d4fa" ${KA} stroke-width="1"/><path d="M11 10 Q20 0 29 10" fill="none" stroke="#5a4a42" stroke-width="1.2"/>`,
+    tsubu: `<ellipse cx="20" cy="33" rx="16" ry="4" fill="#fff" ${KA}/>${kyR(12, i => `<ellipse cx="${9+(i%6)*4.4}" cy="${i<6?30:25}" rx="2.2" ry="2.6" fill="#fdd835" stroke="#b08a00" stroke-width=".8"/>`)}${kyR(4, i => `<ellipse cx="${13+i*4.4}" cy="20" rx="2.2" ry="2.6" fill="#fdd835" stroke="#b08a00" stroke-width=".8"/>`)}`,
+    nuno: `<path d="M5 18 H33 L36 24 V33 H8 L5 27Z" fill="#e8f5e9" ${KA}/><path d="M5 18 L8 24 H36 M8 24 V33" stroke="#5a4a42" stroke-width="1.2" fill="none"/><path d="M12 28 H31" stroke="#66bb6a" stroke-width="1.3" stroke-dasharray="2 1.6"/><path d="M28 6 L19 22" stroke="#90a4ae" stroke-width="1.6"/><circle cx="27.4" cy="7.2" r="1" fill="none" stroke="#5a4a42" stroke-width=".7"/><path d="M19 22 Q14 26 12 28" stroke="#66bb6a" stroke-width="1" fill="none"/>`,
+  };
+  /*MT_ART_END*/
+  const mtPic = (k, cls) => `<svg class="kypic ${cls||""}" viewBox="0 0 40 40" aria-hidden="true">${MT_ART[k]||KY_ART[k]||""}</svg>`;
+  // もと：[名前, 絵]
+  const MT_SRC = {ine:["いね（お米）","ine"], komugi:["こむぎ","komugi"], daizu:["だいず","daizu"], ushi:["牛の ちち","gyunyu"], hitsuji:["ひつじの 毛","hitsuji"],
+    ki:["木","ki"], ichigo:["いちご","ichigo"], kaki:["かき","kaki"], cha:["お茶の 葉","chaba"], umi:["海の 水","umi"], tomorokoshi:["とうもろこし","tomorokoshi"], wata:["わた（わたの 実）","wata"]};
+  // 物：[名前, 絵, もと, できるまでの 工程4つ [ことば, 絵], ひとこと, むかし話の 問い]
+  const MT_ITEMS = [
+    ["ごはん","gohan","ine",[["田植えを する","taue"],["稲かりを する","inekari"],["もみを とって 白い お米に","kome"],["水で たく","kama"]],"お米は いねの 実。もみがらを とると 玄米、さらに みがくと 白い お米に なる","かまどや おかまで ごはんを たいた ことは ある？"],
+    ["おもち","mochi","ine",[["もち米を 水に ひたす","mizu"],["せいろで むす","seiro"],["うすと きねで つく","usu"],["丸く まるめる","marume"]],"おもちは「もち米」という お米から できる","もちつきの 思い出は ある？ だれと ついた？"],
+    ["パン","pan","komugi",[["こむぎを そだてる","komugi"],["実を こなに する","kona"],["水を 入れて こねる","koneru"],["オーブンで やく","yaku"]],"こむぎの 実を こなに したのが「小麦粉」","はじめて 食べた パンを おぼえて いる？"],
+    ["うどん","udon","komugi",[["小麦粉に 水と しおを 入れる","kona"],["よく こねる","koneru"],["のばして 細く 切る","menbou"],["お湯で ゆでる","nabe"]],"うどんも パンも、もとは 同じ こむぎ","家で うどんを 打った ことは ある？"],
+    ["とうふ","tofu","daizu",[["だいずを 水に ひたす","mizu"],["すりつぶす","suri"],["しぼって 豆乳に する","shiboru"],["にがりで かためる","katame"]],"とうふは、だいずの しぼり汁（豆乳）を かためた もの","とうふ屋さんの ラッパの 音を 聞いた ことは ある？"],
+    ["みそ","miso","daizu",[["だいずを にる","nabe"],["つぶす","suri"],["こうじと しおを まぜる","mazeru"],["たるで ねかせる","taru"]],"みそは、ねかせて いる あいだに おいしく なる","家で みそを つくった 話を 聞いた ことは ある？"],
+    ["なっとう","natto","daizu",[["だいずを 水に ひたす","mizu"],["せいろで むす","seiro"],["なっとうきんを まぜる","mazeru"],["あたたかい ところで ねかせる","nekasu"]],"なっとうきんが はたらくと、ねばねばの 糸が できる","なっとうに 何を まぜて 食べるのが すき？"],
+    ["きなこ","kinako","daizu",[["だいずを そだてる","me"],["日に ほして かわかす","taiyou"],["フライパンで いる","iru"],["こなに する","kona"]],"きなこは、いった だいずの こな","きなこもちや おはぎの 思い出は ある？"],
+    ["バター","butter","ushi",[["牛の ちちを しぼる","baketsu"],["上に うく 生クリームを とる","cream"],["びんに 入れて よく ふる","bin"],["かたまりを あつめる","katame"]],"バターは、牛乳の あぶら（生クリーム）を ふって かためた もの","牛乳びんの ふたを あけた 思い出は ある？"],
+    ["チーズ","cheese","ushi",[["牛の ちちを しぼる","baketsu"],["あたためて かためる","nabe"],["水分を しぼって ぬく","shiboru"],["すずしい ところで ねかせる","nekasu"]],"チーズも ねかせる あいだに 味が かわる","すきな チーズの 食べかたは？"],
+    ["ヨーグルト","yogurt","ushi",[["牛の ちちを しぼる","baketsu"],["あたためる","nabe"],["にゅうさんきんを まぜる","mazeru"],["あたたかい ところで ねかせる","nekasu"]],"にゅうさんきんが はたらくと、牛乳が とろりと かたまる","朝ごはんに 何を 食べる ことが 多い？"],
+    ["セーター","sweater","hitsuji",[["夏の 前に 毛を かる","hasami"],["毛を あらう","arau"],["よって 糸に する","ito"],["あみぼうで あむ","amu"]],"毛を かると、ひつじは 夏を すずしく すごせる。毛は また のびる","だれかに あんで もらった ものは ある？"],
+    ["ノート（紙）","note","ki",[["木を 小さな チップに する","chip"],["にて どろどろに する","nabe"],["あみで うすく すく","suku"],["かわかして 紙に する","taiyou"]],"紙は 木の せんいから できる。古紙から つくる 紙も ある","習字や 和紙の 思い出は ある？"],
+    ["いちごジャム","jam","ichigo",[["いちごを つむ","ichigo"],["水で あらう","arau"],["さとうと にる","nabe"],["びんに つめる","bin"]],"ジャムは、くだものを さとうで につめた もの","いちごがりや ジャムづくりを した ことは ある？"],
+    ["ほしがき","hoshigaki","kaki",[["かきを とる","kaki"],["かわを むく","kawa"],["ひもで つるす","tsurusu"],["日に あてて ほす","taiyou"]],"しぶい かきも、ほすと あまく なる","のき下に かきを つるした ことは ある？"],
+    ["お茶","ocha","cha",[["葉を つむ","chaba"],["せいろで むす","seiro"],["手で もむ","momu"],["かわかす","taiyou"]],"緑茶も 紅茶も、もとは 同じ お茶の 木の 葉","新茶の きせつの 思い出は ある？"],
+    ["しお","shio","umi",[["海の 水を くむ","kumu"],["日に あてて こくする","taiyou"],["かまで につめる","nabe"],["白い つぶを あつめる","kome"]],"海の 水を につめると、しおが のこる","海の 思い出は ある？"],
+    ["ポップコーン","popcorn","tomorokoshi",[["とうもろこしを とる","tomorokoshi"],["日に ほして かわかす","taiyou"],["実を はずす","tsubu"],["フライパンで あたためる","iru"]],"ポップコーンに なるのは、はじける しゅるいの とうもろこし","おまつりや 映画の 思い出の おやつは？"],
+    ["Tシャツ","tshirt","wata",[["わたの 実を つむ","wata"],["たねを とる","tane"],["よって 糸に する","ito"],["布に おって ぬう","nuno"]],"もめん（コットン）は、わたの 実の ふわふわから できる","思い出の 服は ある？"],
+  ];
+  const MT_FAM = ["ine","komugi","daizu","ushi"];   // 2つ いじょうの 物が ある もと
+  const MT_LV = [["もとは どれ？","pick"],["できるまでの じゅんばん","seq"],["さかのぼり（見て かくして 逆の 順に）","back"],["おなじ もと なかま","fam"],["きょうの もと たどり（まぜて 5分）","mix"]];
+  const MT_MIX = ["pick","pick","seq","fam","back","pick","seq","back"];
+  const MT_TIPS = ["「さいごに 何を したら、できあがり？」から 考えると わかりやすいよ","台所で 見る 道具を 思いうかべてみよう",
+    "かたい もの・こな・どろどろ…と、すがたが かわる 順に 考えてみよう","家の 人に「これは 何から できてる？」と 聞いてみよう"];
+  var mt = null;
+  function mtOpt(){ const o = loadEx().mtOpt || {}; return {voice: !!o.voice, n: o.n===4 ? 4 : 3, sec: o.sec===3 || o.sec===0 ? o.sec : 5, talk: o.talk!==false}; }
+  const mtShuf = a => a.slice().sort(()=>Math.random()-.5);
+  const mtSrcName = k => MT_SRC[k][0];
+  const mtSteps = it => it[3].slice(4 - mt.n);   // 3まいの ときは、できあがりに 近い 3つ
+  function mtMenuHTML(){
+    const ex = loadEx(), best = ex.mtBest || {}, o = mtOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-mto="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("mt-")}<div class="qzset"><b>${icon("moto",26)} 脳くんと もとを たどろう ― どこから きたの？</b><p class="qznote">とうふは だいず、パンは こむぎ。くらしの 物が「何から・どんな 順で」できるかを、もとへ さかのぼって たどります。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${MT_LV.map((l,i)=>`<button data-mtl="${i}">${i===MT_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("mt-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <div class="tnopt"><span>工程の かず</span>${seg("n",[[3,"3まい"],[4,"4まい"]])}</div>
+      <div class="tnopt"><span>見る 時間</span>${seg("sec",[[3,"3びょう"],[5,"5びょう"],[0,"ずっと"]])}</div>
+      <div class="tnopt"><span>むかし話カード</span>${seg("talk",[[true,"あり"],[false,"なし"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。「見る 時間」は さかのぼりで 工程を 見せる 時間です（「ずっと」は、おぼえたら ボタンを おす）。「むかし話カード」は ⭐きょうの もと たどり の さいごに 出ます（正解は ありません）。</p></div></div>`;
+  }
+  function bindMotoMenu(root){
+    root.querySelectorAll("[data-mtl]").forEach(b=>b.onclick=()=>mtStart(+b.dataset.mtl));
+    root.querySelectorAll("[data-mto]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.mto.split(":"); const ex = loadEx();
+      ex.mtOpt = Object.assign({}, ex.mtOpt, {[k]: v==="true" ? true : v==="false" ? false : +v}); saveEx(ex); root.innerHTML = mtMenuHTML(); bindMotoMenu(root); });
+  }
+  function mtStart(lv){
+    const o = mtOpt(), kind = MT_LV[lv][1];
+    mt = {lv, kind, voice:o.voice, n:o.n, sec:o.sec, talk:o.talk, round:0, ok:0, rounds: kind==="mix" ? MT_MIX.length : 5, type:null, last:null, seen:[], tm:null};
+    openQuizShell(`もとを たどろう　${MT_LV[lv][0]}`); mtRound();
+  }
+  function mtClear(){ if (mt && mt.tm){ clearTimeout(mt.tm); mt.tm = null; } }
+  function mtHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `${mood==="none"?"":`<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div>`}<div class="qzsay">${say}</div>
+      <div class="mmprog">${mt.round+1} / ${mt.rounds}　｜　せいかい ${mt.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  const mtSay = t => { if (mt && mt.voice) speak(t.replace(/<[^>]+>/g,""), 0.95); };
+  // にた問題：まちがえた 物と 同じ もとの 別の 物を 先に えらぶ
+  function mtPickItem(){
+    const last = mt.review && mt.last, used = mt.seen.slice(-4);
+    let pool = last ? MT_ITEMS.filter(x=>x[2]===last[2] && x!==last) : [];
+    if (!pool.length) pool = MT_ITEMS.filter(x=>!used.includes(x));
+    const it = mtShuf(pool)[0]; mt.last = it; mt.seen.push(it); return it;
+  }
+  function mtRound(){
+    mtClear();
+    if (!(mt.review && mt.type)) mt.type = mt.kind==="mix" ? MT_MIX[mt.round % MT_MIX.length] : mt.kind;
+    Object.assign(mt, {miss:false, seq:[], sel:[]});
+    const t = mt.type;
+    if (t==="pick"){ const it = mtPickItem(), others = mtShuf(Object.keys(MT_SRC).filter(k=>k!==it[2])).slice(0,2);
+      mt.q = {it, cards: mtShuf([it[2]].concat(others))}; return mtPickAsk(); }
+    if (t==="seq" || t==="back"){ const it = mtPickItem(), steps = mtSteps(it); let cards = mtShuf(steps.map((x,i)=>i));
+      while (cards.every((c,i)=>c===i) || cards.every((c,i)=>c===steps.length-1-i)) cards = mtShuf(cards);
+      mt.q = {it, steps, cards}; return t==="seq" ? mtSeqAsk() : mtShow(); }
+    if (t==="fam"){ const prev = mt.review && mt.q && mt.q.src, srcs = MT_FAM.filter(k=>k!==prev), src = mtShuf(srcs)[0];
+      const mine = MT_ITEMS.filter(x=>x[2]===src), right = mtShuf(mine).slice(0, Math.min(3, mine.length));
+      const others = mtShuf(Object.keys(MT_SRC).filter(k=>k!==src)).slice(0, 4-right.length).map(k=>mtShuf(MT_ITEMS.filter(x=>x[2]===k))[0]);
+      mt.q = {src, right, cards: mtShuf(right.concat(others))}; right.forEach(x=>mt.seen.push(x)); return mtFamAsk(); }
+  }
+  const mtCard = (pic, name, attr, cls) => `<button class="kycard ${cls||""}" ${attr}>${mtPic(pic)}<small>${name}</small></button>`;
+  const mtItemTag = it => `<span class="mtitem">${mtPic(it[1])}<b>${it[0]}</b></span>`;
+  const mtSrcTag = k => `<span class="kyst" style="background:#fff8e1;border-color:#e0b45a">${mtPic(MT_SRC[k][1],"s")}${mtSrcName(k)}</span>`;
+  /* もとは どれ？ */
+  function mtPickAsk(){
+    const q = mt.q, say = `「${q.it[0]}」の もとは どれ？`;
+    $("qzBody").innerHTML = mtHead(say) + `<div class="mtgoal">${mtItemTag(q.it)}<span class="kyarr">←</span><span class="mtq">？</span></div>
+      <div class="kytray big">${q.cards.map((k,i)=>mtCard(MT_SRC[k][1], mtSrcName(k), `data-mtp="${i}"`)).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-mtp]").forEach(b=>b.onclick=()=>{
+      const k = q.cards[+b.dataset.mtp], good = k===q.it[2];
+      const chain = `<div class="kyseq mtseq">${mtCard(MT_SRC[q.it[2]][1], mtSrcName(q.it[2]), "", "fixc")}${q.it[3].map(s=>`<span class="kyarr">→</span><div class="kyslot right">${mtPic(s[1])}<small>${s[0]}</small></div>`).join("")}<span class="kyarr">→</span>${mtCard(q.it[1], q.it[0], "", "fixc")}</div>`;
+      mtResult(good, good ? `せいかい！「${q.it[0]}」の もとは ${mtSrcName(q.it[2])}` : `おしい！「${q.it[0]}」の もとは ${mtSrcName(q.it[2])} だよ`, `${chain}<p class="mtnote">💬 ${q.it[4]}</p>`);
+    });
+    mtSay(say);
+  }
+  /* できるまでの じゅんばん（もと → できあがり） */
+  function mtSeqAsk(say){
+    const q = mt.q, n = q.steps.length, left = q.cards.filter(i=>!mt.seq.includes(i));
+    const head = say || (`「${q.it[0]}」が できるまで。` + (mt.seq.length ? `${mt.seq.length+1}ばんめは？` : "1ばんめから タップしよう"));
+    $("qzBody").innerHTML = mtHead(head) + `<div class="kyseq mtseq">${mtCard(MT_SRC[q.it[2]][1], mtSrcName(q.it[2]), "", "fixc")}${Array.from({length:n},(_,j)=>{ const i = mt.seq[j]; return `<span class="kyarr">→</span><div class="kyslot">${i!=null?`${mtPic(q.steps[i][1])}<small>${q.steps[i][0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join("")}<span class="kyarr">→</span>${mtCard(q.it[1], q.it[0], "", "fixc")}</div>
+      <div class="kytray">${left.map(i=>mtCard(q.steps[i][1], q.steps[i][0], `data-mtq="${i}"`)).join("") || `<span class="tnok">ぜんぶ ならべたね！</span>`}</div>
+      <div class="tnact">${mt.seq.length?`<button id="mtUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="mtCheck">こたえあわせ</button>`:""}</div>`;
+    mtBindSeq(()=>mtSeqAsk(), i=>i);
+    if (!mt.seq.length) mtSay(head);
+  }
+  /* さかのぼり：見て おぼえる → かくす → できあがりから もとへ 逆の 順に */
+  function mtShow(){
+    const q = mt.q, say = `「${q.it[0]}」が できるまでを おぼえよう`;
+    $("qzBody").innerHTML = mtHead(say) + `<div class="kyseq mtseq">${mtCard(MT_SRC[q.it[2]][1], mtSrcName(q.it[2]), "", "fixc")}${q.steps.map(s=>`<span class="kyarr">→</span><div class="kyslot right">${mtPic(s[1])}<small>${s[0]}</small></div>`).join("")}<span class="kyarr">→</span>${mtCard(q.it[1], q.it[0], "", "fixc")}</div>
+      <p class="qznote" style="text-align:center">${mt.sec ? `${mt.sec}びょうで かくれるよ。こんどは できあがりから もどって いくよ` : "おぼえたら ボタンを おしてね。こんどは できあがりから もどって いくよ"}</p>
+      <div class="row" style="justify-content:center"><button class="primary big" id="mtGo">おぼえた！</button></div>`;
+    $("mtGo").onclick = ()=>{ mtClear(); mtBackAsk(); };
+    if (mt.sec) mt.tm = setTimeout(()=>{ mt.tm = null; mtBackAsk(); }, mt.sec*1000);
+    mtSay(say + "。" + q.steps.map(s=>s[0]).join("、"));
+  }
+  function mtBackAsk(say){
+    const q = mt.q, n = q.steps.length, left = q.cards.filter(i=>!mt.seq.includes(i));
+    const head = say || (mt.seq.length ? `その 前は？（${mt.seq.length+1}つ もどる）` : `「${q.it[0]}」の すぐ 前に したのは？ できあがりから もどろう`);
+    $("qzBody").innerHTML = mtHead(head) + `<div class="kyseq mtseq">${mtCard(q.it[1], q.it[0], "", "fixc")}${Array.from({length:n},(_,j)=>{ const i = mt.seq[j]; return `<span class="kyarr">←</span><div class="kyslot">${i!=null?`${mtPic(q.steps[i][1])}<small>${q.steps[i][0]}</small>`:`<i>${j+1}</i>`}</div>`; }).join("")}<span class="kyarr">←</span><div class="kyslot"><i>？</i><small>もと</small></div></div>
+      <div class="kytray">${left.map(i=>mtCard(q.steps[i][1], q.steps[i][0], `data-mtq="${i}"`)).join("") || `<span class="tnok">ぜんぶ ならべたね！</span>`}</div>
+      <div class="tnact">${mt.seq.length?`<button id="mtUndo">↩ ひとつ もどす</button>`:""}${!left.length?`<button class="primary big" id="mtCheck">こたえあわせ</button>`:""}</div>`;
+    mtBindSeq(()=>mtBackAsk(), j=>n-1-j);
+    if (!mt.seq.length) mtSay(head);
+  }
+  // want(j)：j ばんめに 入るべき 工程の 番号
+  function mtBindSeq(redraw, want){
+    const q = mt.q, n = q.steps.length, back = mt.type==="back";
+    $("qzBody").querySelectorAll("[data-mtq]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.mtq; mt.seq.push(i); mtSay(q.steps[i][0]); qzTone([[560+mt.seq.length*60,0,.06]]); redraw(); });
+    if ($("mtUndo")) $("mtUndo").onclick = ()=>{ mt.seq.pop(); redraw(); };
+    if ($("mtCheck")) $("mtCheck").onclick = ()=>{
+      const good = mt.seq.every((i,j)=>i===want(j)); let k = 0; while (k<n && mt.seq[k]===want(k)) k++;
+      const arr = back ? "←" : "→", ord = Array.from({length:n},(_,j)=>want(j));
+      const ans = `<div class="kyseq mtseq">${back ? mtCard(q.it[1], q.it[0], "", "fixc") : mtCard(MT_SRC[q.it[2]][1], mtSrcName(q.it[2]), "", "fixc")}${ord.map((i,j)=>`<span class="kyarr">${arr}</span><div class="kyslot ${mt.seq[j]===i?"right":"fix"}">${mtPic(q.steps[i][1])}<small>${q.steps[i][0]}</small></div>`).join("")}<span class="kyarr">${arr}</span>${back ? mtCard(MT_SRC[q.it[2]][1], mtSrcName(q.it[2]), "", "fixc") : mtCard(q.it[1], q.it[0], "", "fixc")}</div>`;
+      const msg = good ? (back ? `せいかい！ もとの ${mtSrcName(q.it[2])}まで たどれたね` : "せいかい！ 順番 ばっちり")
+        : k ? `おしい！ ${k}ばんめまで あってるよ。ただしい 順番は こう` : "おしい！ ただしい 順番は こうだよ";
+      mtResult(good, msg, `${ans}<p class="mtnote">💬 ${q.it[4]}</p>`);
+    };
+  }
+  /* おなじ もと なかま */
+  function mtFamAsk(){
+    const q = mt.q, say = `${mtSrcName(q.src)}から できる ものを ぜんぶ えらぼう（${q.right.length}つ）`;
+    $("qzBody").innerHTML = mtHead(say) + `<div class="mtgoal">${mtSrcTag(q.src)}</div>
+      <div class="kytray big">${q.cards.map((it,i)=>mtCard(it[1], it[0], `data-mtf="${i}"`, mt.sel.includes(i)?"on":"")).join("")}</div>
+      <div class="tnact">${mt.sel.length?`<button class="primary big" id="mtCheck">こたえあわせ</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-mtf]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.mtf; mt.sel = mt.sel.includes(i) ? mt.sel.filter(x=>x!==i) : mt.sel.concat([i]); mtSay(q.cards[i][0]); qzTone([[620,0,.06]]); mtFamAsk(); });
+    if ($("mtCheck")) $("mtCheck").onclick = ()=>{
+      const pickd = mt.sel.map(i=>q.cards[i]), good = pickd.length===q.right.length && pickd.every(x=>q.right.includes(x));
+      const hit = pickd.filter(x=>q.right.includes(x)).length;
+      const notes = `<ul class="kynotes">${q.cards.map((x,i)=>{ const r = q.right.includes(x), s = mt.sel.includes(i), ok = r===s; return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} ${mtPic(x[1],"s")} <b>${x[0]}</b> ← ${mtSrcTag(x[2])}<br><small>${x[4]}</small></li>`; }).join("")}</ul>`;
+      mtResult(good, good ? `せいかい！ ${q.right.map(x=>x[0]).join("・")}は ぜんぶ ${mtSrcName(q.src)}から できる` : `おしい！ ${hit}つ 見つけたよ。${mtSrcName(q.src)}から できるのは ${q.right.map(x=>x[0]).join("・")}`, notes);
+    };
+    if (!mt.sel.length) mtSay(say);
+  }
+  function mtResult(good, msg, body){
+    mt.miss = !good; if (good){ mt.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = mtHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${MT_TIPS[rint(0,MT_TIPS.length-1)]}</p>`)
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="mtNext">${rvLabel(mt)}</button></div>`;
+    mtSay(msg);
+    $("mtNext").onclick = ()=>{ if (rvAdvance(mt)) return mtEnd(); mtRound(); };
+  }
+  function mtEnd(){
+    mtClear();
+    const ex = loadEx(); ex.mtBest = ex.mtBest || {}; const l = mt.lv, sc = `${mt.ok}/${mt.rounds}`;
+    if (!ex.mtBest[l] || mt.ok > +ex.mtBest[l].split("/")[0]) ex.mtBest[l] = sc; saveEx(ex);
+    const perfect = mt.ok===mt.rounds, talk = mt.kind==="mix" && mt.talk, it = mt.seen.length ? mt.seen[rint(0, mt.seen.length-1)] : MT_ITEMS[0];
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${mt.rounds}問中 <b>${mt.ok}</b>問 一度でせいかい</p>${msEndHTML("mt-"+l, mt.ok>=mt.rounds-1, mt.rounds, mt.fixes)}
+      ${talk?`<div class="kymemo"><b>🍵 むかし話カード</b>（正解は ありません）<p>${mtPic(it[1],"s")} <b>${it[0]}</b>：${it[5]}</p><p class="qznote">となりの 人や 家の 人と、思い出を 話してみよう。</p></div>`:""}
+      <p>台所や 食卓で、もとを 1つ たどってみよう（「これは 何から できてる？」）。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="mtAgain">🔁 にた問題で もう1セット</button>${l<MT_LV.length-1?`<button id="mtUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    if (talk) mtSay(`むかし話カード。${it[0]}。${it[5]}`);
+    $("mtAgain").onclick = ()=>mtStart(l); if ($("mtUp")) $("mtUp").onclick = ()=>mtStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="moto") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -8526,6 +8793,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"seiza",   f:"chishiki", g:"理科", name:"星座", sub:"星座の 形と 名前", t:"ko", print:"seiza", app:"seizaQ", ms:["qz-seiza"]},
     {id:"genso",   f:"chishiki", g:"理科", name:"元素・周期表", sub:"元素記号と なかま", t:"ko", print:"genso", app:"gensoQ", ms:["qz-genso"]},
     {id:"koyomi",  f:"chishiki", g:"生活", name:"脳くんの こよみ車", sub:"旬・行事・天気を 季節の わっかに", t:"eko", print:"koyomiP", app:"koyomiQ", ms:["ky-"]},
+    {id:"moto",    f:"chishiki", g:"生活", name:"脳くんと もとを たどろう", sub:"とうふは だいず、パンは こむぎ。できるまでを さかのぼる", t:"eko", print:"motoP", app:"moto", ms:["mt-"]},
     {id:"naka",    f:"kangae", name:"どれが なかまはずれ？", sub:"4つとも 正解に できる。理由を 言って「だけ」を たしかめる", t:"eko", print:"nakaP", app:"naka", ms:["nk-"]},
     {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
@@ -8575,6 +8843,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     chizu:"ちず 地図 地図記号 ちずきごう 記号 社会",
     tenki:"てんき 天気 天気記号 てんききごう 雨 晴れ 理科",
     seiza:"せいざ 星座 星 ほし 理科",
+    moto:"もと たどる たどろう もとをたどろう どこから どこからきたの げんりょう 原料 ざいりょう 材料 こうてい 工程 できるまで しょくいく 食育 だいず 大豆 こむぎ 小麦 おこめ お米 いね 稲 ぎゅうにゅう 牛乳 とうふ 豆腐 みそ 味噌 パン うどん バター チーズ セーター かみ 紙 さかのぼり さかのぼる ぎゃくじゅん 逆順 かいそう 回想 むかしばなし むかし話 くらし 生活",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
     mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
@@ -8702,6 +8971,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
+    if (c.quiz==="moto"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mtMenuHTML(); bindMotoMenu($("docList")); } else
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
