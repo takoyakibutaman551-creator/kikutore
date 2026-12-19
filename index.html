@@ -489,6 +489,16 @@
   .mtgoal{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px auto}.mtitem{display:inline-flex;flex-direction:column;align-items:center;padding:6px 12px;border:2px solid #e0b45a;border-radius:14px;background:#fffaf0;color:#5a4a42}.mtitem .kypic{width:66px;height:66px}
   .mtq{font-size:34px;font-weight:800;color:#e0b45a;width:64px;height:64px;border:2px dashed #e0b45a;border-radius:14px;display:flex;align-items:center;justify-content:center}
   .mtnote{max-width:380px;margin:6px auto;font-size:14px;background:#fffaf0;border-radius:10px;padding:6px 10px}
+  .msline{max-width:380px;margin:10px auto;padding:14px 12px;border:2px solid #b39ddb;border-radius:14px;background:#f6f2ff;font-size:20px;font-weight:800;text-align:center;color:#4a3a48}
+  .msbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px auto}.msb2{width:160px;padding:12px 6px;border-radius:14px;font-size:15px;font-weight:800;display:flex;flex-direction:column;align-items:center;border:2px solid}.msb2 small{font-size:12px;font-weight:600;margin-top:2px}
+  .msb2.f{background:#e8f4ff;border-color:#64b5f6;color:#1e5a99}.msb2.o{background:#fff0f5;border-color:#f48fb1;color:#a83261}
+  .msq{max-width:380px;margin:6px auto;text-align:center;font-size:18px;font-weight:800;color:#5e35b1}
+  .msends{display:flex;gap:8px;max-width:380px;margin:6px auto}.msend{flex:1;min-height:110px;border:2px solid;border-radius:14px;padding:6px;text-align:center;cursor:pointer}.msend b{display:block;font-size:16px}.msend small{font-size:11px;color:#777}
+  .msend.l{background:#e8f4ff;border-color:#64b5f6}.msend.r{background:#fff4e0;border-color:#ffb74d}.msin{display:flex;flex-direction:column;gap:4px;margin-top:4px}.msin .kychip{font-size:12.5px}
+  .mscard{padding:8px 10px;border-radius:12px;background:#fff;border:2px solid #d1c4e9;color:#4a3a48;font-size:14px;font-weight:700;max-width:170px}.mscard.on{border-color:#7e57c2;background:#ede7f6;transform:translateY(-3px)}.mscard.big{max-width:320px;width:100%;font-size:15px;padding:12px}
+  .msscale{display:flex;justify-content:space-between;align-items:flex-start;max-width:380px;margin:10px auto;position:relative;padding-top:4px}.msscale::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#64b5f6,#d1c4e9,#ffb74d)}
+  .mspos{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;position:relative;color:#4a3a48;padding:0 2px}.msdot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #9575cd}.mspos.on{background:none;color:#5e35b1;font-weight:800}.mspos.on .msdot{background:#7e57c2;box-shadow:0 0 0 4px #d1c4e9}.mspos small{font-size:11.5px;line-height:1.25;margin-top:4px;text-align:center}
+  .msseat{max-width:380px;margin:6px auto;text-align:center;font-size:15px;background:#fff4e0;border-radius:10px;padding:6px}
   .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
@@ -852,7 +862,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.48.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.49.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1118,6 +1128,7 @@ const ICONS = {
   memori: bg("#e9f7ef")+`<path d="M8 32 H40" ${L}/><path d="M8 27 V37 M40 27 V37" ${L}/><path d="M16 30 V34 M24 30 V34 M32 30 V34" ${L} stroke-width="1.6"/><path d="M28 32 V11" ${L} stroke-width="2"/><path d="M28 11 L38 14.5 L28 18Z" fill="#ff8fb1" ${L} stroke-width="1.8"/>`,
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
+  monosashi: bg("#f1ecff")+`<path d="M8 30 H40" stroke="#9575cd" stroke-width="3.2" stroke-linecap="round"/>${[8,16,24,32,40].map(x=>`<path d="M${x} 26 V34" stroke="#5e35b1" stroke-width="1.8" stroke-linecap="round"/>`).join("")}<circle cx="30" cy="17" r="8" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(30,17.5,.5)}<path d="M30 25 V29" ${L} stroke-width="1.6"/>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
   ijin: bg("#f3ebff")+`<path d="M11 41 q13 -12 26 0" fill="#8fb3ff" ${L}/><circle cx="24" cy="25" r="9" fill="#ffe0c2" ${L}/><path d="M15 22 q9 -10 18 0 q-9 -4 -18 0z" fill="#3b3b4f" ${L} stroke-width="1.4"/><rect x="21.5" y="10" width="5" height="6" rx="2" fill="#3b3b4f" ${L} stroke-width="1.4"/>${face(24,27,.7)}<circle cx="38" cy="12" r="6" fill="#fff" ${L} stroke-width="1.6"/><text x="38" y="15.5" text-anchor="middle" font-size="9" font-weight="700" fill="#e2668f" font-family="sans-serif">?</text>`,
@@ -3975,6 +3986,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"teniohaP",kind:"print",  icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true},
     {id:"seiretsuP",kind:"print", icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
+    {id:"monosashiP",kind:"print", icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"motoP",   kind:"print",  icon:"moto",    name:"脳くんと もとを たどろう（どこから きたの？）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
@@ -4017,6 +4029,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
     {id:"seiretsu",kind:"app",    icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true, quiz:"seiretsu"},
     {id:"naka",    kind:"app",    icon:"naka",   name:"脳くんの どれが なかまはずれ？", doc:true, quiz:"naka"},
+    {id:"monosashi",kind:"app",   icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true, quiz:"monosashi"},
     {id:"vsai",    kind:"app",    icon:"vsai",   name:"脳くんと対戦（ことば・偉人・元素ほか）", doc:true, quiz:"vsai"},
     {id:"sheets",  kind:"print",  icon:"sheets", name:"用紙・答え・講師用", doc:true},
   ];
@@ -4039,6 +4052,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"nakaP", f:"naka_mondai.pdf", t:"どれが なかまはずれ？ ワーク　問題6まい", d:"4つの どれを えらんでも「〇〇だけ △△」と 理由が 書けます。4つ ぜんぶの 理由を 書こう。色・形 → くらしの もの → ことばの 字 → 数 →「ほんとうに だけ？」○×。"},
     {cat:"nakaP", f:"naka_kotae.pdf", t:"どれが なかまはずれ？ ワーク　こたえ", d:"理由の れいと ○×の こたえ。4つの 中で その1つだけに あてはまれば、れい と ちがう 理由でも ○です。"},
     {cat:"nakaP", f:"naka_pair.pdf", t:"2人組の 話し方カード・じぶんで 作る 用紙・きろく用紙", d:"「わたしは ○を えらびます。なぜなら…」「ほんとうに だけ？」の 話し方カードと、4つとも 正解に なる 問題を じぶんで 作る 用紙、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
+    {cat:"monosashiP", f:"monosashi_mondai.pdf", t:"かんがえの ものさし ワーク　問題6まい", d:"じじつ？ おもい？（20問）→ 理由を どっちに → ものさしに たって 理由を 書く → はんたいの せきの 理由 → じぶんで 問いを つくる。"},
+    {cat:"monosashiP", f:"monosashi_kotae.pdf", t:"かんがえの ものさし ワーク　こたえ", d:"こたえと ひとこと解説。正解の ない 問いの すすめ方と、まちがえた ときに 出す「にた問題」の れいつき。"},
+    {cat:"monosashiP", f:"monosashi_cards.pdf", t:"ものさしシート・問いカード・理由カード・きろく用紙", d:"床や 机に おく ものさしシート（5だんかい）、問いカード8まいと 理由カード、グループの 進め方、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
     {cat:"koyomiP", f:"koyomi_mondai.pdf", t:"こよみ車 ワーク　問題6まい", d:"夏と冬に わける → 4つの 季節 → そだつ 順番 → 行事を 月の 順に → こよみ（二十四節気）→ なかまはずれ。カードの 名前を わっかに 書きこみます。"},
     {cat:"koyomiP", f:"koyomi_kotae.pdf", t:"こよみ車 ワーク　こたえ", d:"こたえと ひとこと解説。地域や 家で ちがう ものは「どちらも ○」と 書いて あります。"},
     {cat:"koyomiP", f:"koyomi_cards.pdf", t:"季節の わっか（台紙）と カード", d:"A4の わっか台紙と、切りとって 使う 季節カード48まい・順番カード24まい。2人組や グループで「わける・ならべる・なかまはずれ・いまは いつ？」。さいごの ページに こたえと ひとこと解説。"},
@@ -4442,7 +4458,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -7819,6 +7835,174 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="moto") renderModes(); };
   }
 
+  /* ---------- 脳くんと かんがえの ものさし ----------
+     じじつ（しらべれば わかる）と おもい（人によって ちがう）を 見わける → 理由が どちらの 意見を ささえるか →
+     ものさしに 自分の 場所を えらび（正解なし）、はんたいがわの 人の 理由を 想像する。
+     まちがえたら にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（ms-）。
+     問い・文は すべて この アプリの ための オリジナル。くらしの やさしい 話題だけ（政治・宗教・人くらべは 入れない） */
+  // [文, じじつなら true, ひとこと]
+  const MS_FACT = [
+    ["いちごは 赤い", true, "見れば たしかめられる"], ["1週間は 7日", true, "カレンダーで たしかめられる"],
+    ["富士山は 日本で いちばん 高い 山", true, "図かんや 地図で しらべられる"], ["水は 0度で こおる", true, "理科の 本で しらべられる"],
+    ["お正月は 1月1日", true, "カレンダーで たしかめられる"], ["りんごは 木に なる", true, "図かんで しらべられる"],
+    ["1年は 12か月", true, "カレンダーで たしかめられる"], ["さくらは 春に さく", true, "図かんや こよみで しらべられる"],
+    ["冬は 夏より 日が みじかい", true, "日の出と 日の入りの 時こくで しらべられる"], ["犬は 鼻が よく きく", true, "図かんで しらべられる"],
+    ["とうふは だいずから できる", true, "本や お店の 人に 聞いて しらべられる"], ["朝日は 東から のぼる", true, "空を 見て たしかめられる"],
+    ["いちごは いちばん おいしい くだもの", false, "「いちばん おいしい」は 人によって ちがう"], ["夏は 冬より 楽しい", false, "冬が 楽しい 人も いる"],
+    ["ねこは 犬より かわいい", false, "「かわいい」と 思うかは 人によって ちがう"], ["赤は いちばん きれいな 色", false, "すきな 色は 人によって ちがう"],
+    ["朝ごはんは パンが いい", false, "ごはんが いい 人も いる"], ["富士山は 日本で いちばん うつくしい 山", false, "「うつくしい」は 人によって ちがう"],
+    ["りんごは 冷やした ほうが おいしい", false, "そのままが すきな 人も いる"], ["さんぽは 朝が 気もちいい", false, "夕方が すきな 人も いる"],
+    ["お正月が いちばん 楽しい 行事", false, "ほかの 行事が すきな 人も いる"], ["ひまわりは 元気が 出る 花", false, "感じかたは 人によって ちがう"],
+    ["雨の 音は おちつく", false, "感じかたは 人によって ちがう"], ["おりがみは むずかしい", false, "かんたんだと 思う 人も いる"],
+  ];
+  // [問い, 左, 右, 左の 理由, 右の 理由, 理由では ない じじつ]
+  const MS_Q = [
+    ["雨の日は すき？", "すき", "にがて", ["あじさいが きれいに 見える","雨の 音を 聞くと おちつく","かさを さすのが 楽しい"], ["せんたくものが かわきにくい","外で あそべない","くつが ぬれる"], ["雨は 雲から ふる","つゆは 6月ごろ"]],
+    ["朝ごはんは ごはん？ パン？", "ごはん", "パン", ["おみそしると よく あう","おなかが すきにくい","おにぎりに できる"], ["すぐに 食べられる","ジャムを ぬるのが 楽しい","トーストの においが すき"], ["お米は いねの 実","パンは こむぎから できる"]],
+    ["すきなのは 夏？ 冬？", "夏", "冬", ["海や プールで あそべる","すいかや かき氷が 食べられる","日が 長くて 外で あそべる"], ["こたつで みかんが 食べられる","雪あそびが できる","おふろが 気もちいい"], ["夏至は 6月21日ごろ","冬は 日が みじかい"]],
+    ["ペットを かうなら 犬？ ねこ？", "犬", "ねこ", ["いっしょに さんぽが できる","ボールあそびが できる","よんだら 来てくれる"], ["家の中で のんびり すごせる","さんぽに 行かなくて よい","ひざの 上で ねてくれる"], ["犬は 鼻が よく きく","犬も ねこも 足は 4本"]],
+    ["本を 読むなら 紙の本？ タブレット？", "紙の本", "タブレット", ["ページを めくるのが 楽しい","目が つかれにくい","本だなに ならべられる"], ["たくさん 持ち歩ける","字を 大きく できる","くらい ところでも 読める"], ["紙は 木から できる","図書館には 本が ある"]],
+    ["さんぽは 朝？ 夕方？", "朝", "夕方", ["空気が すずしい","1日の はじめに 気もちが いい","朝日が きれい"], ["夕やけが 見られる","ゆっくり 時間が とれる","1日の つかれが ほぐれる"], ["朝日は 東から のぼる","夕日は 西に しずむ"]],
+    ["あそぶなら 外？ 家の中？", "外", "家の中", ["からだを 思いきり うごかせる","花や 虫を 見つけられる","風が 気もちいい"], ["天気を 気に しなくて よい","すわって ゆっくり できる","おりがみや ゲームが できる"], ["公園には ブランコが ある","夏は 日が 長い"]],
+    ["おやつは あまい もの？ しょっぱい もの？", "あまい もの", "しょっぱい もの", ["つかれが とれる 気が する","くだものも 楽しめる","ケーキで おいわいが できる"], ["おせんべいの 音が 楽しい","あまい ものより あきにくい","お茶と よく あう"], ["さとうは さとうきびからも つくる","おせんべいは お米から つくる"]],
+  ];
+  const MS_LV = [["じじつ？ おもい？","fact"],["この理由は どっち？","side"],["ものさしに たつ → はんたいの せき","stand"],["きょうの かんがえ（まぜて 5分）","mix"]];
+  const MS_MIX = ["fact","fact","side","side","stand"];
+  const MS_TIPS = ["「図かんや カレンダーで たしかめられる？」と 考えてみよう","「いちばん」「おいしい」「楽しい」は、人によって ちがう ことばだよ",
+    "その 理由を 言う 人は、どっちが すきな 人かな？","はんたいの 人の 気もちに なって、1つ 理由を 思いうかべてみよう"];
+  var msq = null;
+  function msOpt(){ const o = loadEx().msOpt || {}; return {voice: !!o.voice, steps: o.steps===3 ? 3 : 5}; }
+  const msShuf = a => a.slice().sort(()=>Math.random()-.5);
+  function msMenuHTML(){
+    const ex = loadEx(), best = ex.msBest || {}, o = msOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-mso="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("ms-")}<div class="qzset"><b>${icon("monosashi",26)} 脳くんと かんがえの ものさし</b><p class="qznote">「しらべれば わかる（じじつ）」と「人によって ちがう（おもい）」を 見わけます。理由が どちらの 意見を ささえるかを 考え、はんたいがわの 人の 理由も 想像します。ものさしの どこに たっても まちがいでは ありません。まちがえたら、にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${MS_LV.map((l,i)=>`<button data-msl="${i}">${i===MS_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("ms-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <div class="tnopt"><span>ものさし</span>${seg("steps",[[5,"5だんかい"],[3,"3だんかい"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。「ものさしに たつ」は 正解の ない 問いです（記録は「はんたいの せき」の こたえで つけます）。</p></div></div>`;
+  }
+  function bindMonosashiMenu(root){
+    root.querySelectorAll("[data-msl]").forEach(b=>b.onclick=()=>msStart(+b.dataset.msl));
+    root.querySelectorAll("[data-mso]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.mso.split(":"); const ex = loadEx();
+      ex.msOpt = Object.assign({}, ex.msOpt, {[k]: v==="true" ? true : v==="false" ? false : +v}); saveEx(ex); root.innerHTML = msMenuHTML(); bindMonosashiMenu(root); });
+  }
+  function msStart(lv){
+    const o = msOpt(), kind = MS_LV[lv][1];
+    msq = {lv, kind, voice:o.voice, steps:o.steps, round:0, ok:0, rounds:5, type:null, usedF:[], usedQ:[], stands:[]};
+    openQuizShell(`かんがえの ものさし　${MS_LV[lv][0]}`); msRound();
+  }
+  function msHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `${mood==="none"?"":`<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div>`}<div class="qzsay">${say}</div>
+      <div class="mmprog">${msq.round+1} / ${msq.rounds}　｜　せいかい ${msq.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  const msSay = t => { if (msq && msq.voice) speak(t.replace(/<[^>]+>/g,""), 0.95); };
+  const msPickQ = () => { let pool = MS_Q.filter(q=>!msq.usedQ.includes(q)); if (!pool.length){ msq.usedQ = []; pool = MS_Q; } const q = msShuf(pool)[0]; msq.usedQ.push(q); return q; };
+  function msRound(){
+    if (!(msq.review && msq.type)) msq.type = msq.kind==="mix" ? MS_MIX[msq.round % MS_MIX.length] : msq.kind;
+    Object.assign(msq, {miss:false, put:{}, sel:null});
+    const t = msq.type;
+    if (t==="fact"){ // にた問題：まちがえた 文と 同じ しゅるい（じじつ／おもい）を 先に
+      const want = msq.review && msq.q && msq.q.f ? msq.q.f[1] : null;
+      let pool = MS_FACT.filter(f=>!msq.usedF.includes(f) && (want==null || f[1]===want)); if (!pool.length) pool = MS_FACT.filter(f=>!msq.usedF.includes(f));
+      const f = msShuf(pool)[0]; msq.usedF.push(f); msq.q = {f}; return msFactAsk(); }
+    if (t==="side"){ const q = msPickQ(), l = msShuf(q[3]), r = msShuf(q[4]), two = Math.random()<.5;
+      const cards = msShuf(two ? [[l[0],0],[l[1],0],[r[0],1]] : [[l[0],0],[r[0],1],[r[1],1]]); msq.q = {q, cards}; return msSideAsk(); }
+    if (t==="stand"){ msq.q = {q: msPickQ(), pos:null}; return msStandAsk(); }
+  }
+  /* じじつ？ おもい？ */
+  function msFactAsk(){
+    const f = msq.q.f, say = "これは じじつ？ おもい？";
+    $("qzBody").innerHTML = msHead(say) + `<div class="msline">「${f[0]}」</div>
+      <div class="msbtns"><button class="msb2 f" data-msf="1">🔍 しらべれば わかる<small>じじつ</small></button><button class="msb2 o" data-msf="0">💭 人によって ちがう<small>おもい</small></button></div>`;
+    $("qzBody").querySelectorAll("[data-msf]").forEach(b=>b.onclick=()=>{
+      const ans = b.dataset.msf==="1", good = ans===f[1];
+      const kind = f[1] ? "じじつ（しらべれば わかる）" : "おもい（人によって ちがう）";
+      msResult(good, good ? `せいかい！「${f[0]}」は ${kind}` : `おしい！「${f[0]}」は ${kind} だよ`, `<p class="mtnote">💬 ${f[2]}</p>`);
+    });
+    msSay(say + "。" + f[0]);
+  }
+  /* この理由は どっち？ */
+  const msEnds = q => `<div class="msends"><div class="msend l" data-mss="0"><b>${q[1]}</b><small>が いい・そう 思う</small><div class="msin" id="msIn0"></div></div><div class="msend r" data-mss="1"><b>${q[2]}</b><small>が いい・そう 思う</small><div class="msin" id="msIn1"></div></div></div>`;
+  function msSideAsk(say){
+    const q = msq.q.q, cards = msq.q.cards, left = cards.map((c,i)=>i).filter(i=>msq.put[i]==null);
+    if (msq.sel==null && left.length===1) msq.sel = left[0];
+    const head = say || (msq.sel!=null ? `「${cards[msq.sel][0]}」と 言う 人は、どっち？` : `問い「${q[0]}」。理由カードを、その 理由を 言いそうな がわに おこう`);
+    $("qzBody").innerHTML = msHead(head, "none") + `<div class="msq">${q[0]}</div>${msEnds(q)}
+      <div class="kytray">${left.map(i=>`<button class="mscard ${msq.sel===i?"on":""}" data-msc="${i}">${cards[i][0]}</button>`).join("") || `<span class="tnok">ぜんぶ おいたね！</span>`}</div>
+      <div class="tnact">${!left.length?`<button class="primary big" id="msCheck">こたえあわせ</button>`:""}</div>`;
+    [0,1].forEach(s=>{ $("msIn"+s).innerHTML = cards.map((c,i)=>i).filter(i=>msq.put[i]===s).map(i=>`<span class="kychip" data-msback="${i}">${cards[i][0]}</span>`).join(""); });
+    $("qzBody").querySelectorAll("[data-msc]").forEach(b=>b.onclick=()=>{ msq.sel = +b.dataset.msc; msSay(cards[msq.sel][0]); msSideAsk(); });
+    $("qzBody").querySelectorAll("[data-mss]").forEach(b=>b.onclick=e=>{ const bk = e.target.closest("[data-msback]");
+      if (bk && msq.sel==null){ const i = +bk.dataset.msback; delete msq.put[i]; msq.sel = i; return msSideAsk(`「${cards[i][0]}」を 手に もどしたよ`); }
+      if (msq.sel==null) return msSideAsk("さきに 下の 理由カードを えらんでね");
+      msq.put[msq.sel] = +b.dataset.mss; msq.sel = null; qzTone([[620,0,.06]]); msSideAsk(); });
+    if ($("msCheck")) $("msCheck").onclick = ()=>{
+      const n = cards.filter((c,i)=>msq.put[i]===c[1]).length, good = n===cards.length;
+      const notes = `<ul class="kynotes">${cards.map((c,i)=>{ const ok = msq.put[i]===c[1]; return `<li class="${ok?"ok":"ng"}">${ok?"⭕":"❌"} <b>${c[0]}</b> → 「${q[1+c[1]]}」が いい 人の 理由</li>`; }).join("")}</ul>`;
+      msResult(good, good ? "せいかい！ 理由と 意見が ぴったり" : `おしい！ ${n}まい できたよ`, notes);
+    };
+    msSay(head);
+  }
+  /* ものさしに たつ（正解なし）→ はんたいの せき */
+  function msScale(q, pos){
+    const lab = msq.steps===5 ? [`ぜったい ${q[1]}`,`どちらかと いうと ${q[1]}`,"どちらも",`どちらかと いうと ${q[2]}`,`ぜったい ${q[2]}`] : [q[1],"どちらも",q[2]];
+    return `<div class="msscale s${msq.steps}">${lab.map((t,i)=>`<button class="mspos ${pos===i?"on":""}" data-msp="${i}"><span class="msdot"></span><small>${t}</small></button>`).join("")}</div>`;
+  }
+  const msSideOf = pos => { const mid = (msq.steps-1)/2; return pos<mid ? 0 : pos>mid ? 1 : -1; };
+  function msStandAsk(){
+    const q = msq.q.q, say = `問い「${q[0]}」。あなたは ものさしの どこ？（正解は ないよ）`;
+    $("qzBody").innerHTML = msHead(say) + `<div class="msq">${q[0]}</div>${msScale(q, msq.q.pos)}`;
+    $("qzBody").querySelectorAll("[data-msp]").forEach(b=>b.onclick=()=>{ msq.q.pos = +b.dataset.msp; qzTone([[620,0,.06]]); msReasonAsk(); });
+    msSay(say);
+  }
+  function msReasonAsk(){
+    const q = msq.q.q, side = msSideOf(msq.q.pos), rs = side<0 ? [q[3][0], q[4][0], q[3][1], q[4][1]] : q[3+side];
+    const say = side<0 ? "どちらも いいね。いちばん 近い 理由を 1つ えらぼう" : `「${q[1+side]}」の がわだね。いちばん 近い 理由を 1つ えらぼう`;
+    $("qzBody").innerHTML = msHead(say, "happy") + `<div class="msq">${q[0]}</div>${msScale(q, msq.q.pos)}
+      <div class="kytray">${rs.map((r,i)=>`<button class="mscard" data-msr="${i}">${r}</button>`).join("")}<button class="mscard" data-msr="-1">✏ ほかの 理由（心の中で）</button></div>`;
+    $("qzBody").querySelectorAll("[data-msp]").forEach(b=>b.onclick=()=>{ msq.q.pos = +b.dataset.msp; msReasonAsk(); });
+    $("qzBody").querySelectorAll("[data-msr]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.msr; msq.q.mine = i<0 ? "（じぶんの ことば）" : rs[i]; msq.stands.push([q[0], msq.q.pos, msq.q.mine]); msOppAsk(); });
+    msSay(say);
+  }
+  function msOppAsk(){
+    const q = msq.q.q, side = msSideOf(msq.q.pos), opp = side<0 ? rint(0,1) : 1-side, same = 1-opp;
+    if (!msq.q.cards) msq.q.cards = msShuf([[msShuf(q[3+opp])[0],"opp"],[msShuf(q[3+same])[0],"same"],[msShuf(q[5])[0],"fact"]]);
+    msq.q.opp = opp;
+    const say = side<0 ? `こんどは「${q[1+opp]}」の せきに すわってみよう。その 人が 言いそうな 理由は？` : `こんどは はんたいの せき。「${q[1+opp]}」が いい 人なら、どんな 理由を 言いそう？`;
+    $("qzBody").innerHTML = msHead(say) + `<div class="msq">${q[0]}</div><div class="msseat">🪑 <b>${q[1+opp]}</b> が いい 人の せき</div>
+      <div class="kytray big">${msq.q.cards.map((c,i)=>`<button class="mscard big" data-mso2="${i}">${c[0]}</button>`).join("")}</div>`;
+    $("qzBody").querySelectorAll("[data-mso2]").forEach(b=>b.onclick=()=>{
+      const c = msq.q.cards[+b.dataset.mso2], good = c[1]==="opp";
+      const why = {opp:`「${q[1+opp]}」が いい 人の 理由`, same:`「${q[1+same]}」が いい 人の 理由（同じ がわ）`, fact:"理由では なく、じじつ（どちらの 意見も ささえない）"};
+      const notes = `<ul class="kynotes">${msq.q.cards.map(x=>`<li class="${x[1]==="opp"?"ok":""}">${x[1]==="opp"?"👉":"・"} <b>${x[0]}</b><br><small>${why[x[1]]}</small></li>`).join("")}</ul>`;
+      msResult(good, good ? `せいかい！ ${q[1+opp]}の 人の 気もちが わかったね` : `おしい！「${q[1+opp]}」が いい 人なら「${msq.q.cards.find(x=>x[1]==="opp")[0]}」と 言いそう`, notes);
+    });
+    msSay(say);
+  }
+  function msResult(good, msg, body){
+    msq.miss = !good; if (good){ msq.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = msHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${MS_TIPS[rint(0,MS_TIPS.length-1)]}</p>`)
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="msNext">${rvLabel(msq)}</button></div>`;
+    msSay(msg);
+    $("msNext").onclick = ()=>{ if (rvAdvance(msq)) return msEnd(); msRound(); };
+  }
+  function msEnd(){
+    const ex = loadEx(); ex.msBest = ex.msBest || {}; const l = msq.lv, sc = `${msq.ok}/${msq.rounds}`;
+    if (!ex.msBest[l] || msq.ok > +ex.msBest[l].split("/")[0]) ex.msBest[l] = sc; saveEx(ex);
+    const perfect = msq.ok===msq.rounds, st = msq.stands[msq.stands.length-1];
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${msq.rounds}問中 <b>${msq.ok}</b>問 一度でせいかい</p>${msEndHTML("ms-"+l, msq.ok>=msq.rounds-1, msq.rounds, msq.fixes)}
+      ${st?`<div class="kymemo"><b>📏 きょうの ものさし</b>（正解は ありません）<p>「${st[0]}」　あなたの 理由：${st[2]}</p><p class="qznote">家の 人や となりの 人にも 同じ 問いを 聞いてみよう。どこに たつかな？ 理由は？</p></div>`:""}
+      <div class="row" style="justify-content:center"><button class="primary" id="msAgain">🔁 にた問題で もう1セット</button>${l<MS_LV.length-1?`<button id="msUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("msAgain").onclick = ()=>msStart(l); if ($("msUp")) $("msUp").onclick = ()=>msStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="monosashi") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -8797,6 +8981,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"naka",    f:"kangae", name:"どれが なかまはずれ？", sub:"4つとも 正解に できる。理由を 言って「だけ」を たしかめる", t:"eko", print:"nakaP", app:"naka", ms:["nk-"]},
     {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
+    {id:"monosashi",f:"kangae", name:"脳くんと かんがえの ものさし", sub:"じじつ？ おもい？ 理由は どっち？ はんたいの せきにも すわる", t:"eko", print:"monosashiP", app:"monosashi", ms:["ms-"]},
     {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
     {id:"step",    f:"karada", name:"脳くんの ますめさんぽ", sub:"道順を おぼえて 歩いて 思い出す（すわっても できる）", t:"eko", print:"stepP", app:"stepQ", ms:["st-"]},
     {id:"sheets",  f:"sensei", name:"用紙・答え・講師用", sub:"白紙の 用紙・答え・指導用テキスト", t:"eko", print:"sheets"},
@@ -8848,6 +9033,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科",
     mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
     tenioha:"てにをは 助詞 じょし が を に で へ と か も の から 一文字 ひともじ 文のきまり ぶんのきまり ぶんぽう 文法 えあわせ 絵あわせ 絵合わせ ばしょ 場所 いみ 意味 へんしん 変身 だいへんしん 大変身 めいろ読み めいろよみ 迷路 読みとり よみとり 読解 どっかい 主語 しゅご わたす もらう 失語 しつご リハビリ",
+    monosashi:"ものさし かんがえのものさし じじつ 事実 おもい 思い いけん 意見 りゆう 理由 はんたい 反対 たちば 立場 てつがく 哲学 たいわ 対話 てつがくたいわ 哲学対話 くりてぃかるしんきんぐ クリティカルシンキング しらべればわかる すき きらい どっち",
     naka:"なかまはずれ 仲間はずれ なかま 仲間 りゆう 理由 みかた 見方 かんがえる 考える クリティカルシンキング てつがくたいわ 哲学対話 くらべる 比べる",
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
@@ -8972,6 +9158,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="moto"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mtMenuHTML(); bindMotoMenu($("docList")); } else
+    if (c.quiz==="monosashi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = msMenuHTML(); bindMonosashiMenu($("docList")); } else
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
