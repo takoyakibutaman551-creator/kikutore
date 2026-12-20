@@ -509,6 +509,7 @@
   .ikslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}.ikslot{width:64px;min-height:64px;border:2px dashed #b0bec5;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#90a4ae}.ikslot i{font-style:normal;font-size:20px;font-weight:800}.ikslot .kypic{width:46px;height:46px}.ikslot small{font-size:11px;color:#5a4a42}.ikslot.ok{border:2px solid #43a047;background:#e8f5e9}.ikslot.fix{border:2px solid #fb8c00;background:#fff8e1}
   .msseat{max-width:380px;margin:6px auto;text-align:center;font-size:15px;background:#fff4e0;border-radius:10px;padding:6px}
   .molq{display:flex;justify-content:center;margin:8px 0 2px}.molsvg{display:inline-block;vertical-align:middle;max-width:100%;height:auto}.symc svg.molsvg{height:auto;max-height:72px;max-width:150px}
+  .zkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:5px;margin-top:6px}.zkc{border:2px solid #e0e0e0;border-radius:10px;padding:4px 2px;text-align:center;background:#fff;display:flex;flex-direction:column;align-items:center}.zkc b{font-size:18px;line-height:1.1}.zkc small{font-size:10.5px;color:#666}.zkc span{display:flex;gap:2px;margin-top:3px}.zkc i{font-style:normal;font-size:9px;width:14px;height:14px;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#f1f1f1;color:#aaa}.zkc i.zk1{background:#c8e6c9;color:#2e7d32}.zkc i.zk2{background:#43a047;color:#fff}.zkc.done{border-color:#43a047;background:#f1fbf1}.zkc.done b::after{content:" 🏅";font-size:11px}
   .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
   .kymemo{background:#fffbe6;border:2px solid #ffe08a;border-radius:12px;padding:10px;margin:10px auto;max-width:380px;text-align:left}
@@ -4166,8 +4167,11 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"genso", f:"shuki.pdf", t:"元素の周期表（見本）", d:"原子番号1〜118の元素記号と元素名。クイズに出る元素をレベルごとに色分け。A4よこ1枚。"},
     {cat:"genso", f:"shuki_work_mondai.pdf", t:"周期表ワーク（元素記号を書こう）　問題", d:"原子番号1〜36の周期表。元素名を見て、元素記号を書き入れる。A4よこ1枚。"},
     {cat:"genso", f:"shuki_work_kotae.pdf", t:"周期表ワーク　こたえ", d:"元素記号を赤字で入れています。"},
-    {cat:"genso", f:"kouzou_mondai.pdf", t:"構造式ワーク　問題", d:"原子の 手の かず（H 1本・O 2本・N 3本・C 4本）→ 構造式を 見て 物質を えらぶ → 構造式を かく。3まい。"},
-    {cat:"genso", f:"kouzou_kotae.pdf", t:"構造式ワーク　こたえ", d:"こたえと ひとこと解説。線の 本数が 合っていれば、向きや ならべかたは ちがっても よい。"},
+    {cat:"genso", f:"seishitsu_mondai.pdf", t:"元素の せいしつ ワーク　問題", d:"元素（1〜20番と 鉄・銅・亜鉛・銀）の 記号・族・原子価・イオンの 表を うめる → 多原子イオン → 周期表に 記号と イオンを 書きこむ。3まい。"},
+    {cat:"genso", f:"seishitsu_kotae.pdf", t:"元素の せいしつ ワーク　こたえ", d:"こたえと ひとこと解説（族と イオンの きまり）。"},
+    {cat:"genso", f:"kouzou_mondai.pdf", t:"構造式と 分子式 ワーク　問題", d:"原子価（手の かず）→ 構造式を 見て 名前と 分子式 → 名前と 分子式から 構造式を かく → 名前・分子式・構造式の セット表。4まい。"},
+    {cat:"genso", f:"kouzou_kotae.pdf", t:"構造式と 分子式 ワーク　こたえ", d:"こたえと ひとこと解説。線の 本数が 合っていれば、向きや ならべかたは ちがっても よい。"},
+    {cat:"genso", f:"genso_cards.pdf", t:"元素カード・分子カード（両面印刷）", d:"おもてが 元素記号、うらが 元素名・族・原子価・イオンの 元素カード24まいと、おもてが 構造式（式）、うらが 名前・分子式の 分子カード13まい・多原子イオンカード5まい。両面印刷（長い 辺で とじる）で かさなります。"},
     {cat:"ijin", f:"nenpyo.pdf", t:"日本の歴史 年表と偉人", d:"縄文〜令和の時代・おもなできごと・その時代に活やくした偉人45人（生まれた年〜亡くなった年・ひとこと）。偉人当てクイズと同じ人物。2ページ。"},
     {cat:"ijin", f:"nenpyo_work_mondai.pdf", t:"年表ワーク（偉人の名前を書き入れよう）　問題", d:"年表のひとことを読んで、その時代の偉人の名前を書き入れる。名前のヒント（ふりがなつき）から選べます。2ページ。"},
     {cat:"ijin", f:"nenpyo_work_kotae.pdf", t:"年表ワーク　こたえ", d:"問題と同じ形で、名前を赤字で入れています。"},
@@ -4224,28 +4228,57 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return sv ? `<span class="chs">${sv}</span>${base}` : base;
   };
   const GENRE_NAME = {kokugo:"国語クイズ", calc:"計算クイズ", ijin:"偉人当てクイズ", genso:"元素クイズ", tenki:"天気記号クイズ", chizu:"地図記号クイズ", seiza:"星座クイズ"};
-  /* ---------- 構造式クイズ（元素クイズの なかま） ----------
-     原子の「手」（結合の 数）→ 構造式を 見て 物質名 → 物質名から 構造式。答えは 名前と 分子式（例：水（H₂O））。
+  /* ---------- 元素の せいしつ クイズ ・ 分子クイズ（構造式・分子式）・ 元素ずかん ----------
+     元素（1〜20番＋鉄・銅・亜鉛・銀）の 記号・名前・族・原子価・イオン、多原子イオン、分子の 名前・分子式・構造式を、
+     どの 向きからでも 答えられるように する。正解（一度で）の 記録を q.k ごとに ためて「元素ずかん」の マスを うめる（日を かえて 2回で うまる）。
      構造式の 絵は ここで かく オリジナル（原子を 文字、結合を 線で 表す ふつうの かき方） */
   const MOL_COL = {H:"#6d6d6d", O:"#e53935", N:"#1e63c8", C:"#333", Cl:"#2e7d32", S:"#b08a00"};
-  // [名前（分子式）, 原子 [[記号, x, y]], 結合 [[i, j, 本数]], ひとこと]
+  // 元素：[名前, 原子価（null＝クイズに 出さない）, イオン（null＝なし、"-"＝イオンに なりにくい）, イオンの 名前, ひとこと]
+  const GZ_E = [
+    ["水素",1,"H⁺","水素イオン","いちばん 軽い 元素。1族だが 金属では ない"],
+    ["ヘリウム",0,"-","","18族（貴ガス）。ほかの 原子と ほとんど 結びつかない"],
+    ["リチウム",1,"Li⁺","リチウムイオン","1族（アルカリ金属）。電池に 使う"],
+    ["ベリリウム",2,"Be²⁺","ベリリウムイオン","2族。軽くて かたい 金属"],
+    ["ホウ素",3,null,"","13族。ガラスや 洗剤に 使う"],
+    ["炭素",4,null,"","14族。手が 4本で、たくさんの 物質の もとに なる"],
+    ["窒素",3,null,"","15族。空気の 約8わり"],
+    ["酸素",2,"O²⁻","酸化物イオン","16族。電子を 2こ もらって −2 の イオンに"],
+    ["フッ素",1,"F⁻","フッ化物イオン","17族（ハロゲン）。電子を 1こ もらって −1 の イオンに"],
+    ["ネオン",0,"-","","18族（貴ガス）。ネオンサインに 使う"],
+    ["ナトリウム",1,"Na⁺","ナトリウムイオン","1族（アルカリ金属）。電子を 1こ 出して ＋1 の イオンに"],
+    ["マグネシウム",2,"Mg²⁺","マグネシウムイオン","2族。電子を 2こ 出して ＋2 の イオンに"],
+    ["アルミニウム",3,"Al³⁺","アルミニウムイオン","13族。電子を 3こ 出して ＋3 の イオンに"],
+    ["ケイ素",4,null,"","14族。半導体や ガラスの もと"],
+    ["リン",null,null,"","15族。マッチや 肥料に 使う（原子価は 3 と 5 の 2とおり ある）"],
+    ["硫黄",2,"S²⁻","硫化物イオン","16族。電子を 2こ もらって −2 の イオンに"],
+    ["塩素",1,"Cl⁻","塩化物イオン","17族（ハロゲン）。電子を 1こ もらって −1 の イオンに"],
+    ["アルゴン",0,"-","","18族（貴ガス）。空気に 約1% ふくまれる"],
+    ["カリウム",1,"K⁺","カリウムイオン","1族（アルカリ金属）。バナナなどに 多い"],
+    ["カルシウム",2,"Ca²⁺","カルシウムイオン","2族。骨や 歯に 多い"],
+    ["鉄",null,"Fe²⁺ と Fe³⁺","鉄イオン","8族。イオンは ＋2 と ＋3 の 2しゅるい"],
+    ["銅",null,"Cu²⁺","銅イオン","11族。イオンは ふつう ＋2"],
+    ["亜鉛",null,"Zn²⁺","亜鉛イオン","12族。電池の −極に 使う"],
+    ["銀",null,"Ag⁺","銀イオン","11族。イオンは ＋1"],
+  ];
+  const GZ_P = [["水酸化物イオン","OH⁻","アルカリの もと"],["アンモニウムイオン","NH₄⁺","アンモニアに H⁺ が ついた イオン"],["硫酸イオン","SO₄²⁻","硫酸の もと"],["炭酸イオン","CO₃²⁻","炭酸の もと"],["硝酸イオン","NO₃⁻","硝酸の もと"]];
+  // 分子：名前 → [分子式, 原子 [[記号, x, y]], 結合 [[i, j, 本数]], ひとこと]
   const MOL = {
-    "水素（H₂）":      [[["H",0,0],["H",1,0]], [[0,1,1]], "水素原子 2こが 1本の 手で つながる。H の 手は 1本。"],
-    "酸素（O₂）":      [[["O",0,0],["O",1,0]], [[0,1,2]], "酸素原子 2こが 2本の 手（二重結合）で つながる。O の 手は 2本。"],
-    "窒素（N₂）":      [[["N",0,0],["N",1,0]], [[0,1,3]], "窒素原子 2こが 3本の 手（三重結合）で つながる。N の 手は 3本。空気の 約8わりは 窒素。"],
-    "塩素（Cl₂）":     [[["Cl",0,0],["Cl",1,0]], [[0,1,1]], "塩素原子 2こが 1本の 手で つながる。Cl の 手は 1本。"],
-    "塩化水素（HCl）": [[["H",0,0],["Cl",1,0]], [[0,1,1]], "水素 1こと 塩素 1こ。水に とけた ものが 塩酸。"],
-    "水（H₂O）":       [[["H",0,0],["O",1,0],["H",2,0]], [[0,1,1],[1,2,1]], "酸素 1こに 水素 2こ。O の 手 2本が、H 2こと 1本ずつ つながる。"],
-    "二酸化炭素（CO₂）": [[["O",0,0],["C",1,0],["O",2,0]], [[0,1,2],[1,2,2]], "炭素 1こに 酸素 2こ。C の 手 4本を、O が 2本ずつ 使う。"],
-    "硫化水素（H₂S）": [[["H",0,0],["S",1,0],["H",2,0]], [[0,1,1],[1,2,1]], "硫黄 1こに 水素 2こ。形は 水と にている（S も 手は 2本）。温泉の においの もと。"],
-    "アンモニア（NH₃）": [[["H",0,0],["N",1,0],["H",2,0],["H",1,1]], [[0,1,1],[1,2,1],[1,3,1]], "窒素 1こに 水素 3こ。N の 手 3本に H が 1こずつ。"],
-    "メタン（CH₄）":   [[["H",1,-1],["H",0,0],["C",1,0],["H",2,0],["H",1,1]], [[0,2,1],[1,2,1],[2,3,1],[2,4,1]], "炭素 1こに 水素 4こ。C の 手 4本に H が 1こずつ。都市ガスの おもな 成分。"],
-    "過酸化水素（H₂O₂）": [[["H",0,0],["O",1,0],["O",2,0],["H",3,0]], [[0,1,1],[1,2,1],[2,3,1]], "水素 2こ・酸素 2こ。O と O が つながる。うすめた ものが 消毒薬（オキシドール）。"],
-    "エチレン（C₂H₄）": [[["H",0,-.8],["H",0,.8],["C",.8,0],["C",1.9,0],["H",2.7,-.8],["H",2.7,.8]], [[0,2,1],[1,2,1],[2,3,2],[3,4,1],[3,5,1]], "炭素 2こが 二重結合で つながり、のこりの 手に 水素。くだものを 熟させる はたらきが ある。"],
-    "エタノール（C₂H₅OH）": [[["H",0,0],["C",1,0],["C",2,0],["O",3,0],["H",4,0],["H",1,-1],["H",1,1],["H",2,-1],["H",2,1]], [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[1,5,1],[1,6,1],[2,7,1],[2,8,1]], "炭素 2こ・酸素 1こ・水素 6こ。消毒用の アルコール。"],
+    "水素":      ["H₂", [["H",0,0],["H",1,0]], [[0,1,1]], "水素原子 2こが 1本の 手で つながる。H の 手は 1本。"],
+    "酸素":      ["O₂", [["O",0,0],["O",1,0]], [[0,1,2]], "酸素原子 2こが 2本の 手（二重結合）で つながる。O の 手は 2本。"],
+    "窒素":      ["N₂", [["N",0,0],["N",1,0]], [[0,1,3]], "窒素原子 2こが 3本の 手（三重結合）で つながる。N の 手は 3本。"],
+    "塩素":      ["Cl₂", [["Cl",0,0],["Cl",1,0]], [[0,1,1]], "塩素原子 2こが 1本の 手で つながる。Cl の 手は 1本。"],
+    "塩化水素":  ["HCl", [["H",0,0],["Cl",1,0]], [[0,1,1]], "水素 1こと 塩素 1こ。水に とけた ものが 塩酸。"],
+    "水":        ["H₂O", [["H",0,0],["O",1,0],["H",2,0]], [[0,1,1],[1,2,1]], "酸素 1こに 水素 2こ。O の 手 2本が、H 2こと 1本ずつ つながる。"],
+    "二酸化炭素": ["CO₂", [["O",0,0],["C",1,0],["O",2,0]], [[0,1,2],[1,2,2]], "炭素 1こに 酸素 2こ。C の 手 4本を、O が 2本ずつ 使う。"],
+    "硫化水素":  ["H₂S", [["H",0,0],["S",1,0],["H",2,0]], [[0,1,1],[1,2,1]], "硫黄 1こに 水素 2こ。形は 水と にている。温泉の においの もと。"],
+    "アンモニア": ["NH₃", [["H",0,0],["N",1,0],["H",2,0],["H",1,1]], [[0,1,1],[1,2,1],[1,3,1]], "窒素 1こに 水素 3こ。N の 手 3本に H が 1こずつ。"],
+    "メタン":    ["CH₄", [["H",1,-1],["H",0,0],["C",1,0],["H",2,0],["H",1,1]], [[0,2,1],[1,2,1],[2,3,1],[2,4,1]], "炭素 1こに 水素 4こ。C の 手 4本に H が 1こずつ。都市ガスの おもな 成分。"],
+    "過酸化水素": ["H₂O₂", [["H",0,0],["O",1,0],["O",2,0],["H",3,0]], [[0,1,1],[1,2,1],[2,3,1]], "水素 2こ・酸素 2こ。O と O が つながる。うすめた ものが 消毒薬（オキシドール）。"],
+    "エチレン":  ["C₂H₄", [["H",0,-.8],["H",0,.8],["C",.8,0],["C",1.9,0],["H",2.7,-.8],["H",2.7,.8]], [[0,2,1],[1,2,1],[2,3,2],[3,4,1],[3,5,1]], "炭素 2こが 二重結合で つながり、のこりの 手に 水素。"],
+    "エタノール": ["C₂H₆O", [["H",0,0],["C",1,0],["C",2,0],["O",3,0],["H",4,0],["H",1,-1],["H",1,1],["H",2,-1],["H",2,1]], [[0,1,1],[1,2,1],[2,3,1],[3,4,1],[1,5,1],[1,6,1],[2,7,1],[2,8,1]], "炭素 2こ・水素 6こ・酸素 1こ（C₂H₅OH とも 書く）。消毒用の アルコール。"],
   };
   function molSVG(name, big){
-    const m = MOL[name]; if (!m) return ""; const [at, bd] = m, g = 30;
+    const m = MOL[name]; if (!m) return ""; const at = m[1], bd = m[2], g = 30;
     const xs = at.map(a=>a[1]), ys = at.map(a=>a[2]), x0 = Math.min(...xs), y0 = Math.min(...ys);
     const W = (Math.max(...xs)-x0)*g + 30, H = (Math.max(...ys)-y0)*g + 30, P = a => [(a[1]-x0)*g+15, (a[2]-y0)*g+15];
     const lines = bd.map(([i,j,n])=>{ const [x1,y1] = P(at[i]), [x2,y2] = P(at[j]), dx = x2-x1, dy = y2-y1, L = Math.hypot(dx,dy), ux = dx/L, uy = dy/L, s = 9;
@@ -4255,25 +4288,82 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const txt = at.map(a=>{ const [x,y] = P(a); return `<text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="${a[0].length>1?14:16}" font-weight="800" fill="${MOL_COL[a[0]]}" font-family="sans-serif">${a[0]}</text>`; }).join("");
     return `<svg class="molsvg${big?" big":""}" viewBox="0 0 ${W} ${H}" width="${W*(big?1.5:1.05)}" height="${H*(big?1.5:1.05)}" aria-label="${name}の 構造式">${lines}${txt}</svg>`;
   }
-  Object.keys(MOL).forEach((n,i)=>{ SYMS["mol"+i] = molSVG(n); });
-  const molKey = n => "@mol" + Object.keys(MOL).indexOf(n);
-  const KZ_SH = a => a.slice().sort(()=>Math.random()-.5);
-  const kzPick = (ans, pool, k) => KZ_SH([ans].concat(KZ_SH(pool.filter(x=>x!==ans)).slice(0,k-1)));
-  const KZ_TE = [["H","水素",1],["O","酸素",2],["N","窒素",3],["C","炭素",4],["Cl","塩素",1],["S","硫黄",2]];
-  const KZ_L1 = KZ_TE.flatMap(([s,n,k])=>[
-    {q:`構造式で、${n}原子（<b>${s}</b>）から 出る 線（手）は（　）`, a:`${k}本`, c:["1本","2本","3本","4本"]},
-    {q:`手が ${k}本 の 原子は どれ？ 構造式で 線が ${k}本 出る。<br>（　）`, a:`${n}（${s}）`, c:kzPick(`${n}（${s}）`, KZ_TE.filter(t=>t[2]!==k).map(t=>`${t[1]}（${t[0]}）`), 4)},
-  ]);
-  const KZ_ALL = Object.keys(MOL);
-  const KZ_L2 = KZ_ALL.map(n=>({q:`この 構造式の 物質は（　）<div class="molq">${molSVG(n, true)}</div>`, a:n, c:kzPick(n, KZ_ALL, 4)}));
-  const KZ_L3 = KZ_ALL.map(n=>({q:`<b>${n}</b> の 構造式は どれ？<br>（　）`, a:molKey(n), c:kzPick(molKey(n), KZ_ALL.map(molKey), 4)}));
-  const KOUZOU = {id:"genso_kouzou", genre:"genso", title:"構造式クイズ", hint:"線1本が 手1本。H は1本、O は2本、N は3本、C は4本の 手を 出す。",
-    steps:[{title:"レベル1（原子の 手の かず）", choices:[], qs:KZ_L1}, {title:"レベル2（構造式 → 物質）", choices:[], qs:KZ_L2}, {title:"レベル3（物質 → 構造式）", choices:[], qs:KZ_L3}]};
-  function molStrip(name){
-    const n = name[0]==="@" ? KZ_ALL[+name.slice(4)] : name, m = MOL[n]; if (!m) return "";
-    return `<div class="erastrip symbig">${molSVG(n)}<div class="eratxt">🧪 ${n}：${m[2]}</div></div>`;
+  const GZ_MN = Object.keys(MOL);
+  GZ_MN.forEach((n,i)=>{ SYMS["mol"+i] = molSVG(n); });
+  const molKey = n => "@mol" + GZ_MN.indexOf(n);
+  const GZ_SH = a => a.slice().sort(()=>Math.random()-.5);
+  const gzPick = (ans, pool, k) => GZ_SH([ans].concat(GZ_SH([...new Set(pool)].filter(x=>x!==ans)).slice(0,(k||4)-1)));
+  const gzS = n => GENSO.elem[n].s, gzG = n => GENSO.elem[n].p[1];
+  const GZ_EN = GZ_E.map(e=>e[0]);
+  const gzVal = GZ_E.filter(e=>e[1]!=null), gzIon = GZ_E.filter(e=>e[2] && e[2]!=="-");
+  const ionWrong = ion => { const b = ion.replace(/[⁺⁻¹²³]/g,""), sg = ion.includes("⁺") ? "⁺" : "⁻", og = sg==="⁺" ? "⁻" : "⁺", n = (ion.match(/[²³]/)||[""])[0];
+    return [b+(n||"")+og, b+(n ? "" : "²")+sg, b+(n==="³" ? "²" : n==="²" ? "³" : "³")+sg]; };
+  // 元素の せいしつ
+  const GZ_L1 = GZ_EN.flatMap(n=>[
+    {q:`<b>${n}</b> の 元素記号は（　）`, a:gzS(n), c:gzPick(gzS(n), GZ_EN.map(gzS)), k:"e:"+n+":記号"},
+    {q:`元素記号 <b>${gzS(n)}</b> の 元素名は（　）`, a:n, c:gzPick(n, GZ_EN), k:"e:"+n+":名前"}]);
+  const GROUPS = [...new Set(GZ_EN.map(gzG))];
+  const GZ_L2 = GZ_EN.flatMap(n=>{ const g = gzG(n), same = GZ_EN.filter(x=>x!==n && gzG(x)===g), out = [
+    {q:`<b>${n}（${gzS(n)}）</b> は 周期表の 何族？<br>（　）`, a:g+"族", c:gzPick(g+"族", GROUPS.map(x=>x+"族")), k:"e:"+n+":族"}];
+    if (same.length) { const a = same[Math.floor(Math.random()*same.length)];
+      out.push({q:`<b>${n}（${gzS(n)}）</b> と 同じ 族の 元素は（　）`, a:a, c:gzPick(a, GZ_EN.filter(x=>gzG(x)!==g)), k:"e:"+n+":族"}); }
+    return out; });
+  const GZ_L3 = gzVal.flatMap(([n,v])=>[
+    {q:`<b>${n}（${gzS(n)}）</b> の 原子価（構造式で 出る 手の かず）は（　）`, a:v+"本", c:gzPick(v+"本", ["0本","1本","2本","3本","4本"]), k:"e:"+n+":原子価"},
+    {q:`原子価（手の かず）が <b>${v}</b> の 元素は（　）`, a:n, c:gzPick(n, gzVal.filter(e=>e[1]!==v).map(e=>e[0])), k:"e:"+n+":原子価"}]);
+  const GZ_L4 = gzIon.flatMap(([n,,ion,inm])=>[
+    {q:`<b>${n}（${gzS(n)}）</b> の イオンは（　）`, a:ion, c:n==="鉄" ? GZ_SH([ion,"Fe²⁺ だけ","Fe³⁺ だけ","Fe⁺ と Fe²⁻"]) : gzPick(ion, ionWrong(ion)), k:"e:"+n+":イオン"},
+    {q:`<b>${ion}</b> の 名前は（　）`, a:inm, c:gzPick(inm, gzIon.map(e=>e[3]).concat(GZ_P.map(p=>p[0]))), k:"e:"+n+":イオン"}])
+    .concat(GZ_E.filter(e=>e[2]==="-").map(([n])=>({q:`イオンに なりにくい 元素は どれ？<br>（　）`, a:n, c:gzPick(n, gzIon.map(e=>e[0])), k:"e:"+n+":イオン"})))
+    .concat(GZ_P.flatMap(([nm,f])=>[
+      {q:`<b>${nm}</b> を 式で 書くと（　）`, a:f, c:gzPick(f, GZ_P.map(p=>p[1])), k:"p:"+nm+":式"},
+      {q:`<b>${f}</b> の 名前は（　）`, a:nm, c:gzPick(nm, GZ_P.map(p=>p[0])), k:"p:"+nm+":名前"}]));
+  const SEISHITSU = {id:"genso_seishitsu", genre:"genso", title:"元素の せいしつ クイズ", hint:"族は 周期表の たての 列。原子価は 手の かず（H 1・O 2・N 3・C 4）。1族・2族は ＋、16族・17族は − の イオンに なる。",
+    steps:[{title:"レベル1（元素記号 ⇔ 元素名）", choices:[], qs:GZ_L1}, {title:"レベル2（族）", choices:[], qs:GZ_L2}, {title:"レベル3（原子価）", choices:[], qs:GZ_L3},
+      {title:"レベル4（イオン）", choices:[], qs:GZ_L4}, {title:"レベル5（まとめ）", choices:[], qs:GZ_L1.concat(GZ_L2, GZ_L3, GZ_L4)}]};
+  // 分子
+  const gzF = n => MOL[n][0], GZ_FS = GZ_MN.map(gzF);
+  const BM1 = GZ_MN.map(n=>({q:`この 構造式の 物質の 名前は（　）<div class="molq">${molSVG(n, true)}</div>`, a:n, c:gzPick(n, GZ_MN), k:"m:"+n+":名前"}));
+  const BM2 = GZ_MN.map(n=>({q:`<b>${n}</b> の 構造式は どれ？<br>（　）`, a:molKey(n), c:gzPick(molKey(n), GZ_MN.map(molKey)), k:"m:"+n+":構造式"}));
+  const BM3 = GZ_MN.map(n=>({q:`この 構造式を 分子式で 書くと（　）<div class="molq">${molSVG(n, true)}</div>`, a:gzF(n), c:gzPick(gzF(n), GZ_FS), k:"m:"+n+":分子式"}));
+  const BM4 = GZ_MN.map(n=>({q:`分子式 <b>${gzF(n)}</b> の 構造式は どれ？<br>（　）`, a:molKey(n), c:gzPick(molKey(n), GZ_MN.map(molKey)), k:"m:"+n+":構造式"}));
+  const BM5 = GZ_MN.flatMap(n=>[
+    {q:`<b>${n}</b> の 分子式は（　）`, a:gzF(n), c:gzPick(gzF(n), GZ_FS), k:"m:"+n+":分子式"},
+    {q:`分子式 <b>${gzF(n)}</b> の 物質の 名前は（　）`, a:n, c:gzPick(n, GZ_MN), k:"m:"+n+":名前"}]);
+  const BUNSHI = {id:"genso_bunshi", genre:"genso", title:"分子クイズ（構造式・分子式）", hint:"線1本が 手1本。分子式は 原子の かずを 右下の 小さい 数字で 書く（H₂O は H 2こ・O 1こ）。",
+    steps:[{title:"レベル1（構造式 → 名前）", choices:[], qs:BM1}, {title:"レベル2（名前 → 構造式）", choices:[], qs:BM2}, {title:"レベル3（構造式 → 分子式）", choices:[], qs:BM3},
+      {title:"レベル4（分子式 → 構造式）", choices:[], qs:BM4}, {title:"レベル5（名前・分子式・構造式 セット）", choices:[], qs:BM5.concat(BM1, BM2, BM3, BM4)}]};
+  // 元素ずかん：k ごとに 一度で 正解した 日を ためる。日を かえて 2回で マスが うまる
+  const ZK_E = ["記号","名前","族","原子価","イオン"], ZK_M = ["名前","分子式","構造式"], ZK_P = ["名前","式"];
+  const zkHas = (n, a) => { const e = GZ_E.find(x=>x[0]===n); return a==="原子価" ? e[1]!=null : a==="イオン" ? e[2]!=null : true; };
+  function zkMark(k){ const ex = loadEx(), z = ex.zk = ex.zk || {}, d = today(), r = z[k] = z[k] || []; if (!r.includes(d)){ r.push(d); if (r.length>4) r.shift(); } saveEx(ex); }
+  const zkLv = (z, k) => Math.min(2, (z[k]||[]).length);   // 0：まだ　1：1回　2：うまった
+  function zkStrip(k){
+    const [t, n] = k.split(":");
+    if (t==="m"){ const m = MOL[n]; return `<div class="erastrip symbig">${molSVG(n)}<div class="eratxt">🧪 ${n}（${m[0]}）：${m[3]}</div></div>`; }
+    if (t==="p"){ const p = GZ_P.find(x=>x[0]===n); return `<div class="erastrip"><div class="eratxt">🧪 ${p[0]}（<b>${p[1]}</b>）：${p[2]}</div></div>`; }
+    const e = GZ_E.find(x=>x[0]===n);
+    const ps = ptStrip(n), at = ps.lastIndexOf('</div></div>');
+    return ps.slice(0,at) + `<br>原子価 <b>${e[1]==null?"—":e[1]}</b>　イオン <b>${e[2]==null?"—":e[2]==="-"?"なりにくい":e[2]}</b><br><small>${e[4]}</small>` + ps.slice(at);
   }
-  const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ).concat([IJIN, IJIN.eraq, GENSO, GENSO.symq, TENKI, TENKI.symq, CHIZU, CHIZU.symq, SEIZA, SEIZA.symq, CHERRY, CHERRY_SUB, CHERRY_N, CHERRY_P, KOUZOU]);
+  function showZukan(){
+    const z = loadEx().zk || {}, cell = (lv, t) => `<i class="zk${lv}" title="${t}">${t[0]}</i>`;
+    const eRow = GZ_E.map(e=>{ const n = e[0], as = ZK_E.filter(a=>zkHas(n,a)), lvs = as.map(a=>zkLv(z,"e:"+n+":"+a)), done = lvs.every(v=>v===2);
+      return `<div class="zkc ${done?"done":""}"><b>${gzS(n)}</b><small>${n}</small><span>${as.map((a,i)=>cell(lvs[i],a)).join("")}</span></div>`; });
+    const mRow = GZ_MN.map(n=>{ const lvs = ZK_M.map(a=>zkLv(z,"m:"+n+":"+a)), done = lvs.every(v=>v===2);
+      return `<div class="zkc m ${done?"done":""}"><b>${gzF(n)}</b><small>${n}</small><span>${ZK_M.map((a,i)=>cell(lvs[i],a)).join("")}</span></div>`; });
+    const pRow = GZ_P.map(([nm,f])=>{ const lvs = ZK_P.map(a=>zkLv(z,"p:"+nm+":"+a)), done = lvs.every(v=>v===2);
+      return `<div class="zkc m ${done?"done":""}"><b>${f}</b><small>${nm}</small><span>${ZK_P.map((a,i)=>cell(lvs[i],a)).join("")}</span></div>`; });
+    const cnt = rows => rows.filter(r=>r.includes("zkc done")||r.includes("zkc m done")).length;
+    openQuizShell("📗 元素ずかん");
+    $("qzBody").innerHTML = `<div class="qzlist"><p class="qznote">元素は 記・名・族・原（原子価）・イ（イオン）、分子は 名・分（分子式）・構（構造式）の マス。「元素の せいしつ クイズ」「分子クイズ」で 一度で 正解すると うすい 色、日を かえて もう一度 正解すると こい 色で うまります。ぜんぶ うまると「おぼえた」。</p>
+      <div class="qzset"><b>元素　おぼえた ${cnt(eRow)} / ${eRow.length}</b><div class="zkg">${eRow.join("")}</div></div>
+      <div class="qzset"><b>分子　おぼえた ${cnt(mRow)} / ${mRow.length}</b><div class="zkg">${mRow.join("")}</div></div>
+      <div class="qzset"><b>多原子イオン　おぼえた ${cnt(pRow)} / ${pRow.length}</b><div class="zkg">${pRow.join("")}</div></div>
+      <div class="row"><button id="qzMenu">とじる</button></div></div>`;
+    $("qzMenu").onclick = closeQuiz;
+  }
+  const QSETS = KOKUGO.map(S_=>Object.assign({genre:"kokugo"},S_)).concat(CALCQ).concat([IJIN, IJIN.eraq, GENSO, GENSO.symq, TENKI, TENKI.symq, CHIZU, CHIZU.symq, SEIZA, SEIZA.symq, CHERRY, CHERRY_SUB, CHERRY_N, CHERRY_P, SEISHITSU, BUNSHI]);
   const STAMP_ICONS = ["sprout","balloon","gem","book","speech","mirror","write","copy","body","calc","tenbyo","kokugo","listen","print","sheets","calcP","tap"];
   let qz = null;
   /* この端末で使う人（プレイヤー）ごとに記録を分ける。最初の人は "p0"（前からの記録） */
@@ -4509,13 +4599,14 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return `<div class="qzlist">${msDueBanner("qz-")}<div class="qzplayer">あそぶ人：<select id="qzPl">${pl.map(p=>`<option value="${p.id}"${p.id===cur?" selected":""}>${p.name}</option>`).join("")}</select>
       <button id="qzPlAdd">＋ 名前を登録</button><button id="qzPlRen">✎ 名前をかえる</button></div>` + QSETS.map((S,si)=>[S,si]).sort((x,y)=>(y[0].first?1:0)-(x[0].first?1:0)).map(([S,si])=>S.genre!==genre ? "" : `<div class="qzset"><b>${S.title}</b><div class="row">` +
       S.steps.map((t,ti)=>`<button data-si="${si}" data-ti="${ti}">${t.label || (S.steps.length>3?"ステップ"+(ti+1):"レベル"+(ti+1))}${st[stampKey(si,ti)] ? `<span class="st">${icon(stampIcon(si,ti),18)}</span>` : ""}${msBadge("qz-"+stampKey(si,ti))}</button>`).join("") + `</div></div>`).join("") +
-      `${genre==="ijin" ? `<div class="row"><button class="primary" id="qzNenpyo">📜 年表を見る</button></div>` : genre==="genso" ? `<div class="row"><button class="primary" id="qzShuki">🧪 周期表を見る</button></div>` : SYMV[genre] ? `<div class="row"><button class="primary" id="qzSymV">${SYMV[genre].b}</button></div>` : ""}<div class="row"><button class="primary" id="qzBook">📒 シール帳を見る</button><button class="primary" data-garden="1">🌳 がんばりの にわ</button><button id="qzRank">🏆 ランキング</button><button id="qzGift">🎓 先生から賞をおくる</button></div></div>`;
+      `${genre==="ijin" ? `<div class="row"><button class="primary" id="qzNenpyo">📜 年表を見る</button></div>` : genre==="genso" ? `<div class="row"><button class="primary" id="qzShuki">🧪 周期表を見る</button><button class="primary" id="qzZukan">📗 元素ずかん</button></div>` : SYMV[genre] ? `<div class="row"><button class="primary" id="qzSymV">${SYMV[genre].b}</button></div>` : ""}<div class="row"><button class="primary" id="qzBook">📒 シール帳を見る</button><button class="primary" data-garden="1">🌳 がんばりの にわ</button><button id="qzRank">🏆 ランキング</button><button id="qzGift">🎓 先生から賞をおくる</button></div></div>`;
   }
   function bindQuizMenu(root){
     root.querySelectorAll("[data-si]").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.si, +b.dataset.ti));
     const bk = root.querySelector("#qzBook"); if (bk) bk.onclick = showStampBook;
     const np = root.querySelector("#qzNenpyo"); if (np) np.onclick = ()=>showNenpyo();
     const sk = root.querySelector("#qzShuki"); if (sk) sk.onclick = ()=>showShuki();
+    const zb = root.querySelector("#qzZukan"); if (zb) zb.onclick = ()=>showZukan();
     const sv = root.querySelector("#qzSymV"); if (sv) sv.onclick = ()=>showSymView(catOf(S.cat).quiz);
     const rk = root.querySelector("#qzRank"); if (rk) rk.onclick = showRanking;
     const gf = root.querySelector("#qzGift"); if (gf) gf.onclick = openGift;
@@ -4713,7 +4804,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       $("qzBody").querySelector(".qzsay").textContent = qz.miss ? "そう！ それだね" : qz.quickNow ? "⚡ 即答！ はやい！" : ["せいかい！","すごい！","いいね！","ばっちり！"][qz.ok % 4];
       $("qzBody").querySelectorAll(".qzdots span").forEach((d,k)=>d.classList.toggle("on", k<qz.ok));
       qzTone([[660,0,.15],[880,.12,.25]]);
-      const st_ = infoStrip(qz.S.id==="ijin_era" ? q.q.split("（")[0] : q.a);
+      if (!qz.miss && q.k) zkMark(q.k);
+      const st_ = q.k ? zkStrip(q.k) : infoStrip(qz.S.id==="ijin_era" ? q.q.split("（")[0] : q.a);
       if (st_) $("qzBody").querySelector(".qzq").insertAdjacentHTML("afterend", st_);
       setTimeout(()=>{ if (!qz) return; if (qz.ok >= QZ_GOAL) return clearQuiz();
         if (qz.miss){ const L = qz.pool.length, at = qz.i + 3; qz.pool.splice(Math.min(at, qz.i+1+L), 0, Object.assign({}, q, {rv:true})); }
@@ -5210,7 +5302,6 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   function symSet(name){ name = (name||"").replace(/^@/,""); return [TENKI,CHIZU,SEIZA].find(D=>D.info[name]); }
   function infoStrip(name){
-    const mls = molStrip(name); if (mls) return mls;
     const D = symSet(name);
     if (D){ const n = name.replace(/^@/,""), inf = D.info[n];
       if (D===CHIZU) return `<div class="erastrip">${townSVG(n,false)}<div class="eratxt">🗺 ${n}：${inf.h}</div></div>`;
@@ -9303,7 +9394,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     seiza:"せいざ 星座 星 ほし 理科",
     moto:"もと たどる たどろう もとをたどろう どこから どこからきたの げんりょう 原料 ざいりょう 材料 こうてい 工程 できるまで しょくいく 食育 だいず 大豆 こむぎ 小麦 おこめ お米 いね 稲 ぎゅうにゅう 牛乳 とうふ 豆腐 みそ 味噌 パン うどん バター チーズ セーター かみ 紙 さかのぼり さかのぼる ぎゃくじゅん 逆順 かいそう 回想 むかしばなし むかし話 くらし 生活",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
-    genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科 こうぞうしき 構造式 ぶんし 分子 ぶんししき 分子式 けつごう 結合 げんし 原子 みず 水 にさんかたんそ 二酸化炭素 めたん メタン あんもにあ アンモニア",
+    genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科 こうぞうしき 構造式 ぶんし 分子 ぶんししき 分子式 ぞく 族 げんしか 原子価 いおん イオン たげんしいおん 多原子イオン げんそずかん 元素ずかん げんそかーど 元素カード けつごう 結合 げんし 原子 みず 水 にさんかたんそ 二酸化炭素 めたん メタン あんもにあ アンモニア",
     mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
     tenioha:"てにをは 助詞 じょし が を に で へ と か も の から 一文字 ひともじ 文のきまり ぶんのきまり ぶんぽう 文法 えあわせ 絵あわせ 絵合わせ ばしょ 場所 いみ 意味 へんしん 変身 だいへんしん 大変身 めいろ読み めいろよみ 迷路 読みとり よみとり 読解 どっかい 主語 しゅご わたす もらう 失語 しつご リハビリ",
     monosashi:"ものさし かんがえのものさし じじつ 事実 おもい 思い いけん 意見 りゆう 理由 はんたい 反対 たちば 立場 てつがく 哲学 たいわ 対話 てつがくたいわ 哲学対話 くりてぃかるしんきんぐ クリティカルシンキング しらべればわかる すき きらい どっち",
