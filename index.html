@@ -498,6 +498,15 @@
   .mscard{padding:8px 10px;border-radius:12px;background:#fff;border:2px solid #d1c4e9;color:#4a3a48;font-size:14px;font-weight:700;max-width:170px}.mscard.on{border-color:#7e57c2;background:#ede7f6;transform:translateY(-3px)}.mscard.big{max-width:320px;width:100%;font-size:15px;padding:12px}
   .msscale{display:flex;justify-content:space-between;align-items:flex-start;max-width:380px;margin:10px auto;position:relative;padding-top:4px}.msscale::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#64b5f6,#d1c4e9,#ffb74d)}
   .mspos{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;position:relative;color:#4a3a48;padding:0 2px}.msdot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #9575cd}.mspos.on{background:none;color:#5e35b1;font-weight:800}.mspos.on .msdot{background:#7e57c2;box-shadow:0 0 0 4px #d1c4e9}.mspos small{font-size:11.5px;line-height:1.25;margin-top:4px;text-align:center}
+  .ikwrap{max-width:380px;margin:4px auto;text-align:center}.ikstage{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;background:#fbfdff;border-radius:16px;border:2px solid #e3eef9}
+  .ikph{margin:8px auto 0;max-width:340px;border:3px solid #ddd;border-radius:14px;padding:8px;font-size:26px;font-weight:800;color:#5a4a42;transition:background .3s}.ikph b{margin-right:8px}.ikph span{display:inline-block;width:34px;height:34px;line-height:34px;margin:0 2px;border-radius:50%;background:#fff;color:#bbb;font-size:18px}.ikph span.on{background:#5a4a42;color:#fff}
+  .ikpop{animation:ikpop .35s ease-out}@keyframes ikpop{from{opacity:0}to{opacity:1}}
+  .ikgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:390px;margin:8px auto}.ikopt{width:84px;padding:6px 2px;border-radius:14px;background:#fff;border:2px solid #e0d6c8;display:flex;flex-direction:column;align-items:center;color:#5a4a42}.ikopt .kypic{width:54px;height:54px}.ikopt small{font-size:13px;font-weight:700}
+  .ikopt.on{border-color:#42a5f5;background:#e3f2fd;transform:translateY(-3px)}.ikopt.ok{border-color:#43a047;background:#e8f5e9}.ikopt.ng{border-color:#e57373;background:#fff3f3;opacity:.8}.ikopt.miss{border:3px dashed #fb8c00;background:#fff8e1}
+  .ikopt:disabled{opacity:1}
+  .ikk{border-bottom:3px dashed #fb8c00}.ikspot{fill:#fff8e1;stroke:#e0b45a;stroke-width:3;cursor:pointer}.ikspot:hover{fill:#ffecb3}
+  .ikgoal{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto;font-size:20px;color:#5a4a42}.ikgoal .kypic{width:52px;height:52px}
+  .ikslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}.ikslot{width:64px;min-height:64px;border:2px dashed #b0bec5;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#90a4ae}.ikslot i{font-style:normal;font-size:20px;font-weight:800}.ikslot .kypic{width:46px;height:46px}.ikslot small{font-size:11px;color:#5a4a42}.ikslot.ok{border:2px solid #43a047;background:#e8f5e9}.ikslot.fix{border:2px solid #fb8c00;background:#fff8e1}
   .msseat{max-width:380px;margin:6px auto;text-align:center;font-size:15px;background:#fff4e0;border-radius:10px;padding:6px}
   .kynotes{list-style:none;padding:0;margin:6px auto;max-width:380px;font-size:14px}.kynotes li{padding:5px 8px;border-bottom:1px dashed #eee}.kynotes li.ng{background:#fff3f3}.kynotes li.ok b{color:#2f8a2f}
   .kyst{display:inline-block;border:2px solid;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;color:#4a3a42}
@@ -862,7 +871,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.49.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.50.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1128,6 +1137,7 @@ const ICONS = {
   memori: bg("#e9f7ef")+`<path d="M8 32 H40" ${L}/><path d="M8 27 V37 M40 27 V37" ${L}/><path d="M16 30 V34 M24 30 V34 M32 30 V34" ${L} stroke-width="1.6"/><path d="M28 32 V11" ${L} stroke-width="2"/><path d="M28 11 L38 14.5 L28 18Z" fill="#ff8fb1" ${L} stroke-width="1.8"/>`,
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
+  iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   monosashi: bg("#f1ecff")+`<path d="M8 30 H40" stroke="#9575cd" stroke-width="3.2" stroke-linecap="round"/>${[8,16,24,32,40].map(x=>`<path d="M${x} 26 V34" stroke="#5e35b1" stroke-width="1.8" stroke-linecap="round"/>`).join("")}<circle cx="30" cy="17" r="8" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(30,17.5,.5)}<path d="M30 25 V29" ${L} stroke-width="1.6"/>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
@@ -3980,6 +3990,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
+    {id:"ikiP",    kind:"print",  icon:"iki",     name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
     {id:"memoriP", kind:"print",  icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true},
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
@@ -4024,6 +4035,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"moto",    kind:"app",    icon:"moto",   name:"脳くんと もとを たどろう（どこから きたの？）", doc:true, quiz:"moto"},
+    {id:"ikiQ",    kind:"app",    icon:"iki",    name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true, quiz:"iki"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
@@ -4037,6 +4049,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"stepP", f:"step_mat.pdf", t:"ますめマット（指用・ゆか用カード）と 進め方・きろく用紙", d:"1まいめは テーブルで 指で ふむ A4マット。2〜6まいめは ゆかに ならべる 大きな マスカード9まい（3×3に ならべて テープで とめる）。さいごに 2人組の 進め方と、1日→3日→7日の 定着きろく用紙。"},
     {cat:"stepP", f:"step_work_mondai.pdf", t:"ますめさんぽ ワーク　問題8まい", d:"上の 道順を 見て おぼえたら、紙を 折って かくし、マットを 歩いてから、下の マスに 歩いた じゅんの 番号を 書きます。3歩 → 8歩・さかさ道まで。"},
     {cat:"stepP", f:"step_work_kotae.pdf", t:"ますめさんぽ ワーク　こたえ", d:"道順の 番号と 問題の こたえを 赤で。"},
+    {cat:"ikiP", f:"iki_cards.pdf", t:"いきの なぞりカード（なみ・しかく・さんかく）と 進め方・きろく用紙", d:"ひざや 机に おいて 指で なぞる A4カード3まい（すう・とめる・はくの 色わけ）。おぼえる 絵カード36まい、2人組・グループの 進め方、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙、気もちメーター。"},
+    {cat:"ikiP", f:"iki_work_mondai.pdf", t:"いきの しかく ワーク　問題6まい", d:"上の 形と 絵を 見ながら いきを 1周。紙を 折って かくしたら「どれが 出た？」「どこに あった？」「出た 順の 反対に」を 書こう。"},
+    {cat:"ikiP", f:"iki_work_kotae.pdf", t:"いきの しかく ワーク　こたえ", d:"こたえと、まちがえた ときの「にた問題」の 出し方。"},
     {cat:"memoriP", f:"memori_mondai.pdf", t:"めもり あて ワーク　問題6まい", d:"0〜10・0〜100・0〜1000・ものさし（ヒントの めもり 1つ）・だいたい計算・小数と分数 を 1まいずつ。線の 上に ↓を 書き入れる。さいごに「どうやって 見当を つけた？」の らん。"},
     {cat:"memoriP", f:"memori_kotae.pdf", t:"めもり あて ワーク　こたえ", d:"正しい 場所を 赤い ▲で。ゆるす はば（このくらい ずれても 合格）を うすい 赤で しめします。"},
     {cat:"memoriP", f:"memori_seikatsu.pdf", t:"くらしの だいたい ノート（大人・高齢の 方・回復の とちゅうの 方）", d:"買いもの・時間・歩いた きょりを、先に 線の 上で 見当 → あとで 本当の 数と くらべる。金額は 書かずに 線だけで 考えても よい。"},
@@ -4458,7 +4473,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -8003,6 +8018,210 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="monosashi") renderModes(); };
   }
 
+  /* ---------- 脳くんの いきの しかく（ゆっくり いき ＋ 絵を おぼえる） ----------
+     脳くんが 形（なみ・しかく・さんかく）の 線を ゆっくり 進む。辺ごとに「すう・とめる・はく」。ひざの 上で 指で なぞりながら いきを する。
+     角（山・谷）に 絵が 1まいずつ 出ては 消える → いきが おわったら「どれが 出た？」「どこに あった？」「出た 順の 反対に」。
+     まちがえたら 同じ まい数・ちがう 絵の にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（ik-）。
+     ボックス呼吸・アージサーフィン・二重課題トレーニングを 下じきに した オリジナル。「なみ」は いきを とめない（初期せってい） */
+  const IK_PICS = [["sakura","さくら"],["tulip","チューリップ"],["himawari","ひまわり"],["ichigo","いちご"],["suika","すいか"],["mikan","みかん"],
+    ["budou","ぶどう"],["kaki","かき"],["kuri","くり"],["kinoko","きのこ"],["tomato","トマト"],["kasa","かさ"],["taiyou","たいよう"],["yukidaruma","ゆきだるま"],
+    ["tebukuro","てぶくろ"],["tonbo","とんぼ"],["chou","ちょうちょ"],["kaeru","かえる"],["momiji","もみじ"],["furin","ふうりん"],["gohan","ごはん"],["ocha","おちゃ"],
+    ["hitsuji","ひつじ"],["cheese","チーズ"],["note","ノート"],["tshirt","Tシャツ"],["randoseru","ランドセル"],["koinobori","こいのぼり"],["kumo","くも"],
+    ["tree","ツリー"],["nabe","なべ"],["hakusai","はくさい"],["tomorokoshi","とうもろこし"],["imo","さつまいも"],["jam","ジャム"],["ki","木"]];
+  const IK_PH = {in:["すう","すって","#64b5f6","#e3f2fd"], hold:["とめる","とめて","#f9a825","#fff8e1"], out:["はく","はいて","#66bb6a","#e8f5e9"]};
+  // 形：辺（path）と その辺の いき。絵は 辺の おわりの 点（pos）に 出る
+  const IK_SHAPE = {
+    nami: {name:"なみ（とめない）", edges:["M30 170 C55 170 65 50 90 50","M90 50 C115 50 125 170 150 170","M150 170 C175 170 185 50 210 50","M210 50 C235 50 245 170 270 170"],
+      ph:["in","out","in","out"], pos:[[90,50],[150,170],[210,50],[270,170]], posName:["1つめの 山","まん中の 谷","2つめの 山","右の 谷"]},
+    shikaku: {name:"しかく", edges:["M70 190 L70 30","M70 30 L230 30","M230 30 L230 190","M230 190 L70 190"],
+      ph:["in","hold","out","hold"], pos:[[70,30],[230,30],[230,190],[70,190]], posName:["左上","右上","右下","左下"]},
+    sankaku: {name:"さんかく", edges:["M60 190 L150 30","M150 30 L240 190","M240 190 L60 190"],
+      ph:["in","out","hold"], pos:[[150,30],[240,190],[60,190]], posName:["上","右下","左下"]},
+  };
+  const IK_LV = [ // [名前, しゅるい, まい数]
+    ["どれが 出た？（2まい・はじめて）","which",2], ["どれが 出た？（3まい）","which",3], ["どれが 出た？（4まい）","which",4],
+    ["どこに あった？（角と 絵）","where",4], ["出た 順の 反対に","rev",3], ["きょうの いき（まぜて 5分）","mix",3]];
+  const IK_MIX = [["which",3],["which",4],["where",3],["where",4],["rev",3]];
+  const IK_TIPS = ["絵が 出たら、心の中で 名前を 1回 言ってみよう","「さくら、かさ、くも」と、ことばを つなげて おぼえる 作戦も あるよ",
+    "いきは ゆっくりで だいじょうぶ。うまく すえなくても いいよ","絵と 角を いっしょに「左上に さくら」と おぼえてみよう"];
+  var ik = null;
+  function ikOpt(){ const o = loadEx().ikOpt || {};
+    return {shape: IK_SHAPE[o.shape] ? o.shape : "nami", beat: [3,4,5].includes(o.beat) ? o.beat : 4, more: [-1,0,1].includes(o.more) ? o.more : 0,
+      label: o.label!=null ? !!o.label : true, voice: o.voice!=null ? !!o.voice : true, mood: !!o.mood}; }
+  const ikPicSVG = k => (typeof MT_ART!=="undefined" && MT_ART[k]) || KY_ART[k] || "";
+  const ikPic = (k, cls) => `<svg class="kypic ${cls||""}" viewBox="0 0 40 40" aria-hidden="true">${ikPicSVG(k)}</svg>`;
+  const ikShuf = a => a.slice().sort(()=>Math.random()-.5);
+  function ikMenuHTML(){
+    const ex = loadEx(), best = ex.ikBest || {}, o = ikOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-iko="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("ik-")}<div class="qzset"><b>${icon("iki",26)} 脳くんの いきの しかく</b><p class="qznote">脳くんが 形の 線を ゆっくり 進みます。のぼる ときは「すう」、くだる ときは「はく」。ひざの 上で、指で 同じ 形を なぞりながら いきを しましょう。とちゅうで 角に 絵が 出ては 消えます。いきが おわったら、出てきた 絵を 思い出します。1回 5分ほど。</p>
+      <div class="qzsteps">${IK_LV.map((l,i)=>`<button data-ikl="${i}">${i===IK_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("ik-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>形</span>${seg("shape",[["nami","〰 なみ（とめない）"],["shikaku","□ しかく"],["sankaku","△ さんかく"]])}</div>
+      <div class="tnopt"><span>1つの いきの 長さ</span>${seg("beat",[[3,"3びょう"],[4,"4びょう"],[5,"5びょう"]])}</div>
+      <div class="tnopt"><span>絵の 数</span>${seg("more",[[-1,"すくなめ"],[0,"ふつう"],[1,"おおめ"]])}</div>
+      <div class="tnopt"><span>絵の 名前</span>${seg("label",[[true,"見せる"],[false,"見せない"]])}</div>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[[true,"あり"],[false,"なし"]])}</div>
+      <div class="tnopt"><span>気もちメーター</span>${seg("mood",[[true,"つかう"],[false,"つかわない"]])}</div>
+      <p class="qznote">「なみ」は いきを とめません（すう 3・はく 5 のように、はく ほうを 長く）。いきを とめると くるしい 人は「なみ」で。<br>⚠️ めまい・いき苦しさ・むねの 苦しさが あったら、すぐに やめて ふつうの いきに もどしましょう。むりに 深く すわなくて だいじょうぶです。</p></div></div>`;
+  }
+  function bindIkiMenu(root){
+    root.querySelectorAll("[data-ikl]").forEach(b=>b.onclick=()=>ikStart(+b.dataset.ikl));
+    root.querySelectorAll("[data-iko]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.iko.split(":"); const ex = loadEx();
+      ex.ikOpt = Object.assign({}, ex.ikOpt, {[k]: v==="true" ? true : v==="false" ? false : isNaN(+v) ? v : +v}); saveEx(ex); root.innerHTML = ikMenuHTML(); bindIkiMenu(root); });
+  }
+  function ikClear(){ if (!ik) return; ik.gen = (ik.gen||0)+1; if (ik.raf) cancelAnimationFrame(ik.raf); ik.raf = 0; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function ikStart(lv){
+    if (ik) ikClear(); const o = ikOpt();
+    ik = Object.assign({lv, kind:IK_LV[lv][1], round:0, ok:0, rounds:5, gen:0, raf:0, used:[], breaths:0, warm:true, mood0:null}, o);
+    openQuizShell(`🫁 いきの しかく　${lv===IK_LV.length-1?"⭐":"Lv"+(lv+1)}`);
+    if (ik.mood) stMood(m=>{ ik.mood0 = m; ikRound(); }, "はじめる 前に。いまの 気もちは どれ？"); else ikRound();
+  }
+  const ikSay = t => { if (ik && ik.voice) speak(t.replace(/<[^>]+>/g,""), 0.9); };
+  function ikHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `${mood==="none"?"":`<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div>`}<div class="qzsay" id="ikSay">${say}</div>
+      <div class="mmprog">${ik.round+1} / ${ik.rounds}　｜　${IK_SHAPE[ik.shape].name}　｜　せいかい ${ik.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function ikRound(){
+    ikClear(); const S_ = IK_SHAPE[ik.shape], E = S_.edges.length;
+    let type, n;
+    if (ik.review && ik.q) [type, n] = [ik.q.type, ik.q.n]; // にた問題：同じ しゅるい・同じ まい数・ちがう 絵
+    else { [type, n] = ik.kind==="mix" ? IK_MIX[(ik.mixI = (ik.mixI||0)+1) - 1] || IK_MIX[0] : [ik.kind, IK_LV[ik.lv][2]]; n = n + ik.more; n = Math.max(2, Math.min(type==="where" ? E : type==="rev" ? 5 : 6, n)); }
+    let pool = IK_PICS.filter(p=>!ik.used.includes(p[0])); if (pool.length < n+4){ ik.used = []; pool = IK_PICS.slice(); }
+    const pics = ikShuf(pool).slice(0, n); pics.forEach(p=>ik.used.push(p[0]));
+    ik.q = {type, n, pics};
+    ik.miss = false; ik.sel = []; ikShow();
+  }
+  /* いきの 画面 */
+  function ikStage(S_, cur, inner){
+    const cols = S_.ph.map(p=>IK_PH[p][2]);
+    return `<svg class="ikstage" viewBox="-10 -16 320 260" id="ikSvg">${S_.edges.map((d,i)=>`<path id="ikE${i}" d="${d}" fill="none" stroke="${cols[i]}" stroke-width="${cur===i?11:6}" stroke-linecap="round" opacity="${cur===i?1:.45}"/>`).join("")}
+      ${inner!=null ? inner : `<g id="ikPics"></g><g id="ikDot" transform="translate(${S_.edges[0].match(/M(\d+) (\d+)/).slice(1).join(" ")})"><circle r="14" fill="#ffb3cb" stroke="${ICON_INK}" stroke-width="2.2"/>${face(0,1,.62)}</g>`}</svg>`;
+  }
+  function ikShow(){
+    const S_ = IK_SHAPE[ik.shape], E = S_.edges.length, q = ik.q, plan = [];
+    if (ik.warm) for (let e=0;e<E;e++) plan.push({e, pic:null, warm:true});
+    q.pics.forEach((p,k)=>plan.push({e:k, pic:k}));
+    plan.push({e:q.pics.length, pic:null, last:true});
+    ik.plan = plan;
+    $("qzBody").innerHTML = ikHead(ik.warm ? "じゅんび：まずは いきだけ。ひざの 上で、指で 形を なぞろう" : "いきを しながら、出てくる 絵を おぼえよう", "none")
+      + `<div class="ikwrap">${ikStage(S_, -1)}<div class="ikph" id="ikPh">　</div></div>
+      <div class="tnact"><button id="ikPause">⏸ ひと休み</button>${ik.warm?`<button id="ikSkip">じゅんびを とばす</button>`:""}</div>`;
+    $("ikPause").onclick = ikPause; if ($("ikSkip")) $("ikSkip").onclick = ()=>{ ik.warm = false; ikClear(); ikShow(); };
+    const g = ik.gen; setTimeout(()=>{ if (ik && ik.gen===g) ikPlay(0); }, 700);
+  }
+  function ikBeats(ph){ return ik.shape==="nami" ? (ph==="in" ? ik.beat-1 : ik.beat+1) : ik.beat; }
+  function ikPlay(i){
+    if (!ik) return; const S_ = IK_SHAPE[ik.shape], E = S_.edges.length;
+    if (i >= ik.plan.length) return ikAsk();
+    const p = ik.plan[i], e = p.e % E, phk = S_.ph[e], ph = IK_PH[phk], beats = ikBeats(phk), dur = beats*1000;
+    if (i>0 && ik.plan[i-1].warm && !p.warm){ ik.warm = false; $("ikSay").textContent = "いきを しながら、出てくる 絵を おぼえよう"; const sk = $("ikSkip"); if (sk) sk.remove(); }
+    S_.edges.forEach((d,j)=>{ const el = $("ikE"+j); if (el){ el.setAttribute("stroke-width", j===e?11:6); el.setAttribute("opacity", j===e?1:.45); } });
+    const box = $("ikPh"); box.style.background = ph[3]; box.style.borderColor = ph[2];
+    if (phk==="in") ik.breaths++;
+    qzTone([[phk==="in"?520:phk==="out"?392:460,0,.08]]);
+    const prev = i>0 ? ik.plan[i-1] : null; // 前の 辺で 出た 絵の 名前と いっしょに 読む
+    ikSay(prev && prev.pic!=null ? `${ik.q.pics[prev.pic][1]}。${ph[1]}` : ph[1]);
+    const path = $("ikE"+e), L = path.getTotalLength(), dot = $("ikDot"), t0 = performance.now(), g = ik.gen;
+    let lastN = 0;
+    const step = now=>{
+      if (!ik || ik.gen!==g) return;
+      const f = Math.min(1, (now-t0)/dur), pt = path.getPointAtLength(L*f), nn = Math.min(beats, Math.floor(f*beats)+1);
+      dot.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+      if (nn!==lastN){ lastN = nn; box.innerHTML = `<b style="color:${ph[2]}">${ph[0]}</b> ${Array.from({length:beats},(_,k)=>`<span class="${k<nn?"on":""}">${k+1}</span>`).join("")}`; }
+      if (f<1){ ik.raf = requestAnimationFrame(step); return; }
+      ikArrive(p, e); ikPlay(i+1);
+    };
+    ik.raf = requestAnimationFrame(step);
+  }
+  function ikArrive(p, e){ // 辺の おわりで：前の 絵を けして、新しい 絵を 出す
+    const S_ = IK_SHAPE[ik.shape], gp = $("ikPics"); if (!gp) return;
+    if (p.pic==null){ gp.innerHTML = ""; return; }
+    const [x,y] = S_.pos[e], [k,nm] = ik.q.pics[p.pic];
+    gp.innerHTML = `<g class="ikpop" transform="translate(${x} ${y})"><circle r="30" fill="#fff" stroke="#e0b45a" stroke-width="2.5"/><g transform="translate(-23 -25) scale(1.15)">${ikPicSVG(k)}</g>${ik.label?`<text y="${y<100?46:-36}" text-anchor="middle" font-size="15" font-weight="800" fill="#5a4a42" stroke="#fff" stroke-width="4" paint-order="stroke">${nm}</text>`:""}</g>`;
+    ik.q.at = ik.q.at || []; ik.q.at[p.pic] = e;
+  }
+  function ikPause(){
+    ikClear(); const S_ = IK_SHAPE[ik.shape];
+    $("qzBody").innerHTML = ikHead("ひと休み。ふつうの いきに もどして だいじょうぶ。じゅんびが できたら、この 問題を はじめから やりなおそう", "happy")
+      + `<div class="ikwrap">${ikStage(S_, -1)}</div><div class="row" style="justify-content:center"><button class="primary big" id="ikResume">▶ つづける（はじめから）</button></div>`;
+    $("ikResume").onclick = ()=>{ ik.q.at = []; ikShow(); };
+  }
+  /* 思い出す */
+  function ikAsk(){
+    const t = ik.q.type; ik.phase = "ask";
+    if (t==="which") return ikWhich(); if (t==="where") return ikWhere(); return ikRev();
+  }
+  const ikCard = (p, attrs, cls) => `<button class="ikopt ${cls||""}" ${attrs}>${ikPic(p[0])}<small>${p[1]}</small></button>`;
+  function ikWhich(){
+    const q = ik.q; if (!q.opts){ const pool = IK_PICS.filter(p=>!q.pics.includes(p)), m = Math.min(8, Math.max(4, q.n+2)) - q.n; q.opts = ikShuf(q.pics.concat(ikShuf(pool).slice(0, m))); }
+    const say = `出てきた 絵を ${q.n}まい えらぼう`;
+    $("qzBody").innerHTML = ikHead(say) + `<div class="ikgrid">${q.opts.map((p,i)=>ikCard(p, `data-ikw="${i}"`, ik.sel.includes(i)?"on":"")).join("")}</div>
+      <div class="tnact"><span class="tnseq">${ik.sel.length} / ${q.n}</span>${ik.sel.length===q.n?`<button class="primary big" id="ikCheck">こたえあわせ</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-ikw]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.ikw, k = ik.sel.indexOf(i);
+      if (k>=0) ik.sel.splice(k,1); else if (ik.sel.length<q.n){ ik.sel.push(i); qzTone([[620,0,.06]]); } ikWhich(); });
+    if ($("ikCheck")) $("ikCheck").onclick = ()=>{
+      const good = ik.sel.every(i=>q.pics.includes(q.opts[i])), n = ik.sel.filter(i=>q.pics.includes(q.opts[i])).length;
+      const body = `<div class="ikgrid">${q.opts.map((p,i)=>{ const hit = q.pics.includes(p), mine = ik.sel.includes(i); return mine||hit ? ikCard(p, "disabled", hit ? (mine?"ok":"miss") : "ng") : ""; }).join("")}</div>`;
+      ikResult(good, good ? "せいかい！ ぜんぶ おぼえていたね" : `おしい！ ${n}まい せいかい。<span class="ikk">点線</span>の 絵も 出ていたよ`, body);
+    };
+    if (!ik.sel.length) ikSay(say);
+  }
+  function ikWhere(){
+    const q = ik.q, S_ = IK_SHAPE[ik.shape]; if (q.tg==null) q.tg = rint(0, q.n-1);
+    const tp = q.pics[q.tg], say = `「${tp[1]}」は どこに あった？ ○を おそう`;
+    $("qzBody").innerHTML = ikHead(say) + `<div class="ikgoal">${ikPic(tp[0])}<b>${tp[1]}</b></div><div class="ikwrap">${ikStage(S_, -1, S_.pos.map(([x,y],i)=>`<circle class="ikspot" data-ikp="${i}" cx="${x}" cy="${y}" r="24"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#b08a2e" pointer-events="none">？</text>`).join(""))}</div>`;
+    $("qzBody").querySelectorAll("[data-ikp]").forEach(c=>c.addEventListener("click", ()=>{
+      const pos = +c.dataset.ikp, right = q.at[q.tg], good = pos===right;
+      const marks = S_.pos.map(([x,y],i)=>{ const k = q.at.indexOf(i); if (k<0) return ""; const p = q.pics[k];
+        return `<g transform="translate(${x} ${y})"><circle r="27" fill="${i===right?(good?"#e8f5e9":"#fff3e0"):"#fff"}" stroke="${i===right?(good?"#43a047":"#fb8c00"):"#ddd"}" stroke-width="3"/><g transform="translate(-20 -22)">${ikPicSVG(p[0])}</g></g>`; }).join("");
+      const body = `<div class="ikwrap">${ikStage(S_, -1, marks)}</div>`;
+      ikResult(good, good ? `せいかい！「${tp[1]}」は ${S_.posName[right]}` : `「${tp[1]}」は ${S_.posName[right]} だったよ`, body);
+    }));
+    ikSay(say);
+  }
+  function ikRev(){
+    const q = ik.q; if (!q.tray) q.tray = ikShuf(q.pics.map((p,i)=>i));
+    const say = ik.sel.length ? `${ik.sel.length+1}ばんめは？（出た 順の 反対）` : `さいごに 出た 絵から じゅんに、反対の 順に おそう`;
+    $("qzBody").innerHTML = ikHead(say) + `<div class="ikslots">${q.pics.map((p,j)=>{ const s = ik.sel[j]; return `<span class="ikslot">${s!=null?ikPic(q.pics[s][0]):`<i>${j+1}</i>`}</span>`; }).join("")}</div>
+      <div class="ikgrid">${q.tray.map(i=>ik.sel.includes(i)?"":ikCard(q.pics[i], `data-ikr="${i}"`)).join("")}</div>
+      <div class="tnact">${ik.sel.length?`<button id="ikUndo">↩ ひとつ もどす</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-ikr]").forEach(b=>b.onclick=()=>{ ik.sel.push(+b.dataset.ikr); qzTone([[560+ik.sel.length*40,0,.06]]);
+      if (ik.sel.length===q.n) return ikRevCheck(); ikRev(); });
+    if ($("ikUndo")) $("ikUndo").onclick = ()=>{ ik.sel.pop(); ikRev(); };
+    if (!ik.sel.length) ikSay(say);
+  }
+  function ikRevCheck(){
+    const q = ik.q, right = q.pics.map((p,i)=>i).reverse(), good = ik.sel.every((s,j)=>s===right[j]);
+    const body = `<p class="qznote" style="text-align:center">出た 順：${q.pics.map(p=>p[1]).join(" → ")}</p>
+      <div class="ikslots">${right.map((r,j)=>`<span class="ikslot ${ik.sel[j]===r?"ok":"fix"}">${ikPic(q.pics[r][0])}<small>${q.pics[r][1]}</small></span>`).join("")}</div>`;
+    const k = ik.sel.findIndex((s,j)=>s!==right[j]);
+    ikResult(good, good ? "せいかい！ 反対の 順も ばっちり" : `おしい！ ${k+1}ばんめは「${q.pics[right[k]][1]}」だったよ`, body);
+  }
+  function ikResult(good, msg, body){
+    ik.miss = !good; if (good){ ik.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = ikHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${IK_TIPS[rint(0,IK_TIPS.length-1)]}</p>`)
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="ikNext">${rvLabel(ik)}</button></div>`;
+    ikSay(msg);
+    $("ikNext").onclick = ()=>{ if (rvAdvance(ik)) return ik.mood ? stMood(m=>ikEnd(m), "おつかれさま。いまの 気もちは どれ？") : ikEnd(); ikRound(); };
+  }
+  function ikEnd(mood1){
+    ikClear(); const ex = loadEx(); ex.ikBest = ex.ikBest || {}; const l = ik.lv, sc = `${ik.ok}/${ik.rounds}`;
+    if (!ex.ikBest[l] || ik.ok > +ex.ikBest[l].split("/")[0]) ex.ikBest[l] = sc;
+    if (ik.mood0 && mood1) ex.ikMood = (ex.ikMood||[]).concat([{d:today(), a:ik.mood0, b:mood1}]).slice(-30);
+    saveEx(ex);
+    const perfect = ik.ok===ik.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${ik.rounds}問中 <b>${ik.ok}</b>問 一度でせいかい</p>${msEndHTML("ik-"+l, ik.ok>=ik.rounds-1, ik.rounds, ik.fixes)}
+      <div class="kymemo"><b>🫁 きょうの いき</b><p>ゆっくり すった 回数：<b>${ik.breaths}</b>回（${IK_SHAPE[ik.shape].name}）</p>${ik.mood0&&mood1?`<p>気もち：${ST_FACE[ik.mood0-1]} ${ik.mood0} → ${ST_FACE[mood1-1]} ${mood1}</p>`:""}<p class="qznote">おちつきたい ときや ねる 前にも、絵なしで「なみ」の いきを 3回 してみよう。</p></div>
+      <div class="row" style="justify-content:center"><button class="primary" id="ikAgain">🔁 にた問題で もう1セット</button>${l<IK_LV.length-1?`<button id="ikUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("ikAgain").onclick = ()=>ikStart(l); if ($("ikUp")) $("ikUp").onclick = ()=>ikStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="iki") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -8984,6 +9203,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"monosashi",f:"kangae", name:"脳くんと かんがえの ものさし", sub:"じじつ？ おもい？ 理由は どっち？ はんたいの せきにも すわる", t:"eko", print:"monosashiP", app:"monosashi", ms:["ms-"]},
     {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
     {id:"step",    f:"karada", name:"脳くんの ますめさんぽ", sub:"道順を おぼえて 歩いて 思い出す（すわっても できる）", t:"eko", print:"stepP", app:"stepQ", ms:["st-"]},
+    {id:"iki",     f:"karada", name:"脳くんの いきの しかく", sub:"ゆっくり いきを しながら 絵を おぼえる（すわって できる）", t:"eko", print:"ikiP", app:"ikiQ", ms:["ik-"]},
     {id:"sheets",  f:"sensei", name:"用紙・答え・講師用", sub:"白紙の 用紙・答え・指導用テキスト", t:"eko", print:"sheets"},
   ];
   const NAV_MODES = [["listen","🎧 聞く","l"],["print","📄 プリント","p"],["app","📱 アプリ","a"]];
@@ -9038,6 +9258,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
     body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
+    iki:"いき 息 こきゅう 呼吸 しんこきゅう 深呼吸 ゆっくり おちつく 落ち着く リラックス しかく 四角 なみ 波 さんかく 三角 なぞる ボックス呼吸 マインドフルネス きおく 記憶 デュアルタスク 二重課題 高齢者 依存症 回復 きもち 気持ち すわって 座って",
     step:"ますめ マス ますめさんぽ さんぽ 散歩 あるく 歩く みちじゅん 道順 ステップ きおく 記憶 すわって 座って いす 椅子 デュアルタスク 二重課題 高齢者 体操 足ぶみ きもち 気持ち",
     sheets:"ようし 用紙 はくし 白紙 ますめ マス目",
   };
@@ -9162,6 +9383,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
+    if (c.quiz==="iki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ikMenuHTML(); bindIkiMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
     if (c.quiz==="seiretsu"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = seiretsuMenuHTML(); bindSeiretsuMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
