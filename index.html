@@ -499,6 +499,14 @@
   .msscale{display:flex;justify-content:space-between;align-items:flex-start;max-width:380px;margin:10px auto;position:relative;padding-top:4px}.msscale::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#64b5f6,#d1c4e9,#ffb74d)}
   .mspos{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;position:relative;color:#4a3a48;padding:0 2px}.msdot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #9575cd}.mspos.on{background:none;color:#5e35b1;font-weight:800}.mspos.on .msdot{background:#7e57c2;box-shadow:0 0 0 4px #d1c4e9}.mspos small{font-size:11.5px;line-height:1.25;margin-top:4px;text-align:center}
   .ikwrap{max-width:380px;margin:4px auto;text-align:center}.ikstage{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;background:#fbfdff;border-radius:16px;border:2px solid #e3eef9}
+  .oewrap{max-width:400px;margin:4px auto;text-align:center}.oewrap.lock .oepal,.oewrap.lock .oegrid{opacity:.45;pointer-events:none}
+  .oeboard{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px auto}.oegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(78vw,300px);background:#e8f5e9;padding:6px;border-radius:14px;border:2px solid #a5d6a7}
+  .oecell{aspect-ratio:1;background:#fff;border:2px solid #c8e6c9;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0}.oecell:disabled{opacity:1}.oecell.ok{border-color:#43a047;background:#f1f8e9}.oecell.ng{border-color:#e57373;background:#fff3f3}.oecell.miss{border:3px dashed #fb8c00;background:#fff8e1}
+  .oeboard.sm .oegrid{width:140px;gap:3px;padding:4px}.oeboard.sm .oecell{border-radius:6px;border-width:1.5px}
+  .oelr{font-size:12px;font-weight:800;color:#6d4c41;line-height:1.2;writing-mode:horizontal-tb}
+  .oepal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px auto}.oepc{width:74px;padding:4px 2px;border-radius:12px;background:#fff;border:2px solid #e0d6c8;display:flex;flex-direction:column;align-items:center;color:#5a4a42}.oepc small{font-size:12px;font-weight:700}.oepc.on{border-color:#42a5f5;background:#e3f2fd;color:#1565c0;transform:translateY(-3px)}
+  .oesub{max-width:360px;margin:6px auto;background:#fffde7;border:2px dashed #ffe082;border-radius:12px;padding:6px 10px;font-size:16px;font-weight:700;color:#5a4a42;text-align:left}.oesub.done{font-size:14px}
+  .oecmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.oecmp>div{text-align:center}.oecmp b{font-size:14px}.oek{border-bottom:3px dashed #fb8c00}
   .ikph{margin:8px auto 0;max-width:340px;border:3px solid #ddd;border-radius:14px;padding:8px;font-size:26px;font-weight:800;color:#5a4a42;transition:background .3s}.ikph b{margin-right:8px}.ikph span{display:inline-block;width:34px;height:34px;line-height:34px;margin:0 2px;border-radius:50%;background:#fff;color:#bbb;font-size:18px}.ikph span.on{background:#5a4a42;color:#fff}
   .ikpop{animation:ikpop .35s ease-out}@keyframes ikpop{from{opacity:0}to{opacity:1}}
   .ikgrid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:390px;margin:8px auto}.ikopt{width:84px;padding:6px 2px;border-radius:14px;background:#fff;border:2px solid #e0d6c8;display:flex;flex-direction:column;align-items:center;color:#5a4a42}.ikopt .kypic{width:54px;height:54px}.ikopt small{font-size:13px;font-weight:700}
@@ -873,7 +881,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.50.1　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.51.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1140,6 +1148,7 @@ const ICONS = {
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
+  oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
   monosashi: bg("#f1ecff")+`<path d="M8 30 H40" stroke="#9575cd" stroke-width="3.2" stroke-linecap="round"/>${[8,16,24,32,40].map(x=>`<path d="M${x} 26 V34" stroke="#5e35b1" stroke-width="1.8" stroke-linecap="round"/>`).join("")}<circle cx="30" cy="17" r="8" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(30,17.5,.5)}<path d="M30 25 V29" ${L} stroke-width="1.6"/>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
@@ -3995,6 +4004,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"ikiP",    kind:"print",  icon:"iki",     name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
     {id:"memoriP", kind:"print",  icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true},
+    {id:"oekakiP", kind:"print",  icon:"oekaki",  name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true},
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"teniohaP",kind:"print",  icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true},
     {id:"seiretsuP",kind:"print", icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true},
@@ -4039,6 +4049,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"moto",    kind:"app",    icon:"moto",   name:"脳くんと もとを たどろう（どこから きたの？）", doc:true, quiz:"moto"},
     {id:"ikiQ",    kind:"app",    icon:"iki",    name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true, quiz:"iki"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
+    {id:"oekaki",  kind:"app",    icon:"oekaki", name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true, quiz:"oekaki"},
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
     {id:"seiretsu",kind:"app",    icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true, quiz:"seiretsu"},
@@ -4057,6 +4068,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"memoriP", f:"memori_mondai.pdf", t:"めもり あて ワーク　問題6まい", d:"0〜10・0〜100・0〜1000・ものさし（ヒントの めもり 1つ）・だいたい計算・小数と分数 を 1まいずつ。線の 上に ↓を 書き入れる。さいごに「どうやって 見当を つけた？」の らん。"},
     {cat:"memoriP", f:"memori_kotae.pdf", t:"めもり あて ワーク　こたえ", d:"正しい 場所を 赤い ▲で。ゆるす はば（このくらい ずれても 合格）を うすい 赤で しめします。"},
     {cat:"memoriP", f:"memori_seikatsu.pdf", t:"くらしの だいたい ノート（大人・高齢の 方・回復の とちゅうの 方）", d:"買いもの・時間・歩いた きょりを、先に 線の 上で 見当 → あとで 本当の 数と くらべる。金額は 書かずに 線だけで 考えても よい。"},
+    {cat:"oekakiP", f:"oekaki_mondai.pdf", t:"きいて おえかき ワーク　問題（聞く 人）", d:"3×3 の ますめが 6こずつ、Lv1〜Lv4 で 24問。読む 人の 声を さいごまで 聞いてから、まる・さんかく・しかく・ほし・ハート・ばつ・ぬった まる の しるしを ますに かこう。"},
+    {cat:"oekakiP", f:"oekaki_kotae.pdf", t:"きいて おえかき　読み上げ台本と こたえ（読む 人）", d:"読む 人の 台本（24問）と、こたえの ますめ。まちがえた ときの「にた問題」の 台本つき。"},
+    {cat:"oekakiP", f:"oekaki_cards.pdf", t:"2人で おえかき（見本カード・大きな ますめ・絵カード）と 進め方・きろく用紙", d:"背中あわせで、1人が 見本カードを 見て 言い、もう1人が 大きな ますめに 絵カードを おく。話す 人も 聞く 人も 練習に なります。1日→3日→7日の 定着きろく用紙つき。"},
     {cat:"mimiP", f:"mimi_mondai.pdf", t:"耳で かぞえる ワーク　答える 用紙（聞く 人）", d:"家族や 先生が 台本を 読み、聞く 人が 数を 書きます。Lv1〜Lv5、ぜんぶで 15問。おまけ問題「さいごに 聞こえた ことば」の らんつき。"},
     {cat:"mimiP", f:"mimi_kotae.pdf", t:"耳で かぞえる ワーク　読み上げ台本と こたえ（読む 人）", d:"読む 人 用。1ことば 1〜2びょうの 間を あけて 読みます。「ピッ」は 手を 2回 たたいても よい。こたえと、まちがえた ときの にた問題つき。"},
     {cat:"mimiP", f:"mimi_card.pdf", t:"数字カード・あみカード・進め方と きろく用紙", d:"0〜8の 大きな 数字カード（書かずに 見せて 答える）、あみ（なかま）カード、指おり の やり方、1→3→7日の ふくしゅう きろく用紙。"},
@@ -4616,7 +4630,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -8366,6 +8380,226 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="iki") renderModes(); };
   }
 
+  /* ---------- 脳くんの きいて おえかき（聞いた ことばの とおりに ますめに おく） ----------
+     脳くんが「まんなかに ほし。ほしの 上に はな」のように 声で 言う。さいごまで 聞いてから、3×3 の ますめに 絵を おく。
+     Lv1 ひとつずつ → Lv2 ふたつ つづけて → Lv3 ななめ・あいだ・色と数 → Lv4 聞いた 順と おく 順が ちがう（「〜の まえに」）→ ⭐まぜて5分。
+     「もう一回 きく」は 1問に 1回まで（せっていで 何回でも）。できたら 脳くんの 絵と 見くらべる。
+     まちがえたら 同じ かたち・ちがう 絵と 場所の にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（oe-）。
+     ピクチャー・ディクテーション、バリア・ゲーム（ことばの 療育）、多段階の 指示と ワーキングメモリの 研究を 下じきに した オリジナル */
+  const OE_INK = ICON_INK;
+  const OE_ART = {
+    hana: c => `<path d="M20 24 V37" stroke="#66bb6a" stroke-width="2.6" stroke-linecap="round"/><path d="M20 32 q-6 -1 -8 -5 q6 0 8 5z" fill="#81c784" stroke="${OE_INK}" stroke-width="1.2"/>${[0,72,144,216,288].map(a=>`<circle cx="${(20+7*Math.sin(a*Math.PI/180)).toFixed(1)}" cy="${(16-7*Math.cos(a*Math.PI/180)).toFixed(1)}" r="5.4" fill="${c}" stroke="${OE_INK}" stroke-width="1.4"/>`).join("")}<circle cx="20" cy="16" r="3.6" fill="#fff59d" stroke="${OE_INK}" stroke-width="1.3"/>`,
+    hoshi: () => `<path d="M20 4 L24.4 14.6 L35.8 15.4 L27 22.8 L29.8 34 L20 27.8 L10.2 34 L13 22.8 L4.2 15.4 L15.6 14.6Z" fill="#ffd54f" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/>`,
+    ringo: () => `<path d="M20 13 C12 8 5 14 7 23 C9 32 15 36 20 33 C25 36 31 32 33 23 C35 14 28 8 20 13Z" fill="#ef5350" stroke="${OE_INK}" stroke-width="1.8"/><path d="M20 13 V6" stroke="${OE_INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M21 8 q6 -4 9 0 q-5 3 -9 0z" fill="#81c784" stroke="${OE_INK}" stroke-width="1.2"/><ellipse cx="13" cy="19" rx="2" ry="3" fill="#fff" opacity=".6"/>`,
+    ie: () => `<path d="M6 19 L20 7 L34 19" fill="none" stroke="${OE_INK}" stroke-width="2" stroke-linejoin="round"/><path d="M5 19.5 L20 7 L35 19.5Z" fill="#ff8a65" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/><rect x="9" y="19" width="22" height="16" fill="#fff3e0" stroke="${OE_INK}" stroke-width="1.8"/><rect x="17" y="25" width="6" height="10" fill="#a1887f" stroke="${OE_INK}" stroke-width="1.4"/><rect x="11.5" y="22" width="4" height="4" fill="#90caf9" stroke="${OE_INK}" stroke-width="1.2"/>`,
+    kuruma: () => `<path d="M5 27 V21 Q5 19 7 19 L11 19 L15 12 Q16 11 18 11 L27 11 Q29 11 30 12.5 L33 19 L35 19 Q37 19 37 21 V27Z" fill="#4fc3f7" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 19 L17 13.5 H21.5 V19Z M24 19 V13.5 H28 L30.5 19Z" fill="#e1f5fe" stroke="${OE_INK}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="12" cy="28" r="4.2" fill="#616161" stroke="${OE_INK}" stroke-width="1.6"/><circle cx="30" cy="28" r="4.2" fill="#616161" stroke="${OE_INK}" stroke-width="1.6"/><circle cx="12" cy="28" r="1.5" fill="#eee"/><circle cx="30" cy="28" r="1.5" fill="#eee"/>`,
+    kotori: () => `<path d="M8 22 C8 14 16 11 23 13 C28 8 34 11 33 16 L37 18 L32 19.5 C31 27 24 32 16 30 L6 33 L10 27 C8.5 25.5 8 24 8 22Z" fill="#64b5f6" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 21 q6 6 12 1" fill="#bbdefb" stroke="${OE_INK}" stroke-width="1.4"/><circle cx="28" cy="15" r="1.6" fill="${OE_INK}"/>`,
+    sakana: () => `<path d="M6 20 C11 11 23 10 29 20 C23 30 11 29 6 20Z" fill="#ffb74d" stroke="${OE_INK}" stroke-width="1.8"/><path d="M28 20 L36 13 L35 20 L36 27Z" fill="#ffb74d" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="18.5" r="1.7" fill="${OE_INK}"/><path d="M17 15 q3 5 0 10" fill="none" stroke="${OE_INK}" stroke-width="1.3"/>`,
+    kumo: () => `<path d="M10 30 C4 30 3 22 9 21 C9 14 18 12 21 17 C24 11 34 13 32 21 C38 21 38 30 31 30Z" fill="#fff" stroke="${OE_INK}" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 25 q3 2 6 0" fill="none" stroke="#b0bec5" stroke-width="1.4" stroke-linecap="round"/>`,
+  };
+  // k: キー　n: 画面の 名前　s: 読み上げ（漢字で なめらかに）　art: 絵
+  const OE_ITEMS = {
+    hana:{n:"はな", nc:"あかい はな", s:"花", sc:"赤い花", art:OE_ART.hana("#ef5350")},
+    hanaY:{n:"きいろい はな", nc:"きいろい はな", s:"黄色い花", sc:"黄色い花", art:OE_ART.hana("#ffd54f")},
+    hoshi:{n:"ほし", s:"星", art:OE_ART.hoshi()}, ringo:{n:"りんご", s:"りんご", art:OE_ART.ringo()},
+    ie:{n:"いえ", s:"家", art:OE_ART.ie()}, kuruma:{n:"くるま", s:"車", art:OE_ART.kuruma()},
+    kotori:{n:"ことり", s:"小鳥", art:OE_ART.kotori()}, sakana:{n:"さかな", s:"魚", art:OE_ART.sakana()}, kumo:{n:"くも", s:"雲", art:OE_ART.kumo()},
+  };
+  const OE_PLAIN = ["hoshi","ringo","ie","kuruma","kotori","sakana","kumo","hana"];
+  // ます：0 1 2 / 3 4 5 / 6 7 8
+  const OE_ABS = {4:["まんなか","真ん中"], 0:["左上の すみ","左上の隅"], 2:["右上の すみ","右上の隅"], 6:["左下の すみ","左下の隅"], 8:["右下の すみ","右下の隅"]};
+  const OE_DIR = {u:["上",-1,0], d:["下",1,0], l:["左",0,-1], r:["右",0,1]};
+  const OE_DIAG = {ur:["ななめ 右上","斜め右上",-1,1], ul:["ななめ 左上","斜め左上",-1,-1], dr:["ななめ 右下","斜め右下",1,1], dl:["ななめ 左下","斜め左下",1,-1]};
+  const OE_LINE = {top:["いちばん 上に よこに","一番上に横に",[0,1,2]], bot:["いちばん 下に よこに","一番下に横に",[6,7,8]], lef:["いちばん 左に たてに","一番左に縦に",[0,3,6]], rig:["いちばん 右に たてに","一番右に縦に",[2,5,8]]};
+  const OE_LV = [ // [名前, せつめい, テンプレート]
+    ["ひとつずつ","「まんなかに ほし」→「ほしの 上に はな」。1つ 聞いたら 1つ おく","one"],
+    ["ふたつ つづけて","2つ つづけて 聞いてから おく","two"],
+    ["ななめ・あいだ・色と 数","「ななめ 右上」「〜と 〜の あいだ」「きいろい はなを 3つ」","three"],
+    ["聞いた 順と おく 順が ちがう","「〜を おく まえに」。おく じゅんばんも 見るよ","four"],
+    ["きょうの おえかき（まぜて 5分）","Lv2〜Lv4 を まぜて","mix"]];
+  const OE_SPD = [["ゆっくり",.8],["ふつう",.95],["はやめ",1.1]];
+  const OE_TIPS = ["さいごまで 聞いてから おこう。とちゅうで うごくと、あとの ことばが 聞こえにくく なるよ",
+    "聞きながら、指で ますを そっと さしてみよう",
+    "小さな 声で「まんなか、ほし」と くりかえすと おぼえやすいよ",
+    "「〜の まえに」と 聞いたら、そっちを 先に おくよ",
+    "右と 左は、ますめの はしの「みぎ・ひだり」の しるしで たしかめよう"];
+  var oe = null;
+  const oeR = a => a[Math.floor(Math.random()*a.length)];
+  const oeShuf = a => { const b = a.slice(); for (let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]]; } return b; };
+  const oeRC = i => [Math.floor(i/3), i%3];
+  const oeAt = (r,c) => r<0||r>2||c<0||c>2 ? -1 : r*3+c;
+  function oeOpt(){ const o = loadEx().oeOpt || {};
+    return {spd: [0,1,2].includes(o.spd) ? o.spd : 1, sub: o.sub==="always" ? "always" : "after", rep: o.rep==="free" ? "free" : "once", lr: o.lr!=null ? !!o.lr : true}; }
+  /* ことばを 組み立てる：[画面, 読み上げ] の くみ */
+  const oeNm = (k, color) => [color && OE_ITEMS[k].nc ? OE_ITEMS[k].nc : OE_ITEMS[k].n, color && OE_ITEMS[k].sc ? OE_ITEMS[k].sc : OE_ITEMS[k].s];
+  const oeJ = (...ps) => [ps.map(p=>typeof p==="string"?p:p[0]).join(""), ps.map(p=>typeof p==="string"?OE_KJ(p):p[1]).join("")];
+  const OE_KJ = t => t.replace(/おいてね/g,"置いてね").replace(/おいて/g,"置いて").replace(/おく/g,"置く").replace(/ならべてね/g,"並べてね").replace(/まんなか/g,"真ん中")
+    .replace(/1つずつ/g,"ひとつずつ").replace(/1つ/g,"ひとつ").replace(/2つ/g,"ふたつ").replace(/3つ/g,"みっつ").replace(/さいご/g,"最後").replace(/はじめ/g,"初め").replace(/つぎ/g,"次").replace(/[ 　]+/g,"");
+  const oeStep = (txt, place) => ({d:txt[0], s:txt[1], place});
+  /* テンプレート：同じ 名前で よべば「にた問題」（ちがう 絵・ちがう 場所） */
+  const OE_T = {
+    rel1: (it, sep) => { // まんなか（すみ）に A → A の 上下左右に B
+      const a = oeR([4,0,2,6,8]), dirs = Object.keys(OE_DIR).filter(k=>oeAt(oeRC(a)[0]+OE_DIR[k][1], oeRC(a)[1]+OE_DIR[k][2])>=0), dk = oeR(dirs), D = OE_DIR[dk];
+      const b = oeAt(oeRC(a)[0]+D[1], oeRC(a)[1]+D[2]), [A,B] = it(2), nA = oeNm(A), nB = oeNm(B);
+      const s1 = oeJ(OE_ABS[a], "に ", nA, "を おいてね。"), s2 = oeJ(nA, "の ", [D[0],D[0]], "に ", nB, "を おいてね。");
+      return {sep, steps:[oeStep(s1,[[A,a]]), oeStep(s2,[[B,b]])]}; },
+    corners: it => { const [a,b] = oeShuf([0,2,6,8]), [A,B] = it(2);
+      return {steps:[oeStep(oeJ(oeNm(A), "を ", OE_ABS[a], "に、", oeNm(B), "を ", OE_ABS[b], "に おいてね。"), [[A,a],[B,b]])]}; },
+    sono: it => { const a = 4, dk = oeR(Object.keys(OE_DIR)), D = OE_DIR[dk], b = oeAt(1+D[1], 1+D[2]), [A,B] = it(2);
+      return {steps:[oeStep(oeJ("まんなかに ", oeNm(A), "を おいて、その ", [D[0],D[0]], "に ", oeNm(B), "を おいてね。"), [[A,a],[B,b]])]}; },
+    diag: it => { const a = oeR([4,4,0,2,6,8]), ok = Object.keys(OE_DIAG).filter(k=>oeAt(oeRC(a)[0]+OE_DIAG[k][2], oeRC(a)[1]+OE_DIAG[k][3])>=0), G = OE_DIAG[oeR(ok)];
+      const b = oeAt(oeRC(a)[0]+G[2], oeRC(a)[1]+G[3]), [A,B] = it(2);
+      return {steps:[oeStep(oeJ(OE_ABS[a], "に ", oeNm(A), "。", oeNm(A), "の ", [G[0],G[1]], "に ", oeNm(B), "を おいてね。"), [[A,a],[B,b]])]}; },
+    aida: it => { const pr = oeR([[0,2,1],[6,8,7],[0,6,3],[2,8,5]]), [A,B,C] = it(3);
+      return {steps:[oeStep(oeJ(oeNm(A), "を ", OE_ABS[pr[0]], "、", oeNm(B), "を ", OE_ABS[pr[1]], "に おいてね。その あいだに ", oeNm(C), "。"), [[A,pr[0]],[B,pr[1]],[C,pr[2]]])]}; },
+    line: it => { const L = OE_LINE[oeR(Object.keys(OE_LINE))], [C] = it(1, ["hana","hanaY"]);
+      return {color:true, steps:[oeStep(oeJ([L[0],L[1]], " ", oeNm("hanaY",1), "を 3つ ならべてね。まんなかには ", oeNm(C), "。"), L[2].map(i=>["hanaY",i]).concat([[C,4]]))]}; },
+    hasamu: it => { const v = Math.random()<.5, [A] = it(1, ["hana","hanaY"]), F = oeR(["hana","hanaY"]);
+      const cells = v ? [1,7] : [3,5], w = v ? ["上と 下","上と下"] : ["右と 左","右と左"];
+      return {color:true, steps:[oeStep(oeJ("まんなかに ", oeNm(A), "。", oeNm(A), "の ", w, "に ", oeNm(F,1), "を 1つずつ おいてね。"), [[A,4],[F,cells[0]],[F,cells[1]]])]}; },
+    iro: it => { const dk = oeR(["u","d","l","r"]), D = OE_DIR[dk], ek = {u:"d",d:"u",l:"r",r:"l"}[dk], E = OE_DIR[ek], [A] = it(1, ["hana","hanaY"]);
+      const [p,q] = oeShuf(["hana","hanaY"]);
+      return {color:true, steps:[oeStep(oeJ("まんなかに ", oeNm(A), "。", oeNm(p,1), "は ", oeNm(A), "の ", [D[0],D[0]], "、", oeNm(q,1), "は ", [E[0],E[0]], "に おいてね。"), [[A,4],[p,oeAt(1+D[1],1+D[2])],[q,oeAt(1+E[1],1+E[2])]])]}; },
+    mae: it => { // B を A の となり。でも その まえに A。さいごに C　→ A, B, C
+      const [a,c] = oeShuf([0,2,6,8]).slice(0,2), ds = Object.keys(OE_DIR).filter(k=>{ const x = oeAt(oeRC(a)[0]+OE_DIR[k][1], oeRC(a)[1]+OE_DIR[k][2]); return x>=0 && x!==c; }), D = OE_DIR[oeR(ds)];
+      const b = oeAt(oeRC(a)[0]+D[1], oeRC(a)[1]+D[2]), [A,B,C] = it(3);
+      return {order:true, steps:[oeStep(oeJ(oeNm(B), "を ", oeNm(A), "の ", [D[0],D[0]], "に おいてね。でも その まえに、", oeNm(A), "を ", OE_ABS[a], "に おいてね。さいごに ", oeNm(C), "を ", OE_ABS[c], "に。"), [[A,a],[B,b],[C,c]])]}; },
+    hajime: it => { // A を まんなか。その あとで B を A の 〜。でも いちばん はじめに C　→ C, A, B
+      const dk = oeR(Object.keys(OE_DIR)), D = OE_DIR[dk], b = oeAt(1+D[1], 1+D[2]), c = oeR([0,2,6,8]), [A,B,C] = it(3);
+      return {order:true, steps:[oeStep(oeJ(oeNm(A), "を まんなかに おいてね。その あとで、", oeNm(B), "を ", oeNm(A), "の ", [D[0],D[0]], "に。でも、いちばん はじめに ", oeNm(C), "を ", OE_ABS[c], "に おいてね。"), [[C,c],[A,4],[B,b]])]}; },
+    saigo: it => { // さいごに おくのは C。その まえに A、つぎに B　→ A, B, C
+      const [a,c] = oeShuf([0,2,6,8]).slice(0,2), ds = Object.keys(OE_DIR).filter(k=>{ const x = oeAt(oeRC(a)[0]+OE_DIR[k][1], oeRC(a)[1]+OE_DIR[k][2]); return x>=0 && x!==c; }), D = OE_DIR[oeR(ds)];
+      const b = oeAt(oeRC(a)[0]+D[1], oeRC(a)[1]+D[2]), [A,B,C] = it(3);
+      return {order:true, steps:[oeStep(oeJ("さいごに おくのは ", oeNm(C), "。", OE_ABS[c], "に おくよ。その まえに、", oeNm(A), "を ", OE_ABS[a], "、つぎに ", oeNm(B), "を ", oeNm(A), "の ", [D[0],D[0]], "に おいてね。"), [[A,a],[B,b],[C,c]])]}; },
+  };
+  const OE_POOL = {one:[["rel1",1]], two:[["rel1",0],["corners"],["sono"]], three:[["diag"],["aida"],["line"],["hasamu"],["iro"]], four:[["mae"],["hajime"],["saigo"]]};
+  const OE_MIX = ["two","two","three","three","four"];
+  function oeMenuHTML(){
+    const ex = loadEx(), best = ex.oeBest || {}, o = oeOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-oeo="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("oe-")}<div class="qzset"><b>${icon("oekaki",26)} 脳くんの きいて おえかき</b><p class="qznote">脳くんが「まんなかに ほし。ほしの 上に はな」のように 声で 言います。<span style="font-weight:800;color:#c2185b">さいごまで 聞いてから</span>、ますめに 絵を おこう。絵を えらんで → ますを タップ。おいた 絵を もう一度 タップすると もどせます。1セット 5問・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${OE_LV.map((l,i)=>`<button data-oel="${i}">${i===OE_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}<small>${l[1]}</small>${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("oe-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読む 速さ</span>${seg("spd",OE_SPD.map((s,i)=>[i,s[0]]))}</div>
+      <div class="tnopt"><span>字まく</span>${seg("sub",[["after","こたえあわせで 見る"],["always","いつも 出す"]])}</div>
+      <div class="tnopt"><span>もう一回 きく</span>${seg("rep",[["once","1問に 1回"],["free","何回でも"]])}</div>
+      <div class="tnopt"><span>右・左の しるし</span>${seg("lr",[[true,"見せる"],[false,"見せない"]])}</div>
+      <div class="tnact"><button id="oeTest">🔊 ためしに 聞く</button></div>
+      <p class="qznote">右・左は いつも「あなたから 見て」です。右と 左を まちがえやすい 人は「しるし」を 見せたまま、なれたら 見せないで。はじめての 人・高齢の 方は「ゆっくり」から。声が 出ない 端末では、字まくが いつも 出ます。</p></div></div>`;
+  }
+  function bindOekakiMenu(root){
+    root.querySelectorAll("[data-oel]").forEach(b=>b.onclick=()=>oeStart(+b.dataset.oel));
+    root.querySelectorAll("[data-oeo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.oeo.split(":"); const ex = loadEx();
+      ex.oeOpt = Object.assign({}, ex.oeOpt, {[k]: k==="spd" ? +v : k==="lr" ? v==="true" : v}); saveEx(ex); root.innerHTML = oeMenuHTML(); bindOekakiMenu(root); });
+    const t = root.querySelector("#oeTest"); if (t) t.onclick = ()=>speak("真ん中に星を置いてね。聞こえたかな？", OE_SPD[oeOpt().spd][1]);
+  }
+  function oeClear(){ if (!oe) return; oe.gen = (oe.gen||0)+1; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function oeStart(lv){
+    if (oe) oeClear(); const o = oeOpt();
+    oe = Object.assign({lv, kind:OE_LV[lv][2], round:0, ok:0, rounds:5, gen:0, recent:[]}, o);
+    if (!window.speechSynthesis) oe.sub = "always";
+    openQuizShell(`🖍 きいて おえかき　${lv===OE_LV.length-1?"⭐":"Lv"+(lv+1)}`);
+    oeRound();
+  }
+  function oeMake(tname, arg){
+    for (let t=0;t<40;t++){
+      let used = [];
+      const it = (n, ban) => { const pool = oeShuf(OE_PLAIN.filter(k=>!(ban||[]).includes(k) && !used.includes(k))), fresh = pool.filter(k=>!oe.recent.includes(k));
+        const pick = (fresh.length>=n ? fresh : pool).slice(0,n); used = used.concat(pick); return pick; };
+      const q = OE_T[tname](it, arg); if (!q) continue;
+      const cells = q.steps.flatMap(s=>s.place.map(p=>p[1]));
+      if (new Set(cells).size!==cells.length || cells.some(c=>c<0)) continue;
+      q.t = tname; q.arg = arg; q.items = [...new Set(q.steps.flatMap(s=>s.place.map(p=>p[0])))];
+      oe.recent = q.items.concat(oe.recent).slice(0,4);
+      return q;
+    }
+  }
+  function oeRound(){
+    oeClear(); let tn, arg;
+    if (oe.review && oe.q){ tn = oe.q.t; arg = oe.q.arg; }
+    else { const kind = oe.kind==="mix" ? OE_MIX[oe.round % OE_MIX.length] : oe.kind, pk = oeR(OE_POOL[kind]); tn = pk[0]; arg = pk[1]; }
+    const q = oeMake(tn, arg);
+    const extra = oeShuf(OE_PLAIN.filter(k=>!q.items.includes(k))).slice(0, oe.kind==="one" ? 1 : 2);
+    if (q.color && !q.items.includes("hana")) extra.unshift("hana");
+    if (q.color && !q.items.includes("hanaY")) extra.unshift("hanaY");
+    q.pal = oeShuf(q.items.concat(extra).slice(0, 6));
+    q.target = Array(9).fill(null); q.steps.forEach(s=>s.place.forEach(([k,c])=>q.target[c]=k));
+    q.order = q.order ? q.steps.flatMap(s=>s.place.map(p=>p[0])) : null;
+    oe.q = q; oe.grid = Array(9).fill(null); oe.seq = []; oe.sel = null; oe.step = 0; oe.heard = q.sep ? 1 : q.steps.length; oe.reps = 0; oe.lock = true; oe.miss = false;
+    oeDraw(); oeListen();
+  }
+  const oeNeed = () => oe.q.steps.slice(0, oe.heard).reduce((n,s)=>n+s.place.length, 0);
+  const oePic = (k, sz) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true">${OE_ITEMS[k].art}</svg>`;
+  function oeBoard(grid, opt){
+    opt = opt || {}; const lr = opt.lr;
+    const cells = grid.map((k,i)=>`<button class="oecell ${opt.mark&&opt.mark[i]||""}" ${opt.tap?`data-oec="${i}"`:"disabled"}>${k?oePic(k, opt.small?34:64):""}</button>`).join("");
+    return `<div class="oeboard ${opt.small?"sm":""}">${lr?`<span class="oelr l">✋<br>ひだり</span>`:""}<div class="oegrid">${cells}</div>${lr?`<span class="oelr r">🤚<br>みぎ</span>`:""}</div>`;
+  }
+  function oeHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="oeSay">${say}</div>
+      <div class="mmprog">${oe.round+1} / ${oe.rounds}　｜　せいかい ${oe.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function oeDraw(){
+    const q = oe.q, lockMsg = oe.lock ? "👂 さいごまで 聞いてね…" : oe.q.sep && oe.heard<q.steps.length ? "聞いた とおりに おこう" : "聞いた とおりに おこう。できたら「できた」";
+    const sub = oe.sub==="always" ? `<div class="oesub">${q.steps.slice(0, oe.heard).map(s=>s.d).join("<br>")}</div>` : "";
+    const canRep = !oe.lock && (oe.rep==="free" || oe.reps<1);
+    const done = !oe.lock && oe.heard===q.steps.length && oe.grid.some(Boolean);
+    $("qzBody").innerHTML = oeHead(lockMsg) + sub + `<div class="oewrap ${oe.lock?"lock":""}">${oeBoard(oe.grid, {tap:true, lr:oe.lr})}
+      <div class="oepal">${q.pal.map(k=>`<button class="oepc ${oe.sel===k?"on":""}" data-oep="${k}">${oePic(k,40)}<small>${q.color&&OE_ITEMS[k].nc?OE_ITEMS[k].nc:OE_ITEMS[k].n}</small></button>`).join("")}</div></div>
+      <div class="tnact"><button id="oeRep" ${canRep?"":"disabled"}>🔁 もう一回 きく${oe.rep==="once"?`（${1-oe.reps}）`:""}</button>${oe.grid.some(Boolean)&&!oe.lock?`<button id="oeErase">ぜんぶ けす</button>`:""}${done?`<button class="primary big" id="oeDone">できた</button>`:""}</div>`;
+    const B = $("qzBody");
+    B.querySelectorAll("[data-oep]").forEach(b=>b.onclick=()=>{ if (oe.lock) return; oe.sel = oe.sel===b.dataset.oep ? null : b.dataset.oep; qzTone([[620,0,.05]]); oeDraw(); });
+    B.querySelectorAll("[data-oec]").forEach(b=>b.onclick=()=>oeTap(+b.dataset.oec));
+    $("oeRep").onclick = ()=>{ if (oe.lock || !canRep) return; oe.reps++; oeListen(true); };
+    if ($("oeErase")) $("oeErase").onclick = ()=>{ oe.grid = Array(9).fill(null); oe.seq = []; oeDraw(); };
+    if ($("oeDone")) $("oeDone").onclick = oeCheck;
+  }
+  function oeTap(i){
+    if (oe.lock) return;
+    if (oe.grid[i] && (!oe.sel || oe.sel===oe.grid[i])){ const k = oe.grid[i]; oe.grid[i] = null; const j = oe.seq.lastIndexOf(k); if (j>=0) oe.seq.splice(j,1); qzTone([[392,0,.06]]); return oeDraw(); }
+    if (!oe.sel){ $("oeSay").textContent = "先に 下の 絵を えらんでね"; return; }
+    if (oe.grid[i]){ const old = oe.grid[i], j = oe.seq.lastIndexOf(old); if (j>=0) oe.seq.splice(j,1); }
+    oe.grid[i] = oe.sel; oe.seq.push(oe.sel); qzTone([[660,0,.06]]);
+    if (oe.q.sep && oe.heard<oe.q.steps.length && oe.grid.filter(Boolean).length>=oeNeed()){ oe.sel = null; oeDraw(); const g = oe.gen; setTimeout(()=>{ if (oe && oe.gen===g){ oe.heard++; oe.reps = 0; oeListen(); } }, 600); return; }
+    oeDraw();
+  }
+  async function oeListen(again){
+    const q = oe.q, g = ++oe.gen; oe.lock = true; oeDraw();
+    const lines = q.sep ? [q.steps[oe.heard-1]] : q.steps;
+    await new Promise(r=>setTimeout(r, again ? 200 : 500));
+    for (const s of lines){ for (const part of s.s.split("。").filter(Boolean)){ if (!oe || oe.gen!==g) return; await speak(part+"。", OE_SPD[oe.spd][1]); await new Promise(r=>setTimeout(r, 350)); } }
+    if (!oe || oe.gen!==g) return; oe.lock = false; oeDraw();
+  }
+  function oeCheck(){
+    oeClear(); const q = oe.q, mark = {}, markT = {};
+    q.target.forEach((k,i)=>{ if (oe.grid[i]!==k){ mark[i] = "ng"; markT[i] = "miss"; } else if (k){ mark[i] = "ok"; } });
+    const gridOk = Object.keys(markT).length===0, ordOk = !q.order || q.order.every((k,i)=>oe.seq[i]===k);
+    const good = gridOk && ordOk;
+    const nm = k => q.color && OE_ITEMS[k].nc ? OE_ITEMS[k].nc : OE_ITEMS[k].n;
+    let msg = good ? "せいかい！ 脳くんの 絵と ぴったり おなじ" : !gridOk ? `おしい！ <span class="oek">オレンジの ます</span>が ちがうよ。脳くんの 絵と 見くらべよう` : `ばしょは ぴったり！ でも おく じゅんばんが ちがったよ`;
+    const ord = q.order ? `<p class="qznote" style="text-align:center">おく じゅん：${q.order.map(nm).join(" → ")}${good?"":`<br>あなたの じゅん：${oe.seq.map(nm).join(" → ")||"—"}`}</p>` : "";
+    const body = `<div class="oecmp"><div><b>あなた</b>${oeBoard(oe.grid, {small:true, mark})}</div><div><b>脳くん</b>${oeBoard(q.target, {small:true, mark:markT})}</div></div>${ord}
+      <div class="oesub done">🗣 ${q.steps.map(s=>s.d).join("<br>")}</div>`;
+    oe.miss = !good; if (good){ oe.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = oeHead(msg, good?"dance":"happy") + body + (good?"":`<p class="tntip">💡 ${q.order&&gridOk?OE_TIPS[3]:OE_TIPS[rint(0,OE_TIPS.length-1)]}</p>`)
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="oeNext">${rvLabel(oe)}</button></div>`;
+    $("oeNext").onclick = ()=>{ if (rvAdvance(oe)) return oeEnd(); oeRound(); };
+  }
+  function oeEnd(){
+    oeClear(); const ex = loadEx(); ex.oeBest = ex.oeBest || {}; const l = oe.lv, sc = `${oe.ok}/${oe.rounds}`;
+    if (!ex.oeBest[l] || oe.ok > +ex.oeBest[l].split("/")[0]) ex.oeBest[l] = sc; saveEx(ex);
+    const perfect = oe.ok===oe.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${oe.rounds}問中 <b>${oe.ok}</b>問 一度でせいかい</p>${msEndHTML("oe-"+l, oe.ok>=oe.rounds-1, oe.rounds, oe.fixes)}
+      <p class="qznote">おうちでも：だれかに「まんなかに コップ、その 右に スプーン」と 言ってもらって、テーブルに ならべてみよう。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="oeAgain">🔁 にた問題で もう1セット</button>${l<OE_LV.length-1?`<button id="oeUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("oeAgain").onclick = ()=>oeStart(l); if ($("oeUp")) $("oeUp").onclick = ()=>oeStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="oekaki") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -9316,6 +9550,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   const NAV_TOPICS = [
     {id:"kiki",    f:"kiku",   name:"聞いて 書き写す", sub:"数字・ひらがな・ことばを 聞いて 書く", t:"eko", listen:"listen"},
     {id:"mimi",    f:"kiku",   name:"脳くんの 耳で かぞえる", sub:"なかまの ことばだけ 聞いて 数える・にた音の わな・ピッで ルールが かわる", t:"eko", print:"mimiP", app:"mimiQ", ms:["mi-"]},
+    {id:"oekaki",  f:"kiku",   name:"脳くんの きいて おえかき", sub:"声を さいごまで 聞いて、ますめに 絵を おく（上・下・右・左・あいだ・〜の まえに）", t:"eko", print:"oekakiP", app:"oekaki", ms:["oe-"]},
     {id:"tenbyo",  f:"kiku",   name:"見てうつす・点つなぎ", sub:"お手本を 見て 点を つなぐ", t:"eko", print:"tenbyo"},
     {id:"calc",    f:"keisan", g:"たし算・ひき算・暗算", name:"計算れんしゅう", sub:"読み上げ計算・百ます・工夫して解く・暗算クイズ", t:"ko", listen:"calc", print:"calcP", app:"calcQ", ms:["qz-calc_"]},
     {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
@@ -9395,6 +9630,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     moto:"もと たどる たどろう もとをたどろう どこから どこからきたの げんりょう 原料 ざいりょう 材料 こうてい 工程 できるまで しょくいく 食育 だいず 大豆 こむぎ 小麦 おこめ お米 いね 稲 ぎゅうにゅう 牛乳 とうふ 豆腐 みそ 味噌 パン うどん バター チーズ セーター かみ 紙 さかのぼり さかのぼる ぎゃくじゅん 逆順 かいそう 回想 むかしばなし むかし話 くらし 生活",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科 こうぞうしき 構造式 ぶんし 分子 ぶんししき 分子式 ぞく 族 げんしか 原子価 いおん イオン たげんしいおん 多原子イオン げんそずかん 元素ずかん げんそかーど 元素カード けつごう 結合 げんし 原子 みず 水 にさんかたんそ 二酸化炭素 めたん メタン あんもにあ アンモニア",
+    oekaki:"おえかき お絵かき え 絵 きいて 聞いて ますめ マス目 ばしょ 場所 いち 位置 みぎ 右 ひだり 左 うえ 上 した 下 まんなか 真ん中 となり あいだ 間 ななめ 斜め じゅんばん 順番 まえに あとで しじ 指示 ききとり 聞き取り ちゅうい 注意 わーきんぐめもり ワーキングメモリ ピクチャーディクテーション バリアゲーム ふたりで 2人",
     mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
     tenioha:"てにをは 助詞 じょし が を に で へ と か も の から 一文字 ひともじ 文のきまり ぶんのきまり ぶんぽう 文法 えあわせ 絵あわせ 絵合わせ ばしょ 場所 いみ 意味 へんしん 変身 だいへんしん 大変身 めいろ読み めいろよみ 迷路 読みとり よみとり 読解 どっかい 主語 しゅご わたす もらう 失語 しつご リハビリ",
     monosashi:"ものさし かんがえのものさし じじつ 事実 おもい 思い いけん 意見 りゆう 理由 はんたい 反対 たちば 立場 てつがく 哲学 たいわ 対話 てつがくたいわ 哲学対話 くりてぃかるしんきんぐ クリティカルシンキング しらべればわかる すき きらい どっち",
@@ -9527,6 +9763,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
+    if (c.quiz==="oekaki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = oeMenuHTML(); bindOekakiMenu($("docList")); } else
     if (c.quiz==="iki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ikMenuHTML(); bindIkiMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
     if (c.quiz==="seiretsu"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = seiretsuMenuHTML(); bindSeiretsuMenu($("docList")); } else
