@@ -499,6 +499,11 @@
   .msscale{display:flex;justify-content:space-between;align-items:flex-start;max-width:380px;margin:10px auto;position:relative;padding-top:4px}.msscale::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#64b5f6,#d1c4e9,#ffb74d)}
   .mspos{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;position:relative;color:#4a3a48;padding:0 2px}.msdot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #9575cd}.mspos.on{background:none;color:#5e35b1;font-weight:800}.mspos.on .msdot{background:#7e57c2;box-shadow:0 0 0 4px #d1c4e9}.mspos small{font-size:11.5px;line-height:1.25;margin-top:4px;text-align:center}
   .ikwrap{max-width:380px;margin:4px auto;text-align:center}.ikstage{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;background:#fbfdff;border-radius:16px;border:2px solid #e3eef9}
+  .kkgr button{display:inline-flex;flex-direction:column;align-items:center;line-height:1.2}.kkgr small{font-size:11px;opacity:.75}
+  .kkr{display:block;font-size:24px;color:#1f6fb2;font-family:sans-serif;font-weight:800}.kkju{font-size:44px}.kkju i{font-style:normal;color:#bbb;margin:0 8px}
+  .kkbox{display:inline-block;width:44px;height:48px;vertical-align:-6px;border:3px solid #e2668f;border-radius:6px;background:#fff0f5;margin:0 2px;font-size:38px;line-height:44px;color:#e53935}
+  .kkbu{font-size:30px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}.kkoku button{font-size:24px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}
+  .kkexp{max-width:380px;margin:6px auto;background:#fffde7;border:2px dashed #ffe082;border-radius:12px;padding:6px 10px;font-weight:700;color:#5a4a42;font-size:15px;text-align:center;line-height:1.6}.kkexp small{font-weight:400;font-size:12px}
   .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
   .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
   .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
@@ -885,7 +890,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.52.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.53.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1169,6 +1174,7 @@ const ICONS = {
   seiretsu: bg("#fff4e0")+`<rect x="6" y="27" width="10" height="12" rx="2" fill="#ffcc80" ${L} stroke-width="1.8"/><rect x="19" y="20" width="10" height="19" rx="2" fill="#ffab91" ${L} stroke-width="1.8"/><rect x="32" y="12" width="10" height="27" rx="2" fill="#ff8fb1" ${L} stroke-width="1.8"/><path d="M8 16 Q16 8 26 9" fill="none" ${L} stroke-width="1.8"/><path d="M23 6 L27 9 L23 12" fill="none" ${L} stroke-width="1.8"/>`,
   area: bg("#e6f0ff")+`${[0,1,2].map(i=>[0,1,2,3].map(j=>`<rect x="${9+j*7.5}" y="${13+i*7.5}" width="6.5" height="6.5" rx="1" fill="${j<2?"#ff8fb1":"#8fc7ff"}" stroke="#555" stroke-width=".8"/>`).join("")).join("")}<path d="M9 38 h31" ${L} stroke-width="1.4"/>`,
   sakubun: bg("#fff0f5")+`<rect x="8" y="10" width="11" height="15" rx="2" fill="#ffd1e0" ${L}/><rect x="19" y="10" width="11" height="15" rx="2" fill="#d6e8ff" ${L}/><rect x="30" y="10" width="11" height="15" rx="2" fill="#d6f2e0" ${L}/><path d="M10 32 H38 M10 37 H32" ${L} stroke-width="2"/>`,
+  kanjikyu: bg("#fff4e0")+`<circle cx="24" cy="21" r="13" fill="#ffd54f" ${L} stroke-width="1.8"/><circle cx="24" cy="21" r="9.5" fill="#fff8e1" ${L} stroke-width="1.2"/><text x="24" y="25.5" text-anchor="middle" font-size="12" font-weight="900" fill="#c2185b" font-family="sans-serif">級</text><path d="M16 32 L12 43 L18 40 L21 45 L24 34 M32 32 L36 43 L30 40 L27 45 L24 34" fill="#ef9a9a" ${L} stroke-width="1.4" stroke-linejoin="round"/>`,
   kanji: bg("#eaf4ff")+`<rect x="9" y="9" width="30" height="30" rx="3" fill="#fff" ${L}/><path d="M24 9 V39 M9 24 H39" stroke="#c9d6e6" stroke-width="1" stroke-dasharray="2 2"/><path d="M15 17 H33 M24 13 V36 M16 27 L22 23 M32 27 L26 23" ${L} stroke-width="2.6"/>`,
   wari: bg("#fff4e0")+`<rect x="8" y="12" width="26" height="30" rx="3" fill="#fff" ${L}/><path d="M14 20 h14 M14 26 h10" ${L} stroke-width="1.6"/><circle cx="33" cy="17" r="11" fill="#ffe14d" stroke="#e53935" stroke-width="2"/><text x="33" y="21" text-anchor="middle" font-size="9" font-weight="900" fill="#e53935" font-family="sans-serif">引</text>`,
   origami: bg("#fff0e0")+`<path d="M10 10 H38 V38 H10 Z" fill="#ffe6c7" ${L}/><path d="M10 10 L38 10 L10 38 Z" fill="#ff8fb1" ${L} stroke-width="1.4"/><path d="M38 10 L10 38" ${L} stroke-dasharray="3 2" stroke-width="1.4"/><path d="M24 24 L38 38" ${L} stroke-dasharray="3 2" stroke-width="1.2"/>`,
@@ -4019,6 +4025,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"motoP",   kind:"print",  icon:"moto",    name:"脳くんと もとを たどろう（どこから きたの？）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
+    {id:"kanjikyuP", kind:"print", icon:"kanjikyu", name:"脳くんの 漢字 級チャレンジ（10級〜5級）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
     {id:"shosha",  kind:"print",  icon:"write",  name:"書写×計算・ことば遊び", doc:true},
@@ -4048,6 +4055,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"wari",    kind:"app",    icon:"wari",    name:"おみせの わりびきシール", doc:true, quiz:"wari"},
     {id:"tenbin",  kind:"app",    icon:"tenbin",  name:"脳くんの つりあい てんびん（＝は おなじ おもさ）", doc:true, quiz:"tenbin"},
     {id:"kanji",   kind:"app",    icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true, quiz:"kanji"},
+    {id:"kanjikyu", kind:"app",   icon:"kanjikyu", name:"脳くんの 漢字 級チャレンジ（10級〜5級）", doc:true, quiz:"kanjikyu"},
     {id:"gacha",   kind:"app",    icon:"sakubun", name:"三つのことば ガチャ（作文）", doc:true, quiz:"gacha"},
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
     {id:"memo",    kind:"app",    icon:"memo",   name:"記憶×計算（頭のメモ帳）", doc:true, quiz:"memo"},
@@ -4137,6 +4145,18 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"kanjiP", f:"kanji6_nazori.pdf", t:"6年　なぞり書き（191字）", d:"1字ずつ 音・訓・画数・用例と 書きじゅんコマ。うすい字を 3回 なぞって、6回 書きます。1まい 5字＝アプリの 1ユニット。"},
     {cat:"kanjiP", f:"kanji6_test.pdf", t:"6年　ミニテスト", d:"1ユニット（5字）で 読み5問・書き5問。アプリの ユニット番号と おなじ 字です。"},
     {cat:"kanjiP", f:"kanji6_kotae.pdf", t:"6年　ミニテスト こたえ", d:"書き取りの こたえは 書きじゅんデータの 字で しめします。"},
+    {cat:"kanjikyuP", f:"kyu10_mondai.pdf", t:"10級（1年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu10_kotae.pdf", t:"10級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
+    {cat:"kanjikyuP", f:"kyu9_mondai.pdf", t:"9級（2年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu9_kotae.pdf", t:"9級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
+    {cat:"kanjikyuP", f:"kyu8_mondai.pdf", t:"8級（3年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu8_kotae.pdf", t:"8級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
+    {cat:"kanjikyuP", f:"kyu7_mondai.pdf", t:"7級（4年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu7_kotae.pdf", t:"7級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
+    {cat:"kanjikyuP", f:"kyu6_mondai.pdf", t:"6級（5年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu6_kotae.pdf", t:"6級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
+    {cat:"kanjikyuP", f:"kyu5_mondai.pdf", t:"5級（6年の 漢字）　れんしゅう問題", d:"読み10・音と訓5・書き10・送りがな5・筆順と画数6・部首5・熟語5、ぜんぶで 46問（3まい）。8わり（37問）で 合格の 目安。"},
+    {cat:"kanjikyuP", f:"kyu5_kotae.pdf", t:"5級　こたえ", d:"こたえを 赤で。筆順は 番号つきの お手本、部首は 名前も。"},
     {cat:"sakubunP", f:"sakubun_mittsu.pdf", t:"三つのことばで 作文（低・中学年／高学年）", d:"上の だんに ことばを 3つ 書いて となりの 人へ。もらった人が 3つ ぜんぶ 使って 作文。高学年は「はじめ・なか・おわり」と 会話文の チャレンジつき。"},
     {cat:"sakubunP", f:"sakubun_relay.pdf", t:"おりたたみ リレー作文（4人で 1まい）＋ふりかえり", d:"1人 1文ずつ つなぐ。見えるのは 1つ前の 文だけ。つなぎことば（そして・ところが・だから…）で つなぎ、さいごに ひらいて 読む。ふりかえりで「つながらない ところ」を 書きなおす。"},
     {cat:"sakubunP", f:"sakubun_cards.pdf", t:"ことばカード・つなぎことばカード", d:"なにが・だれが／どうする／どんな の 3色 カードと、つなぎことば カード。ことばが 思いつかない 子の サポートに。"},
@@ -4640,7 +4660,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -8610,6 +8630,223 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="oekaki") renderModes(); };
   }
 
+  /* ---------- 脳くんの 漢字 級チャレンジ（10級〜5級）：問題を つくる しくみ（画面に かかわらない 部分。プリントも これで 作る） ----------
+     級の 目安は 学年別漢字配当表に そろえた アプリ独自の もの（10級＝1年 … 5級＝6年）。日本漢字能力検定の 公式問題では ない。
+     読み・音読み／訓読み・書き・送りがな・熟語（共通の 漢字）・筆順・画数・部首。用例は 常用漢字表、筆順と 部首は KanjiVG */
+  let kkRnd = Math.random;
+  const KK_KYU = [[10,1],[9,2],[8,3],[7,4],[6,5],[5,6]]; // [級, 学年]
+  const kkR = a => a[Math.floor(kkRnd()*a.length)];
+  const kkShuf = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(kkRnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+  const kkHira = s => s.replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+  const kkIsKana = c => /[ぁ-ゖァ-ヺー]/.test(c);
+  const KK_ROWS = /^[カ-ゴサ-ゾタ-ドハ-ポ]/; // うしろに つくと にごったり まるが ついたり しやすい
+  const KK_STOP = /[クキチツ]$/;           // まえに つくと「っ」に なりやすい（学校 → がっこう）
+  // 送りがなに 許容（ほかの 書き方も みとめられる）が ある 字は 送りがな問題に 出さない
+  const KK_OKU_NG = new Set([..."表著現行断賜浮生押捕晴積聞当終変起落暮冷恐少群向後係危"]);
+  const KK_NUM = new Set([..."一二三四五六七八九十百千万円日月年時分半週曜何"]); // 熟語で 入れかえても ことばに なりやすい 字
+  const KK_TYPES = {yomi:"読み", kaki:"書き", onkun:"音と訓", oku:"送りがな", juku:"熟語", jun:"筆順", kaku:"画数", bu:"部首"};
+  /* ctx：{L:その級の 字, low:下の 級の 字, set:使ってよい 字, words:ことばの 一覧, B:部首} */
+  function kkCtx(grade, data, bushu){
+    const L = data[grade], low = [], set = new Set(), words = new Set();
+    for (let g=1; g<=6; g++){ (data[g]||[]).forEach(e=>{ if (g<=grade) set.add(e.k); if (g<grade) low.push(e); e.on.forEach(o=>o.ex.forEach(w=>words.add(w))); e.kun.forEach(u=>u.ex.forEach(w=>words.add(w))); }); }
+    return {grade, L, low, set, words, B:bushu||{}};
+  }
+  const kkOkChars = (w, ctx) => [...w].every(c=>kkIsKana(c) || ctx.set.has(c));
+  /* ことばの 中の 1字の 読み（まちがいの ない ものだけ） */
+  function kkYomiCands(e, ctx){
+    const cnt = {}; e.on.forEach(o=>o.ex.forEach(w=>cnt[w]=(cnt[w]||0)+1)); e.kun.forEach(u=>u.ex.forEach(w=>cnt[w]=(cnt[w]||0)+1));
+    const out = [];
+    e.on.forEach(o=>o.ex.forEach(w=>{
+      if (cnt[w]>1 || w.length<2 || !kkOkChars(w, ctx) || w.split(e.k).length!==2) return;
+      const i = w.indexOf(e.k); if (i>0 && KK_ROWS.test(o.r)) return; if (i<w.length-1 && KK_STOP.test(o.r)) return;
+      out.push({w, i, a:kkHira(o.r), part:true, kind:"on"}); }));
+    e.kun.forEach(u=>u.ex.forEach(w=>{
+      if (cnt[w]>1 || !kkOkChars(w, ctx) || w[0]!==e.k || w.split(e.k).length!==2) return;
+      const rest = w.slice(1);
+      if ([...rest].every(kkIsKana)){ if (w.length===1 && e.kun.length+e.on.length>1) return; out.push({w, i:0, a:u.b+rest, part:false, kind:"kun", u}); return; }
+      if (!u.o) out.push({w, i:0, a:u.b, part:true, kind:"kun", u}); }));
+    // 訓の 一字の ことば（山・川）は、読みが 1つ だけの ときに
+    if (!out.length && e.kun.length===1 && !e.kun[0].o && e.on.length===0) out.push({w:e.k, i:0, a:e.kun[0].r, part:false, kind:"kun", u:e.kun[0]});
+    return out;
+  }
+  function kkPick(pool, ans, n){ const s = [ans]; for (const x of kkShuf(pool)){ if (s.length>n) break; if (x && !s.includes(x)) s.push(x); } return s.length>n ? kkShuf(s) : null; }
+  const KK_GEN = {
+    yomi(e, ctx){ const cs = kkYomiCands(e, ctx); if (!cs.length) return null; const c = kkR(cs);
+      const mine = e.on.map(o=>kkHira(o.r)).concat(e.kun.map(u=>c.part?u.b:u.r)).filter(x=>x!==c.a);
+      const pool = c.kind==="on" ? ctx.L.concat(ctx.low).map(x=>x.on[0] && kkHira(x.on[0].r)) : ctx.L.concat(ctx.low).map(x=>x.kun[0] && (c.part ? x.kun[0].b : x.kun[0].r));
+      const ch = kkPick(mine.concat(kkShuf(pool).slice(0,12)), c.a, 3); if (!ch) return null;
+      return {t:"yomi", k:e.k, w:c.w, i:c.i, part:c.part, a:c.a, ch, id:c.w}; },
+    kaki(e, ctx){ const cs = kkYomiCands(e, ctx); if (!cs.length) return null;
+      const base = cs.filter(c=>c.kind==="kun" && !c.part && c.u && c.w===e.k+c.u.o), c = base.length && kkRnd()<.5 ? base[0] : kkR(cs);
+      const ruby = c.part ? c.a : c.u.b;
+      return {t:"kaki", k:e.k, w:c.w, i:c.i, ruby, say:c.part ? c.a : c.a, a:e.k, id:c.w}; },
+    onkun(e){ const rs = e.on.map(o=>({r:kkHira(o.r), a:"音"})).concat(e.kun.map(u=>({r:u.r, a:"訓"}))); if (!rs.length) return null; const x = kkR(rs);
+      return {t:"onkun", k:e.k, r:x.r, a:x.a, ch:["音","訓"], id:x.r}; },
+    oku(e){ if (KK_OKU_NG.has(e.k)) return null; const us = e.kun.filter(u=>u.o); if (!us.length) return null; const u = kkR(us);
+      const ok = e.k + u.o, wr = [...new Set([u.b.length>=2 ? e.k + u.b.slice(-1) + u.o : null, u.o.length>=2 ? e.k + u.o.slice(1) : null, u.b.length>=3 ? e.k + u.b.slice(-2) + u.o : null, e.k + u.r])].filter(x=>x && x!==ok && x!==e.k);
+      const ch = kkPick(wr, ok, Math.min(3, wr.length)); if (!ch) return null;
+      return {t:"oku", k:e.k, r:u.r, a:ok, ch, b:u.b, o:u.o, id:u.r}; },
+    juku(e, ctx){ const ws = new Set(); e.on.concat(e.kun).forEach(x=>x.ex.forEach(w=>{ if (w.length>=2 && w.length<=3 && w.split(e.k).length===2 && kkOkChars(w, ctx) && [...w].every(c=>!kkIsKana(c))) ws.add(w); }));
+      if (KK_NUM.has(e.k)) return null; const W = kkShuf([...ws]).slice(0,3); if (W.length<2) return null;
+      const bad = k => W.some(w=>ctx.words.has(w.replace(e.k, k)));
+      const ch = kkPick(ctx.L.map(x=>x.k).filter(k=>k!==e.k && !KK_NUM.has(k) && !bad(k) && !W.some(w=>w.includes(k))), e.k, 3); if (!ch) return null;
+      return {t:"juku", k:e.k, W, a:e.k, ch, id:W.join("・")}; },
+    jun(e){ if (e.n<3) return null; const m = 1+Math.floor(kkRnd()*e.n), nums = Array.from({length:e.n},(_,i)=>String(i+1));
+      const ch = kkPick(nums, String(m), Math.min(3, e.n-1)); if (!ch) return null; return {t:"jun", k:e.k, m, a:String(m), ch, id:String(m)}; },
+    kaku(e){ const n = e.n, opts = [n-2,n-1,n+1,n+2,n+3].filter(x=>x>=1).map(String); const ch = kkPick(opts, String(n), 3); if (!ch) return null; return {t:"kaku", k:e.k, a:String(n), ch, id:"n"}; },
+    bu(e, ctx){ const b = ctx.B[e.k]; if (!b) return null; const [r,, , others] = b;
+      const pool = others.filter(x=>x!==r).concat(kkShuf(Object.values(ctx.B).map(x=>x[0]).filter(x=>x!==r)).slice(0,8));
+      const ch = kkPick([...new Set(pool)], r, 3); if (!ch) return null;
+      return {t:"bu", k:e.k, a:r, ch, pos:b[1], id:"b"}; },
+  };
+  const KK_MODES = { // [名前, せつめい, 問題の しゅるいの ならび]
+    mix:["まぜて れんしゅう","読み・書き・送りがな・熟語・部首・筆順 など 10問",["yomi","yomi","kaki","kaki","onkun","oku","juku","bu","jun","yomi"]],
+    yomi:["読み","ことばの 中の 漢字の 読み 10問",["yomi"]],
+    kaki:["書き","□に 漢字を 書く（書きじゅんも 見る）10問",["kaki"]],
+    onkun:["音読み と 訓読み","読みが 音か 訓か 10問",["onkun"]],
+    oku:["送りがな","正しい 送りがなを えらぶ 10問",["oku"]],
+    juku:["熟語","2つの ことばに 共通して 入る 漢字 10問",["juku"]],
+    jun:["筆順・画数","何画め？ 何画？ 10問",["jun","kaku"]],
+    bu:["部首","漢字の 部首を えらぶ 10問",["bu"]],
+    test:["まとめテスト（20問）","ぜんぶの しゅるいを まぜて。8わり（16問）で 合格の 目安",["yomi","yomi","yomi","yomi","kaki","kaki","kaki","kaki","onkun","onkun","oku","oku","juku","juku","juku","bu","bu","bu","jun","kaku"]],
+  };
+  /* 1問 つくる（その 字で できない しゅるいなら null） */
+  function kkMake(e, t, ctx){ const g = KK_GEN[t]; if (!g) return null; const q = g(e, ctx); if (q){ q.e = e; } return q; }
+  /* セットを つくる：その級の 字を 8わり、下の 級の 字を 2わり */
+  function kkSet(ctx, types, n, only){
+    const used = new Set(), qs = [];
+    for (let i=0; i<n; i++){
+      const t = types[i % types.length];
+      let q = null;
+      for (let tries=0; tries<60 && !q; tries++){
+        const pool = only && only.length ? only : (ctx.low.length && kkRnd()<.2 ? ctx.low : ctx.L);
+        const e = kkR(pool); if (used.has(e.k) && tries<50) continue;
+        q = kkMake(e, t, ctx); if (q) used.add(e.k);
+      }
+      if (!q){ for (let tries=0; tries<60 && !q; tries++){ q = kkMake(kkR(ctx.L), "yomi", ctx) || kkMake(kkR(ctx.L), "kaku", ctx); } }
+      if (q) qs.push(q);
+    }
+    return types.length>1 ? kkShuf(qs) : qs;
+  }
+  /* ---------- 脳くんの 漢字 級チャレンジ：画面 ---------- */
+  // 部首の 名前（よく 出る もの。辞書に よって 名前が ちがう ことも ある）
+  const KK_BUN = {"亻":"にんべん","氵":"さんずい","言|left":"ごんべん","言":"げん","木|left":"きへん","木":"き","糸|left":"いとへん","糸":"いと","⻌":"しんにょう","宀":"うかんむり","扌":"てへん","艹":"くさかんむり","心":"こころ","忄":"りっしんべん","貝|left":"かいへん","貝":"かい","竹":"たけかんむり","⻖":"こざとへん","⻏":"おおざと","刂":"りっとう","口|left":"くちへん","口":"くち","攵":"のぶん","广":"まだれ","彳":"ぎょうにんべん","囗":"くにがまえ","禾|left":"のぎへん","禾":"のぎ","日|left":"ひへん","日":"ひ","土|left":"つちへん","土":"つち","頁":"おおがい","金|left":"かねへん","金":"かね","月|left":"つきへん","月":"つき","人|top":"ひとやね","人":"ひと","女|left":"おんなへん","女":"おんな","礻":"しめすへん","門":"もんがまえ","石|left":"いしへん","石":"いし","力":"ちから","十":"じゅう","儿":"ひとあし","目|left":"めへん","目":"め","八":"はち","弓|left":"ゆみへん","弓":"ゆみ","見":"みる","王|left":"おうへん","王":"おう","飠":"しょくへん","車|left":"くるまへん","車":"くるま","子|left":"こへん","子":"こ","穴":"あなかんむり","雨":"あめかんむり","火|left":"ひへん","火":"ひ","灬":"れんが","米|left":"こめへん","米":"こめ","耳|left":"みみへん","耳":"みみ","山|left":"やまへん","山":"やま","田|left":"たへん","田":"た","方|left":"ほうへん","方":"ほう","牛|left":"うしへん","牛":"うし","衤":"ころもへん","衣":"ころも","皿":"さら","欠":"あくび","寸":"すん","大":"だい","夕":"ゆうべ","水":"みず","立|left":"たつへん","立":"たつ","厂":"がんだれ","疒":"やまいだれ","癶":"はつがしら","耂":"おいかんむり","斤":"おのづくり","刀":"かたな","足|left":"あしへん","足":"あし","馬|left":"うまへん","馬":"うま","酉|left":"とりへん","酉":"とり","矢|left":"やへん","舟|left":"ふねへん","冫":"にすい","冖":"わかんむり","亠":"なべぶた","一":"いち","二":"に","工":"こう","止":"とめる","干":"かん","又":"また","羽":"はね","示":"しめす","匸":"かくしがまえ","冂":"けいがまえ","廴":"えんにょう","走":"そうにょう","隹":"ふるとり","气":"きがまえ","行":"ぎょうがまえ","虫|left":"むしへん","虫":"むし","魚|left":"うおへん","魚":"うお","鳥":"とり","手":"て","小":"しょう","川":"かわ","戸":"と","夂":"ふゆがしら","里":"さと","巾":"はば","玉":"たま","犬":"いぬ","⺨":"けものへん","阝":"こざとへん","白":"しろ","羊":"ひつじ","角":"つの","食":"しょく","厶":"む","士":"さむらい","彡":"さんづくり","殳":"るまた","卩":"ふしづくり","勹":"つつみがまえ","罒":"あみがしら","豆":"まめ","辰":"しんのたつ","皮":"けがわ","毛":"け","氏":"うじ","比":"くらべる","片":"かたへん","非":"あらず","自":"みずから","至":"いたる","舌":"した","臣":"しん","身":"み","面":"めん","革":"かわへん","骨":"ほね","香":"かおり","飛":"とぶ","歯":"は","鼻":"はな","首":"くび","色":"いろ","西":"にし","覀":"にし","长":"","長":"ながい","高":"たかい","黄":"き","黒":"くろ","青":"あお","赤":"あか","生":"うまれる","入":"いる","文":"ぶん","谷":"たに","麦":"むぎ","父":"ちち","風":"かぜ","用":"もちいる","血":"ち","肉":"にく","鹿":"しか","老":"おいる","支":"しにょう","玄":"げん","己":"おのれ","几":"つくえ","幺":"いとがしら","乙":"おつ","丶":"てん","丿":"の","亅":"はねぼう","丨":"ぼう","弋":"しきがまえ","匕":"ひ","斗":"とます","辛":"からい","艮":"こんづくり","廾":"にじゅうあし","戈":"ほこづくり","凵":"うけばこ","⺌":"しょう","⺍":"つ","⺷":"ひつじ","疋":"ひき","豕":"いのこ","毋":"なかれ","耒":"すきへん","尢":"だいのまげあし","氺":"したみず"};
+  const kkBuName = (r, pos) => KK_BUN[r+"|"+pos] || KK_BUN[r] || "";
+  var kk = null; let KK_B = null;
+  async function kkLoadAll(grade){ const data = {}; for (let g=1; g<=6; g++) data[g] = await kjLoad(g);
+    if (!KK_B){ const r = await fetch("kanji_bushu.json"); KK_B = (await r.json()).b; } return data; }
+  const kkKyuOf = () => { const v = loadEx().kkKyu; return KK_KYU.some(x=>x[0]===v) ? v : 10; };
+  function kkMenuHTML(){
+    const kyu = kkKyuOf(), gr = KK_KYU.find(x=>x[0]===kyu)[1], ex = loadEx(), miss = ((ex.kkMiss||{})[kyu]||[]), best = (ex.kkBest||{})[kyu] || {};
+    return `<div class="qzlist">${msDueBanner("kk-")}<div class="qzset"><b>${icon("kanjikyu",26)} 脳くんの 漢字 級チャレンジ</b>
+      <p class="qznote">級を えらんで、読み・書き・送りがな・熟語・部首・筆順・画数を 練習します。1回 10問・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。まちがえた 字は「にがて」に たまります。</p>
+      <div class="kjgr kkgr">${KK_KYU.map(([k,g])=>`<button data-kkk="${k}" class="${k===kyu?"on":""}">${k}級<small>${g}年</small></button>`).join("")}</div>
+      <p class="qznote" style="text-align:center"><span style="font-weight:800;color:#c2185b">${kyu}級</span>：${gr}年生で ならう 漢字（下の 級の 字も すこし まざります）</p>
+      <div class="qzsteps">${Object.entries(KK_MODES).map(([m,v])=>`<button data-kkm="${m}">${m==="test"?"🎯":m==="mix"?"⭐":""} ${v[0]}<small>${v[1]}</small>${best[m]?`<small>ベスト ${best[m]}</small>`:""}${msBadge(`kk-${kyu}-${m}`)}</button>`).join("")}
+      ${miss.length?`<button data-kkm="miss">💪 にがて ふくしゅう<small>${miss.length}字：${miss.slice(0,12).join("")}${miss.length>12?"…":""}</small></button>`:""}</div></div>
+      <p class="qznote">級は 学年別漢字配当表に そろえた、この アプリの 目安です（10級＝1年 … 5級＝6年）。漢字の 検定試験の 公式問題では ありません。部首は 辞書に よって ちがう ことが あります。</p>
+      <p class="kjcredit">${KJ_CREDIT}／部首：KanjiVG（CC BY-SA 3.0）</p></div>`;
+  }
+  function bindKanjiKyuMenu(root){
+    root.querySelectorAll("[data-kkk]").forEach(b=>b.onclick=()=>{ const ex = loadEx(); ex.kkKyu = +b.dataset.kkk; saveEx(ex); root.innerHTML = kkMenuHTML(); bindKanjiKyuMenu(root); });
+    root.querySelectorAll("[data-kkm]").forEach(b=>b.onclick=()=>kkStart(kkKyuOf(), b.dataset.kkm));
+  }
+  function kkClear(){ if (!kk) return; kk.gen = (kk.gen||0)+1; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  async function kkStart(kyu, mode){
+    if (kk) kkClear(); const gr = KK_KYU.find(x=>x[0]===kyu)[1];
+    openQuizShell(`🎓 ${kyu}級　${mode==="miss"?"にがて ふくしゅう":KK_MODES[mode][0]}`);
+    $("qzBody").innerHTML = `<div class="qzset">よみこみ中…</div>`;
+    let data; try { data = await kkLoadAll(gr); } catch(e){ $("qzBody").innerHTML = `<div class="qzset">データを よみこめませんでした。いちど インターネットに つないで ひらいてください。</div>`; return; }
+    kkRnd = Math.random;
+    const ctx = kkCtx(gr, data, KK_B), M = mode==="miss" ? KK_MODES.mix : KK_MODES[mode], n = mode==="test" ? 20 : 10;
+    let only = null; if (mode==="miss"){ const ms = new Set(((loadEx().kkMiss||{})[kyu])||[]); only = Object.values(data).flat().filter(e=>ms.has(e.k)); }
+    const qs = kkSet(ctx, M[2], n, only);
+    kk = {kyu, gr, mode, ctx, qs, round:0, rounds:qs.length, base:qs.length, ok:0, gen:0, wrong:new Set(), right:new Set()};
+    kkShow();
+  }
+  function kkHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1", q = kk.q;
+    return `<div class="kjhead"><span>${kk.round+1} / ${kk.rounds}　｜　${KK_TYPES[q.t]}${rv?"　｜　🔁 にた問題":""}</span><span>せいかい ${kk.ok}</span></div>
+      <div class="qzmascot">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="kkSay">${say}</div>`;
+  }
+  const kkWordHTML = q => [...q.w].map((c,i)=>i===q.i?`<b>${c}</b>`:c).join("");
+  function kkShow(){
+    kkClear();
+    let q;
+    if (kk.review && kk.q){ const prev = kk.q; for (let i=0;i<12;i++){ q = kkMake(prev.e, prev.t, kk.ctx); if (q && q.id!==prev.id) break; }
+      if (!q) q = kkMake(prev.e, prev.t==="kaki"?"yomi":"kaki", kk.ctx) || kkMake(prev.e, "kaku", kk.ctx); }
+    else q = kk.qs[kk.round - (kk.extra||0)] || kk.qs[kk.qs.length-1];
+    kk.q = q; kk.miss = false; kk.done = false;
+    const e = q.e, B = $("qzBody");
+    if (q.t==="kaki"){
+      const hint = [...q.w].map((c,i)=>i===q.i?`<span class="kjblank"><i>${q.ruby}</i><b></b></span>`:c).join("");
+      B.innerHTML = kkHead("□に 入る 漢字を 書こう（書きじゅんも 見ているよ）") + `<div class="kjq"><span class="kjqw">${hint}</span><button class="kjspk" id="kkSpk">🔊</button></div>${kjPad(e, "write")}
+        <div class="row kjbtns"><button id="kkRedo">けす</button><button class="primary" id="kkCheck">こたえあわせ</button></div>`;
+      $("kkSpk").onclick = ()=>speak(q.ruby, .9);
+      const st = []; kjBindPad(e, (u, cx, W)=>{ cx.clearRect(0,0,W,W); st.push(u); kjInk(st); });
+      $("kkRedo").onclick = ()=>{ st.length = 0; kjInk([]); };
+      $("kkCheck").onclick = ()=>{ if (!st.length || kk.done) return; const res = kjJudgeRes(e, st), good = res==="ok";
+        const msg = good ? "せいかい！ 書きじゅんも ばっちり" : res==="order" ? "形は いいね！ でも 書きじゅんが ちがう ところが あるよ。お手本を 見よう" : st.length!==e.n ? `おしい！ この 字は <b>${e.n}画</b>（書いたのは ${st.length}画）。お手本を 見よう` : "おしい！ お手本を 見て たしかめよう";
+        kkAnswer(good, null, msg);
+        const pad = $("kjBox"); if (pad){ pad.insertAdjacentHTML("beforeend", `<div class="kjans">${kjSVG(e, {num:true, k:"ans"})}</div>`); const s = pad.querySelector(".kjans svg"); kjNumbers(s, e); kjAnimate(s); }
+        const cv = $("kjCv"); if (cv) cv.style.pointerEvents = "none"; };
+      return;
+    }
+    let ask = "", pic = "", lab = c=>c;
+    if (q.t==="yomi"){ ask = q.part ? "赤い 字の <b>読み</b>は？" : "<b>読み</b>は？"; pic = `<div class="kjword">${kkWordHTML(q)}</div>`; }
+    if (q.t==="onkun"){ ask = `「${q.r}」は <b>音読み</b>？ <b>訓読み</b>？`; pic = `<div class="kjword"><b>${q.k}</b><span class="kkr">${q.r}</span></div>`; lab = c=>c+"読み"; }
+    if (q.t==="oku"){ ask = `「<b>${q.r}</b>」を 漢字と 送りがなで 書くと？`; pic = ""; }
+    if (q.t==="juku"){ ask = "□に 共通して 入る 漢字は？"; pic = `<div class="kjword kkju">${q.W.map(w=>[...w].map(c=>c===q.k?`<span class="kkbox"></span>`:c).join("")).join("<i>・</i>")}</div>`; }
+    if (q.t==="jun"){ ask = "赤い 線は <b>何画め</b>？"; pic = `<div class="kjbig">${kjSVG(e, {cls:i=>i===q.m-1?"red":"gray"})}</div>`; lab = c=>c+"画め"; }
+    if (q.t==="kaku"){ ask = "この 字は <b>何画</b>で 書く？"; pic = `<div class="kjbig">${kjSVG(e)}</div>`; lab = c=>c+"画"; }
+    if (q.t==="bu"){ ask = "この 漢字の <b>部首</b>は どれ？"; pic = `<div class="kjword">${q.k}</div>`; lab = c=>`<span class="kkbu">${c}</span>`; }
+    B.innerHTML = kkHead(ask) + pic + `<div class="qzch kjch ${q.t==="oku"?"kkoku":""}">${q.ch.map(c=>`<button data-kkc="${c}">${lab(c)}</button>`).join("")}</div>`;
+    kk.lab = lab;
+    B.querySelectorAll("[data-kkc]").forEach(b=>b.onclick=()=>{ if (kk.done) return; kkAnswer(b.dataset.kkc===q.a, b); });
+  }
+  function kkExplain(q){
+    const e = q.e;
+    if (q.t==="yomi") return `${q.w}　→　${q.part?`「${q.k}」は「${q.a}」`:`「${q.a}」`}`;
+    if (q.t==="kaki") return `${q.w}　（${q.ruby}）`;
+    if (q.t==="onkun") return `${q.k}：音読み ${e.on.map(o=>kkHira(o.r)).join("・")||"なし"}　／　訓読み ${e.kun.map(u=>u.o?`${u.b}(${u.o})`:u.b).join("・")||"なし"}<br><small>音読みは 中国から きた 読み方、訓読みは 漢字に 日本の ことばを あてた 読み方。訓読みは それだけで 意味が わかる ことが 多いよ</small>`;
+    if (q.t==="oku") return `${q.a}（${q.b}・<b>${q.o}</b>）　送りがなは「${q.o}」`;
+    if (q.t==="juku") return q.W.join("・");
+    if (q.t==="jun" || q.t==="kaku") return `${q.k}は ぜんぶで ${e.n}画`;
+    if (q.t==="bu"){ const nm = kkBuName(q.a, q.pos); return `${q.k}の 部首は「${q.a}」${nm?`（${nm}）`:""}<br><small>辞書に よって ちがう 部首に して いる ことも あります</small>`; }
+    return "";
+  }
+  function kkAnswer(ok, btn, msg){
+    kk.done = true; const q = kk.q;
+    kk.miss = !ok; if (ok){ if (!kk.review) kk.ok++; kk.right.add(q.k); } else kk.wrong.add(q.k);
+    qzTone(ok ? [[660,0,.1],[880,.08,.16]] : [[300,0,.2]]);
+    const B = $("qzBody");
+    if (btn){ B.querySelectorAll("[data-kkc]").forEach(b=>{ b.disabled = true; if (b.dataset.kkc===q.a){ b.classList.add("ok"); b.innerHTML = kk.lab(b.dataset.kkc); } }); if (!ok) btn.classList.add("ng"); }
+    if (q.t==="jun" && !ok){ const s = B.querySelector(".kjbig svg"); if (s){ s.querySelectorAll(".kjp path").forEach(p=>p.classList.remove("gray")); kjAnimate(s); } }
+    if (q.t==="juku"){ B.querySelectorAll(".kkbox").forEach(x=>{ x.textContent = q.k; x.classList.add("on"); }); }
+    $("kkSay").innerHTML = msg || (ok ? "せいかい！" : `おしい！ こたえは「${kk.lab(q.a).replace(/<[^>]+>/g,"")}」`);
+    const m = B.querySelector(".qzmascot"); if (m) m.innerHTML = mascotSVG(ok?"happy":"oops");
+    const bt = B.querySelector(".kjbtns"); if (bt) bt.remove();
+    B.insertAdjacentHTML("beforeend", `<div class="kkexp">${kkExplain(q)}</div><div class="row kjbtns"><button class="primary big" id="kkNext">${rvLabel(kk)}</button></div>`);
+    $("kkNext").onclick = ()=>{ if (rvAdvance(kk)) return kkEnd(); kkShow(); };
+  }
+  function kkEnd(){
+    kkClear(); const ex = loadEx(), kyu = kk.kyu, mode = kk.mode, n = kk.base, sc = kk.ok;
+    ex.kkMiss = ex.kkMiss || {}; let miss = ex.kkMiss[kyu] || [];
+    miss = miss.filter(k=>!(kk.right.has(k) && !kk.wrong.has(k))); kk.wrong.forEach(k=>{ if (!miss.includes(k)) miss.push(k); }); ex.kkMiss[kyu] = miss.slice(-80);
+    ex.kkBest = ex.kkBest || {}; ex.kkBest[kyu] = ex.kkBest[kyu] || {}; const b = ex.kkBest[kyu][mode];
+    if (mode!=="miss" && (!b || sc > +b.split("/")[0])) ex.kkBest[kyu][mode] = `${sc}/${n}`; saveEx(ex);
+    const pass = mode==="test" ? sc >= Math.ceil(n*0.8) : sc >= n-1, perfect = sc===n;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":pass?"合格！":"よく がんばりました！"}</h3>
+      <p>${n}問中 <b>${sc}</b>問 一度で せいかい${mode==="test"?`（合格の 目安 ${Math.ceil(n*0.8)}問）`:""}</p>
+      ${kk.wrong.size?`<p>「にがて」に 入れた 字：<b class="kjbigtxt">${[...kk.wrong].join(" ")}</b></p>`:""}
+      ${mode==="miss" ? gpGain(kk.rounds, kk.fixes||0, false) : mode==="test" ? (pass ? msEndHTML(`kk-${kyu}-${mode}`, true, kk.rounds, kk.fixes) : `<p class="msnote ng">まだ 合格の 目安（${Math.ceil(n*0.8)}問）に とどかないよ。にがての 字を ふくしゅうして もう一度！</p>` + gpGain(kk.rounds, kk.fixes||0, false)) : msEndHTML(`kk-${kyu}-${mode}`, pass, kk.rounds, kk.fixes)}
+      <p class="qznote">おうちでも：本や 町の 看板で、きょうの 漢字を さがしてみよう。</p>
+      <div class="row" style="justify-content:center;flex-wrap:wrap"><button class="primary" id="kkAgain">🔁 にた問題で もう1セット</button>${kk.wrong.size||((ex.kkMiss[kyu]||[]).length)?`<button id="kkMiss">💪 にがて ふくしゅう</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("kkAgain").onclick = ()=>kkStart(kyu, mode); if ($("kkMiss")) $("kkMiss").onclick = ()=>kkStart(kyu, "miss");
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="kanjikyu") renderModes(); };
+  }
+
   /* ---------- 脳くんの つりあい てんびん（「＝」は 左と 右が おなじ おもさ） ----------
      左右 2つの おさらの てんびん。つりあって いる てんびんを 見て、□の おもりや 絵 1こ の おもさを 当てる。
      Lv1 のせて つりあい（10まで）→ Lv2（20まで・3つ）→ Lv3 なんグラム？（おなじ 絵 いくつかで）→ Lv4 おなじだけ とる（両がわから とって かんたんに）
@@ -9786,6 +10023,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
     {id:"tenbin",  f:"keisan", g:"つりあい・式", name:"脳くんの つりあい てんびん", tag:"1〜6年・大人", sub:"□の おもりや 絵 1こ の おもさを 当てる・両がわから おなじだけ とる・2だん てんびん", t:"eko", print:"tenbinP", app:"tenbin", ms:["tb-"]},
     {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
+    {id:"kanjikyu", f:"kokugo", g:"漢字・ことば", name:"脳くんの 漢字 級チャレンジ", tag:"10級〜5級", sub:"級を えらんで 読み・書き・送りがな・熟語・部首・筆順・画数。まとめテストも", t:"ko", print:"kanjikyuP", app:"kanjikyu", ms:["kk-"]},
     {id:"tenioha", f:"kokugo", g:"漢字・ことば", name:"脳くんの 一文字で 大へんしん", tag:"1〜4年・大人", sub:"が・を・に・で… 一文字で 絵が かわる・めいろ読み", t:"eko", print:"teniohaP", app:"tenioha", ms:["te-"]},
     {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
     {id:"write",   f:"kokugo", g:"書く", name:"文を つくる・書く", sub:"詩・作文・じぶんを 見つめる 文", t:"ko", listen:"write", print:"writeP"},
@@ -9841,6 +10079,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
     tenbin:"てんびん 天びん 天秤 つりあい 釣り合い おもさ 重さ おもり グラム g いこーる イコール ＝ しき 式 ほうていしき 方程式 □ しかく みちのかず 未知数 だいにゅう 代入 おきかえ れんりつ 連立 1えんだま 1円玉 はかり パンバランス",
     wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
+    kanjikyu:"かんじ 漢字 きゅう 級 きゅうちゃれんじ 級チャレンジ けんてい 検定 かんけん 漢検 じゅうきゅう 10級 きゅうきゅう 9級 はっきゅう 8級 ななきゅう 7級 ろっきゅう 6級 ごきゅう 5級 よみ 読み かき 書き おくりがな 送り仮名 送りがな じゅくご 熟語 ぶしゅ 部首 ひつじゅん 筆順 かくすう 画数 おんよみ 音読み くんよみ 訓読み もぎ 模擬 まとめてすと まとめテスト",
     kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
     kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
     write:"さくぶん 作文 詩 し 書く かく 文 ぶん じぶん 自分 ふりかえり 学問のすすめ 対話 てつがく 哲学",
@@ -9982,6 +10221,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const c = catOf(S.cat);
     const btn = m=>`<button data-mode="${m.id}"><b>${m.name}</b><small>${m.sub}</small></button>`;
     if (c.quiz==="gacha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gachaMenuHTML(); bindGachaMenu($("docList")); } else
+    if (c.quiz==="kanjikyu"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kkMenuHTML(); bindKanjiKyuMenu($("docList")); } else
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="moto"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mtMenuHTML(); bindMotoMenu($("docList")); } else

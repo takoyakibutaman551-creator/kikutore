@@ -1,6 +1,6 @@
-kanji_g1.json 〜 kanji_g6.json（漢字れんしゅう の データ）と、それを使った 漢字プリント について
+kanji_g1.json 〜 kanji_g6.json（漢字れんしゅう の データ）・kanji_bushu.json（部首の データ）と、それを使った 漢字プリント（kanji*_*.pdf・kyu*_*.pdf）について
 
-・筆順（ストローク）データ：KanjiVG（http://kanjivg.tagaini.net）
+・筆順（ストローク）データ・部首（radical の しるし）：KanjiVG（http://kanjivg.tagaini.net）
   Copyright (C) 2009-2024 Ulrich Apel. Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0)
   https://creativecommons.org/licenses/by-sa/3.0/
   → このデータを使った部分（kanji_g*.json と 漢字プリント）も CC BY-SA 3.0 で公開します。
