@@ -504,6 +504,7 @@
   .kkbox{display:inline-block;width:44px;height:48px;vertical-align:-6px;border:3px solid #e2668f;border-radius:6px;background:#fff0f5;margin:0 2px;font-size:38px;line-height:44px;color:#e53935}
   .kkbu{font-size:30px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}.kkoku button{font-size:24px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}
   .kkexp{max-width:380px;margin:6px auto;background:#fffde7;border:2px dashed #ffe082;border-radius:12px;padding:6px 10px;font-weight:700;color:#5a4a42;font-size:15px;text-align:center;line-height:1.6}.kkexp small{font-weight:400;font-size:12px}
+  .brandrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:#6b5b62;margin:0 0 8px;padding:6px 8px;background:#fbf6f8;border-radius:10px}.brandrow span{flex:1 1 100%}.brandrow button{padding:4px 12px;border-radius:999px;border:1.5px solid #e0c8d2;background:#fff;font-size:13px}.brandrow button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
   .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
   .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
   .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
@@ -1102,7 +1103,7 @@
   <div class="qzbody" id="qzBody"></div>
 </div>
 <div class="pdfv" id="pdfv" style="display:none">
-  <div class="pvbar"><b id="pdfvTitle">PDF</b><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvSafari" style="display:none">🧭 Safari</button><button id="pdfvClose">✕ 閉じる</button></div>
+  <div class="pvbar"><b id="pdfvTitle">PDF</b><button id="pdfvBrand"></button><button class="primary" id="pdfvShare">📤 アプリに送る</button><button id="pdfvSafari" style="display:none">🧭 Safari</button><button id="pdfvClose">✕ 閉じる</button></div>
   <div class="pvnote">全部のページが表示されないときや、ここから印刷できないときは「📤 アプリに送る」を押して、送り先で「プリント」かプリンターのアプリを選んでください。iPhone・iPadで うまく いかないときは「🧭 Safari」→ 共有ボタン（□↑）→「プリント」。</div>
   <div id="pdfvPages" class="pdfpages"></div>
 </div>
@@ -3697,16 +3698,53 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const f = $("pdfSel").value;
     $("pdfState").textContent = pdfCache[f] ? "準備できました。「アプリに送る」で、使いたいコピー機・プリンターのアプリを選べます。" : (navigator.onLine === false ? "インターネットにつながると準備できます（一度使ったPDFは、次からオフラインでも使えます）。" : "PDFを準備しています…");
   }
+  /* ---------- プリントの「脳力開発アプリ」「脳くんの〜」の 文字を 消して 見る・印刷する（せってい。ふだんは 消す） ----------
+     PDFの 文字の 場所を pdf.js で さがし、その 上を 白く ぬる。送る ファイルは pdf-lib で 白い 四角を かさねて 作りなおす */
+  const BRAND_KEY = "kikutore_brand";
+  const brandOn = () => { try { return localStorage.getItem(BRAND_KEY)==="1"; } catch(e){ return false; } };
+  const brandSet = v => { try { localStorage.setItem(BRAND_KEY, v ? "1" : "0"); } catch(e){} };
+  const BRAND_SKIP = /^(tebiki|koushi_text|teacher_text|series_guide)\.pdf$/;
+  const brandHide = f => !brandOn() && !BRAND_SKIP.test(f||"");
+  async function brandPageRects(pg){
+    // 同じ 行の 文字を ならべて つなげ（字形の ちがう 文字は NFKC で そろえる）、「脳力開発アプリ」と 題の「脳くんの」を さがす
+    const vp = pg.getViewport({scale:1}), [x0,y0,x1,y1] = vp.viewBox, tc = await pg.getTextContent(), lines = new Map(), rs = [];
+    for (const it of tc.items){ const s = it.str || ""; if (!s || !it.width) continue; const t = it.transform, hg = Math.hypot(t[2], t[3]) || it.height || 10, cs = [...s], cw = it.width / cs.length;
+      const key = Math.round(t[5]) + ":" + Math.round(hg); if (!lines.has(key)) lines.set(key, []);
+      cs.forEach((c, k)=>lines.get(key).push({c:c.normalize("NFKC"), x:t[4] + cw*k, w:cw, y:t[5], h:hg})); }
+    // 字の はばは 1字 ＝ 字の 高さ くらい（かな・漢字）。見つけた 文字の 上を すこし 広めに 白く する
+    const box = (L, a, n) => { const A = L[a], B = L[a+n-1], w = Math.max(B.x + B.w - A.x, n*A.h*0.98); rs.push([A.x - 1, A.y - A.h*0.3, w + 2, A.h*1.4]); };
+    for (const L of lines.values()){ L.sort((p, q)=>p.x - q.x); const str = L.map(o=>o.c).join(""), y = L[0].y;
+      for (let k = str.indexOf("脳力開発アプリ"); k >= 0; k = str.indexOf("脳力開発アプリ", k + 7)) box(L, k, 7);
+      // 題・ヘッダー（上 2わり）と フッター（下 1わり）の「脳くんの」「脳くんと」
+      if (y > y0 + (y1-y0)*0.8 || y < y0 + (y1-y0)*0.1){ const re = /脳くん[のと]/g; let m; while ((m = re.exec(str))) box(L, m.index, 4); }
+    }
+    return rs;
+  }
+  let pdfLibP = null;
+  function loadPdfLib(){ if (!pdfLibP) pdfLibP = new Promise((res, rej)=>{ if (window.PDFLib) return res(window.PDFLib); const s = document.createElement("script"); s.src = "./pdf-lib.min.js"; s.onload = ()=>res(window.PDFLib); s.onerror = ()=>{ pdfLibP = null; rej(); }; document.head.appendChild(s); }); return pdfLibP; }
+  const brandCache = {};
+  async function brandClean(f, file){
+    if (brandCache[f]) return brandCache[f];
+    const buf = new Uint8Array(await file.arrayBuffer()), lib = await loadPdfjs(), doc = await lib.getDocument({data: buf.slice()}).promise, R = [];
+    for (let i=1; i<=doc.numPages; i++) R.push(await brandPageRects(await doc.getPage(i)));
+    if (!R.some(r=>r.length)) return brandCache[f] = file;
+    const PL = await loadPdfLib(), pd = await PL.PDFDocument.load(buf), pages = pd.getPages();
+    R.forEach((rs, i)=>rs.forEach(([x, y, w, hh])=>pages[i].drawRectangle({x, y, width:w, height:hh, color:PL.rgb(1,1,1)})));
+    return brandCache[f] = new File([await pd.save()], f, {type:"application/pdf"});
+  }
+  const brandRowHTML = () => `<div class="brandrow"><span>プリントに「脳力開発アプリ」「脳くんの〜」の 文字を</span><button data-brand="0" class="${brandOn()?"":"on"}">入れない</button><button data-brand="1" class="${brandOn()?"on":""}">入れる</button></div>`;
+  function bindBrandRow(root, after){ root.querySelectorAll("[data-brand]").forEach(b=>b.onclick=()=>{ brandSet(b.dataset.brand==="1"); root.querySelectorAll("[data-brand]").forEach(x=>x.classList.toggle("on", x===b)); if (after) after(); }); }
   let viewing = "";
   async function sharePdf(){ return sharePdfFile($("pdfSel").value); }
   async function sharePdfFile(f){
     const t = (PDFS.find(x=>x.f===f) || DOCS.find(x=>x.f===f) || {t:f}).t;
     if (!pdfCache[f]){ try { const r = await fetch(f); if (r.ok){ const b = await r.blob(); pdfCache[f] = new File([b], f, {type:"application/pdf"}); } } catch(e){} }
     let file = pdfCache[f];
+    if (file && brandHide(f)){ try { file = await brandClean(f, file); } catch(e){} }
     if (file && navigator.canShare && navigator.canShare({files:[file]})){
       try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; }
     }
-    if (!file){ file = pdfCache[f];
+    if (!file){ file = pdfCache[f]; if (file && brandHide(f)){ try { file = await brandClean(f, file); } catch(e){} }
       if (file && navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:t}); return; } catch(e){ if (e && e.name === "AbortError") return; } } }
     openPdfViewer(f);
   }
@@ -3717,7 +3755,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     return pdfjsP;
   }
   async function openPdfViewer(f){
-    viewing = f; const tok = ++viewTok;
+    viewing = f; const tok = ++viewTok; brandBtn();
     $("pdfvTitle").textContent = (PDFS.find(x=>x.f===f) || DOCS.find(x=>x.f===f) || {t:f}).t;
     const box = $("pdfvPages"); box.innerHTML = '<div class="pmsg">ひらいています…</div>'; box.scrollTop = 0;
     $("pdfv").style.display = "flex"; document.documentElement.classList.add("pv-open");
@@ -3733,6 +3771,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
         cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
         box.appendChild(cv);
         await pg.render({canvasContext: cv.getContext("2d"), viewport: vp}).promise;
+        if (brandHide(f)){ try { const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; (await brandPageRects(pg)).forEach(([x, y, ww, hh])=>{ const [ax, ay] = vp.convertToViewportPoint(x, y), [bx, by] = vp.convertToViewportPoint(x+ww, y+hh); cx.fillRect(Math.min(ax,bx), Math.min(ay,by), Math.abs(bx-ax), Math.abs(by-ay)); }); } catch(e){} }
       }
     } catch(e){
       if (tok!==viewTok) return;
@@ -3745,6 +3784,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   }
   $("pdfvClose").onclick = closePdfViewer;
   $("pdfvShare").onclick = ()=>sharePdfFile(viewing);
+  const brandBtn = () => { $("pdfvBrand").textContent = brandOn() ? "🏷 アプリ名：入れる" : "🏷 アプリ名：入れない"; };
+  $("pdfvBrand").onclick = ()=>{ brandSet(!brandOn()); brandBtn(); if (viewing) openPdfViewer(viewing); const r = document.querySelector("#docList .brandrow"); if (r) r.querySelectorAll("[data-brand]").forEach(x=>x.classList.toggle("on", (x.dataset.brand==="1")===brandOn())); };
   fillPdfSel();
   $("pdfSel").addEventListener("change", ()=>{ pdfStatus(); prefetchPdf(); });
   $("pdfShare").onclick = sharePdf;
@@ -10258,8 +10299,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
       bindQuizMenu($("docList"));
     } else if (c.doc){
       $("modesAll").innerHTML = "";
-      $("docList").innerHTML = DOCS.filter(d=>d.cat===c.id && (isSensei() || !isTeachDoc(d))).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
+      $("docList").innerHTML = brandRowHTML() + DOCS.filter(d=>d.cat===c.id && (isSensei() || !isTeachDoc(d))).map(d=>`<div class="doc"><b>${d.t}</b><p>${d.d}</p>
         <div class="row"><button class="primary" data-view="${d.f}">📖 見る</button><button data-send="${d.f}">📤 アプリに送る（印刷）</button>${isIOS?`<button data-safari="${d.f}">🧭 Safariで ひらく</button>`:""}</div></div>`).join("");
+      bindBrandRow($("docList"));
       document.querySelectorAll("#docList [data-view]").forEach(b=>b.onclick=()=>openPdfViewer(b.dataset.view));
       document.querySelectorAll("#docList [data-send]").forEach(b=>b.onclick=()=>sharePdfFile(b.dataset.send));
       document.querySelectorAll("#docList [data-safari]").forEach(b=>b.onclick=()=>openInSafari(b.dataset.safari));

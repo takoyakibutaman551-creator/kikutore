@@ -5,7 +5,7 @@ const CACHE = "kikutore-" + VERSION;
 const FILES = [
   "./", "./index.html", "./kurai_hissan.html", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png",
-  "./pdf.min.mjs", "./pdf.worker.min.mjs",
+  "./pdf.min.mjs", "./pdf.worker.min.mjs", "./pdf-lib.min.js",
   "./kanji_g1.json", "./kanji_g2.json", "./kanji_g3.json", "./kanji_g4.json", "./kanji_g5.json", "./kanji_g6.json", "./kanji_bushu.json"
 ];
 
