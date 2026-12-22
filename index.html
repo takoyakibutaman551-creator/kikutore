@@ -499,6 +499,10 @@
   .msscale{display:flex;justify-content:space-between;align-items:flex-start;max-width:380px;margin:10px auto;position:relative;padding-top:4px}.msscale::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:linear-gradient(90deg,#64b5f6,#d1c4e9,#ffb74d)}
   .mspos{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;position:relative;color:#4a3a48;padding:0 2px}.msdot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #9575cd}.mspos.on{background:none;color:#5e35b1;font-weight:800}.mspos.on .msdot{background:#7e57c2;box-shadow:0 0 0 4px #d1c4e9}.mspos small{font-size:11.5px;line-height:1.25;margin-top:4px;text-align:center}
   .ikwrap{max-width:380px;margin:4px auto;text-align:center}.ikstage{width:100%;max-width:360px;height:auto;display:block;margin:0 auto;background:#fbfdff;border-radius:16px;border:2px solid #e3eef9}
+  .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
+  .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
+  .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
+  .tbans{text-align:center;max-width:380px;margin:4px auto}.tbans p{margin:4px 0;font-size:17px}.tbeq{background:#fffde7;border:2px dashed #ffe082;border-radius:12px;padding:6px 10px;font-weight:700;color:#5a4a42;font-size:15px !important;line-height:1.7}
   .oewrap{max-width:400px;margin:4px auto;text-align:center}.oewrap.lock .oepal,.oewrap.lock .oegrid{opacity:.45;pointer-events:none}
   .oeboard{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px auto}.oegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(78vw,300px);background:#e8f5e9;padding:6px;border-radius:14px;border:2px solid #a5d6a7}
   .oecell{aspect-ratio:1;background:#fff;border:2px solid #c8e6c9;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0}.oecell:disabled{opacity:1}.oecell.ok{border-color:#43a047;background:#f1f8e9}.oecell.ng{border-color:#e57373;background:#fff3f3}.oecell.miss{border:3px dashed #fb8c00;background:#fff8e1}
@@ -881,7 +885,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.51.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.52.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1149,6 +1153,7 @@ const ICONS = {
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
+  tenbin: bg("#fff4e0")+`<path d="M24 13 V38" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><path d="M16 41 h16" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/><path d="M8 15 H40" stroke="#6d4c41" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15 l-4 11 h8z M40 15 l-4 11 h8z" fill="none" stroke="#a1887f" stroke-width="1.3"/><path d="M3 26 h10 q-5 4 -10 0z M35 26 h10 q-5 4 -10 0z" fill="#b0bec5" ${L} stroke-width="1.4"/><rect x="4.5" y="19" width="7" height="7" rx="1.5" fill="#ffe082" ${L} stroke-width="1.2"/><circle cx="40" cy="22.5" r="3.6" fill="#ef5350" ${L} stroke-width="1.2"/><circle cx="24" cy="12" r="4.5" fill="#ffb3cb" ${L} stroke-width="1.5"/>`,
   monosashi: bg("#f1ecff")+`<path d="M8 30 H40" stroke="#9575cd" stroke-width="3.2" stroke-linecap="round"/>${[8,16,24,32,40].map(x=>`<path d="M${x} 26 V34" stroke="#5e35b1" stroke-width="1.8" stroke-linecap="round"/>`).join("")}<circle cx="30" cy="17" r="8" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(30,17.5,.5)}<path d="M30 25 V29" ${L} stroke-width="1.6"/>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
@@ -4000,6 +4005,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
+    {id:"tenbinP", kind:"print",  icon:"tenbin",  name:"脳くんの つりあい てんびん（＝は おなじ おもさ）", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
     {id:"ikiP",    kind:"print",  icon:"iki",     name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
@@ -4040,6 +4046,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origami", kind:"app",    icon:"origami", name:"折り紙で分数", doc:true, quiz:"origami"},
     {id:"memori",  kind:"app",    icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true, quiz:"memori"},
     {id:"wari",    kind:"app",    icon:"wari",    name:"おみせの わりびきシール", doc:true, quiz:"wari"},
+    {id:"tenbin",  kind:"app",    icon:"tenbin",  name:"脳くんの つりあい てんびん（＝は おなじ おもさ）", doc:true, quiz:"tenbin"},
     {id:"kanji",   kind:"app",    icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true, quiz:"kanji"},
     {id:"gacha",   kind:"app",    icon:"sakubun", name:"三つのことば ガチャ（作文）", doc:true, quiz:"gacha"},
     {id:"area",    kind:"app",    icon:"area",   name:"九九を面積で（ならべる・分ける・長方形）", doc:true, quiz:"area"},
@@ -4135,6 +4142,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"sakubunP", f:"sakubun_cards.pdf", t:"ことばカード・つなぎことばカード", d:"なにが・だれが／どうする／どんな の 3色 カードと、つなぎことば カード。ことばが 思いつかない 子の サポートに。"},
     {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題6まい", d:"○円引・半額・1割引・2〜5割引・％OFF・分数で考える を 1まいずつ。品物の絵と シール、テープの図つき。"},
     {cat:"wariP", f:"wari_kotae.pdf", t:"わりびきシール ワーク　こたえ", d:"とちゅうの 式（1わり → やすくなる ぶん → かう ねだん）も 赤で。"},
+    {cat:"tenbinP", f:"tenbin_mondai.pdf", t:"つりあい てんびん ワーク　問題5まい", d:"Lv1 のせて つりあい（10まで）・Lv2（20まで・3つ）・Lv3 なんグラム？・Lv4 おなじだけ とる・Lv5 2だん てんびん を 1まいずつ。どの てんびんも つりあって います。□や 絵 1こ の おもさを 書こう。にた問題と「どう 考えた？」の らんつき。"},
+    {cat:"tenbinP", f:"tenbin_kotae.pdf", t:"つりあい てんびん ワーク　こたえ", d:"こたえと、とちゅうの 式（両がわから とる・おきかえる）を 赤で。"},
+    {cat:"tenbinP", f:"tenbin_cards.pdf", t:"おもりカード・紙の てんびん・1円玉で たしかめよう・きろく用紙", d:"切りとって 紙の てんびんに のせる おもりカード（1・2・3・5・10g）と 絵カード。1円玉（1まい 1g）と キッチンスケールで 本当の おもさを くらべる 活動（大人・高齢の 方の グループにも）。1日→3日→7日の 定着きろく用紙つき。"},
     {cat:"wariP", f:"wari_sticker.pdf", t:"シールの 見本と よみかた", d:"30円引・100円引・半額・1〜5割引・10/20/50％OFF。切りとって 品物に はり、おみせやさんごっこにも。"},
     {cat:"origamiP", f:"origami_work_kotae.pdf", t:"折り紙で分数 ワーク　こたえ", d:"分数と、ぬるところを赤・色で。"},
     {cat:"kuraiP", f:"kurai_board.pdf", t:"黒板用　くらいのはこ（十のくらい・一のくらい）", d:"A4よこ1まいに1つの位。2まい横にならべて黒板にはる。遠くからも見える大きな字。"},
@@ -4630,7 +4640,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl"); te = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -8600,6 +8610,220 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="oekaki") renderModes(); };
   }
 
+  /* ---------- 脳くんの つりあい てんびん（「＝」は 左と 右が おなじ おもさ） ----------
+     左右 2つの おさらの てんびん。つりあって いる てんびんを 見て、□の おもりや 絵 1こ の おもさを 当てる。
+     Lv1 のせて つりあい（10まで）→ Lv2（20まで・3つ）→ Lv3 なんグラム？（おなじ 絵 いくつかで）→ Lv4 おなじだけ とる（両がわから とって かんたんに）
+     → Lv5 2だん てんびん（上で わかった ことを 下で つかう）→ ⭐まぜて5分。
+     こたえると、その 数で てんびんが うごく（つりあえば まっすぐ、ちがえば 重い ほうへ かたむく）。
+     まちがえたら 同じ かたち・ちがう 数の にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（tb-）。
+     てんびんで 方程式を 考える 授業（パン・バランス）や おもさの パズルを 下じきに した オリジナル */
+  const TB_INK = "#4a3a48";
+  const TB_ART = {
+    ringo: `<path d="M20 13 C12 8 5 14 7 23 C9 32 15 36 20 33 C25 36 31 32 33 23 C35 14 28 8 20 13Z" fill="#ef5350" stroke="${TB_INK}" stroke-width="1.8"/><path d="M20 13 V6" stroke="${TB_INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M21 8 q6 -4 9 0 q-5 3 -9 0z" fill="#81c784" stroke="${TB_INK}" stroke-width="1.2"/><ellipse cx="13" cy="19" rx="2" ry="3" fill="#fff" opacity=".6"/>`,
+    onigiri: `<path d="M20 5 C25 5 36 25 35 30 C34 35 6 35 5 30 C4 25 15 5 20 5Z" fill="#fff" stroke="${TB_INK}" stroke-width="1.8" stroke-linejoin="round"/><rect x="12" y="23" width="16" height="11" rx="1.5" fill="#37474f" stroke="${TB_INK}" stroke-width="1.2"/>`,
+    kuma: `<circle cx="10" cy="10" r="5.5" fill="#bc8f6f" stroke="${TB_INK}" stroke-width="1.6"/><circle cx="30" cy="10" r="5.5" fill="#bc8f6f" stroke="${TB_INK}" stroke-width="1.6"/><circle cx="20" cy="21" r="14" fill="#c9a07f" stroke="${TB_INK}" stroke-width="1.8"/><ellipse cx="20" cy="26" rx="6.5" ry="5" fill="#f3e0cf" stroke="${TB_INK}" stroke-width="1.2"/><circle cx="14.5" cy="18" r="1.7" fill="${TB_INK}"/><circle cx="25.5" cy="18" r="1.7" fill="${TB_INK}"/><path d="M18.5 24 h3" stroke="${TB_INK}" stroke-width="2" stroke-linecap="round"/><path d="M17.5 28 q2.5 2 5 0" fill="none" stroke="${TB_INK}" stroke-width="1.3" stroke-linecap="round"/>`,
+    mikan: `<circle cx="20" cy="22" r="13" fill="#ffa726" stroke="${TB_INK}" stroke-width="1.8"/><path d="M20 9 q4 -5 9 -3 q-3 5 -9 3z" fill="#81c784" stroke="${TB_INK}" stroke-width="1.2"/><circle cx="20" cy="9.5" r="1.6" fill="#7cb342" stroke="${TB_INK}" stroke-width="1"/><ellipse cx="14" cy="18" rx="2.2" ry="3" fill="#fff" opacity=".5"/>`,
+  };
+  const TB_PIC = {ringo:"りんご", onigiri:"おにぎり", kuma:"くま", mikan:"みかん"};
+  const TB_KEYS = Object.keys(TB_PIC);
+  const tbSum = (arr, val) => arr.reduce((s,t)=>s + (t.k==="w" ? t.v : t.k==="q" ? (val.q||0) : (val[t.k]||0)), 0);
+  const tbPicSVG = (k, sz) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true" style="vertical-align:-0.25em">${TB_ART[k]}</svg>`;
+  /* 1こ ぶん（28×28）の 絵 */
+  function tbTok(t, x, y, opt){
+    const s = 28;
+    if (t.k==="w"){
+      const big = t.v>=10, fill = t.v>=10 ? "#ffcc80" : t.v>=5 ? "#ffe082" : "#fff59d";
+      let in_ = "";
+      if (opt.dots && t.v<=20){ const n = t.v, cols = 5, rows = Math.ceil(n/cols), r = n>10 ? 1.55 : n>5 ? 2.2 : 2.4, gx = n>10 ? 4.6 : 4.9, gy = n>10 ? 4.4 : 6;
+        const y0 = y + 14 - (rows-1)*gy/2 - 2;
+        for (let i=0;i<n;i++){ const inRow = Math.min(cols, n - Math.floor(i/cols)*cols), cx = x + 14 - (inRow-1)*gx/2 + gx*(i%cols), cy = y0 + gy*Math.floor(i/cols); in_ += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${TB_INK}"/>`; }
+      } else in_ = `<text x="${x+s/2}" y="${y+19}" text-anchor="middle" font-size="${big?14:16}" font-weight="900" fill="${TB_INK}" font-family="sans-serif">${t.v}</text>`;
+      return `<g><rect x="${x+1}" y="${y+1}" width="${s-2}" height="${s-2}" rx="5" fill="${fill}" stroke="${TB_INK}" stroke-width="1.6"/>${in_}<text x="${x+s-3}" y="${y+s-3}" text-anchor="end" font-size="6.5" font-weight="700" fill="#8d6e63" font-family="sans-serif">${opt.dots?t.v:""}g</text></g>`;
+    }
+    if (t.k==="q"){
+      const v = opt.val && opt.val.q!=null ? opt.val.q : null;
+      return `<g><rect x="${x+1}" y="${y+1}" width="${s-2}" height="${s-2}" rx="5" fill="${v!=null?"#e3f2fd":"#fff"}" stroke="#fb8c00" stroke-width="2.2" stroke-dasharray="${v!=null?"0":"4 3"}"/>${v!=null?`<text x="${x+s/2}" y="${y+19}" text-anchor="middle" font-size="15" font-weight="900" fill="#1565c0" font-family="sans-serif">${v}</text>`:""}</g>`;
+    }
+    const v = opt.val && opt.val[t.k]!=null ? opt.val[t.k] : null;
+    return `<g><g transform="translate(${x-1} ${y-1}) scale(.75)">${TB_ART[t.k]}</g>${v!=null?`<circle cx="${x+s-4}" cy="${y+5}" r="7" fill="#1e88e5" stroke="#fff" stroke-width="1.5"/><text x="${x+s-4}" y="${y+8.2}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="sans-serif">${v}</text>`:""}</g>`;
+  }
+  /* てんびん 1だい。deg>0 で 右が 下がる */
+  function tbScaleSVG(L, R, deg, opt){
+    opt = opt || {}; const W = 360, H = 214, px = 180, py = 60, half = 114, a = deg*Math.PI/180;
+    const ends = [[px-half*Math.cos(a), py-half*Math.sin(a)], [px+half*Math.cos(a), py+half*Math.sin(a)]];
+    let g = `<path d="M${px} ${py} V${H-18}" stroke="#8d6e63" stroke-width="6" stroke-linecap="round"/><path d="M${px-44} ${H-6} L${px-24} ${H-20} H${px+24} L${px+44} ${H-6}Z" fill="#a1887f" stroke="${TB_INK}" stroke-width="1.6" stroke-linejoin="round"/>`;
+    g += `<line x1="${ends[0][0].toFixed(1)}" y1="${ends[0][1].toFixed(1)}" x2="${ends[1][0].toFixed(1)}" y2="${ends[1][1].toFixed(1)}" stroke="#6d4c41" stroke-width="7" stroke-linecap="round"/>`;
+    g += `<path d="M${px} ${py-16} L${px-6} ${py-2} H${px+6}Z" fill="${Math.abs(deg)<.3?"#66bb6a":"#ffb74d"}" stroke="${TB_INK}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${px}" cy="${py}" r="6" fill="#ffb3cb" stroke="${TB_INK}" stroke-width="1.6"/>`;
+    [L, R].forEach((side, si)=>{
+      const [ex, ey] = ends[si], hy = ey+12, by = ey+98, pw = 64;
+      g += `<path d="M${ex.toFixed(1)} ${ey.toFixed(1)} V${hy.toFixed(1)}" stroke="#6d4c41" stroke-width="2.4"/><path d="M${ex.toFixed(1)} ${hy.toFixed(1)} L${(ex-pw+4).toFixed(1)} ${by.toFixed(1)} M${ex.toFixed(1)} ${hy.toFixed(1)} L${(ex+pw-4).toFixed(1)} ${by.toFixed(1)}" stroke="#a1887f" stroke-width="1.4"/>`;
+      const per = 4, n = side.length;
+      side.forEach((t,i)=>{ const row = Math.floor(i/per), inRow = Math.min(per, n-row*per), col = i%per;
+        const x = ex - inRow*29/2 + col*29, y = by - 30 - row*30; g += tbTok(t, x, y, opt); });
+      g += `<path d="M${(ex-pw).toFixed(1)} ${by.toFixed(1)} H${(ex+pw).toFixed(1)} Q${(ex+pw-8).toFixed(1)} ${(by+10).toFixed(1)} ${ex.toFixed(1)} ${(by+10).toFixed(1)} Q${(ex-pw+8).toFixed(1)} ${(by+10).toFixed(1)} ${(ex-pw).toFixed(1)} ${by.toFixed(1)}Z" fill="#b0bec5" stroke="${TB_INK}" stroke-width="1.6"/>`;
+    });
+    if (opt.label) g += `<text x="12" y="20" font-size="15" font-weight="900" fill="#6d4c41" font-family="sans-serif">${opt.label}</text>`;
+    return `<svg class="tbsvg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${opt.max||360}px;display:block;margin:0 auto" role="img" aria-label="てんびん">${g}</svg>`;
+  }
+  const tbTilt = d => d===0 ? 0 : Math.sign(d)*Math.min(11, 4+Math.abs(d)*1.2);
+  /* ---------- 問題を つくる（同じ 名前で よべば にた問題） ---------- */
+  const tbR = (a,b) => a+Math.floor(Math.random()*(b-a+1));
+  const tbPick = (n, ban) => { const p = TB_KEYS.filter(k=>!(ban||[]).includes(k)).sort(()=>Math.random()-.5); return p.slice(0,n); };
+  const tbW = v => ({k:"w", v});
+  const tbRep = (k, n) => Array.from({length:n}, ()=>({k}));
+  const TB_T = {
+    l1: () => { const s = tbR(5,10), a = tbR(1,s-1), b = s-a, c = tbR(1,s-1), x = s-c;
+      return {sc:[{L:[tbW(a),tbW(b)], R:[tbW(c),{k:"q"}]}], ask:"q", val:{q:x}, ans:x, eq:`${a}＋${b}＝${c}＋□　→　□＝${s}−${c}＝${x}`}; },
+    l2: () => { for(;;){ const a = tbR(2,9), b = tbR(2,9), c = tbR(1,6), s = a+b+c; if (s>20 || s<11) continue; const d = tbR(Math.max(1,s-12), s-2), x = s-d; if (x<1 || x>12) continue;
+      return {sc:[{L:[tbW(a),tbW(b),tbW(c)], R:[tbW(d),{k:"q"}]}], ask:"q", val:{q:x}, ans:x, eq:`${a}＋${b}＋${c}＝${d}＋□　→　□＝${s}−${d}＝${x}`}; } },
+    l3: () => { const [A] = tbPick(1), n = tbR(2,4), p = tbR(2, n>=4?5:9), withW = Math.random()<.45;
+      if (!withW) return {sc:[{L:tbRep(A,n), R:[tbW(n*p)]}], ask:A, val:{[A]:p}, ans:p, eq:`{${A}}×${n}＝${n*p}　→　{${A}}＝${n*p}÷${n}＝${p}`};
+      const a = tbR(1,6), n2 = Math.min(n,3);
+      return {sc:[{L:tbRep(A,n2).concat([tbW(a)]), R:[tbW(n2*p+a)]}], ask:A, val:{[A]:p}, ans:p, eq:`{${A}}×${n2}＋${a}＝${n2*p+a}　→　{${A}}×${n2}＝${n2*p+a}−${a}＝${n2*p}　→　{${A}}＝${p}`}; },
+    l4: () => { const [A] = tbPick(1), n = tbR(1,2), m = n+tbR(1,2), p = tbR(2,7), a = tbR(1,6), b = a+(m-n)*p;
+      if (b>20) return TB_T.l4();
+      return {take:true, sc:[{L:tbRep(A,m).concat([tbW(a)]), R:tbRep(A,n).concat([tbW(b)])}], ask:A, val:{[A]:p}, ans:p,
+        eq:`{${A}}×${m}＋${a}＝{${A}}×${n}＋${b}　→　両がわから {${A}}を ${n}こ と ${a}g を とる　→　{${A}}×${m-n}＝${b-a}　→　{${A}}＝${p}`}; },
+    l5: () => { const [A,B] = tbPick(2), t = tbR(0,2);
+      if (t===0){ const n = tbR(2,3), a = tbR(2,6), c = n*a;
+        return {sc:[{L:[{k:B}], R:[tbW(c)]}, {L:tbRep(A,n), R:[{k:B}]}], ask:A, val:{[A]:a,[B]:c}, ans:a,
+          eq:`上：{${B}}＝${c}　→　下：{${A}}×${n}＝{${B}}＝${c}　→　{${A}}＝${c}÷${n}＝${a}`}; }
+      if (t===1){ const a = tbR(2,6), Bv = 2*a, e = tbR(1,5), f = Bv+e;
+        return {sc:[{L:[{k:B},tbW(e)], R:[tbW(f)]}, {L:[{k:A},{k:A}], R:[{k:B}]}], ask:A, val:{[A]:a,[B]:Bv}, ans:a,
+          eq:`上：{${B}}＋${e}＝${f}　→　{${B}}＝${Bv}　→　下：{${A}}×2＝${Bv}　→　{${A}}＝${a}`}; }
+      const a = tbR(2,6), d = tbR(1,4), Bv = a+d, s = a+Bv;
+      return {sc:[{L:[{k:B}], R:[{k:A},tbW(d)]}, {L:[{k:A},{k:B}], R:[tbW(s)]}], ask:A, val:{[A]:a,[B]:Bv}, ans:a,
+        eq:`上：{${B}}＝{${A}}＋${d}　→　下の {${B}}を {${A}}＋${d} に おきかえる：{${A}}×2＋${d}＝${s}　→　{${A}}×2＝${s-d}　→　{${A}}＝${a}`}; },
+  };
+  const tbEqHTML = (s, sz) => s.replace(/\{(\w+)\}/g, (_,k)=>tbPicSVG(k, sz||22));
+  const TB_LV = [ // [名前, せつめい, テンプレート, 学年]
+    ["のせて つりあい（10まで）","□に のせる おもりは なんグラム？","l1","1〜2年"],
+    ["のせて つりあい（20まで・3つ）","おもり 3つ。20まで","l2","2〜3年"],
+    ["なんグラム？","おなじ 絵が いくつかで □g。1こは？","l3","2〜4年"],
+    ["おなじだけ とる","両がわから おなじ ものを とって かんたんに","l4","4年〜大人"],
+    ["2だん てんびん","上で わかった ことを 下で つかう","l5","5年〜大人"],
+    ["きょうの てんびん（まぜて 5分）","Lv1〜Lv5 を まぜて 8問","mix",""]];
+  const TB_MIX = ["l1","l2","l3","l3","l4","l4","l5","l5"];
+  const TB_TIPS = {
+    l1:"左の おもりを ぜんぶ たすと いくつ？ 右は いま いくつ？ あと いくつで おなじに なる？",
+    l2:"左の 3つを 先に たそう。10の まとまりを 作ると らくだよ",
+    l3:"おなじ 絵が いくつで 何グラム？ わけると 1こ ぶん。おもりが いっしょなら 先に とろう",
+    l4:"両がわから おなじ ものを とっても、てんびんは つりあった まま。とって かんたんに しよう",
+    l5:"先に 1つだけで わかる てんびんを 見よう。わかった おもさを もう1つの てんびんで つかうよ"};
+  var tbq = null;
+  function tbOpt(){ const o = loadEx().tbOpt || {}; return {dots: !!o.dots, live: !!o.live}; }
+  function tbMenuHTML(){
+    const ex = loadEx(), best = ex.tbBest || {}, o = tbOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-tbo="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("tb-")}<div class="qzset"><b>${icon("tenbin",26)} 脳くんの つりあい てんびん</b><p class="qznote">脳くんの てんびんは <span style="font-weight:800;color:#c2185b">つりあって</span> います（まっすぐ ＝ 左と 右が おなじ おもさ）。□の おもりや、絵 1こ ぶんの おもさを 当てよう。こたえると、その 数で てんびんが うごくよ。1セット 6問（⭐は 8問）・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${TB_LV.map((l,i)=>`<button data-tbl="${i}">${i===TB_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}<small>${l[1]}${l[3]?"（"+l[3]+"）":""}</small>${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("tb-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>おもりの 見せ方</span>${seg("dots",[[false,"数字"],[true,"●（ドット）"]])}</div>
+      <div class="tnopt"><span>かたむき（Lv1・Lv2）</span>${seg("live",[[false,"こたえてから"],[true,"入れながら 見る"]])}</div>
+      <p class="qznote">「●」は 数えて たしかめたい 人に。「入れながら 見る」は、□に 数を 入れると すぐに てんびんが うごくので、ためしながら 考えられます（はじめての 人・特別支援の はじめに）。おもりの「g」は グラム。1円玉 1まいが ちょうど 1g です。</p></div></div>`;
+  }
+  function bindTenbinMenu(root){
+    root.querySelectorAll("[data-tbl]").forEach(b=>b.onclick=()=>tbStart(+b.dataset.tbl));
+    root.querySelectorAll("[data-tbo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.tbo.split(":"); const ex = loadEx();
+      ex.tbOpt = Object.assign({}, ex.tbOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = tbMenuHTML(); bindTenbinMenu(root); });
+  }
+  function tbClear(){ if (!tbq) return; tbq.gen = (tbq.gen||0)+1; if (tbq.raf) cancelAnimationFrame(tbq.raf); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function tbStart(lv){
+    if (tbq) tbClear(); const o = tbOpt(), mix = TB_LV[lv][2]==="mix";
+    tbq = Object.assign({lv, kind:TB_LV[lv][2], round:0, ok:0, base: mix ? 8 : 6, rounds: mix ? 8 : 6, gen:0}, o);
+    openQuizShell(`⚖️ つりあい てんびん　${mix?"⭐":"Lv"+(lv+1)}`);
+    tbRound();
+  }
+  function tbRound(){
+    tbClear();
+    const tn = tbq.review && tbq.q ? tbq.q.t : tbq.kind==="mix" ? TB_MIX[tbq.round % TB_MIX.length] : tbq.kind;
+    let q; for (let i=0;i<20;i++){ q = TB_T[tn](); if (!tbq.q || q.eq!==tbq.q.eq) break; }
+    q.t = tn; q.cur = q.sc.map(s=>({L:s.L.slice(), R:s.R.slice()})); q.took = [];
+    tbq.q = q; tbq.inp = ""; tbq.miss = false; tbq.hint = false; tbq.done = false;
+    tbDraw();
+  }
+  const tbAskTxt = q => q.ask==="q" ? `□に のせる おもりは なんグラム？` : `${tbPicSVG(q.ask,26)} ${TB_PIC[q.ask]} 1こは なんグラム？`;
+  const tbAskSay = q => q.ask==="q" ? "四角に のせる おもりは 何グラム？" : `${TB_PIC[q.ask]} ひとつは 何グラム？`;
+  function tbScales(q, val, degs){
+    const two = q.cur.length>1;
+    return q.cur.map((s,i)=>`<div class="tbsc">${tbScaleSVG(s.L, s.R, degs ? degs[i] : 0, {dots:tbq.dots, val, label: two ? (i===0?"上":"下") : "", max: two ? 300 : 360})}</div>`).join("");
+  }
+  function tbHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="tbSay">${say}</div>
+      <div class="mmprog">${tbq.round+1} / ${tbq.rounds}　｜　せいかい ${tbq.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function tbTakeBtns(q){
+    if (!q.take) return "";
+    const s = q.cur[0], A = q.ask, nL = s.L.filter(t=>t.k===A).length, nR = s.R.filter(t=>t.k===A).length;
+    const wL = s.L.find(t=>t.k==="w"), wR = s.R.find(t=>t.k==="w");
+    return `<div class="tbtake">${nL&&nR?`<button data-tbt="pic">${tbPicSVG(A,22)} を 1こずつ とる</button>`:""}${wL&&wR?`<button data-tbt="w">おもりを ${Math.min(wL.v,wR.v)}g ずつ とる</button>`:""}${q.took.length?`<button data-tbt="reset" class="mini">もとに もどす</button>`:""}</div>
+      ${q.took.length?`<p class="tntip">とった もの：${q.took.join("、")}　→　まだ つりあって いるね</p>`:`<p class="tntip">両がわから おなじ ものを とると、かんたんに なるよ</p>`}`;
+  }
+  function tbLiveDeg(){
+    const q = tbq.q; if (!(tbq.live && q.ask==="q" && tbq.inp!=="")) return null;
+    const v = {q:+tbq.inp}, s = q.cur[0]; return [tbTilt(tbSum(s.R, v) - tbSum(s.L, v))];
+  }
+  function tbDraw(){
+    const q = tbq.q, live = tbLiveDeg();
+    const say = tbq.hint ? TB_TIPS[q.t] : q.take ? "まっすぐ ＝ つりあって いる。とって かんたんに してから こたえよう" : q.t==="l5" ? "2つの てんびんは どちらも つりあって いるよ" : "てんびんは つりあって いるよ（まっすぐ）";
+    $("qzBody").innerHTML = tbHead(say) + `<div class="tbwrap">${tbScales(q, live ? {q:+tbq.inp} : null, live)}</div>${tbTakeBtns(q)}
+      <div class="tbask">${tbAskTxt(q)}</div>
+      <div class="tbin"><span id="tbIn">${tbq.inp||"　"}</span><small>g</small></div>
+      <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-tbk="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>
+      <div class="tnact"><button id="tbSpeak">🔊 読む</button><button id="tbHint">💡 ヒント</button></div>`;
+    const B = $("qzBody");
+    B.querySelectorAll("[data-tbk]").forEach(b=>b.onclick=()=>{ const k = b.dataset.tbk;
+      if (k==="⌫") tbq.inp = tbq.inp.slice(0,-1); else if (k==="OK"){ if (tbq.inp!=="") tbCheck(+tbq.inp); return; } else if (tbq.inp.length<3) tbq.inp = (tbq.inp==="0"?"":tbq.inp) + k;
+      if (tbq.live && q.ask==="q") tbDraw(); else $("tbIn").textContent = tbq.inp || "　"; });
+    B.querySelectorAll("[data-tbt]").forEach(b=>b.onclick=()=>tbTake(b.dataset.tbt));
+    $("tbSpeak").onclick = ()=>speak(tbAskSay(q));
+    $("tbHint").onclick = ()=>{ tbq.hint = true; $("tbSay").textContent = TB_TIPS[q.t]; };
+  }
+  function tbTake(kind){
+    const q = tbq.q, s = q.cur[0], A = q.ask;
+    if (kind==="reset"){ q.cur = q.sc.map(x=>({L:x.L.slice(), R:x.R.slice()})); q.took = []; return tbDraw(); }
+    if (kind==="pic"){ const i = s.L.findIndex(t=>t.k===A), j = s.R.findIndex(t=>t.k===A); if (i<0||j<0) return; s.L.splice(i,1); s.R.splice(j,1); q.took.push(`${TB_PIC[A]} 1こずつ`); }
+    if (kind==="w"){ const i = s.L.findIndex(t=>t.k==="w"), j = s.R.findIndex(t=>t.k==="w"); if (i<0||j<0) return; const m = Math.min(s.L[i].v, s.R[j].v);
+      [[s.L,i],[s.R,j]].forEach(([arr,k])=>{ const v = arr[k].v - m; if (v>0) arr[k] = tbW(v); else arr.splice(k,1); }); q.took.push(`おもり ${m}g ずつ`); }
+    qzTone([[520,0,.06],[620,.06,.06]]); tbDraw();
+  }
+  function tbAnimate(target, after){
+    const g = tbq.gen, t0 = performance.now(), dur = 700, q = tbq.q, val = {}; Object.assign(val, q.val, q.ask==="q" ? {q:target.v} : {[q.ask]:target.v});
+    const step = now => { if (!tbq || tbq.gen!==g) return; const p = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-p,3);
+      const el = $("tbWrap"); if (el) el.innerHTML = tbScales(q, val, target.degs.map(d=>d*e));
+      if (p<1) tbq.raf = requestAnimationFrame(step); else after && after(); };
+    tbq.raf = requestAnimationFrame(step);
+  }
+  function tbCheck(v){
+    if (tbq.done) return; tbq.done = true;
+    const q = tbq.q, good = v===q.ans, val = Object.assign({}, q.val, q.ask==="q" ? {q:v} : {[q.ask]:v});
+    const degs = q.cur.map(s=>tbTilt(tbSum(s.R, val) - tbSum(s.L, val)));
+    const lr = degs.find(d=>d!==0), heavy = lr ? (lr>0 ? "右" : "左") : "";
+    const miss = !good;
+    const msg = good ? "せいかい！ てんびんが まっすぐ。つりあったね" : `おしい！ ${v}g だと ${heavy}が おもく なって かたむくよ`;
+    tbq.miss = miss; if (good){ if (!tbq.review) tbq.ok++; }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    $("qzBody").innerHTML = tbHead(msg, good?"dance":"happy") + `<div class="tbwrap" id="tbWrap">${tbScales(q, val, null)}</div>
+      <div class="tbans">${good?"":`<p>こたえ：<b>${q.ask==="q"?"□":tbPicSVG(q.ask,24)} ＝ ${q.ans}g</b></p>`}<p class="tbeq">${tbEqHTML(q.eq)}</p></div>
+      ${good?"":`<p class="tntip">💡 ${TB_TIPS[q.t]}</p>`}
+      <div class="row" style="justify-content:center"><button class="primary big" id="tbNext">${rvLabel(tbq)}</button></div>`;
+    tbAnimate({v, degs}, ()=>{ if (good) confetti(); });
+    $("tbNext").onclick = ()=>{ if (rvAdvance(tbq)) return tbEnd(); tbRound(); };
+  }
+  function tbEnd(){
+    tbClear(); const ex = loadEx(); ex.tbBest = ex.tbBest || {}; const l = tbq.lv, sc = `${tbq.ok}/${tbq.base}`;
+    if (!ex.tbBest[l] || tbq.ok > +ex.tbBest[l].split("/")[0]) ex.tbBest[l] = sc; saveEx(ex);
+    const perfect = tbq.ok===tbq.base;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${tbq.base}問中 <b>${tbq.ok}</b>問 一度でせいかい</p>${msEndHTML("tb-"+l, tbq.ok>=tbq.base-1, tbq.rounds, tbq.fixes)}
+      <p class="qznote">おうちでも：1円玉は 1まい ちょうど 1g。キッチンスケールに 1円玉を のせて、えんぴつや 消しゴムが 1円玉 なんまい ぶんか くらべてみよう。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="tbAgain">🔁 にた問題で もう1セット</button>${l<TB_LV.length-1?`<button id="tbUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("tbAgain").onclick = ()=>tbStart(l); if ($("tbUp")) $("tbUp").onclick = ()=>tbStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="tenbin") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -9560,6 +9784,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"area",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"九九を面積で", tag:"2〜3年", sub:"ならべる・分ける・長方形", t:"k", app:"area", ms:["ar-"]},
     {id:"origami", f:"keisan", g:"かけ算・わり算・分数・割合", name:"折り紙で分数", tag:"3〜4年", sub:"折って ひらいて 色を ぬる", t:"k", print:"origamiP", app:"origami", ms:["og-"]},
     {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
+    {id:"tenbin",  f:"keisan", g:"つりあい・式", name:"脳くんの つりあい てんびん", tag:"1〜6年・大人", sub:"□の おもりや 絵 1こ の おもさを 当てる・両がわから おなじだけ とる・2だん てんびん", t:"eko", print:"tenbinP", app:"tenbin", ms:["tb-"]},
     {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
     {id:"tenioha", f:"kokugo", g:"漢字・ことば", name:"脳くんの 一文字で 大へんしん", tag:"1〜4年・大人", sub:"が・を・に・で… 一文字で 絵が かわる・めいろ読み", t:"eko", print:"teniohaP", app:"tenioha", ms:["te-"]},
     {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
@@ -9614,6 +9839,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
     area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
     origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
+    tenbin:"てんびん 天びん 天秤 つりあい 釣り合い おもさ 重さ おもり グラム g いこーる イコール ＝ しき 式 ほうていしき 方程式 □ しかく みちのかず 未知数 だいにゅう 代入 おきかえ れんりつ 連立 1えんだま 1円玉 はかり パンバランス",
     wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
     kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
     kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
@@ -9763,6 +9989,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
+    if (c.quiz==="tenbin"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tbMenuHTML(); bindTenbinMenu($("docList")); } else
     if (c.quiz==="oekaki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = oeMenuHTML(); bindOekakiMenu($("docList")); } else
     if (c.quiz==="iki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ikMenuHTML(); bindIkiMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
