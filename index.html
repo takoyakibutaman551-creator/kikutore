@@ -890,7 +890,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.53.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.54.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -4027,6 +4027,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"kanjikyuP", kind:"print", icon:"kanjikyu", name:"脳くんの 漢字 級チャレンジ（10級〜5級）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
+    {id:"natamodaP",kind:"print", icon:"sakubun", name:"脳くんの なたもだ 作文（意見文の 型）", doc:true},
     {id:"kuraiP",  kind:"print",  icon:"kurai",  name:"くらいのはこ（くり上がり・小数・わり算・九九）", doc:true},
     {id:"shosha",  kind:"print",  icon:"write",  name:"書写×計算・ことば遊び", doc:true},
     {id:"cherryP", kind:"print",  icon:"calcP",  name:"さくらんぼ算プリント（たし算・ひき算）", doc:true},
@@ -4160,6 +4161,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"sakubunP", f:"sakubun_mittsu.pdf", t:"三つのことばで 作文（低・中学年／高学年）", d:"上の だんに ことばを 3つ 書いて となりの 人へ。もらった人が 3つ ぜんぶ 使って 作文。高学年は「はじめ・なか・おわり」と 会話文の チャレンジつき。"},
     {cat:"sakubunP", f:"sakubun_relay.pdf", t:"おりたたみ リレー作文（4人で 1まい）＋ふりかえり", d:"1人 1文ずつ つなぐ。見えるのは 1つ前の 文だけ。つなぎことば（そして・ところが・だから…）で つなぎ、さいごに ひらいて 読む。ふりかえりで「つながらない ところ」を 書きなおす。"},
     {cat:"sakubunP", f:"sakubun_cards.pdf", t:"ことばカード・つなぎことばカード", d:"なにが・だれが／どうする／どんな の 3色 カードと、つなぎことば カード。ことばが 思いつかない 子の サポートに。"},
+    {cat:"natamodaP", f:"natamoda_sakubun.pdf", t:"なたもだ 作文シート（1まい・5〜10分）", d:"結論 → なぜなら → たとえば → もし → だから の 5つの 書き出しが もう 書いてある シート。お題 6つ（感想文も）、見本、読みかえし チェック、きろく らんつき。ちがう お題で 何回も 使えます。"},
     {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題6まい", d:"○円引・半額・1割引・2〜5割引・％OFF・分数で考える を 1まいずつ。品物の絵と シール、テープの図つき。"},
     {cat:"wariP", f:"wari_kotae.pdf", t:"わりびきシール ワーク　こたえ", d:"とちゅうの 式（1わり → やすくなる ぶん → かう ねだん）も 赤で。"},
     {cat:"tenbinP", f:"tenbin_mondai.pdf", t:"つりあい てんびん ワーク　問題5まい", d:"Lv1 のせて つりあい（10まで）・Lv2（20まで・3つ）・Lv3 なんグラム？・Lv4 おなじだけ とる・Lv5 2だん てんびん を 1まいずつ。どの てんびんも つりあって います。□や 絵 1こ の おもさを 書こう。にた問題と「どう 考えた？」の らんつき。"},
@@ -10028,6 +10030,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
     {id:"write",   f:"kokugo", g:"書く", name:"文を つくる・書く", sub:"詩・作文・じぶんを 見つめる 文", t:"ko", listen:"write", print:"writeP"},
     {id:"sakubun", f:"kokugo", g:"書く", name:"三つのことば 作文", sub:"ことばガチャ・おりたたみ リレー作文", t:"k", print:"sakubunP", app:"gacha"},
+    {id:"natamoda", f:"kokugo", g:"書く", name:"脳くんの なたもだ 作文", tag:"2年〜大人", sub:"なぜなら・たとえば・もし・だから の 型で、5〜10分で 意見文・感想文", t:"ko", print:"natamodaP"},
     {id:"shosha",  f:"kokugo", g:"書く", name:"書写×計算・ことば遊び", sub:"暗号・交互・さかさ 書写", t:"ko", print:"shosha"},
     {id:"memo",    f:"kioku",  name:"記憶×計算（頭のメモ帳）", sub:"計算しながら こたえを おぼえて おく", t:"ko", app:"memo"},
     {id:"tana",    f:"kioku",  name:"脳くんの たなおき", sub:"どこに おいた？ 場所・順番・何が かわった", t:"eko", print:"tanaP", app:"tana", ms:["tn-"]},
@@ -10079,6 +10082,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
     tenbin:"てんびん 天びん 天秤 つりあい 釣り合い おもさ 重さ おもり グラム g いこーる イコール ＝ しき 式 ほうていしき 方程式 □ しかく みちのかず 未知数 だいにゅう 代入 おきかえ れんりつ 連立 1えんだま 1円玉 はかり パンバランス",
     wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
+    natamoda:"なたもだ なぜ なぜなら たとえば もし だから さくぶん 作文 いけんぶん 意見文 かんそうぶん 感想文 しょうろんぶん 小論文 かた 型 けつろん 結論 りゆう 理由 ぐたいれい 具体例 はんたい 反対 まとめ ろんり 論理 かきかた 書き方",
     kanjikyu:"かんじ 漢字 きゅう 級 きゅうちゃれんじ 級チャレンジ けんてい 検定 かんけん 漢検 じゅうきゅう 10級 きゅうきゅう 9級 はっきゅう 8級 ななきゅう 7級 ろっきゅう 6級 ごきゅう 5級 よみ 読み かき 書き おくりがな 送り仮名 送りがな じゅくご 熟語 ぶしゅ 部首 ひつじゅん 筆順 かくすう 画数 おんよみ 音読み くんよみ 訓読み もぎ 模擬 まとめてすと まとめテスト",
     kanji:"かんじ 漢字 なぞり 書きじゅん 書き順 かきじゅん 画数 かくすう よみ 読み ミニテスト 1年 2年 3年 4年 5年 6年",
     kokugoq:"こくご 国語 クイズ ことば 言葉 文法 ぶんぽう 読解 どっかい 接続 せつぞく 指示語 しじご 因果 対立 具体 抽象",
