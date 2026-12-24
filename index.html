@@ -576,6 +576,35 @@
   .onmove{text-align:center;font-size:15px;font-weight:700;color:#2e7d32;background:#e8f5e9;border-radius:10px;margin:6px 12px;padding:6px}
   .onmake{background:#fff8e1;border-radius:12px;padding:8px 12px;margin:8px 0;text-align:left;font-size:14px}.onmake p{margin:4px 0}
   .on-l .onsent{font-size:25px}.on-l .onopt{font-size:25px}.on-xl .onsent{font-size:30px}.on-xl .onopt{font-size:29px}.on-xl .onsay{font-size:21px}
+  .pdsvg{width:100%;height:auto;display:block}.pdsay{min-height:48px}
+  .pdstage{position:relative;max-width:420px;height:250px;margin:6px auto;border-radius:18px;background:linear-gradient(#e3f2fd 0 70%,#c8e6c9 70%);overflow:hidden}
+  .pdroad{position:absolute;left:0;right:0;bottom:22px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 18px,transparent 18px 32px)}
+  .pdflag{position:absolute;left:6px;bottom:6px;width:62px;opacity:.9;animation:pdHop 1s ease-in-out infinite}
+  @keyframes pdHop{50%{transform:translateY(-6px)}}
+  .pditem{position:absolute;left:50%;top:14px;width:170px;margin-left:-85px;text-align:center;animation:pdIn .45s ease-out}
+  .pditem .pdcard{border:6px solid var(--c,#bbb);border-radius:20px;background:var(--b,#fff);padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .pditem b{display:block;font-size:24px;font-weight:800;color:#5a4a42;margin-top:2px}
+  .pditem.voice .pdcard{height:150px;display:flex;align-items:center;justify-content:center;font-size:70px;background:#fff8e1;border-color:#ffb74d}.pditem.voice .pdcard b{font-size:34px}
+  @keyframes pdIn{from{transform:translateX(240px) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+  .pdstop{position:absolute;left:0;right:0;top:80px;text-align:center;font-size:48px;font-weight:900;color:#e2668f;animation:pdPop .4s ease-out}
+  @keyframes pdPop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .pdslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}
+  .pdslot{position:relative;width:78px;min-height:92px;border:3px dashed #f1c4d4;border-radius:12px;background:#fff;padding:16px 4px 4px;color:#5a4a42}
+  .pdslot small{position:absolute;left:0;right:0;top:1px;font-size:11px;color:#c2185b;font-weight:700;text-align:center}.pdslot.on{border-style:solid;border-color:#e2668f}
+  .pdmk{position:absolute;right:-6px;top:-8px;font-style:normal;font-size:20px}
+  .pdnote{text-align:center;font-size:13px;color:#6b5b62;margin:4px 8px}
+  .pdgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px;margin:6px auto}
+  .pdgrid5{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1}
+  .pdbtn{border:3px solid var(--c);background:var(--b);border-radius:12px;padding:3px 2px;color:#5a4a42}.pdbtn span{display:block;font-size:13px;font-weight:700;line-height:1.2}
+  .pdbtn.on{outline:4px solid #e2668f;outline-offset:1px}.pdgrid .pdbtn.on{opacity:.3}
+  .pdrow{display:flex;align-items:center;gap:6px;max-width:460px;margin:6px auto}
+  .pdchip{display:inline-block;min-width:64px;text-align:center;font-size:14px;font-weight:800;color:var(--c);background:var(--b);border:2px solid var(--c);border-radius:20px;padding:3px 8px}
+  .pdchips{display:flex;gap:8px;justify-content:center;margin:10px auto}
+  .pdans{position:relative;display:flex;align-items:center;gap:8px;flex:1}.pdans .pdsvg{width:56px}.pdans b{font-size:19px}.pdans small{font-size:12px;color:#888}.pdans .pdmk{position:static}
+  .pdstrip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;max-width:460px;margin:4px auto 8px}
+  .pdstrip span{width:40px;border:2px solid #ddd;border-radius:8px;background:#fafafa;opacity:.45}.pdstrip span.on{opacity:1;border-color:var(--c);background:var(--b)}.pdstrip em{font-style:normal;color:#bbb;font-size:12px}
+  .pd-l .pdbtn span{font-size:16px}.pd-l .pdsay{font-size:21px}.pd-l .pditem b{font-size:28px}
+  .pd-xl .pdgrid{grid-template-columns:repeat(3,1fr)}.pd-xl .pdbtn span{font-size:19px}.pd-xl .pdsay{font-size:24px}.pd-xl .pditem b{font-size:32px}.pd-xl .pdslot{width:92px}
   .teopt{position:relative;display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #f1c4d4;border-radius:14px;padding:4px 8px;color:#5a4a42;text-align:left}
   .teopt i{font-style:normal;font-weight:800;color:#c2185b;font-size:18px;min-width:22px}.teopt.ng{opacity:.4;border-color:#ddd;background:#f6f6f6}
   .teopt .tescn{width:100%;max-width:330px;height:auto}.teopt span{font-size:17px;line-height:1.45;font-weight:600}
@@ -906,7 +935,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.55.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.56.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1171,6 +1200,7 @@ const ICONS = {
   nurie: bg("#fff1cc")+`<rect x="9" y="11" width="24" height="24" rx="2" fill="#fff" ${L}/><path d="M17 11 v24 M25 11 v24 M9 19 h24 M9 27 h24" stroke="${ICON_INK}" stroke-width="1.4"/><rect x="17" y="19" width="8" height="8" fill="#ff8fb1"/><rect x="9" y="27" width="8" height="8" fill="#ffd25e"/><rect x="25" y="11" width="8" height="8" fill="#7cc6ff"/><g transform="rotate(35 37 30)"><rect x="34" y="20" width="6" height="17" rx="1" fill="#8bd77d" ${L} stroke-width="2"/><path d="M34 37 l3 5 l3 -5" fill="#ffe7c2" ${L} stroke-width="2"/></g>`,
   memori: bg("#e9f7ef")+`<path d="M8 32 H40" ${L}/><path d="M8 27 V37 M40 27 V37" ${L}/><path d="M16 30 V34 M24 30 V34 M32 30 V34" ${L} stroke-width="1.6"/><path d="M28 32 V11" ${L} stroke-width="2"/><path d="M28 11 L38 14.5 L28 18Z" fill="#ff8fb1" ${L} stroke-width="1.8"/>`,
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
+  parade: bg("#e8f5e9")+`<path d="M5 34 H43" stroke="#a5d6a7" stroke-width="3" stroke-linecap="round"/><rect x="5" y="20" width="10" height="10" rx="3" fill="#ef9a9a" ${L} stroke-width="1.6"/><rect x="18" y="20" width="10" height="10" rx="3" fill="#bcaaa4" ${L} stroke-width="1.6"/><rect x="31" y="17" width="12" height="13" rx="3" fill="#90caf9" ${L} stroke-width="1.8"/><path d="M37 17 V7 L44 9.5 L37 12" fill="#ffd54f" ${L} stroke-width="1.6"/><text x="37" y="27.5" text-anchor="middle" font-size="8" font-weight="800" fill="#4a3a48" font-family="sans-serif">?</text>`,
   onoma: bg("#fff3e0")+`<path d="M8 14 h28 a5 5 0 0 1 5 5 v12 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-12 a5 5 0 0 1 5 -5z" fill="#fff" ${L} stroke-width="1.8"/><text x="22" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#e2668f" font-family="sans-serif">きら</text><path d="M40 8 q1 3 4 4 q-3 1 -4 4 q-1 -3 -4 -4 q3 -1 4 -4z" fill="#ffc107"/>`,
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
@@ -4077,6 +4107,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"onomaP",  kind:"print",  icon:"onoma", name:"ようす ことば（オノマトペ）ワーク・カード", doc:true},
     {id:"teniohaP",kind:"print",  icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true},
+    {id:"paradeP", kind:"print",  icon:"parade", name:"パレード メモ（さいごの いくつ・なかまごとの さいご）", doc:true},
     {id:"seiretsuP",kind:"print", icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true},
     {id:"nakaP",   kind:"print",  icon:"naka",    name:"どれが なかまはずれ？（ぜんぶ 正解に できる）", doc:true},
     {id:"monosashiP",kind:"print", icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true},
@@ -4127,6 +4158,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"onoma",   kind:"app",    icon:"onoma",  name:"脳くんの ようす ことば（オノマトペ）", doc:true, quiz:"onoma"},
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
+    {id:"parade",  kind:"app",    icon:"parade", name:"脳くんの パレード メモ（入れかえながら おぼえる）", doc:true, quiz:"parade"},
     {id:"seiretsu",kind:"app",    icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true, quiz:"seiretsu"},
     {id:"naka",    kind:"app",    icon:"naka",   name:"脳くんの どれが なかまはずれ？", doc:true, quiz:"naka"},
     {id:"monosashi",kind:"app",   icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true, quiz:"monosashi"},
@@ -4155,6 +4187,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"teniohaP", f:"tenioha_mondai.pdf", t:"一文字で 大へんしん ワーク　問題6まい", d:"① 絵あわせ（が／を）→ ② わたす・もらう（に）→ ③ 場所の 一文字（で／へ／から）→ ④ 意味の 一文字（と／か・が／も・の／と）→ ⑤ めいろ読み → ⑥ じぶんで へんしん。助詞は 色つきの わくで 大きく。"},
     {cat:"teniohaP", f:"tenioha_kotae.pdf", t:"一文字で 大へんしん ワーク　こたえ", d:"こたえと ひとこと解説。まちがえた ときに 出す「にた問題」の れいつき。"},
     {cat:"teniohaP", f:"tenioha_note.pdf", t:"じぶんで へんしんノート・きろく用紙", d:"もとの 文の 一文字を かえて、意味の ちがう 文を 作る ノート（書くわく つき）と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
+    {cat:"paradeP", f:"parade_mondai.pdf", t:"パレード メモ ワーク　答える 用紙（聞く 人）", d:"読む 人が ことばを 1つずつ 読み、「ピタッ」で 止めます。聞く 人は さいごの 2つ・3つ・4つ、なかまごとの さいごを 書くか ○を します。ぜんぶで 4まい・24問。"},
+    {cat:"paradeP", f:"parade_kotae.pdf", t:"パレード メモ ワーク　読み上げ台本と こたえ（読む 人）", d:"読む 人 用。1ことば 2びょうの 間を あけて 読みます。こたえと、まちがえた ときに 読む「にた問題」つき。"},
+    {cat:"paradeP", f:"parade_cards.pdf", t:"パレード メモ 絵カード・進め方と きろく用紙", d:"切って つかう 絵カード 15まい（くだもの・どうぶつ・のりもの）。カードを 1まいずつ 見せて ふせる 2人組の 進め方、1→3→7日の きろく用紙つき。"},
     {cat:"seiretsuP", f:"seiretsu_mondai.pdf", t:"あたまの中で せいれつ ワーク　問題6まい", d:"上の カードを 見て おぼえたら、紙を 折って かくし、下の わくに 順番の 数字を 書きます（見ていない カードには ×）。小さい じゅん → いちにち → かずと もじ → 大きい じゅん → いちにち・小さい じゅん（5まい）。3まい → 4まい → 5まいと ふえていきます。"},
     {cat:"seiretsuP", f:"seiretsu_kotae.pdf", t:"あたまの中で せいれつ ワーク　こたえ", d:"正しい 順番を 赤で。まちがえた ときに 出す「にた問題」の れいつき。"},
     {cat:"seiretsuP", f:"seiretsu_kiroku.pdf", t:"2人組の 進め方・カード・きろく用紙", d:"切りとって 使う 絵カード（大きさ 16まい・いちにち 7まい）と、2人組の 進め方（見る 時間・声かけ）。日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙つき。"},
@@ -4724,7 +4759,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -10129,6 +10164,211 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="onoma") renderModes(); };
   }
 
+  /* ---------- 脳くんの パレード メモ（ワーキングメモリの 更新） ----------
+     絵と 声の パレードが 1つずつ 通る。何こで 止まるかは ひみつ。「ピタッ」と 止まったら 答える。
+     Lv1〜3 さいごの 2〜4つを 順に（古い ものを すてて 入れかえる）→ Lv4・5 なかまごとの いちばん さいご（2〜3なかま）
+     → Lv6 きいて パレード（声だけ）→ ⭐5分コース。2問 つづけて 一度で できると パレードが のびる。
+     まちがえたら 同じ レベル・ならびを かえた にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（pd-）。
+     研究の 課題（running memory span・keep track task）を 下じきに した オリジナル。絵は すべて この アプリの ための オリジナル */
+  /*PD-DATA-BEGIN*/
+  const PD_INK = "#5a4a42", pS = `stroke="${PD_INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
+  const pdEye = (x,y) => `<circle cx="${x}" cy="${y}" r="1.7" fill="${PD_INK}"/>`;
+  const pdSmile = (x,y) => `<path d="M${x-2.4} ${y} q2.4 2.2 4.8 0" stroke="${PD_INK}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  const pdWheel = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#455a64" ${pS}/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="#cfd8dc"/>`;
+  const PD_GRP = {kuda:{n:"くだもの", c:"#e53935", bg:"#ffebee"}, doubu:{n:"どうぶつ", c:"#8d6e63", bg:"#f3ece8"}, nori:{n:"のりもの", c:"#1e88e5", bg:"#e3f2fd"}};
+  const PD_GKEYS = Object.keys(PD_GRP);
+  /* id: [名前, なかま, 絵（40×40）] */
+  const PD_ITEMS = {
+    ringo:["りんご","kuda",()=>`<path d="M20 13 C12 8 5 14 7 23 C9 32 15 36 20 33 C25 36 31 32 33 23 C35 14 28 8 20 13Z" fill="#ef5350" ${pS}/><path d="M20 13 Q19 8 21 5" stroke="#6d4c41" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M21 9 Q27 4 31 7 Q26 12 21 9Z" fill="#66bb6a" ${pS}/><ellipse cx="13" cy="20" rx="2" ry="3.5" fill="#ff8a80"/>`],
+    mikan:["みかん","kuda",()=>`<ellipse cx="20" cy="24" rx="14" ry="12" fill="#ffa726" ${pS}/><path d="M20 12 q0 -3 2 -5" stroke="#6d4c41" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M21 10 q6 -6 11 -3 q-5 6 -11 3z" fill="#66bb6a" ${pS}/><circle cx="14" cy="20" r="2.2" fill="#ffcc80"/>${[[24,28],[27,22],[18,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8" fill="#ef6c00"/>`).join("")}`],
+    budou:["ぶどう","kuda",()=>`<path d="M20 9 V4 M20 6 q5 -3 9 0" stroke="#6d4c41" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M22 8 q6 -4 10 0 q-5 4 -10 0z" fill="#66bb6a" ${pS}/>${[[12,13],[20,12],[28,13],[16,20],[24,20],[12,27],[20,27],[28,27],[16,33],[24,33]].filter((p,i)=>i!==5&&i!==7).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#8e5bd0" ${pS}/>`).join("")}<circle cx="11" cy="12" r="1.2" fill="#d1c4e9"/>`],
+    banana:["バナナ","kuda",()=>`<path d="M7 11 Q8 31 31 30 Q34 29 33 26 Q15 25 12 10 Q10 8 7 11Z" fill="#ffe066" ${pS}/><path d="M12 13 Q15 25 30 27" stroke="#f9a825" stroke-width="1.2" fill="none"/><path d="M6 9 l3 -3 l3 3" fill="#8d6e63" ${pS}/>`],
+    ichigo:["いちご","kuda",()=>`<path d="M20 36 C10 31 6 21 9 15 Q20 10 31 15 C34 21 30 31 20 36Z" fill="#ef5350" ${pS}/><path d="M9 15 l5 -6 l3 4 l3 -6 l3 6 l3 -4 l5 6 q-11 4 -22 0z" fill="#66bb6a" ${pS}/>${[[14,20],[20,19],[26,20],[16,26],[24,26],[20,31],[12,24],[28,24]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx=".9" ry="1.3" fill="#fff59d"/>`).join("")}`],
+    inu:["いぬ","doubu",()=>`<ellipse cx="9" cy="18" rx="5" ry="9" fill="#8d6e63" ${pS}/><ellipse cx="31" cy="18" rx="5" ry="9" fill="#8d6e63" ${pS}/><circle cx="20" cy="22" r="12" fill="#d7b899" ${pS}/><ellipse cx="20" cy="27.5" rx="5.5" ry="4.2" fill="#fff3e0"/>${pdEye(15.5,20)}${pdEye(24.5,20)}<ellipse cx="20" cy="25.5" rx="2.3" ry="1.7" fill="${PD_INK}"/>${pdSmile(20,28.5)}`],
+    neko:["ねこ","doubu",()=>`<path d="M8 17 L10 4 L18 11Z M32 17 L30 4 L22 11Z" fill="#ffb74d" ${pS}/><path d="M11 9 L12 13 M29 9 L28 13" stroke="#ef6c00" stroke-width="1.6"/><circle cx="20" cy="22" r="13" fill="#ffb74d" ${pS}/>${pdEye(15,21)}${pdEye(25,21)}<path d="M18.4 24 h3.2 l-1.6 1.6z" fill="#e57373"/>${pdSmile(20,27)}<path d="M4 22 h7 M4 26.5 l7 -1.5 M36 22 h-7 M36 26.5 l-7 -1.5" stroke="${PD_INK}" stroke-width="1.1" stroke-linecap="round"/>`],
+    usagi:["うさぎ","doubu",()=>`<path d="M14 16 Q9 0 15 2 Q19 4 18 15Z M26 16 Q31 0 25 2 Q21 4 22 15Z" fill="#fff" ${pS}/><path d="M15 12.5 Q13 5.5 15.4 5.4 Q17 6 16.7 12.5Z M25 12.5 Q27 5.5 24.6 5.4 Q23 6 23.3 12.5Z" fill="#f8bbd0"/><circle cx="20" cy="25" r="11" fill="#fff" ${pS}/>${pdEye(16,24)}${pdEye(24,24)}<ellipse cx="20" cy="27" rx="1.5" ry="1.1" fill="#ec407a"/>${pdSmile(20,29)}<ellipse cx="13" cy="28" rx="2" ry="1.2" fill="#f8bbd0"/><ellipse cx="27" cy="28" rx="2" ry="1.2" fill="#f8bbd0"/>`],
+    kuma:["くま","doubu",()=>`<circle cx="10" cy="11" r="5.5" fill="#a1887f" ${pS}/><circle cx="30" cy="11" r="5.5" fill="#a1887f" ${pS}/><circle cx="10" cy="11" r="2.4" fill="#d7ccc8"/><circle cx="30" cy="11" r="2.4" fill="#d7ccc8"/><circle cx="20" cy="22" r="13" fill="#a1887f" ${pS}/><ellipse cx="20" cy="27" rx="6" ry="4.6" fill="#d7ccc8"/>${pdEye(15,20)}${pdEye(25,20)}<ellipse cx="20" cy="25" rx="2.2" ry="1.6" fill="${PD_INK}"/>${pdSmile(20,28.4)}`],
+    zou:["ぞう","doubu",()=>`<ellipse cx="11" cy="20" rx="8" ry="10" fill="#b0bec5" ${pS}/><ellipse cx="11.5" cy="20" rx="4.6" ry="6.4" fill="#f8bbd0"/><circle cx="23" cy="20" r="11" fill="#b0bec5" ${pS}/><path d="M28 25 Q32 30 30 35 Q29 37 31.5 37.5" stroke="${PD_INK}" stroke-width="6.8" fill="none" stroke-linecap="round"/><path d="M28 25 Q32 30 30 35 Q29 37 31.5 37.5" stroke="#b0bec5" stroke-width="4" fill="none" stroke-linecap="round"/>${pdEye(26,18)}<path d="M19 26 q2 2 5 1" stroke="${PD_INK}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`],
+    bus:["バス","nori",()=>`<rect x="4" y="9" width="32" height="21" rx="4" fill="#ffca28" ${pS}/><rect x="4" y="22" width="32" height="3" fill="#ef6c00"/>${[7.5,15,22.5].map(x=>`<rect x="${x}" y="12" width="6" height="7" rx="1.2" fill="#e3f2fd" ${pS} stroke-width="1.1"/>`).join("")}<rect x="30" y="12" width="4" height="11" rx="1" fill="#e3f2fd" ${pS} stroke-width="1.1"/>${pdWheel(11,31,3.6)}${pdWheel(29,31,3.6)}`],
+    densha:["でんしゃ","nori",()=>`<path d="M14 9 L20 3 L26 9" stroke="${PD_INK}" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="3" y="9" width="34" height="21" rx="6" fill="#66bb6a" ${pS}/><rect x="3" y="22" width="34" height="3" fill="#fff"/>${[7,14.5,22].map(x=>`<rect x="${x}" y="12" width="5.6" height="7" rx="1.2" fill="#e3f2fd" ${pS} stroke-width="1.1"/>`).join("")}<rect x="29" y="12" width="5.4" height="7" rx="2" fill="#fff59d" ${pS} stroke-width="1.1"/>${pdWheel(10,32,2.8)}${pdWheel(18,32,2.8)}${pdWheel(27,32,2.8)}<path d="M1 35.5 H39" stroke="#8d6e63" stroke-width="1.6"/>`],
+    fune:["ふね","nori",()=>`<rect x="13" y="12" width="14" height="10" rx="1.5" fill="#fff" ${pS}/><rect x="18" y="6" width="5" height="7" fill="#ef5350" ${pS}/><circle cx="17" cy="17" r="1.6" fill="#90caf9"/><circle cx="23" cy="17" r="1.6" fill="#90caf9"/><path d="M3 22 H37 L31 32 H9Z" fill="#1e88e5" ${pS}/><path d="M2 35 q3 -2 6 0 t6 0 t6 0 t6 0 t6 0 t6 0" stroke="#4fc3f7" stroke-width="1.8" fill="none" stroke-linecap="round"/>`],
+    hikouki:["ひこうき","nori",()=>`<path d="M16 21 L25 21 L17 34 L12 34Z" fill="#90caf9" ${pS}/><path d="M7 19 L4 9 L9 9 L14 18Z" fill="#90caf9" ${pS}/><path d="M4 21 Q4 17 10 17 H30 Q37 17 38 20.5 Q37 24 30 24 H10 Q4 24 4 21Z" fill="#fff" ${pS}/>${[15,19,23,27].map(x=>`<circle cx="${x}" cy="20.4" r="1.2" fill="#42a5f5"/>`).join("")}<path d="M33 18.5 q3 .5 4 2" stroke="#42a5f5" stroke-width="1.4" fill="none"/><path d="M18 12 L22 15 L19 15Z" fill="#90caf9" ${pS} stroke-width="1.1"/>`],
+    kuruma:["くるま","nori",()=>`<path d="M3 29 V22 Q3 20 5 20 H10 L14 13 Q15 12 17 12 H26 Q28 12 29 13 L33 20 H35 Q37 20 37 22 V29Z" fill="#26a69a" ${pS}/><path d="M12.5 20 L15.5 14.5 H20 V20Z M22 20 V14.5 H26.5 L30 20Z" fill="#e3f2fd" ${pS} stroke-width="1.1"/><rect x="34" y="22" width="3" height="2.6" rx="1" fill="#fff59d"/>${pdWheel(11,29.5,4)}${pdWheel(29,29.5,4)}`],
+  };
+  const PD_KEYS = Object.keys(PD_ITEMS);
+  const pdName = id => PD_ITEMS[id][0], pdG = id => PD_ITEMS[id][1];
+  const pdPic = id => `<svg class="pdsvg" viewBox="0 0 40 40" role="img" aria-label="${pdName(id)}">${PD_ITEMS[id][2]()}</svg>`;
+  /*PD-DATA-END*/
+  /* [名前, しゅるい, 数（さいごの いくつ／なかまの 数）, 短い 名前, 記録名] */
+  const PD_LV = [
+    ["さいごの 2つ（見て・きいて）","last",2,"さいご2","pd-last2"],
+    ["さいごの 3つ","last",3,"さいご3","pd-last3"],
+    ["さいごの 4つ","last",4,"さいご4","pd-last4"],
+    ["なかまごとの さいご（2なかま）","grp",2,"なかま2","pd-grp2"],
+    ["なかまごとの さいご（3なかま）","grp",3,"なかま3","pd-grp3"],
+    ["きいて パレード（声だけ・さいごの 3つ）","kiku",3,"きいて","pd-kiku"],
+    ["5分コース（いろいろ まぜて）","mix",0,"5分コース","pd-mix"],
+  ];
+  const PD_MIX = [["last",2],["last",3],["grp",2],["kiku",3],["grp",3],["last",4]];
+  const PD_SPD = [["ゆっくり",3000,.85],["ふつう",2000,.95],["はやい",1300,1.05]];
+  const PD_TIPS = {
+    last:"あたらしいのが 来たら、いちばん ふるいのを すてて、口の 中で「りんご・バス…」と くりかえそう",
+    grp:"なかまごとに「くだものは りんご」と おぼえて、おなじ なかまが 来たら 入れかえよう",
+    kiku:"目を とじて、きこえた ことばを 頭の 中で くりかえそう。さいごの ほうが だいじ"};
+  var pd = null;
+  function pdOpt(){ const o = loadEx().pdOpt || {}; return {spd: o.spd!=null ? +o.spd : 1, show: o.show || "both", size: o.size || "m"}; }
+  function pdClear(){ if (pd && pd.tms){ pd.tms.forEach(clearTimeout); pd.tms = []; } try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  const pdT = (f, ms) => { const me = pd, t = setTimeout(()=>{ if (pd===me) f(); }, ms); pd.tms.push(t); };
+  const pdHasVoice = () => !!window.speechSynthesis;
+  const pdSay = t => { try { speechSynthesis.cancel(); } catch(e){} speak(String(t).replace(/<[^>]+>/g,"").replace(/[⭕❌💡🏁🔊]/g,""), PD_SPD[pd.spd][2]); };
+  /* 1問 つくる（type：last／kiku＝さいごの n こ、grp＝n なかまの さいご） */
+  function pdMake(type, n){
+    const st = Math.min(2, Math.floor((pd.streak||0)/2));   // 2問 つづけて 一度で できると 1こ のびる（2こまで）
+    if (type==="last" || type==="kiku"){
+      const len = n + 2 + Math.floor(Math.random()*3) + st;   // n+2〜n+4（止まる ところは ひみつ）
+      const seq = teShuf(PD_KEYS).slice(0, len), ans = seq.slice(-n);
+      const seen = teShuf(seq.slice(0, -n)).slice(0, Math.max(2, 6 - n));
+      const extra = teShuf(PD_KEYS.filter(k=>!seq.includes(k))).slice(0, 2);
+      return {type, n, seq, ans, opts:teShuf([...ans, ...seen, ...extra]), pick:[]};
+    }
+    const pk = teShuf(PD_GKEYS).slice(0, n), gs = PD_GKEYS.filter(g=>pk.includes(g));
+    const len = n + 3 + Math.floor(Math.random()*3) + st;
+    const pool = PD_KEYS.filter(k=>gs.includes(pdG(k)));
+    let seq;
+    for (let t=0; t<50; t++){ seq = teShuf(pool).slice(0, len); if (gs.every(g=>seq.some(k=>pdG(k)===g))) break; }
+    const ans = {}; seq.forEach(k=>{ ans[pdG(k)] = k; });
+    return {type, n, gs, seq, ans, pick:{}};
+  }
+  function pdMenuHTML(){
+    const ex = loadEx(), best = ex.pdBest || {}, o = pdOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-pdo="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    const due = PD_LV.filter(l=>msState(l[4]).due).map(l=>l[3]);
+    return `<div class="qzlist">${msDueBanner("pd-")}${due.length?`<p class="tntip">🔁 きょうの ふくしゅう：<b>${due.join("・")}</b></p>`:""}<div class="qzset"><b>${icon("parade",26)} 脳くんの パレード メモ</b><p class="qznote">脳くんの パレードが 1つずつ とおるよ。何こで 止まるかは ひみつ。「ピタッ」と 止まったら、さいごの いくつかや、なかまごとの いちばん さいごを 答えよう。ふるい ものを すてて、あたらしい ものに 入れかえながら おぼえる れんしゅうです。まちがえたら にた問題で もう一度。日を あけて（1日→3日→7日）4回 合格で 定着です。</p>
+      <div class="qzsteps">${PD_LV.map((l,i)=>`<button data-pdl="${i}">${i===PD_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge(l[4])}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>はやさ</span>${seg("spd",PD_SPD.map((s,i)=>[i,s[0]+"（1こ "+(s[1]/1000)+"びょう）"]))}</div>
+      <div class="tnopt"><span>見せかた</span>${seg("show",[["both","絵と 声"],["pic","絵だけ"],["voice","声だけ"]])}</div>
+      <div class="tnopt"><span>文字の 大きさ</span>${seg("size",[["m","ふつう"],["l","大きい"],["xl","とても 大きい"]])}</div>
+      <p class="qznote">答える 時間の せいげんは ありません。「💡 ヒント」で さいごの 1つが 見られます（つかうと にた問題が 出ます）。2問 つづけて 一度で できると、パレードが 1こ のびます。はじめは「ゆっくり」で Lv1 から。Lv6 は いつも 声だけです。</p></div></div>`;
+  }
+  function bindPdMenu(root){
+    root.querySelectorAll("[data-pdl]").forEach(b=>b.onclick=()=>pdStart(+b.dataset.pdl));
+    root.querySelectorAll("[data-pdo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.pdo.split(":"); const ex = loadEx();
+      ex.pdOpt = Object.assign({}, ex.pdOpt, {[k]: k==="spd" ? +v : v}); saveEx(ex); root.innerHTML = pdMenuHTML(); bindPdMenu(root); });
+  }
+  function pdStart(lv){
+    if (pd) pdClear();
+    pd = Object.assign({lv, kind:PD_LV[lv][1], round:0, ok:0, rounds:6, streak:0, maxLen:0, tms:[]}, pdOpt());
+    openQuizShell(`パレード メモ　${PD_LV[lv][0]}`); pdRound();
+  }
+  function pdHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay pdsay">${say}</div>
+      <div class="mmprog">${pd.round+1} / ${pd.rounds}　｜　せいかい ${pd.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function pdRound(){
+    if (!pd.review){ const [t, n] = pd.kind==="mix" ? PD_MIX[pd.round % PD_MIX.length] : [pd.kind, PD_LV[pd.lv][2]]; pd.type = t; pd.n = n; }
+    pd.miss = false; pd.hint = false; pd.q = pdMake(pd.type, pd.n);
+    pd.voice = pd.type==="kiku" ? pdHasVoice() : pd.show!=="pic" && pdHasVoice();
+    pd.pic = pd.type==="kiku" ? false : pd.show!=="voice" || !pdHasVoice();
+    $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.add("pd-" + pd.size);
+    pdReady();
+  }
+  const pdChip = g => `<span class="pdchip" style="--c:${PD_GRP[g].c};--b:${PD_GRP[g].bg}">${PD_GRP[g].n}</span>`;
+  function pdReady(){
+    const q = pd.q;
+    const say = q.type==="grp" ? `${q.gs.map(g=>PD_GRP[g].n).join("・")}、それぞれ いちばん さいごに 出たのを おぼえてね` : `とまったら、さいごの ${q.n}つを じゅんばんに おしえてね`;
+    const prev = q.type==="grp" ? `<div class="pdchips">${q.gs.map(pdChip).join("")}</div>`
+      : `<div class="pdslots">${Array.from({length:q.n},(_,i)=>`<div class="pdslot"><small>${i===q.n-1?"さいご":i+1}</small></div>`).join("")}</div>`;
+    $("qzBody").innerHTML = pdHead(say) + prev + (q.type==="kiku" ? `<p class="tntip">🔊 こんどは 声だけ。目を とじて 聞いても いいよ</p>` : "")
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="pdGo">▶ パレード スタート</button></div>`;
+    if (pd.voice) pdSay(say);
+    $("pdGo").onclick = ()=>pdPlay();
+  }
+  function pdPlay(){
+    const q = pd.q, ms = PD_SPD[pd.spd][1];
+    $("qzBody").innerHTML = pdHead(pd.pic ? "👀 よく 見て おぼえよう" : "👂 よく 聞いて おぼえよう")
+      + `<div class="pdstage"><div class="pdflag">${mascotSVG("happy")}</div><div class="pdroad"></div><div id="pdNow"></div></div>`;
+    let i = 0;
+    const step = ()=>{
+      if (i >= q.seq.length) return pdStop();
+      const id = q.seq[i++], g = PD_GRP[pdG(id)], el = $("pdNow"); if (!el) return;
+      el.innerHTML = pd.pic ? `<div class="pditem" style="--c:${g.c};--b:${g.bg}"><div class="pdcard">${pdPic(id)}</div><b>${pdName(id)}</b></div>`
+        : `<div class="pditem voice"><div class="pdcard">${pdHasVoice() ? "🔊" : `<b>${pdName(id)}</b>`}</div></div>`;
+      if (pd.voice) pdSay(pdName(id)); else qzTone([[520,0,.06]]);
+      pdT(step, ms);
+    };
+    pdT(step, 500);
+  }
+  function pdStop(){
+    qzTone([[988,0,.12],[1319,.12,.28]]);
+    const el = $("pdNow"); if (el) el.innerHTML = `<div class="pdstop">ピタッ！</div>`;
+    if (pd.voice) pdSay("ピタッ");
+    pdT(()=>pdAsk(), 900);
+  }
+  function pdAsk(say, mood){
+    const q = pd.q; let body = "", ready;
+    const btn = (id, on, attr) => `<button class="pdbtn ${on?"on":""}" style="--c:${PD_GRP[pdG(id)].c};--b:${PD_GRP[pdG(id)].bg}" ${attr}>${pdPic(id)}<span>${pdName(id)}</span></button>`;
+    if (q.type!=="grp"){
+      body = `<div class="pdslots">${Array.from({length:q.n},(_,i)=>{ const id = q.pick[i];
+          return `<button class="pdslot ${id?"on":""}" data-pds="${i}" ${id?"":"disabled"}><small>${i===q.n-1?"さいご":i+1}</small>${id?pdPic(id):""}</button>`; }).join("")}</div>
+        <p class="pdnote">はじめ → さいご の じゅんに おそう（まちがえたら 上の 絵を おすと もどせるよ）</p>
+        <div class="pdgrid">${q.opts.map(id=>btn(id, q.pick.includes(id), `data-pdp="${id}" ${q.pick.includes(id)?"disabled":""}`)).join("")}</div>`;
+      ready = q.pick.length===q.n;
+    } else {
+      body = q.gs.map(g=>`<div class="pdrow">${pdChip(g)}<div class="pdgrid5">${PD_KEYS.filter(k=>pdG(k)===g).map(id=>btn(id, q.pick[g]===id, `data-pdg="${g}:${id}"`)).join("")}</div></div>`).join("");
+      ready = q.gs.every(g=>q.pick[g]);
+    }
+    const ask = q.type==="grp" ? "なかまごとに、いちばん さいごに 出たのは どれ？" : `さいごの ${q.n}つは？ じゅんばんに おそう`;
+    $("qzBody").innerHTML = pdHead(say || ask, mood) + body
+      + (pd.hint ? `<p class="tntip">💡 さいごに 出たのは「${pdName(q.seq[q.seq.length-1])}」</p>` : "")
+      + `<div class="row" style="justify-content:center">${pd.hint?"":`<button class="mini" id="pdHint">💡 ヒント</button>`}<button class="primary big" id="pdCheck" ${ready?"":"disabled"}>こたえあわせ</button></div>`;
+    $("qzBody").querySelectorAll("[data-pdp]").forEach(b=>b.onclick=()=>{ if (q.pick.length<q.n){ q.pick.push(b.dataset.pdp); qzTone([[620,0,.06]]); } pdAsk(say, mood); });
+    $("qzBody").querySelectorAll("[data-pds]").forEach(b=>b.onclick=()=>{ q.pick.splice(+b.dataset.pds, 1); pdAsk(say, mood); });
+    $("qzBody").querySelectorAll("[data-pdg]").forEach(b=>b.onclick=()=>{ const [g, id] = b.dataset.pdg.split(":"); q.pick[g] = id; qzTone([[620,0,.06]]); pdAsk(say, mood); });
+    if ($("pdHint")) $("pdHint").onclick = ()=>{ pd.hint = true; pd.miss = true; pdAsk(say, mood); };
+    $("pdCheck").onclick = ()=>pdCheck();
+    if (!say && pd.voice) pdSay(ask);
+  }
+  function pdCheck(){
+    const q = pd.q;
+    const ok = q.type==="grp" ? q.gs.every(g=>q.pick[g]===q.ans[g]) : q.ans.every((id,i)=>q.pick[i]===id);
+    if (ok && !pd.miss){ pd.ok++; pd.streak++; qzTone([[660,0,.1],[880,.08,.15],[1047,.16,.2]]); }
+    else { pd.streak = 0; if (!ok) qzTone([[440,0,.12],[392,.12,.18]]); }
+    if (!ok) pd.miss = true;
+    pd.maxLen = Math.max(pd.maxLen, ok ? q.seq.length : 0);
+    const mark = (good) => `<i class="pdmk ${good?"ok":"ng"}">${good?"⭕":"❌"}</i>`;
+    let res;
+    if (q.type!=="grp"){
+      res = `<div class="pdslots">${q.ans.map((id,i)=>`<div class="pdslot on"><small>${i===q.n-1?"さいご":i+1}</small>${pdPic(id)}${mark(q.pick[i]===id)}</div>`).join("")}</div>`;
+    } else {
+      res = q.gs.map(g=>{ const a = q.ans[g], p = q.pick[g];
+        return `<div class="pdrow">${pdChip(g)}<div class="pdans">${pdPic(a)}<b>${pdName(a)}</b>${mark(p===a)}${p!==a?`<small>えらんだのは ${pdName(p)}</small>`:""}</div></div>`; }).join("");
+    }
+    const last = new Set(q.type==="grp" ? Object.values(q.ans) : q.ans);
+    const strip = `<p class="pdnote">きょうの パレード（${q.seq.length}こ）　色が こい のが こたえ</p><div class="pdstrip">${q.seq.map(id=>`<span class="${last.has(id)?"on":""}" style="--c:${PD_GRP[pdG(id)].c};--b:${PD_GRP[pdG(id)].bg}">${pdPic(id)}</span>`).join("<em>→</em>")}</div>`;
+    const msg = ok ? (pd.miss ? "⭕ できたね！ ヒントを つかったので、にた問題でも やってみよう" : `⭕ ぴったり！ ${q.seq.length}こ の パレードを、入れかえながら おぼえられたね`)
+      : "❌ おしい！ こたえは これ。";
+    $("qzBody").innerHTML = pdHead(msg, ok ? (pd.miss ? "happy" : "dance") : "oops") + res + strip
+      + (pd.miss ? `<p class="tntip">💡 ${PD_TIPS[q.type]}</p>` : "")
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="pdNext">${rvLabel(pd)}</button></div>`;
+    if (pd.voice) pdSay(ok ? "せいかい" : "こたえは " + (q.type==="grp" ? q.gs.map(g=>pdName(q.ans[g])).join("、") : q.ans.map(pdName).join("、")));
+    $("pdNext").onclick = ()=>{ pdClear(); if (rvAdvance(pd)) return pdEnd(); pdRound(); };
+  }
+  function pdEnd(){
+    const ex = loadEx(); ex.pdBest = ex.pdBest || {}; const l = pd.lv, sc = `${pd.ok}/${pd.rounds}`;
+    if (!ex.pdBest[l] || pd.ok > +ex.pdBest[l].split("/")[0]) ex.pdBest[l] = sc; saveEx(ex);
+    const perfect = pd.ok===pd.rounds;
+    $("qzBody").classList.remove("pd-m","pd-l","pd-xl");
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${pd.rounds}問中 <b>${pd.ok}</b>問 一度で せいかい${pd.maxLen?`<br><small>いちばん 長かった パレード：${pd.maxLen}こ</small>`:""}</p>${msEndHTML(PD_LV[l][4], pd.ok>=pd.rounds-1, pd.rounds, pd.fixes)}
+      <div class="onmake"><b>🏠 くらしの 中で</b><p>かいものの とき、さいごに かごに 入れた 3つを 言って みよう。<br>まどの そとを とおった くるまの、さいごの 2だいの 色は？</p></div>
+      <div class="row" style="justify-content:center"><button class="primary" id="pdAgain">🔁 にた問題で もう1セット</button>${l<PD_LV.length-1?`<button id="pdUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("pdAgain").onclick = ()=>pdStart(l); if ($("pdUp")) $("pdUp").onclick = ()=>pdStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="parade") renderModes(); };
+  }
+
   /* ---------- 脳くんの あたまの中で せいれつ（覚えて → 頭の中で ならべかえる） ----------
      カードを 見て おぼえる → うらがえる → まぜた カード（見た もの＋はじめて 見る もの）から、見た ものだけを ルールの 順に タップ。
      ルール：大きさ（小さい／大きい じゅん）・いちにち（朝→夜）・かずと もじ（数字→ひらがな）・きいて せいれつ（音だけ）・5分コース。
@@ -10378,6 +10618,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"memo",    f:"kioku",  name:"記憶×計算（頭のメモ帳）", sub:"計算しながら こたえを おぼえて おく", t:"ko", app:"memo"},
     {id:"tana",    f:"kioku",  name:"脳くんの たなおき", sub:"どこに おいた？ 場所・順番・何が かわった", t:"eko", print:"tanaP", app:"tana", ms:["tn-"]},
     {id:"seiretsu",f:"kioku",  name:"脳くんの あたまの中で せいれつ", sub:"おぼえて、頭の中で ならべかえる（小さい じゅん・朝→夜・数字→ひらがな）", t:"eko", print:"seiretsuP", app:"seiretsu", ms:["nr-"]},
+    {id:"parade",  f:"kioku",  name:"脳くんの パレード メモ", tag:"年長〜大人", sub:"とおって いく 絵を、ふるいのを すてて 入れかえながら おぼえる（さいごの 3つ・なかまごとの さいご）", t:"eko", print:"paradeP", app:"parade", ms:["pd-"]},
     {id:"ijin",    f:"chishiki", g:"社会", name:"偉人当てクイズ・年表", sub:"ヒント3つで 当てる", t:"ko", print:"ijin", app:"ijinQ", ms:["qz-ijin"]},
     {id:"chizu",   f:"chishiki", g:"社会", name:"地図記号", sub:"記号と 意味", t:"ko", print:"chizu", app:"chizuQ", ms:["qz-chizu"]},
     {id:"tenki",   f:"chishiki", g:"理科", name:"天気記号", sub:"記号と 天気", t:"ko", print:"tenki", app:"tenkiQ", ms:["qz-tenki"]},
@@ -10434,6 +10675,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     shosha:"しょしゃ 書写 暗号 あんごう 交互 こうご さかさ しりとり ことばあそび ことば遊び",
     memo:"きおく 記憶 メモ メモ帳 ワーキングメモリ 計算 けいさん おぼえる",
     tana:"たなおき 棚 たな 記憶 きおく 場所 ばしょ 置き忘れ おきわすれ どこにおいた 順番 じゅんばん 何がかわった ワーキングメモリ",
+    parade:"ぱれーど パレード ぱれーどめも パレードメモ さいご 最後 さいごのみっつ 最後の3つ いれかえ 入れかえ こうしん 更新 あっぷでーと アップデート わーきんぐめもり ワーキングメモリ きおく 記憶 なかま 仲間 くだもの 果物 どうぶつ 動物 のりもの 乗り物 きいて 聞いて らんにんぐすぱん ランニングスパン きーぷとらっく キープトラック ちゅうい 注意 高齢者 特別支援",
     seiretsu:"せいれつ 整列 ならべかえ 並べかえ ならべる 並べる じゅんばん 順番 じゅんじょ 順序 おおきさ 大きさ ちいさいじゅん 小さい順 おおきいじゅん 大きい順 いちにち 一日 あさ 朝 よる 夜 すうじ 数字 ひらがな あいうえお きおく 記憶 ワーキングメモリ あたま 頭 かくす おぼえる 覚える きいて 聞いて",
     ijin:"いじん 偉人 歴史 れきし 年表 ねんぴょう 人物 じんぶつ 社会",
     chizu:"ちず 地図 地図記号 ちずきごう 記号 社会",
@@ -10582,6 +10824,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="oekaki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = oeMenuHTML(); bindOekakiMenu($("docList")); } else
     if (c.quiz==="iki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ikMenuHTML(); bindIkiMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
+    if (c.quiz==="parade"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = pdMenuHTML(); bindPdMenu($("docList")); } else
     if (c.quiz==="seiretsu"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = seiretsuMenuHTML(); bindSeiretsuMenu($("docList")); } else
     if (c.quiz==="tana"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tanaMenuHTML(); bindTanaMenu($("docList")); } else
     if (c.quiz==="memori"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mrMenuHTML(); bindMemoriMenu($("docList")); } else
