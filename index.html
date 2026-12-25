@@ -941,7 +941,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.56.2　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.56.3　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -8760,10 +8760,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
   /* ことばの 中の 1字の 読み（まちがいの ない ものだけ） */
   // 熟字訓（ことば全体で 読む もの）や、読みが いくつも ある ことばは 1字の 読みの 問題に しない
   const KK_YOMI_NG = new Set("今日 明日 昨日 今年 今朝 大人 一人 二人 上手 下手 今上 七夕 果物 一日 二日 二十日 八百屋 部屋 時計 眼鏡 景色 迷子 博士 真っ赤 真っ青 河原 川原 清水 下手人 上手い 日本 業病".split(" "));
-  // 常用漢字表の 用例から 自動で えらぶ ことばは、ネガティブな もの（殺す・死ぬ など）は ほかに 用例が ない ときだけ 使う。
-  // 対義語・四字熟語 など 手で えらんだ ことばは、検定に 出る ことが あるので ネガティブでも のこす（平和⇔戦争・弱肉強食 など）
-  const KK_NEG = /[殺死罪犯毒暴傷痛悲泣苦怒敵戦争乱盗憎醜嫌敗害悪災刑墓亡病破困滅恐怖嘆涙憂寂孤恥罰撃爆銃兵軍囚獄葬]/;
-  function kkYomiCands(e, ctx){ const all = kkYomiCands0(e, ctx), ok = all.filter(c=>!KK_NEG.test(c.w)); return ok.length ? ok : all; }
+  // 漢字を おぼえる ことが 目的なので、検定の 範囲の ことばは ネガティブな もの（殺す・戦争 など）も そのまま 使う（利用者の 指示）
+  function kkYomiCands(e, ctx){ return kkYomiCands0(e, ctx); }
   function kkYomiCands0(e, ctx){
     const cnt = {}; KK_YOMI_NG.forEach(w=>cnt[w] = 9); e.on.forEach(o=>o.ex.forEach(w=>cnt[w]=(cnt[w]||0)+1)); e.kun.forEach(u=>u.ex.forEach(w=>cnt[w]=(cnt[w]||0)+1));
     const out = [];
