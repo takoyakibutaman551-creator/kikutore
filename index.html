@@ -511,6 +511,15 @@
   .kkbu{font-size:30px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}.kkoku button{font-size:24px;font-family:"YuKyokasho","Klee One","Hiragino Mincho ProN",serif}
   .kkexp{max-width:380px;margin:6px auto;background:#fffde7;border:2px dashed #ffe082;border-radius:12px;padding:6px 10px;font-weight:700;color:#5a4a42;font-size:15px;text-align:center;line-height:1.6}.kkexp small{font-weight:400;font-size:12px}
   .brandrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:#6b5b62;margin:0 0 8px;padding:6px 8px;background:#fbf6f8;border-radius:10px}.brandrow span{flex:1 1 100%}.brandrow button{padding:4px 12px;border-radius:999px;border:1.5px solid #e0c8d2;background:#fff;font-size:13px}.brandrow button.on{background:#ff8fb1;color:#fff;border-color:#ff8fb1}
+  .ohscene{text-align:center;margin:0 auto}.ohscene svg{max-width:280px;width:72vw;height:auto}
+  .ohseason{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.ohseason svg{max-width:46vw;height:auto}
+  .ohask{text-align:center;font-size:17px;font-weight:700;color:#4a3a48;margin:4px auto 8px;max-width:420px;line-height:1.55}
+  .ohgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:300px;margin:0 auto}.ohgrid span{min-height:48px}
+  .ohgrid button{font-size:19px;font-weight:800;padding:8px 2px;border-radius:14px;background:#fff;border:2px solid #f1c4d4;line-height:1.1}.ohgrid button small{display:block;font-size:10px;font-weight:400;color:#7a6a74}
+  .ohgrid .ohc{display:flex;align-items:center;justify-content:center;font-size:26px}
+  .ohpick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:420px;margin:0 auto}.ohpick button{font-size:19px;font-weight:800;padding:10px 16px;border-radius:14px;background:#fff;border:2px solid #f1c4d4;min-width:84px}
+  .ohgrid button.ok,.ohpick button.ok{background:#c8e6c9;border-color:#43a047}.ohgrid button.ng,.ohpick button.ng{background:#ffcdd2;border-color:#e53935}
+  .ohgrid button:disabled,.ohpick button:disabled{opacity:1;color:#4a3a48}
   .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
   .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
   .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
@@ -941,7 +950,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.56.3　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.57.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1212,6 +1221,7 @@ const ICONS = {
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
   tenbin: bg("#fff4e0")+`<path d="M24 13 V38" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><path d="M16 41 h16" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/><path d="M8 15 H40" stroke="#6d4c41" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15 l-4 11 h8z M40 15 l-4 11 h8z" fill="none" stroke="#a1887f" stroke-width="1.3"/><path d="M3 26 h10 q-5 4 -10 0z M35 26 h10 q-5 4 -10 0z" fill="#b0bec5" ${L} stroke-width="1.4"/><rect x="4.5" y="19" width="7" height="7" rx="1.5" fill="#ffe082" ${L} stroke-width="1.2"/><circle cx="40" cy="22.5" r="3.6" fill="#ef5350" ${L} stroke-width="1.2"/><circle cx="24" cy="12" r="4.5" fill="#ffb3cb" ${L} stroke-width="1.5"/>`,
+  ohisama: bg("#e3f2fd")+`<ellipse cx="24" cy="36" rx="19" ry="7" fill="#c5e1a5" ${L} stroke-width="1.6"/><path d="M22 35 L7 31 L8 37 Z" fill="#78909c" opacity=".6"/><path d="M24 36 V24" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="21" r="5" fill="#81c784" ${L} stroke-width="1.5"/><g stroke="#f9a825" stroke-width="2" stroke-linecap="round"><path d="M38 4 v3 M38 21 v3 M29 14 h3 M44 14 h3 M32 8 l2 2 M42 18 l2 2 M44 8 l-2 2 M34 18 l-2 2"/></g><circle cx="38" cy="14" r="5.5" fill="#ffd54f" ${L} stroke-width="1.6"/>`,
   monosashi: bg("#f1ecff")+`<path d="M8 30 H40" stroke="#9575cd" stroke-width="3.2" stroke-linecap="round"/>${[8,16,24,32,40].map(x=>`<path d="M${x} 26 V34" stroke="#5e35b1" stroke-width="1.8" stroke-linecap="round"/>`).join("")}<circle cx="30" cy="17" r="8" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(30,17.5,.5)}<path d="M30 25 V29" ${L} stroke-width="1.6"/>`,
   naka: bg("#eef7e8")+`<rect x="9" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="9" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="9" y="26" width="13" height="13" rx="3" fill="#fff" ${L} stroke-width="1.8"/><rect x="26" y="26" width="13" height="13" rx="3" fill="#ffe3ec" ${L} stroke-width="1.8"/><circle cx="15.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="32.5" cy="15.5" r="3.6" fill="#64b5f6"/><circle cx="15.5" cy="32.5" r="3.6" fill="#64b5f6"/><path d="M32.5 28.6 L36.2 35.4 H28.8 Z" fill="#ff8fb1" ${L} stroke-width="1.2"/>`,
   vsai: bg("#e8f0ff")+`<circle cx="24" cy="25" r="11" fill="#ffb3cb" ${L}/>${face(24,26,.75)}<path d="M24 14 v-5" ${L} stroke-width="2"/><circle cx="24" cy="7" r="2.4" fill="#ffd25e" ${L} stroke-width="1.5"/><path d="M8 16 h7 a2 2 0 0 1 2 2 v4 a2 2 0 0 1 -2 2 h-3 l-3 3 v-3 a2 2 0 0 1 -1 -2 v-4 a2 2 0 0 1 2 -2z" fill="#fff" ${L} stroke-width="1.6"/><path d="M40 30 h-7 a2 2 0 0 0 -2 2 v4 a2 2 0 0 0 2 2 h3 l3 3 v-3 a2 2 0 0 0 1 -2 v-4 a2 2 0 0 0 -2 -2z" fill="#fff" ${L} stroke-width="1.6"/>`,
@@ -4119,6 +4129,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"monosashiP",kind:"print", icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"motoP",   kind:"print",  icon:"moto",    name:"脳くんと もとを たどろう（どこから きたの？）", doc:true},
+    {id:"ohisamaP", kind:"print", icon:"ohisama", name:"脳くんの おひさま とけい（太陽と かげ・方位）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
     {id:"kanjikyuP", kind:"print", icon:"kanjikyu", name:"脳くんの 漢字 級チャレンジ（10級〜5級）", doc:true},
     {id:"sakubunP",kind:"print",  icon:"sakubun", name:"文を 作る・書く（三つのことば）", doc:true},
@@ -4158,6 +4169,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"moto",    kind:"app",    icon:"moto",   name:"脳くんと もとを たどろう（どこから きたの？）", doc:true, quiz:"moto"},
+    {id:"ohisama", kind:"app",    icon:"ohisama", name:"脳くんの おひさま とけい（太陽と かげ・方位）", doc:true, quiz:"ohisama"},
     {id:"ikiQ",    kind:"app",    icon:"iki",    name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true, quiz:"iki"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
     {id:"oekaki",  kind:"app",    icon:"oekaki", name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true, quiz:"oekaki"},
@@ -4212,6 +4224,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"motoP", f:"moto_mondai.pdf", t:"もとを たどろう ワーク　問題6まい", d:"もとと 線で むすぶ → できるまでの 順番 → 見て おぼえて 折って かくし、できあがりから さかのぼる → おなじ もと なかま → じぶんで たどる（家の 台所で）。"},
     {cat:"motoP", f:"moto_kotae.pdf", t:"もとを たどろう ワーク　こたえ", d:"こたえと ひとこと解説。まちがえた ときに 出す「にた問題」の れいつき。"},
     {cat:"motoP", f:"moto_cards.pdf", t:"工程カード・ならべ用紙・きろく用紙", d:"切りとって 使う 物・もと・工程の 絵カード（7しゅるい）と、カードを おく ならべ用紙（→ と ←）、2人組の 進め方、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
+    {cat:"ohisamaP", f:"ohisama_mondai.pdf", t:"おひさまと かげ ワーク　問題4まい", d:"① かげは どっち？ ② なんじごろ？ ③ くるっと 方位（前・うしろ・右・左）④ あたまで 1日（時間を 進めると かげは？）を 1まいずつ。地図は 北が 上。まちがえた ときの にた問題つき。"},
+    {cat:"ohisamaP", f:"ohisama_kotae.pdf", t:"おひさまと かげ ワーク　こたえ", d:"こたえと、ひとこと解説（おひさまの はんたいがわに かげ・朝は 東、昼は 南、夕方は 西）。"},
+    {cat:"ohisamaP", f:"ohisama_hidokei.pdf", t:"かげぼう 記録用紙・紙の 日時計・方位カード・きろく用紙", d:"ぼうを 立てて 1時間ごとに かげの 先に しるしを つける 記録用紙、切って 組み立てる 紙の 日時計（北緯 35度 用）、からだで 向きを たしかめる 方位カード、1日→3日→7日の 定着きろく用紙。"},
     {cat:"tanaP", f:"tana_work_mondai.pdf", t:"たなおき ワーク　問題8まい", d:"上の たなを 見て おぼえたら、紙を 折って かくし、下の たなに 品物の 名前（絵でも よい）を 書きます。2×2 → 3×3 → 置いた順番 → 何が かわった？ の 4だんかい。"},
     {cat:"tanaP", f:"tana_work_kotae.pdf", t:"たなおき ワーク　こたえ", d:"もとの 置き場所・順番・かわった 品物を 赤で。"},
     {cat:"tanaP", f:"tana_sheet.pdf", t:"たなシート（3×3・2×2）と 品物カード", d:"A4いっぱいの たなと、切りとって 使う 品物カード18まい（＋白紙カード）。2人組で「1人が 置く → 布や 紙で かくす → もう1人が もどす」。"},
@@ -4765,7 +4780,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -9356,6 +9371,229 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="tenbin") renderModes(); };
   }
 
+  /* ---------- 脳くんの おひさま とけい（太陽と かげ・方位） ----------
+     日本（北半球）の だいたいの きまり：おひさまは 東から のぼり、昼は 南、西に しずむ。かげは おひさまの はんたいがわ。
+     4つの モード（かげは どっち？／なんじごろ？／くるっと 方位／あたまで 1日）× Lv1〜3。
+     まちがえたら にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（oh-）。
+     問題・絵・文は すべて この アプリの ための オリジナル。下の OH-DATA は プリント（docs_src/gen_ohisama.js）でも つかう */
+  /*OH-DATA-BEGIN*/
+  var OH_D8 = ["北","北東","東","南東","南","南西","西","北西"];
+  var OH_YOMI = {"北":"きた","北東":"ほくとう","東":"ひがし","南東":"なんとう","南":"みなみ","南西":"なんせい","西":"にし","北西":"ほくせい"};
+  // 時こく：おひさまの 方位（OH_D8 の 番号）と かげの 長さ（1 みじかい 〜 3 長い）
+  var OH_T = [
+    {w:"朝",     t:"7時ごろ",  h:7,  s:2, len:3},
+    {w:"朝",     t:"9時ごろ",  h:9,  s:3, len:2},
+    {w:"昼",     t:"12時ごろ", h:12, s:4, len:1},
+    {w:"昼すぎ", t:"15時ごろ", h:15, s:5, len:2},
+    {w:"夕方",   t:"17時ごろ", h:17, s:6, len:3}];
+  var OH_REL = ["前","右","うしろ","左"];
+  var OH_OBJ = [["tree","公園の 木"],["pole","校庭の はたの ぼう"],["tree","にわの 木"],["pole","せんたく物を ほす ぼう"],["tree","川原の 木"],["pole","バス停の かんばん"]];
+  function ohOpp(d){ return (d+4)%8; }
+  function ohLenWord(n){ return n>=3 ? "長く" : n<=1 ? "みじかく" : ""; }
+  /* 上から 見た 地図（北が 上）。o = {sun, sunLbl, shadow, len, ghost, ghostLen, obj, face, hands, label, w} */
+  function ohScene(o){
+    var C = 150, R = 80, P = function(d, r){ var a = d*Math.PI/4; return [C + Math.sin(a)*r, C - Math.cos(a)*r]; };
+    var g = '<circle cx="'+C+'" cy="'+C+'" r="'+(R+2)+'" fill="#dcedc8" stroke="#9ccc65" stroke-width="2"/>'
+      + '<circle cx="'+C+'" cy="'+C+'" r="'+(R*0.55)+'" fill="none" stroke="#c5e1a5" stroke-width="1.2" stroke-dasharray="3 4"/>';
+    for (var d=0; d<8; d++){ var e1 = P(d, R-8), e2 = P(d, R+2); g += '<path d="M'+e1[0].toFixed(1)+' '+e1[1].toFixed(1)+' L'+e2[0].toFixed(1)+' '+e2[1].toFixed(1)+'" stroke="#9ccc65" stroke-width="'+(d%2?1.2:2.2)+'"/>'; }
+    // 方位の 文字（北・東・南・西 は 大きく）
+    for (var k=0; k<8; k++){ var q = P(k, k%2 ? 132 : 128), big = k%2===0, nm = OH_D8[k];
+      if (!big && !o.d8) continue;
+      g += '<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+(big?6:4)).toFixed(1)+'" text-anchor="middle" font-size="'+(big?19:12)+'" font-weight="800" fill="'+(k===0?"#c62828":"#4a3a48")+'" font-family="sans-serif">'+nm+'</text>';
+      if (big) g += '<text x="'+q[0].toFixed(1)+'" y="'+(q[1]+18).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#7a6a74" font-family="sans-serif">'+OH_YOMI[nm]+'</text>'; }
+    var shadow = function(d, len, op){ var L = 16 + len*20, a = d*Math.PI/4, ux = Math.sin(a), uy = -Math.cos(a), px = -uy, py = ux, w = 7;
+      var tip = [C+ux*L, C+uy*L];
+      return '<path d="M'+(C+px*w).toFixed(1)+' '+(C+py*w).toFixed(1)+' L'+(tip[0]+px*w*0.6).toFixed(1)+' '+(tip[1]+py*w*0.6).toFixed(1)+' Q'+(tip[0]+ux*6).toFixed(1)+' '+(tip[1]+uy*6).toFixed(1)+' '+(tip[0]-px*w*0.6).toFixed(1)+' '+(tip[1]-py*w*0.6).toFixed(1)+' L'+(C-px*w).toFixed(1)+' '+(C-py*w).toFixed(1)+' Z" fill="#546e7a" opacity="'+op+'"/>'; };
+    if (o.ghost!=null) g += shadow(o.ghost, o.ghostLen||2, .22);
+    if (o.shadow!=null) g += shadow(o.shadow, o.len||2, .6);
+    // まん中の もの
+    if (o.obj==="nou"){
+      var f = o.face||0, fa = f*Math.PI/4, fx = Math.sin(fa), fy = -Math.cos(fa), rx = Math.sin(fa+Math.PI/2), ry = -Math.cos(fa+Math.PI/2);
+      g += '<path d="M'+(C+fx*30).toFixed(1)+' '+(C+fy*30).toFixed(1)+' L'+(C+fx*17+rx*8).toFixed(1)+' '+(C+fy*17+ry*8).toFixed(1)+' L'+(C+fx*17-rx*8).toFixed(1)+' '+(C+fy*17-ry*8).toFixed(1)+' Z" fill="#e2668f"/>';
+      g += '<circle cx="'+(C+rx*19).toFixed(1)+'" cy="'+(C+ry*19).toFixed(1)+'" r="6" fill="#ffd0df" stroke="#e2668f" stroke-width="2"/><circle cx="'+(C-rx*19).toFixed(1)+'" cy="'+(C-ry*19).toFixed(1)+'" r="6" fill="#ffd0df" stroke="#e2668f" stroke-width="2"/>';
+      g += '<circle cx="'+C+'" cy="'+C+'" r="15" fill="#ffb0cb" stroke="#e2668f" stroke-width="2.4"/>';
+      g += '<circle cx="'+(C+fx*6+rx*5).toFixed(1)+'" cy="'+(C+fy*6+ry*5).toFixed(1)+'" r="2" fill="#4a3a48"/><circle cx="'+(C+fx*6-rx*5).toFixed(1)+'" cy="'+(C+fy*6-ry*5).toFixed(1)+'" r="2" fill="#4a3a48"/>';
+      g += '<text x="'+(C+fx*40).toFixed(1)+'" y="'+(C+fy*40+4).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#c2185b" font-family="sans-serif">まえ</text>';
+      if (o.hands){ g += '<text x="'+(C+rx*34).toFixed(1)+'" y="'+(C+ry*34+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#1565c0" font-family="sans-serif">右</text><text x="'+(C-rx*34).toFixed(1)+'" y="'+(C-ry*34+5).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#ef6c00" font-family="sans-serif">左</text>'; }
+    } else if (o.obj==="pole"){
+      g += '<circle cx="'+C+'" cy="'+C+'" r="6" fill="#bcaaa4" stroke="#6d4c41" stroke-width="2"/><path d="M'+C+' '+C+' l2 -16 l12 4 l-11 4" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4" stroke-linejoin="round"/>';
+    } else {
+      g += '<circle cx="'+C+'" cy="'+C+'" r="14" fill="#81c784" stroke="#2e7d32" stroke-width="2" opacity=".92"/><circle cx="'+(C-4)+'" cy="'+(C-4)+'" r="5" fill="#a5d6a7"/><circle cx="'+C+'" cy="'+C+'" r="3.5" fill="#6d4c41"/>';
+    }
+    if (o.sun!=null){ var sp = P(o.sun, 98), rays = "";
+      for (var r=0; r<8; r++){ var ra = r*Math.PI/4; rays += 'M'+(sp[0]+Math.cos(ra)*13).toFixed(1)+' '+(sp[1]+Math.sin(ra)*13).toFixed(1)+' L'+(sp[0]+Math.cos(ra)*17).toFixed(1)+' '+(sp[1]+Math.sin(ra)*17).toFixed(1)+' '; }
+      g += '<path d="'+rays+'" stroke="#f9a825" stroke-width="2.6" stroke-linecap="round"/><circle cx="'+sp[0].toFixed(1)+'" cy="'+sp[1].toFixed(1)+'" r="10" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>';
+      if (o.sunLbl) g += '<text x="'+sp[0].toFixed(1)+'" y="'+(sp[1]+4).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="800" fill="#6d4c00" font-family="sans-serif">'+o.sunLbl+'</text>'; }
+    if (o.label) g += '<text x="10" y="20" font-size="14" font-weight="800" fill="#c2185b" font-family="sans-serif">'+o.label+'</text>';
+    return '<svg viewBox="0 0 300 300" width="'+(o.w||280)+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>';
+  }
+  /* きせつ：横から 見た 昼の かげ（夏は みじかい・冬は 長い） */
+  function ohSeasonSVG(season, mark, w){
+    var hi = season==="夏", sx = hi ? 112 : 168, sy = hi ? 18 : 62, L = hi ? 18 : 74;
+    var g = '<rect width="200" height="130" rx="10" fill="#e3f2fd"/><rect y="104" width="200" height="26" fill="#c5e1a5"/>'
+      + '<path d="M'+sx+' '+sy+' L60 66" stroke="#ffe082" stroke-width="2" stroke-dasharray="4 4"/>'
+      + '<ellipse cx="'+(60-L/2)+'" cy="106" rx="'+(L/2+3)+'" ry="4" fill="#546e7a" opacity=".55"/>'
+      + '<path d="M60 106 V66" stroke="#6d4c41" stroke-width="4" stroke-linecap="round"/><path d="M60 68 l14 5 l-14 5" fill="#ffd54f" stroke="#6d4c41" stroke-width="1.4"/>'
+      + '<circle cx="'+sx+'" cy="'+sy+'" r="11" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>'
+      + '<text x="10" y="22" font-size="17" font-weight="800" fill="#c2185b" font-family="sans-serif">'+mark+'</text>'
+      + '<text x="190" y="124" text-anchor="end" font-size="10" fill="#4a3a48" font-family="sans-serif">←北　　南→</text>';
+    return '<svg viewBox="0 0 200 130" width="'+(w||170)+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>';
+  }
+  /* 問題を つくる。R は 0〜1 の 乱数を かえす 関数。かえすのは
+     {m, key, say, sc（地図の せってい）, sc2（くらべる 絵）, ask:"dir"|"rel"|"pick", opts, ans, tip, after（こたえの 地図）} */
+  function ohMake(m, lv, R){
+    var pk = function(a){ return a[Math.floor(R()*a.length)]; };
+    var ob = pk(OH_OBJ), T3 = [OH_T[0], OH_T[2], OH_T[4]];
+    var D4 = [0,2,4,6], D8 = [0,1,2,3,4,5,6,7], nm = function(d){ return OH_D8[d]; };
+    var q = {m:m, lv:lv};
+    if (m==="A"){ // かげは どっち？
+      var T = lv===1 ? pk([OH_T[0], OH_T[4]]) : lv===2 ? pk(T3) : pk(OH_T), rev = lv>=2 && R()<0.35;
+      var tl = lv===3 ? T.t : T.w;
+      q.ask = "dir"; q.opts = lv===1 ? [T.s, ohOpp(T.s)].sort() : lv===2 ? D4 : D8;
+      if (!rev){ q.key = "A"+T.s; q.say = tl+"です。おひさまは "+nm(T.s)+"の 空に あります。"+ob[1]+"の かげは、どっちに のびる？";
+        q.sc = {sun:T.s, sunLbl:"", obj:ob[0], d8:lv===3}; q.ans = ohOpp(T.s);
+        q.tip = "かげは おひさまの はんたいがわに できるよ。おひさまが "+nm(T.s)+" → かげは "+nm(ohOpp(T.s))+"。"; }
+      else { q.key = "Ar"+T.s; q.say = ob[1]+"の かげが "+nm(ohOpp(T.s))+"に のびて います。おひさまは どっちの 空に ある？";
+        q.sc = {shadow:ohOpp(T.s), len:T.len, obj:ob[0], d8:lv===3}; q.ans = T.s;
+        q.tip = "おひさまは かげの はんたいがわ。かげが "+nm(ohOpp(T.s))+" → おひさまは "+nm(T.s)+"（"+tl+"）。"; }
+      q.after = {sun:T.s, shadow:ohOpp(T.s), len:T.len, obj:ob[0], d8:lv===3};
+    }
+    if (m==="B"){ // なんじごろ？
+      if (lv===3 && R()<0.34){ // きせつ
+        var want = pk(["夏","冬"]), first = pk(["夏","冬"]), other = first==="夏" ? "冬" : "夏";
+        q.key = "Bs"+want+first; q.ask = "pick"; q.opts = ["ア","イ"]; q.ans = want===first ? "ア" : "イ";
+        q.say = "どちらも 昼の 12時ごろの はたの ぼうと かげです。"+want+"の 昼は どっち？";
+        q.sc2 = [[first,"ア"],[other,"イ"]];
+        q.tip = "夏の 昼は おひさまが 高いので かげが みじかい。冬は おひさまが ひくいので かげが 長く なるよ。";
+      } else {
+        var Tb = lv===1 ? pk([OH_T[0], OH_T[4]]) : lv===2 ? pk(T3) : pk(OH_T);
+        q.key = "B"+Tb.s; q.ask = "pick";
+        q.opts = lv===1 ? ["朝","夕方"] : lv===2 ? ["朝","昼","夕方"] : OH_T.map(function(x){ return x.t; });
+        q.ans = lv===3 ? Tb.t : Tb.w;
+        var lw = ohLenWord(Tb.len);
+        q.say = ob[1]+"の かげが "+nm(ohOpp(Tb.s))+"に "+(lw ? lw+" " : "")+"のびて います。なんじごろ？";
+        q.sc = {shadow:ohOpp(Tb.s), len:Tb.len, obj:ob[0], d8:lv===3};
+        q.tip = "かげが "+nm(ohOpp(Tb.s))+" → おひさまは はんたいの "+nm(Tb.s)+"。おひさまが "+nm(Tb.s)+"に あるのは "+(lv===3?Tb.t:Tb.w)+"。朝は 東・昼は 南・夕方は 西。";
+        q.after = {sun:Tb.s, shadow:ohOpp(Tb.s), len:Tb.len, obj:ob[0], d8:lv===3};
+      }
+    }
+    if (m==="C"){ // くるっと 方位
+      var f = lv===1 ? 0 : pk(D4), Tc = lv===1 ? pk([OH_T[0], OH_T[4]]) : pk(T3), sh = lv===3 && R()<0.5;
+      var tgt = sh ? ohOpp(Tc.s) : Tc.s, rel = ((tgt - f + 8) % 8) / 2;
+      q.key = "C"+f+Tc.s+(sh?"k":""); q.ask = "rel"; q.opts = lv===1 ? [1,3] : [0,1,2,3]; q.ans = rel;
+      q.say = "脳くんは "+nm(f)+"を むいて 立って います。"+(sh ? Tc.w+"です。" : "")+(sh ? "脳くんの かげは、脳くんの どっちに できる？" : (lv===3 ? Tc.w+"の おひさまは" : "おひさまは")+"、脳くんの どっち？");
+      q.sc = {face:f, obj:"nou", sun: lv===3 ? null : Tc.s};
+      var fr = "前が "+nm(f)+"、右が "+nm((f+2)%8)+"、うしろが "+nm((f+4)%8)+"、左が "+nm((f+6)%8)+"。";
+      q.tip = "脳くんは "+nm(f)+"むき。"+fr+(sh ? "おひさま（"+nm(Tc.s)+"）の はんたいの "+nm(tgt)+"に かげが できる → "+OH_REL[rel]+"。" : "おひさまは "+nm(Tc.s)+" → "+OH_REL[rel]+"。");
+      q.after = {face:f, obj:"nou", sun:Tc.s, shadow: sh ? tgt : null, len:Tc.len, hands:true};
+    }
+    if (m==="D"){ // あたまで 1日
+      var a, b, s1;
+      if (lv===1){ a = pk([OH_T[0], OH_T[4]]); b = a===OH_T[0] ? OH_T[4] : OH_T[0];
+        q.say = a.w+"、"+ob[1]+"の かげは "+nm(ohOpp(a.s))+"に のびて いたよ。"+b.w+"に なると、かげは どっち？";
+        q.opts = [2,6]; }
+      else if (lv===2){ a = pk(T3); do { b = pk(T3); } while (b===a);
+        q.say = ob[1]+"の かげが "+nm(ohOpp(a.s))+"に "+(ohLenWord(a.len)?ohLenWord(a.len)+" ":"")+"のびて います。"+b.w+"に なると、かげは どっち？";
+        q.opts = D4; }
+      else { var i = Math.floor(R()*4), j = i + 1 + Math.floor(R()*(4-i)); a = OH_T[i]; b = OH_T[j];
+        q.say = ob[1]+"の かげが "+nm(ohOpp(a.s))+"に "+(ohLenWord(a.len)?ohLenWord(a.len)+" ":"")+"のびて います。"+(b.h-a.h)+"時間 たつと、かげは どっち？";
+        q.opts = D8; }
+      q.key = "D"+a.s+b.s; q.ask = "dir"; q.ans = ohOpp(b.s);
+      q.sc = {shadow:ohOpp(a.s), len:a.len, obj:ob[0], d8:lv===3};
+      q.tip = (lv===1 ? a.w+"の おひさまは "+nm(a.s)+"。" : "かげが "+nm(ohOpp(a.s))+" → おひさまは "+nm(a.s)+"（"+(lv===3?a.t:a.w)+"）。")
+        + (lv===3 ? b.h-a.h+"時間 たつと "+b.t+"、" : b.w+"は ")+"おひさまは "+nm(b.s)+" → かげは "+nm(ohOpp(b.s))+"。";
+      q.after = {sun:b.s, shadow:ohOpp(b.s), len:b.len, ghost:ohOpp(a.s), ghostLen:a.len, obj:ob[0], d8:lv===3};
+    }
+    return q;
+  }
+  /*OH-DATA-END*/
+  var OH_MODES = [
+    ["A","かげは どっち？","おひさまの いちから かげの 向きを 当てる（反対に、かげから おひさまも）"],
+    ["B","なんじごろ？","かげの 向きと 長さから 朝・昼・夕方を 当てる（Lv3 は 時こくと きせつ）"],
+    ["C","くるっと 方位","脳くんの 向きが かわる。おひさまは 脳くんの 前・うしろ・右・左の どこ？"],
+    ["D","あたまで 1日","かげから 時こくを 考えて、時間を 頭の中で 進める"]];
+  var OH_LVN = ["","2つから","4方位","8方位"];
+  var oh = null;
+  function ohOpt(){ const o = loadEx().ohOpt || {}; return {hands: o.hands!==false, auto: !!o.auto}; }
+  function ohMenuHTML(){
+    const ex = loadEx(), best = ex.ohBest || {}, o = ohOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-oho="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("oh-")}<div class="qzset"><b>${icon("ohisama",26)} 脳くんの おひさま とけい</b><p class="qznote">おひさまは <span style="font-weight:800;color:#c2185b">東</span>から のぼって、昼は <span style="font-weight:800;color:#c2185b">南</span>の 空で いちばん 高く なり、<span style="font-weight:800;color:#c2185b">西</span>に しずみます。かげは いつも おひさまの <span style="font-weight:800;color:#c2185b">はんたいがわ</span>。地図は 北が 上です。1セット 8問・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p></div>
+      ${OH_MODES.map(([m,t,d])=>`<div class="qzset"><b>${t}</b><p class="qznote">${d}</p><div class="qzsteps ohlv">${[1,2,3].map(l=>`<button data-ohl="${m}${l}">Lv${l}<small>${m==="B"?["","朝か 夕方","朝・昼・夕方","時こく・きせつ"][l]:m==="C"?["","右か 左","前・うしろ・右・左","おひさまを 見ないで"][l]:OH_LVN[l]}</small>${best[m+l]?`<small>ベスト ${best[m+l]}</small>`:""}${msBadge("oh-"+m+l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>右・左の しるし（くるっと 方位）</span>${seg("hands",[[true,"出す"],[false,"出さない"]])}</div>
+      <div class="tnopt"><span>問題を 読み上げる</span>${seg("auto",[[false,"ボタンで"],[true,"じどうで"]])}</div>
+      <p class="qznote">「くるっと 方位」は、はじめは 脳くんと 同じ 向きに 立って、からだを まわして 答えて かまいません。なれたら しるしを 出さずに、頭の中だけで。<br>日本（北半球）の だいたいの きまりで 出題します（夏の 朝日は 少し 北よりから のぼる などの こまかい ちがいは あつかいません）。</p></div></div>`;
+  }
+  function bindOhMenu(root){
+    root.querySelectorAll("[data-ohl]").forEach(b=>b.onclick=()=>ohStart(b.dataset.ohl[0], +b.dataset.ohl[1]));
+    root.querySelectorAll("[data-oho]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.oho.split(":"); const ex = loadEx();
+      ex.ohOpt = Object.assign({}, ex.ohOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = ohMenuHTML(); bindOhMenu(root); });
+  }
+  function ohClear(){ if (!oh) return; oh.gen = (oh.gen||0)+1; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function ohStart(m, lv){
+    if (oh) ohClear();
+    oh = Object.assign({m, lv, round:0, ok:0, base:8, rounds:8, gen:0, keys:[]}, ohOpt());
+    openQuizShell(`☀️ おひさま とけい　${OH_MODES.find(x=>x[0]===m)[1]}　Lv${lv}`);
+    ohRound();
+  }
+  function ohRound(){
+    ohClear(); let q;
+    for (let i=0;i<30;i++){ q = ohMake(oh.m, oh.lv, Math.random); if (oh.keys.slice(-2).indexOf(q.key)<0) break; }
+    oh.q = q; oh.keys.push(q.key); oh.miss = false; oh.done = false; oh.hint = false;
+    ohDraw(); if (oh.auto) speak(q.say.replace(/脳くん/g,"のうくん"));
+  }
+  function ohHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="ohSay">${say}</div>
+      <div class="mmprog">${oh.round+1} / ${oh.rounds}　｜　せいかい ${oh.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function ohPic(sc){ return `<div class="ohscene">${ohScene(Object.assign({}, sc, sc.obj==="nou" ? {hands: sc.hands || oh.hands} : {}, {w:280}))}</div>`; }
+  function ohAnsHTML(q, res){
+    const cls = v => res ? (v===q.ans ? "ok" : v===res.v ? "ng" : "") : "";
+    if (q.ask==="pick") return `<div class="ohpick">${q.opts.map(v=>`<button data-ohv="${v}" class="${cls(v)}">${v}</button>`).join("")}</div>`;
+    if (q.ask==="rel"){ const cell = r => q.opts.indexOf(r)<0 ? `<span></span>` : `<button data-ohv="${r}" class="${cls(r)}">${OH_REL[r]}</button>`;
+      return `<div class="ohgrid rel"><span></span>${cell(0)}<span></span>${cell(3)}<span class="ohc">${icon("ohisama",30)}</span>${cell(1)}<span></span>${cell(2)}<span></span></div>`; }
+    const lay = [7,0,1,6,-1,2,5,4,3];
+    return `<div class="ohgrid">${lay.map(d=>d<0 ? `<span class="ohc">🧭</span>` : q.opts.indexOf(d)<0 ? `<span></span>` : `<button data-ohv="${d}" class="${cls(d)}">${OH_D8[d]}<small>${OH_YOMI[OH_D8[d]]}</small></button>`).join("")}</div>`;
+  }
+  function ohVis(q){ return q.sc2 ? `<div class="ohseason">${q.sc2.map(([s,mk])=>ohSeasonSVG(s, mk, 160)).join("")}</div>` : ohPic(q.sc); }
+  function ohDraw(){
+    const q = oh.q;
+    $("qzBody").innerHTML = ohHead(oh.hint ? "💡 "+q.tip.split("。")[0]+"。" : "よく 見て 考えよう") + ohVis(q)
+      + `<div class="ohask">${q.say}</div>${ohAnsHTML(q)}<div class="tnact"><button id="ohSpeak">🔊 読む</button><button id="ohHint">💡 ヒント</button></div>`;
+    const B = $("qzBody");
+    B.querySelectorAll("[data-ohv]").forEach(b=>b.onclick=()=>{ const v = b.dataset.ohv; ohCheck(q.ask==="pick" ? v : +v); });
+    $("ohSpeak").onclick = ()=>speak(q.say.replace(/脳くん/g,"のうくん"));
+    $("ohHint").onclick = ()=>{ oh.hint = true; $("ohSay").textContent = q.m==="C" ? "💡 脳くんと 同じ 向きに 立って、からだを まわして みよう" : "💡 かげは おひさまの はんたいがわ。朝は 東・昼は 南・夕方は 西"; };
+  }
+  function ohCheck(v){
+    if (oh.done) return; oh.done = true;
+    const q = oh.q, good = v===q.ans;
+    oh.miss = !good; if (good && !oh.review) oh.ok++;
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    const ansTxt = q.ask==="pick" ? q.ans : q.ask==="rel" ? OH_REL[q.ans] : OH_D8[q.ans];
+    $("qzBody").innerHTML = ohHead(good ? "せいかい！ "+ansTxt+"。" : `おしい！ こたえは ${ansTxt}`, good?"dance":"happy")
+      + (q.sc2 ? ohVis(q) : ohPic(Object.assign({}, q.after, {hands:true})))
+      + `<div class="ohask">${q.say}</div>${ohAnsHTML(q, {v})}<p class="tntip">💡 ${q.tip}</p>
+      <div class="row" style="justify-content:center"><button class="primary big" id="ohNext">${rvLabel(oh)}</button></div>`;
+    $("qzBody").querySelectorAll("[data-ohv]").forEach(b=>b.disabled = true);
+    if (good) confetti();
+    $("ohNext").onclick = ()=>{ if (rvAdvance(oh)) return ohEnd(); ohRound(); };
+  }
+  function ohEnd(){
+    ohClear(); const ex = loadEx(); ex.ohBest = ex.ohBest || {}; const k = oh.m+oh.lv, sc = `${oh.ok}/${oh.base}`;
+    if (!ex.ohBest[k] || oh.ok > +ex.ohBest[k].split("/")[0]) ex.ohBest[k] = sc; saveEx(ex);
+    const perfect = oh.ok===oh.base, m = oh.m, lv = oh.lv;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${oh.base}問中 <b>${oh.ok}</b>問 一度でせいかい</p>${msEndHTML("oh-"+k, oh.ok>=oh.base-1, oh.rounds, oh.fixes)}
+      <p class="qznote">外でも：晴れた 日に、ぼうや じぶんの かげを 朝・昼・夕方に 見てみよう。かげの 向きと 長さが かわるのを たしかめられるよ（おひさまを 直接 見ないでね）。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="ohAgain">🔁 にた問題で もう1セット</button>${lv<3?`<button id="ohUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("ohAgain").onclick = ()=>ohStart(m, lv); if ($("ohUp")) $("ohUp").onclick = ()=>ohStart(m, lv+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="ohisama") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -10822,6 +11060,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"genso",   f:"chishiki", g:"理科", name:"元素・周期表", sub:"元素記号と なかま・構造式", t:"ko", print:"genso", app:"gensoQ", ms:["qz-genso"]},
     {id:"koyomi",  f:"chishiki", g:"生活", name:"脳くんの こよみ車", sub:"旬・行事・天気を 季節の わっかに", t:"eko", print:"koyomiP", app:"koyomiQ", ms:["ky-"]},
     {id:"moto",    f:"chishiki", g:"生活", name:"脳くんと もとを たどろう", sub:"とうふは だいず、パンは こむぎ。できるまでを さかのぼる", t:"eko", print:"motoP", app:"moto", ms:["mt-"]},
+    {id:"ohisama", f:"chishiki", g:"理科", name:"脳くんの おひさま とけい", tag:"1〜6年・大人", sub:"おひさまの いちから かげの 向きや 時こくを 当てる・脳くんの 向きを 頭で まわす", t:"ko", print:"ohisamaP", app:"ohisama", ms:["oh-"]},
     {id:"naka",    f:"kangae", name:"どれが なかまはずれ？", sub:"4つとも 正解に できる。理由を 言って「だけ」を たしかめる", t:"eko", print:"nakaP", app:"naka", ms:["nk-"]},
     {id:"vsai",    f:"kangae", name:"脳くんと 対戦", sub:"ことば・偉人・元素で 勝負", t:"ko", app:"vsai"},
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
@@ -10878,6 +11117,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     tenki:"てんき 天気 天気記号 てんききごう 雨 晴れ 理科",
     seiza:"せいざ 星座 星 ほし 理科",
     moto:"もと たどる たどろう もとをたどろう どこから どこからきたの げんりょう 原料 ざいりょう 材料 こうてい 工程 できるまで しょくいく 食育 だいず 大豆 こむぎ 小麦 おこめ お米 いね 稲 ぎゅうにゅう 牛乳 とうふ 豆腐 みそ 味噌 パン うどん バター チーズ セーター かみ 紙 さかのぼり さかのぼる ぎゃくじゅん 逆順 かいそう 回想 むかしばなし むかし話 くらし 生活",
+    ohisama:"おひさま たいよう 太陽 おひさまとけい かげ 影 ひかげ 日かげ ひなた 日なた ほうい 方位 ほういじしん 方位磁針 ひどけい 日時計 ひがし 東 にし 西 みなみ 南 きた 北 はっぽう 八方位 みぎ 右 ひだり 左 まえ うしろ じこく 時こく 時刻 あさ 朝 ひる 昼 ゆうがた 夕方 きせつ 季節 なつ 夏 ふゆ 冬 りか 理科 ちず 地図 くうかん 空間 めんたるろーてーしょん メンタルローテーション 高齢者 特別支援",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科 こうぞうしき 構造式 ぶんし 分子 ぶんししき 分子式 ぞく 族 げんしか 原子価 いおん イオン たげんしいおん 多原子イオン げんそずかん 元素ずかん げんそかーど 元素カード けつごう 結合 げんし 原子 みず 水 にさんかたんそ 二酸化炭素 めたん メタン あんもにあ アンモニア",
     oekaki:"おえかき お絵かき え 絵 きいて 聞いて ますめ マス目 ばしょ 場所 いち 位置 みぎ 右 ひだり 左 うえ 上 した 下 まんなか 真ん中 となり あいだ 間 ななめ 斜め じゅんばん 順番 まえに あとで しじ 指示 ききとり 聞き取り ちゅうい 注意 わーきんぐめもり ワーキングメモリ ピクチャーディクテーション バリアゲーム ふたりで 2人",
@@ -11011,6 +11251,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="moto"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mtMenuHTML(); bindMotoMenu($("docList")); } else
+    if (c.quiz==="ohisama"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ohMenuHTML(); bindOhMenu($("docList")); } else
     if (c.quiz==="monosashi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = msMenuHTML(); bindMonosashiMenu($("docList")); } else
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="onoma"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = onMenuHTML(); bindOnMenu($("docList")); } else
