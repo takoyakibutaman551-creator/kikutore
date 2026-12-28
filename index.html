@@ -546,6 +546,11 @@
   .oecmp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.oecmp>div{text-align:center}.oecmp b{font-size:14px}.oek{border-bottom:3px dashed #fb8c00}
   .ikph{margin:8px auto 0;max-width:340px;border:3px solid #ddd;border-radius:14px;padding:8px;font-size:26px;font-weight:800;color:#5a4a42;transition:background .3s}.ikph b{margin-right:8px}.ikph span{display:inline-block;width:34px;height:34px;line-height:34px;margin:0 2px;border-radius:50%;background:#fff;color:#bbb;font-size:18px}.ikph span.on{background:#5a4a42;color:#fff}
   .ikpop{animation:ikpop .35s ease-out}@keyframes ikpop{from{opacity:0}to{opacity:1}}
+  .mcear{text-align:center;margin:8px auto}.mcbig{font-size:64px;display:inline-block;animation:ikpop .4s ease-out}.mcround{font-size:26px;font-weight:800;color:#c2185b}.mcdots{display:flex;gap:8px;justify-content:center;margin-top:6px}.mcdots i{width:14px;height:14px;border-radius:50%;background:#e0d6c8}.mcdots i.on{background:#e2668f}
+  .mcsub{max-width:420px;margin:8px auto;padding:10px 14px;border-radius:12px;background:#fffdf5;border:2px dashed #e0d6c8;font-size:20px;font-weight:700;color:#5a4a42;text-align:center;min-height:30px}
+  .mcopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:440px;margin:10px auto}.mcopt{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:700;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid #e0d6c8;color:#5a4a42;min-width:120px;justify-content:center}.mcopt:active{transform:scale(.96)}.mcopt.mcnum{min-width:84px;font-size:26px}.mcopt.mcnone{flex-basis:100%;max-width:300px;background:#f5f5f5}
+  .mcpic{font-size:24px;line-height:1}.mccol{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #9e9e9e}
+  .mctxt{max-width:460px;margin:8px auto;background:#fffdf5;border-radius:12px;padding:6px 12px;font-size:17px;line-height:1.7;color:#5a4a42}.mctxt p{margin:4px 0}.mctxt p>b:first-child{display:block;color:#c2185b;font-size:13px;line-height:1.3}.mcchg{background:#fff3c4;color:#e65100;border-bottom:3px solid #fb8c00;padding:0 2px}.mcok{color:#2e7d32;border-bottom:3px solid #43a047}
   .hzkey{display:flex;gap:10px;justify-content:center;margin:6px 0}.hzrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto;max-width:420px}.hzrow.w4{display:grid;grid-template-columns:repeat(4,auto);justify-content:center}.hzb{display:flex;flex-direction:column;align-items:center;transition:transform .12s}.hzb.on{transform:scale(1.18)}.hzb small{font-size:12px;color:#999;font-weight:700}.hzb small.t{color:#e2668f;font-size:14px}
   .hzstage{min-height:90px;display:flex;align-items:center;justify-content:center}.hzword{text-align:center;font-size:30px;font-weight:800;color:#5a4a42;min-height:44px}
   .hzslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}.hzslot{width:60px;height:60px;border:2px dashed #b0bec5;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;color:#90a4ae}.hzslot i{font-style:normal;font-size:20px;font-weight:800}.hzslot.ok{border:2px solid #43a047;background:#e8f5e9}.hzslot.fix{border:2px solid #fb8c00;background:#fff8e1}
@@ -968,7 +973,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.59.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.60.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1236,6 +1241,7 @@ const ICONS = {
   parade: bg("#e8f5e9")+`<path d="M5 34 H43" stroke="#a5d6a7" stroke-width="3" stroke-linecap="round"/><rect x="5" y="20" width="10" height="10" rx="3" fill="#ef9a9a" ${L} stroke-width="1.6"/><rect x="18" y="20" width="10" height="10" rx="3" fill="#bcaaa4" ${L} stroke-width="1.6"/><rect x="31" y="17" width="12" height="13" rx="3" fill="#90caf9" ${L} stroke-width="1.8"/><path d="M37 17 V7 L44 9.5 L37 12" fill="#ffd54f" ${L} stroke-width="1.6"/><text x="37" y="27.5" text-anchor="middle" font-size="8" font-weight="800" fill="#4a3a48" font-family="sans-serif">?</text>`,
   onoma: bg("#fff3e0")+`<path d="M8 14 h28 a5 5 0 0 1 5 5 v12 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-12 a5 5 0 0 1 5 -5z" fill="#fff" ${L} stroke-width="1.8"/><text x="22" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#e2668f" font-family="sans-serif">きら</text><path d="M40 8 q1 3 4 4 q-3 1 -4 4 q-1 -3 -4 -4 q3 -1 4 -4z" fill="#ffc107"/>`,
   tenioha: bg("#ffeef4")+`<rect x="7" y="13" width="34" height="20" rx="5" fill="#fff" ${L} stroke-width="1.8"/><text x="15" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">ね</text><rect x="20" y="16" width="10" height="14" rx="3" fill="#ffd0e0"/><text x="25" y="28" text-anchor="middle" font-size="12" font-weight="900" fill="#d81b60" font-family="sans-serif">が</text><text x="35" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#5a4a42" font-family="sans-serif">…</text><path d="M20 39 q5 4 10 0" fill="none" stroke="#e2668f" stroke-width="2" stroke-linecap="round"/><path d="M29 37 l1.5 2.5 l-3 .5" fill="none" stroke="#e2668f" stroke-width="1.8" stroke-linecap="round"/><path d="M22 9 l3 -4 l3 4" fill="none" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>`,
+  machigai: bg("#e3f2fd")+`<path d="M8 8 h14 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-8 l-4 4 v-4 h-2 a4 4 0 0 1 -4 -4 v-6 a4 4 0 0 1 4 -4z" fill="#fff" ${L} stroke-width="1.6"/><text x="15" y="19" text-anchor="middle" font-size="8" font-weight="800" fill="#e53935" font-family="sans-serif">あか</text><path d="M26 22 h14 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-2 v4 l-4 -4 h-8 a4 4 0 0 1 -4 -4 v-6 a4 4 0 0 1 4 -4z" fill="#fff" ${L} stroke-width="1.6"/><text x="33" y="33" text-anchor="middle" font-size="8" font-weight="800" fill="#1e88e5" font-family="sans-serif">あお</text><circle cx="12" cy="36" r="6" fill="#ffb3cb" ${L} stroke-width="1.5"/>${face(12,36.5,.36)}`,
   hiza: bg("#fff3e0")+`<circle cx="12" cy="31" r="6.5" fill="#fff3e0" stroke="#fb8c00" stroke-width="2.6"/><circle cx="24" cy="31" r="6.5" fill="#ffeef4" stroke="#e2668f" stroke-width="2.6"/><circle cx="36" cy="31" r="6.5" fill="#e8f5e9" stroke="#43a047" stroke-width="2.6"/><circle cx="24" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,14.5,.45)}<path d="M33 9 l2 -3 M37 12 l3 -2 M15 9 l-2 -3 M11 12 l-3 -2" stroke="#f9a825" stroke-width="2" stroke-linecap="round"/>`,
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
@@ -4140,6 +4146,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"hizaP",   kind:"print",  icon:"hiza",    name:"脳くんの ひざぽん リズム（すわって リズム＋おぼえる）", doc:true},
     {id:"stepP",   kind:"print",  icon:"step",    name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true},
     {id:"memoriP", kind:"print",  icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true},
+    {id:"mcP",     kind:"print",  icon:"machigai", name:"脳くんの 耳で まちがいさがし（2回 聞いて くらべる）", doc:true},
     {id:"oekakiP", kind:"print",  icon:"oekaki",  name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true},
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"onomaP",  kind:"print",  icon:"onoma", name:"ようす ことば（オノマトペ）ワーク・カード", doc:true},
@@ -4195,6 +4202,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"ikiQ",    kind:"app",    icon:"iki",    name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true, quiz:"iki"},
     {id:"hizaQ",   kind:"app",    icon:"hiza",   name:"脳くんの ひざぽん リズム（すわって リズム＋おぼえる）", doc:true, quiz:"hiza"},
     {id:"stepQ",   kind:"app",    icon:"step",   name:"脳くんの ますめさんぽ（道順を おぼえて 歩く）", doc:true, quiz:"step"},
+    {id:"mcQ",     kind:"app",    icon:"machigai", name:"脳くんの 耳で まちがいさがし（2回 聞いて くらべる）", doc:true, quiz:"machigai"},
     {id:"oekaki",  kind:"app",    icon:"oekaki", name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true, quiz:"oekaki"},
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"onoma",   kind:"app",    icon:"onoma",  name:"脳くんの ようす ことば（オノマトペ）", doc:true, quiz:"onoma"},
@@ -4220,6 +4228,8 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"memoriP", f:"memori_mondai.pdf", t:"めもり あて ワーク　問題6まい", d:"0〜10・0〜100・0〜1000・ものさし（ヒントの めもり 1つ）・だいたい計算・小数と分数 を 1まいずつ。線の 上に ↓を 書き入れる。さいごに「どうやって 見当を つけた？」の らん。"},
     {cat:"memoriP", f:"memori_kotae.pdf", t:"めもり あて ワーク　こたえ", d:"正しい 場所を 赤い ▲で。ゆるす はば（このくらい ずれても 合格）を うすい 赤で しめします。"},
     {cat:"memoriP", f:"memori_seikatsu.pdf", t:"くらしの だいたい ノート（大人・高齢の 方・回復の とちゅうの 方）", d:"買いもの・時間・歩いた きょりを、先に 線の 上で 見当 → あとで 本当の 数と くらべる。金額は 書かずに 線だけで 考えても よい。"},
+    {cat:"mcP", f:"machigai_mondai.pdf", t:"耳で まちがいさがし ワーク　問題（聞く 人）・きろく用紙", d:"読む 人が 同じ お話を 2回 読みます。どこが かわった？（ことばに ○）・なにが かわった？（色・数・ばしょ・ひと・もの・じゅんばんに ○）・いくつ かわった？・いいまちがい さがし。日を あけて 4回 合格で「定着」の きろく用紙つき。"},
+    {cat:"mcP", f:"machigai_kotae.pdf", t:"耳で まちがいさがし　読み上げ台本と こたえ（読む 人）", d:"1回目・2回目の 台本（かわる ところは 太字）と こたえ。まちがえた ときの「にた問題」の 台本と、家で お話を つくる ときの コツ。"},
     {cat:"oekakiP", f:"oekaki_mondai.pdf", t:"きいて おえかき ワーク　問題（聞く 人）", d:"3×3 の ますめが 6こずつ、Lv1〜Lv4 で 24問。読む 人の 声を さいごまで 聞いてから、まる・さんかく・しかく・ほし・ハート・ばつ・ぬった まる の しるしを ますに かこう。"},
     {cat:"oekakiP", f:"oekaki_kotae.pdf", t:"きいて おえかき　読み上げ台本と こたえ（読む 人）", d:"読む 人の 台本（24問）と、こたえの ますめ。まちがえた ときの「にた問題」の 台本つき。"},
     {cat:"oekakiP", f:"oekaki_cards.pdf", t:"2人で おえかき（見本カード・大きな ますめ・絵カード）と 進め方・きろく用紙", d:"背中あわせで、1人が 見本カードを 見て 言い、もう1人が 大きな ますめに 絵カードを おく。話す 人も 聞く 人も 練習に なります。1日→3日→7日の 定着きろく用紙つき。"},
@@ -4810,7 +4820,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -9013,6 +9023,250 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="hiza") renderModes(); };
   }
 
+  /* ---------- 脳くんの 耳で まちがいさがし（同じ お話を 2回 聞いて、かわった ところを 見つける） ----------
+     脳くんが 短い お話を 2回 読む。2回目は どこか 1か所（Lv3 は 0〜2か所）が かわっている。ときどき「かわっていない」が 正解。
+     Lv1・Lv2 どこが かわった？（ことばを えらぶ）／Lv3 なにが かわった？（色・数・ばしょ・ひと・もの・じゅんばん）／Lv4 いくつ かわった？（0〜2）／
+     Lv5 脳くんの いいまちがい（1回だけ 聞いて おかしな ところ）／⭐まぜて 5分。
+     まちがえたら 同じ しゅるいの かわり方で、ちがう お話の「にた問題」（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（mc-）。
+     英語の Listening Spot the Difference・言語療法の Silly Sentences・聴覚の 変化検出の 研究を 下じきに した オリジナル */
+  /*MC-DATA-BEGIN*/
+  // かわる ところの しゅるい（キーの 1文字め）
+  const MC_TYPE = {c:"色", n:"数", p:"ばしょ", w:"ひと", m:"もの・なまえ", o:"じゅんばん"};
+  const MC_TYPES = ["c","n","p","w","m","o"];
+  // お話：s＝文（{キー} に ことばが 入る）、v＝入る ことば（3つ。o は 2つの じゅんばん）
+  const MC_STORY = [
+    {s:["あさ、{c} かさを もって {p}へ いきました。","とちゅうで {w}に あいました。","ふたりで {m}を みながら あるきました。","{n}ごろ、あめが やみました。"],
+     v:{c:["あかい","あおい","きいろい"], p:["がっこう","こうえん","としょかん"], w:["おじいさん","おばさん","ともだち"], m:["はな","そら","いけの さかな"], n:["はちじ","くじ","じゅうじ"]}},
+    {s:["{w}と スーパーへ いきました。","{m}を {n}、かごに いれました。","レジで {c} ふくろを もらいました。","かえりに {o}。"],
+     v:{w:["おかあさん","おとうさん","おねえさん"], m:["りんご","トマト","みかん"], n:["ふたつ","みっつ","よっつ"], c:["しろい","みどりの","ちゃいろの"], o:["パンやさんに よって、こうえんで やすみました","こうえんで やすんで、パンやさんに よりました"]}},
+    {s:["きょうは {w}と カレーを つくります。","{o}。","おなべは {c} おなべです。","カレーが {n} できました。"],
+     v:{w:["おばあちゃん","おにいさん","せんせい"], o:["にんじんを きって、たまねぎを きりました","たまねぎを きって、にんじんを きりました"], c:["あかい","くろい","しろい"], n:["よにんぶん","ごにんぶん","ろくにんぶん"]}},
+    {s:["{w}と いっしょに いぬの さんぽに いきました。","いぬの なまえは {m}です。","{p}で、{c} ちょうちょを みつけました。","ちょうちょは {n} いました。"],
+     v:{w:["おとうと","いもうと","おじさん"], m:["ポチ","コロ","モモ"], p:["かわの そば","はたけ","こうえん"], c:["しろい","きいろい","あおい"], n:["にひき","さんびき","ごひき"]}},
+    {s:["にちようびに {m}を あらいました。","{w}が「ありがとう」と いいました。","おれいに {c} あめを {n} もらいました。","{o}。"],
+     v:{m:["おさら","くるま","まど"], w:["おかあさん","おじいちゃん","おねえちゃん"], c:["あかい","みどりの","きいろい"], n:["ひとつ","ふたつ","みっつ"], o:["あめを たべて、おふろに はいりました","おふろに はいって、あめを たべました"]}},
+    {s:["{n}に {p}に あつまりました。","バスの なかで {w}の となりに すわりました。","やまの うえで {m}を たべました。","かえりに {c} はっぱを ひろいました。"],
+     v:{n:["しちじ","はちじ","くじ"], p:["えきの まえ","がっこう","バスのりば"], w:["せんせい","ゆきさん","けんさん"], m:["おにぎり","サンドイッチ","おいなりさん"], c:["あかい","きいろい","ちゃいろの"]}},
+    {s:["{w}と としょかんに いきました。","{m}の ほんを かりました。","かりた ほんは {n}です。","{c} かばんに いれて かえりました。"],
+     v:{w:["おばあちゃん","おねえさん","ともだち"], m:["ほし","きょうりゅう","おりょうり"], n:["にさつ","さんさつ","よんさつ"], c:["あおい","ピンクの","くろい"]}},
+    {s:["にわに {c} はなが さきました。","はなは {n} さいています。","{w}と いっしょに みずを あげました。","そのあと {p}で おちゃを のみました。"],
+     v:{c:["あかい","しろい","むらさきの"], n:["みっつ","いつつ","ななつ"], w:["おじいさん","おとうさん","いもうと"], p:["えんがわ","だいどころ","ベランダ"]}},
+    {s:["{p}から でんしゃに のりました。","でんしゃは {c} でんしゃでした。","えきを {n} すぎて おりました。","{w}が むかえに きて くれました。"],
+     v:{p:["みどりえき","あおばえき","さくらえき"], c:["きいろい","あおい","みどりの"], n:["ふたつ","みっつ","よっつ"], w:["おばさん","おじいちゃん","いとこ"]}},
+    {s:["あさ {n}に おきました。","{o}。","あさごはんは {m}でした。","{c} ぼうしを かぶって でかけました。"],
+     v:{n:["ろくじ","しちじ","はちじ"], o:["かおを あらって、ふくを きました","ふくを きて、かおを あらいました"], m:["パン","おにぎり","おかゆ"], c:["きいろい","あかい","しろい"]}},
+    {s:["{w}に てがみを かきました。","{c} びんせんに かきました。","きってを {n} はりました。","てがみは {p}に いれました。"],
+     v:{w:["おばあちゃん","せんせい","いとこ"], c:["ピンクの","みずいろの","きいろい"], n:["いちまい","にまい","さんまい"], p:["かどの ポスト","えきの ポスト","ゆうびんきょくの ポスト"]}},
+    {s:["こうえんで {w}と あそびました。","まず {m}に いきました。","ベンチの そばに {c} ねこが いました。","ねこは {n} いました。"],
+     v:{w:["いとこ","となりの こ","おにいさん"], m:["ブランコ","すべりだい","シーソー"], c:["くろい","しろい","ちゃいろの"], n:["いっぴき","にひき","さんびき"]}},
+    {s:["なつまつりに {w}と いきました。","{c} ゆかたを きました。","{o}。","{p}で はなびを みました。"],
+     v:{w:["おとうさん","おばあちゃん","ともだち"], c:["あおい","ピンクの","しろい"], o:["わたあめを かって、ヨーヨーつりを しました","ヨーヨーつりを して、わたあめを かいました"], p:["かわの そば","はしの うえ","こうえん"]}},
+    {s:["はたけで {m}を ほりました。","ぜんぶで {n} ほりました。","{w}が {c} かごを もって きて くれました。","みんなで {p}で たべました。"],
+     v:{m:["じゃがいも","さつまいも","にんじん"], n:["ななつ","やっつ","ここのつ"], w:["おじさん","おかあさん","おにいさん"], c:["あかい","みどりの","ちゃいろの"], p:["にわ","えんがわ","だいどころ"]}},
+    {s:["きょうは {w}の たんじょうびです。","{c} リボンの プレゼントを わたしました。","ケーキには {m}が のっていました。","ろうそくを {n} たてました。"],
+     v:{w:["おとうと","おじいちゃん","ともだちの ゆいさん"], c:["あかい","きいろい","あおい"], m:["いちご","メロン","もも"], n:["ごほん","ろっぽん","はっぽん"]}},
+    {s:["あさ おきると、{p}に ゆきが つもっていました。","{w}と ゆきだるまを つくりました。","ゆきだるまの はなは {m}です。","{c} てぶくろを {n} ほしました。"],
+     v:{p:["にわ","やね","みち"], w:["いもうと","おとうさん","おばあちゃん"], m:["にんじん","みかん","まつぼっくり"], c:["あかい","みどりの","しろい"], n:["ふたくみ","みくみ","よくみ"]}},
+    {s:["{w}と どうぶつえんに いきました。","はじめに {m}を みました。","{c} ふうせんを かって もらいました。","{o}。"],
+     v:{w:["おじさん","おかあさん","いとこ"], m:["ぞう","キリン","パンダ"], c:["あかい","あおい","きいろい"], o:["おべんとうを たべて、ペンギンを みました","ペンギンを みて、おべんとうを たべました"]}},
+    {s:["よる {n}に おふろに はいりました。","{c} タオルで からだを ふきました。","{o}。","{w}に「おやすみ」と いいました。"],
+     v:{n:["しちじ","はちじ","くじ"], c:["しろい","あおい","ピンクの"], o:["ほんを よんで、ストレッチを しました","ストレッチを して、ほんを よみました"], w:["おかあさん","おじいちゃん","おねえちゃん"]}},
+  ];
+  // 脳くんの いいまちがい：x[0]＝おかしい ことば、x[1]＝ふつうの ことば
+  const MC_SILLY = [
+    {s:"ねこが {x}と なきました。", x:["ワン","ニャー"]},
+    {s:"なつの あつい ひに、{x}を つくりました。", x:["ゆきだるま","かきごおり"]},
+    {s:"{x}で スープを のみました。", x:["フォーク","スプーン"]},
+    {s:"よるに なると、そらに {x}が でました。", x:["おひさま","おつきさま"]},
+    {s:"あめが ふってきたので、{x}を さしました。", x:["ぼうし","かさ"]},
+    {s:"さかなが {x} およいでいます。", x:["そらで","いけで"]},
+    {s:"てぶくろを {x}に はめました。", x:["あし","て"]},
+    {s:"あさ おきて、「{x}」と いいました。", x:["おやすみ","おはよう"]},
+    {s:"{x}を はいて、さんぽに いきました。", x:["てぶくろ","くつ"]},
+    {s:"{x}で じかんを みました。", x:["れいぞうこ","とけい"]},
+    {s:"ぞうは とても {x} どうぶつです。", x:["ちいさな","おおきな"]},
+    {s:"とりが {x}を ひろげて とんでいます。", x:["しっぽ","つばさ"]},
+    {s:"おふろに はいって、からだが {x}なりました。", x:["つめたく","あたたかく"]},
+    {s:"おなかが すいたので、{x}を たべました。", x:["くつした","おにぎり"]},
+    {s:"ねむく なったので、{x}に はいりました。", x:["れいぞうこ","ふとん"]},
+    {s:"{x}で かみの けを とかしました。", x:["おはし","くし"]},
+  ];
+  const mcPick = (a, R) => a[Math.floor(R()*a.length)];
+  const mcFill = (t, val) => t.replace(/\{(\w+)\}/g, (_,k)=>val[k]);
+  // 問題を つくる。kind: where / what / count / silly。want：かわる 数（0・1・2。null＝おまかせ）。type：かわる しゅるい（にた問題）。ban：つかわない お話
+  function mcMake(kind, nS, opt, R){
+    R = R || Math.random; opt = opt || {};
+    if (kind==="silly"){
+      const pool = MC_SILLY.map((_,i)=>i).filter(i=>!(opt.ban||[]).includes(i)), si = mcPick(pool.length ? pool : MC_SILLY.map((_,i)=>i), R), it = MC_SILLY[si];
+      const odd = opt.want!=null ? opt.want>0 : R() >= .25, text = it.s.replace("{x}", it.x[odd?0:1]);
+      const chunks = text.replace(/。$/,"").split(/[ 、]/).filter(Boolean), ans = odd ? chunks.findIndex(c=>c.includes(it.x[0])) : -1;
+      return {kind, si, story:si, odd, text, chunks, ans, fixText: it.s.replace("{x}", it.x[1]), oddW: it.x[0], fixW: it.x[1], want: odd?1:0};
+    }
+    for (let tr=0; tr<200; tr++){
+      const pool = MC_STORY.map((_,i)=>i).filter(i=>!(opt.ban||[]).includes(i)), si = mcPick(pool, R), st = MC_STORY[si];
+      const start = nS>=st.s.length ? 0 : Math.floor(R()*(st.s.length-nS+1)), ss = st.s.slice(start, start+nS);
+      const keys = [...new Set(ss.join("").match(/\{(\w+)\}/g).map(k=>k.slice(1,-1)))];
+      const v1 = {}; keys.forEach(k=>v1[k] = mcPick(st.v[k], R));
+      let n = opt.want!=null ? opt.want : kind==="count" ? mcPick([0,1,1,2,2], R) : (R() < .2 ? 0 : 1);
+      const cand = opt.type ? keys.filter(k=>k[0]===opt.type) : keys;
+      if (n>0 && !cand.length) continue;
+      if (n>keys.length) continue;
+      const ch = []; if (n>0){ ch.push(mcPick(cand, R)); while (ch.length<n){ const k = mcPick(keys, R); if (!ch.includes(k) && k[0]!==ch[0][0]) ch.push(k); if (keys.filter(k2=>k2[0]!==ch[0][0]).length===0) break; } }
+      if (ch.length<n) continue;
+      const v2 = Object.assign({}, v1); ch.forEach(k=>{ const o = st.v[k].filter(x=>x!==v1[k]); v2[k] = mcPick(o, R); });
+      const q = {kind, si, story:si, ss, keys, v1, v2, ch, want:n, type: ch[0] ? ch[0][0] : "none"};
+      q.t1 = ss.map(s=>mcFill(s, v1)).join(""); q.t2 = ss.map(s=>mcFill(s, v2)).join("");
+      if (kind==="where"){ // えらぶ ことば：かわった ことば＋ほかの ことば（4つまで）
+        const others = keys.filter(k=>!ch.includes(k)).map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+        q.opts = ch.concat(others).slice(0,4).map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
+      return q;
+    }
+  }
+  // かわった ところに しるしを つけた 文（html）
+  function mcMark(q, which){ const val = which===2 ? q.v2 : q.v1;
+    return q.ss.map(s=>s.replace(/\{(\w+)\}/g, (_,k)=>q.ch.includes(k) ? `<b class="mcchg">${val[k]}</b>` : val[k])).join(""); }
+  const mcWordLabel = (q, k) => k[0]==="o" ? "じゅんばん" : q.v1[k];
+  /*MC-DATA-END*/
+  const MC_LV = [ // [名前, しゅるい, 文の 数, 説明]
+    ["どこが かわった？（2つの 文）","where",2,"かわった ことばを えらぶ"],
+    ["どこが かわった？（3つの 文）","where",3,"お話が 少し 長く なる"],
+    ["なにが かわった？","what",3,"色・数・ばしょ・ひと・もの・じゅんばん"],
+    ["いくつ かわった？（4つの 文）","count",4,"0こ・1こ・2こ"],
+    ["脳くんの いいまちがい","silly",1,"1回だけ 聞いて、おかしな ところ"],
+    ["きょうの ききくらべ（まぜて 5分）","mix",3,"いろいろ まぜて 5問"]];
+  const MC_MIX = [["where",3],["what",3],["silly",1],["count",4],["what",3]];
+  const MC_SPD = [["ゆっくり",.8],["ふつう",.95],["はやめ",1.1]];
+  const MC_TIPS = ["1回目は、色・数・ひと を 頭の 中で 小さく くりかえしながら 聞こう","2回目は「1回目と おなじ？」と くらべながら 聞こう",
+    "お話を 絵に して 思いうかべると、かわった ところに 気づきやすいよ","「かわっていない」ことも あるよ。じしんを もって えらぼう"];
+  // 絵の ヒント（ことば → 絵）。色は 色の まる
+  const MC_COLOR = {"あかい":"#e53935","あおい":"#1e88e5","きいろい":"#fdd835","しろい":"#ffffff","くろい":"#333333","みどりの":"#43a047","ちゃいろの":"#8d6e63","ピンクの":"#f48fb1","むらさきの":"#8e24aa","みずいろの":"#81d4fa"};
+  const MC_PIC = {"がっこう":"🏫","こうえん":"🌳","としょかん":"📚","おじいさん":"👴","おじいちゃん":"👴","おばあちゃん":"👵","おばさん":"👩","おかあさん":"👩","おとうさん":"👨","おじさん":"👨","おねえさん":"👧","おねえちゃん":"👧","おにいさん":"👦","おとうと":"👦","いもうと":"👧","ともだち":"🧒","せんせい":"🧑‍🏫","はな":"🌷","そら":"☁️","いけの さかな":"🐟","りんご":"🍎","トマト":"🍅","みかん":"🍊","いちご":"🍓","メロン":"🍈","もも":"🍑","パン":"🍞","おにぎり":"🍙","サンドイッチ":"🥪","ぞう":"🐘","キリン":"🦒","パンダ":"🐼","おさら":"🍽️","くるま":"🚗","まど":"🪟","ほし":"⭐","きょうりゅう":"🦕","にんじん":"🥕","じゃがいも":"🥔","さつまいも":"🍠","ブランコ":"🛝","すべりだい":"🛝","はたけ":"🌱","かわの そば":"🏞️","えきの まえ":"🚉","バスのりば":"🚌","ベランダ":"🏠","にわ":"🏡","やね":"🏠","みち":"🛣️","おかゆ":"🥣","まつぼっくり":"🌰"};
+  const MC_TPIC = {c:"🎨", n:"🔢", p:"📍", w:"🧑", m:"🎁", o:"🔀"};
+  var mc = null;
+  function mcOpt(){ const o = loadEx().mcOpt || {};
+    return {spd: o.spd!=null && MC_SPD[o.spd] ? o.spd : 1, gap: o.gap===4 ? 4 : 2, sub: o.sub==="always" ? "always" : "after", rep: o.rep==="free" ? "free" : "once", pic: o.pic!=null ? !!o.pic : true}; }
+  function mcMenuHTML(){
+    const ex = loadEx(), best = ex.mcBest || {}, o = mcOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-mco="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("mc-")}<div class="qzset"><b>${icon("machigai",26)} 脳くんの 耳で まちがいさがし</b><p class="qznote">脳くんが 短い お話を <span style="font-weight:800;color:#c2185b">2回</span> 読みます。2回目は どこか 1か所が かわっているよ。1回目を よく おぼえて、2回目は くらべながら 聞こう。ときどき「かわっていない」ことも あります。1セット 5問・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p>
+      <div class="qzsteps">${MC_LV.map((l,i)=>`<button data-mcl="${i}">${i===MC_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}<small>${l[3]}</small>${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge("mc-"+i)}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>読む 速さ</span>${seg("spd",MC_SPD.map((s,i)=>[i,s[0]]))}</div>
+      <div class="tnopt"><span>1回目と 2回目の あいだ</span>${seg("gap",[[2,"2びょう"],[4,"4びょう"]])}</div>
+      <div class="tnopt"><span>字まく</span>${seg("sub",[["after","こたえあわせで 見る"],["always","読む あいだ 出す"]])}</div>
+      <div class="tnopt"><span>もう一回 きく</span>${seg("rep",[["once","1問に 1回"],["free","何回でも"]])}</div>
+      <div class="tnopt"><span>絵の ヒント</span>${seg("pic",[[true,"出す"],[false,"出さない"]])}</div>
+      <div class="tnact"><button id="mcTest">🔊 ためしに 聞く</button></div>
+      <p class="qznote">はじめての 人・高齢の 方は「ゆっくり」「何回でも」から。4びょう あけると、1回目を 思いうかべる 時間が できます（むずかしく なる 人も います）。字まくを 出すと 目でも くらべられます。声が 出ない 端末では、字まくが いつも 出ます。</p></div></div>`;
+  }
+  function bindMcMenu(root){
+    root.querySelectorAll("[data-mcl]").forEach(b=>b.onclick=()=>mcStart(+b.dataset.mcl));
+    root.querySelectorAll("[data-mco]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.mco.split(":"); const ex = loadEx();
+      ex.mcOpt = Object.assign({}, ex.mcOpt, {[k]: k==="spd"||k==="gap" ? +v : k==="pic" ? v==="true" : v}); saveEx(ex); root.innerHTML = mcMenuHTML(); bindMcMenu(root); });
+    const t = root.querySelector("#mcTest"); if (t) t.onclick = ()=>speak("あさ、あかい かさを もって がっこうへ いきました。", MC_SPD[mcOpt().spd][1]);
+  }
+  function mcClear(){ if (!mc) return; mc.gen = (mc.gen||0)+1; (mc.tm||[]).forEach(clearTimeout); mc.tm = []; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function mcStart(lv){
+    if (mc) mcClear(); const o = mcOpt();
+    mc = Object.assign({lv, kind:MC_LV[lv][1], round:0, ok:0, rounds:5, gen:0, tm:[], recent:[], heard:0}, o);
+    if (!window.speechSynthesis) mc.sub = "always";
+    openQuizShell(`👂 耳で まちがいさがし　${lv===MC_LV.length-1?"⭐":"Lv"+(lv+1)}`);
+    mcRound();
+  }
+  function mcHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="mcSay">${say}</div>
+      <div class="mmprog">${mc.round+1} / ${mc.rounds}　｜　せいかい ${mc.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function mcRound(){
+    mcClear(); let kind, nS, opt = {ban: mc.recent};
+    if (mc.review && mc.q){ kind = mc.q.kind; nS = mc.q.ss ? mc.q.ss.length : 1; opt.want = mc.q.want; if (mc.q.type && mc.q.type!=="none" && kind!=="silly") opt.type = mc.q.type; opt.ban = mc.recent.concat([mc.q.story]); }
+    else if (mc.kind==="mix"){ [kind, nS] = MC_MIX[mc.round % MC_MIX.length]; }
+    else { kind = mc.kind; nS = MC_LV[mc.lv][2]; }
+    const q = mcMake(kind, nS, opt) || mcMake(kind, nS, {});
+    mc.recent = [q.story].concat(mc.recent).slice(0, kind==="silly" ? 6 : 5);
+    mc.q = q; mc.miss = false; mc.reps = 0; mc.sel = null;
+    mcListen();
+  }
+  const mcWait = ms => new Promise(r=>{ mc.tm.push(setTimeout(r, ms)); });
+  async function mcSayParts(text, g){
+    for (const part of text.split("。").filter(Boolean)){ if (!mc || mc.gen!==g) return false;
+      if (mc.sub==="always"){ const b = $("mcSub"); if (b) b.textContent = part + "。"; }
+      await speak(part+"。", MC_SPD[mc.spd][1]); await mcWait(300); }
+    return !!mc && mc.gen===g;
+  }
+  async function mcListen(again){
+    const q = mc.q, g = ++mc.gen, silly = q.kind==="silly";
+    const stage = (n, msg) => { $("qzBody").innerHTML = mcHead(msg, "normal") + `<div class="mcear"><span class="mcbig">👂</span><div class="mcround">${silly ? "1回だけ" : n===1 ? "1回目" : n===2 ? "2回目" : "…"}</div>
+      <div class="mcdots">${silly ? "" : [1,2].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</div></div>${mc.sub==="always"?`<div class="mcsub" id="mcSub">　</div>`:""}`; };
+    stage(1, silly ? "よく 聞いてね。おかしな ところが あるかな？" : "1回目。よく 聞いて おぼえてね");
+    await mcWait(again ? 300 : 700); if (!mc || mc.gen!==g) return;
+    if (silly){ if (!await mcSayParts(q.text, g)) return; return mcAsk(); }
+    if (!await mcSayParts(q.t1, g)) return;
+    stage(0, `${mc.gap}びょう まってね…`);
+    for (let s=mc.gap; s>0; s--){ const e = $("mcSay"); if (e) e.textContent = `${s}…`; await mcWait(1000); if (!mc || mc.gen!==g) return; }
+    qzTone([[988,0,.08],[1319,.12,.12]]);
+    stage(2, "2回目。くらべながら 聞こう"); await mcWait(600); if (!mc || mc.gen!==g) return;
+    if (!await mcSayParts(q.t2, g)) return;
+    mcAsk();
+  }
+  const mcPicOf = w => { if (!mc.pic) return ""; if (MC_COLOR[w]) return `<i class="mccol" style="background:${MC_COLOR[w]}"></i>`; return MC_PIC[w] ? `<span class="mcpic">${MC_PIC[w]}</span>` : ""; };
+  function mcAsk(){
+    mcClear(); const q = mc.q, canRe = mc.rep==="free" || mc.reps<1;
+    let say, btns;
+    if (q.kind==="where"){ say = "2回目で かわった ことばは どれ？（1回目の ことばで えらぼう）";
+      btns = q.opts.map(k=>`<button class="mcopt" data-mca="${k}">${mcPicOf(q.v1[k])}<span>${mcWordLabel(q, k)}</span></button>`).join(""); }
+    else if (q.kind==="what"){ say = "2回目で かわったのは どれ？";
+      btns = MC_TYPES.map(t=>`<button class="mcopt" data-mca="${t}">${mc.pic?`<span class="mcpic">${MC_TPIC[t]}</span>`:""}<span>${MC_TYPE[t]}</span></button>`).join(""); }
+    else if (q.kind==="count"){ say = "2回目で かわった ところは いくつ？";
+      btns = [0,1,2].map(n=>`<button class="mcopt mcnum" data-mca="${n}"><span>${n}こ</span></button>`).join(""); }
+    else { say = "おかしな ところは どこ？";
+      btns = q.chunks.map((c,i)=>`<button class="mcopt" data-mca="${i}"><span>${c} </span></button>`).join(""); }
+    const none = q.kind==="count" ? "" : `<button class="mcopt mcnone" data-mca="none"><span>${q.kind==="silly" ? "おかしな ところは ない" : "かわっていない"}</span></button>`;
+    $("qzBody").innerHTML = mcHead(say) + `<div class="mcopts">${btns}${none}</div><div class="tnact">${canRe?`<button id="mcRe">🔁 もう一回 きく</button>`:""}</div>`;
+    $("qzBody").querySelectorAll("[data-mca]").forEach(b=>b.onclick=()=>mcCheck(b.dataset.mca));
+    if ($("mcRe")) $("mcRe").onclick = ()=>{ mc.reps++; mcListen(true); };
+  }
+  function mcCheck(a){
+    mcClear(); const q = mc.q; let good, msg;
+    const chW = q.ch && q.ch[0], chg = k => `「${k[0]==="o" ? "じゅんばん" : q.v1[k]}」${k[0]==="o" ? "が いれかわった" : "→「" + q.v2[k] + "」"}`;
+    if (q.kind==="silly"){
+      good = q.odd ? a===String(q.ans) : a==="none";
+      msg = good ? (q.odd ? `せいかい！「${q.oddW}」は おかしいね。ほんとうは「${q.fixW}」` : "せいかい！ この 文は おかしくないね") : (q.odd ? `おしい！「${q.oddW}」が おかしかったよ。ほんとうは「${q.fixW}」だね` : "おしい！ この 文は おかしくなかったよ");
+    } else if (q.kind==="count"){
+      good = a===String(q.want);
+      msg = (good ? `せいかい！ ${q.want}こ` : `おしい！ かわった ところは ${q.want}こ`) + (q.want ? "：" + q.ch.map(chg).join("・") : "。かわっていなかったよ");
+    } else {
+      good = q.want===0 ? a==="none" : q.kind==="where" ? a===chW : a===q.type;
+      msg = q.want===0 ? (good ? "せいかい！ かわっていなかったね。よく 聞けたね" : "おしい！ こんどは かわっていなかったよ") :
+        (good ? `せいかい！ ${chg(chW)}` : `おしい！ ${chg(chW)}${q.kind==="what" ? `（${MC_TYPE[q.type]}）` : ""}`);
+    }
+    mc.miss = !good; if (good){ mc.ok++; confetti(); }
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    const txt = q.kind==="silly" ? `<div class="mctxt"><p><b>脳くん</b>　${q.odd ? q.text.replace(q.oddW, `<b class="mcchg">${q.oddW}</b>`) : q.text}</p>${q.odd?`<p><b>ほんとうは</b>　${q.fixText.replace(q.fixW, `<b class="mcok">${q.fixW}</b>`)}</p>`:""}</div>`
+      : `<div class="mctxt"><p><b>1回目</b>　${mcMark(q,1)}</p><p><b>2回目</b>　${mcMark(q,2)}</p></div>`;
+    const hear = !good && q.ch && q.ch.length ? `<button id="mcHear">🔊 かわった ところを きく</button>` : "";
+    $("qzBody").innerHTML = mcHead(msg, good?"dance":"happy") + txt + (good?"":`<p class="tntip">💡 ${q.want===0 ? MC_TIPS[3] : MC_TIPS[rint(0,2)]}</p>`)
+      + `<div class="row" style="justify-content:center">${hear}<button class="primary big" id="mcNext">${rvLabel(mc)}</button></div>`;
+    speak(msg.replace(/「|」|（|）/g," ").replace(/→/g,"から"), MC_SPD[mc.spd][1]);
+    if ($("mcHear")) $("mcHear").onclick = ()=>{ try { speechSynthesis.cancel(); } catch(e){}
+      q.ch.forEach(k=>speak(`1回目は、${q.v1[k]}。2回目は、${q.v2[k]}。`, MC_SPD[0][1])); };
+    $("mcNext").onclick = ()=>{ mcClear(); if (rvAdvance(mc)) return mcEnd(); mcRound(); };
+  }
+  function mcEnd(){
+    mcClear(); const ex = loadEx(); ex.mcBest = ex.mcBest || {}; const l = mc.lv, sc = `${mc.ok}/${mc.rounds}`;
+    if (!ex.mcBest[l] || mc.ok > +ex.mcBest[l].split("/")[0]) ex.mcBest[l] = sc;
+    saveEx(ex);
+    const perfect = mc.ok===mc.rounds;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${mc.rounds}問中 <b>${mc.ok}</b>問 一度でせいかい</p>${msEndHTML("mc-"+l, mc.ok>=mc.rounds-1, mc.rounds, mc.fixes)}
+      <div class="kymemo"><b>👂 くらべて 聞く コツ</b><p>1回目は 色・数・ひと を 心の 中で くりかえす。2回目は「おなじ？」と くらべながら。</p><p class="qznote">家でも、家の 人に 短い お話を 2回 言って もらい、2回目に 1つだけ かえて もらおう。役を かわって 言う 人に なるのも いいね。</p></div>
+      <div class="row" style="justify-content:center"><button class="primary" id="mcAgain">🔁 にた問題で もう1セット</button>${l<MC_LV.length-1?`<button id="mcUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("mcAgain").onclick = ()=>mcStart(l); if ($("mcUp")) $("mcUp").onclick = ()=>mcStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="machigai") renderModes(); };
+  }
+
   /* ---------- 脳くんの きいて おえかき（聞いた ことばの とおりに ますめに おく） ----------
      脳くんが「まんなかに ほし。ほしの 上に はな」のように 声で 言う。さいごまで 聞いてから、3×3 の ますめに 絵を おく。
      Lv1 ひとつずつ → Lv2 ふたつ つづけて → Lv3 ななめ・あいだ・色と数 → Lv4 聞いた 順と おく 順が ちがう（「〜の まえに」）→ ⭐まぜて5分。
@@ -11513,6 +11767,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kiki",    f:"kiku",   name:"聞いて 書き写す", sub:"数字・ひらがな・ことばを 聞いて 書く", t:"eko", listen:"listen"},
     {id:"mimi",    f:"kiku",   name:"脳くんの 耳で かぞえる", sub:"なかまの ことばだけ 聞いて 数える・にた音の わな・ピッで ルールが かわる", t:"eko", print:"mimiP", app:"mimiQ", ms:["mi-"]},
     {id:"oekaki",  f:"kiku",   name:"脳くんの きいて おえかき", sub:"声を さいごまで 聞いて、ますめに 絵を おく（上・下・右・左・あいだ・〜の まえに）", t:"eko", print:"oekakiP", app:"oekaki", ms:["oe-"]},
+    {id:"machigai",f:"kiku",   name:"脳くんの 耳で まちがいさがし", sub:"同じ お話を 2回 聞いて、2回目で かわった ところを 見つける", t:"eko", print:"mcP", app:"mcQ", ms:["mc-"]},
     {id:"tenbyo",  f:"kiku",   name:"見てうつす・点つなぎ", sub:"お手本を 見て 点を つなぐ", t:"eko", print:"tenbyo"},
     {id:"calc",    f:"keisan", g:"たし算・ひき算・暗算", name:"計算れんしゅう", sub:"読み上げ計算・百ます・工夫して解く・暗算クイズ", t:"ko", listen:"calc", print:"calcP", app:"calcQ", ms:["qz-calc_"]},
     {id:"cherry",  f:"keisan", g:"たし算・ひき算・暗算", name:"さくらんぼ算", tag:"1〜2年", sub:"10を つくって たす・ひく（のこりポケットも）", t:"ek", print:"cherryP", app:"calcQ", ms:["qz-calc_cherry"]},
@@ -11614,6 +11869,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     naka:"なかまはずれ 仲間はずれ なかま 仲間 りゆう 理由 みかた 見方 かんがえる 考える クリティカルシンキング てつがくたいわ 哲学対話 くらべる 比べる",
     vsai:"たいせん 対戦 脳くん のうくん 勝負 しょうぶ ゲーム",
     battle:"たいせん 対戦 2人 ふたり はやおし 早押し 友だち",
+    machigai:"まちがいさがし 間違い探し まちがい さがす 探す ききくらべ 聞き比べ くらべる 比べる かわった 変わった ちがい 違い 2回 にかい おはなし お話 ききとり 聞き取り いいまちがい 言い間違い おかしな へんな ちゅうい 注意 きおく 記憶 ワーキングメモリ 高齢者 依存症 回復 みみ 耳 聴覚",
     body:"からだ 体 うごく 運動 うんどう 足ぶみ あしぶみ ルール交代 デュアルタスク 二重課題 高齢者 体操",
     hiza:"ひざ 膝 ひざぽん リズム りずむ てびょうし 手拍子 ぱち ぽん かた 肩 むね ボディパーカッション 打楽器 だがっき 音楽 おんがく まねっこ まね さかさ 順番 じゅんばん きおく 記憶 ワーキングメモリ デュアルタスク 二重課題 高齢者 依存症 回復 すわって 座って 手あそび",
     iki:"いき 息 こきゅう 呼吸 しんこきゅう 深呼吸 ゆっくり おちつく 落ち着く リラックス しかく 四角 なみ 波 さんかく 三角 なぞる ボックス呼吸 マインドフルネス きおく 記憶 デュアルタスク 二重課題 高齢者 依存症 回復 きもち 気持ち すわって 座って",
@@ -11747,6 +12003,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
     if (c.quiz==="tenbin"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tbMenuHTML(); bindTenbinMenu($("docList")); } else
     if (c.quiz==="oekaki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = oeMenuHTML(); bindOekakiMenu($("docList")); } else
+    if (c.quiz==="machigai"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mcMenuHTML(); bindMcMenu($("docList")); } else
     if (c.quiz==="hiza"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = hzMenuHTML(); bindHizaMenu($("docList")); } else
     if (c.quiz==="iki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ikMenuHTML(); bindIkiMenu($("docList")); } else
     if (c.quiz==="step"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = stepMenuHTML(); bindStepMenu($("docList")); } else
