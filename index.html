@@ -532,6 +532,11 @@
   .ohpick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:420px;margin:0 auto}.ohpick button{font-size:19px;font-weight:800;padding:10px 16px;border-radius:14px;background:#fff;border:2px solid #f1c4d4;min-width:84px}
   .ohgrid button.ok,.ohpick button.ok{background:#c8e6c9;border-color:#43a047}.ohgrid button.ng,.ohpick button.ng{background:#ffcdd2;border-color:#e53935}
   .ohgrid button:disabled,.ohpick button:disabled{opacity:1;color:#4a3a48}
+  .hrvis{margin:2px auto 4px}.hrtwo{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.hrrulw{max-width:400px;margin:2px auto 6px}
+  .hrin{display:flex;justify-content:center;align-items:center;gap:6px;margin:6px 0 8px;font-size:20px;font-weight:800;color:#4a3a48}
+  .hrin .hrf{min-width:64px;font-size:28px;font-weight:900;padding:6px 8px;border-radius:12px;background:#fff;border:2.5px solid #f1c4d4;color:#1565c0}.hrin .hrf.on{border-color:#ff8fb1;background:#fff0f5;box-shadow:0 0 0 3px #ffd0e0}
+  .hrctl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto}.hrctl button{font-size:16px;font-weight:800;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid #f1c4d4}
+  .hrstep{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff8e1;border-radius:14px;padding:6px;max-width:400px;margin:4px auto}.hrstep b{display:block;font-size:22px;color:#e65100;text-align:center}.hrstep small{display:block;text-align:center;color:#6d4c41}
   .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
   .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
   .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
@@ -973,7 +978,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.60.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.61.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1245,6 +1250,7 @@ const ICONS = {
   hiza: bg("#fff3e0")+`<circle cx="12" cy="31" r="6.5" fill="#fff3e0" stroke="#fb8c00" stroke-width="2.6"/><circle cx="24" cy="31" r="6.5" fill="#ffeef4" stroke="#e2668f" stroke-width="2.6"/><circle cx="36" cy="31" r="6.5" fill="#e8f5e9" stroke="#43a047" stroke-width="2.6"/><circle cx="24" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(24,14.5,.45)}<path d="M33 9 l2 -3 M37 12 l3 -2 M15 9 l-2 -3 M11 12 l-3 -2" stroke="#f9a825" stroke-width="2" stroke-linecap="round"/>`,
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
+  hari: bg("#e3f2fd")+`<circle cx="24" cy="25" r="17" fill="#fffdf7" ${L} stroke-width="2.2"/>${[0,90,180,270].map(a=>`<path d="M${(24+14*Math.sin(a*Math.PI/180)).toFixed(1)} ${(25-14*Math.cos(a*Math.PI/180)).toFixed(1)} L${(24+16*Math.sin(a*Math.PI/180)).toFixed(1)} ${(25-16*Math.cos(a*Math.PI/180)).toFixed(1)}" ${L} stroke-width="2"/>`).join("")}<path d="M24 25 L31 20" stroke="#1e88e5" stroke-width="3.4" stroke-linecap="round"/><path d="M24 25 V12" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="25" r="2.6" fill="#ffb3cb" ${L} stroke-width="1.2"/>`,
   tenbin: bg("#fff4e0")+`<path d="M24 13 V38" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><path d="M16 41 h16" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/><path d="M8 15 H40" stroke="#6d4c41" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15 l-4 11 h8z M40 15 l-4 11 h8z" fill="none" stroke="#a1887f" stroke-width="1.3"/><path d="M3 26 h10 q-5 4 -10 0z M35 26 h10 q-5 4 -10 0z" fill="#b0bec5" ${L} stroke-width="1.4"/><rect x="4.5" y="19" width="7" height="7" rx="1.5" fill="#ffe082" ${L} stroke-width="1.2"/><circle cx="40" cy="22.5" r="3.6" fill="#ef5350" ${L} stroke-width="1.2"/><circle cx="24" cy="12" r="4.5" fill="#ffb3cb" ${L} stroke-width="1.5"/>`,
   ohisama: bg("#e3f2fd")+`<ellipse cx="24" cy="36" rx="19" ry="7" fill="#c5e1a5" ${L} stroke-width="1.6"/><path d="M22 35 L7 31 L8 37 Z" fill="#78909c" opacity=".6"/><path d="M24 36 V24" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="21" r="5" fill="#81c784" ${L} stroke-width="1.5"/><g stroke="#f9a825" stroke-width="2" stroke-linecap="round"><path d="M38 4 v3 M38 21 v3 M29 14 h3 M44 14 h3 M32 8 l2 2 M42 18 l2 2 M44 8 l-2 2 M34 18 l-2 2"/></g><circle cx="38" cy="14" r="5.5" fill="#ffd54f" ${L} stroke-width="1.6"/>`,
   tantei: bg("#fff3e0")+`<rect x="6" y="12" width="12" height="16" rx="2" fill="#fff" ${L} stroke-width="1.6"/><rect x="11" y="17" width="12" height="16" rx="2" fill="#ffe0b2" ${L} stroke-width="1.6"/><circle cx="31" cy="22" r="8" fill="#e3f2fd" ${L} stroke-width="2"/><path d="M37 28 L42 34" ${L} stroke-width="3"/><text x="31" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#5a4a42">?</text>`,
@@ -4140,6 +4146,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"calc",    kind:"listen", icon:"calc", name:"計算（読み上げ）", f:m=>m.calc && m.id!=="k_series"},
     {id:"origamiP",kind:"print",  icon:"origami", name:"折り紙で分数", doc:true},
     {id:"wariP",   kind:"print",  icon:"wari",    name:"おみせの わりびきシール", doc:true},
+    {id:"hariP",   kind:"print",  icon:"hari",    name:"脳くんの はりの とけい（とけいの よみと 時間の 計算）", doc:true},
     {id:"tenbinP", kind:"print",  icon:"tenbin",  name:"脳くんの つりあい てんびん（＝は おなじ おもさ）", doc:true},
     {id:"tanaP",   kind:"print",  icon:"tana",    name:"たなおき（どこに おいた？）", doc:true},
     {id:"ikiP",    kind:"print",  icon:"iki",     name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true},
@@ -4189,6 +4196,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origami", kind:"app",    icon:"origami", name:"折り紙で分数", doc:true, quiz:"origami"},
     {id:"memori",  kind:"app",    icon:"memori",  name:"脳くんの めもり あて（数直線で だいたい）", doc:true, quiz:"memori"},
     {id:"wari",    kind:"app",    icon:"wari",    name:"おみせの わりびきシール", doc:true, quiz:"wari"},
+    {id:"hari",    kind:"app",    icon:"hari",    name:"脳くんの はりの とけい（とけいの よみと 時間の 計算）", doc:true, quiz:"hari"},
     {id:"tenbin",  kind:"app",    icon:"tenbin",  name:"脳くんの つりあい てんびん（＝は おなじ おもさ）", doc:true, quiz:"tenbin"},
     {id:"kanji",   kind:"app",    icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true, quiz:"kanji"},
     {id:"kanjikyu", kind:"app",   icon:"kanjikyu", name:"脳くんの 漢字 級チャレンジ（10級〜5級）", doc:true, quiz:"kanjikyu"},
@@ -4322,6 +4330,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"natamodaP", f:"natamoda_sakubun.pdf", t:"なたもだ 作文シート（1まい・5〜10分）", d:"結論 → なぜなら → たとえば → もし → だから の 5つの 書き出しが もう 書いてある シート。お題 6つ（感想文も）、見本、読みかえし チェック、きろく らんつき。ちがう お題で 何回も 使えます。"},
     {cat:"wariP", f:"wari_mondai.pdf", t:"わりびきシール ワーク　問題6まい", d:"○円引・半額・1割引・2〜5割引・％OFF・分数で考える を 1まいずつ。品物の絵と シール、テープの図つき。"},
     {cat:"wariP", f:"wari_kotae.pdf", t:"わりびきシール ワーク　こたえ", d:"とちゅうの 式（1わり → やすくなる ぶん → かう ねだん）も 赤で。"},
+    {cat:"hariP", f:"hari_mondai.pdf", t:"はりの とけい ワーク　問題4まい", d:"① みじかい はりだけ ② なんじ なんぷん？（よむ・はりを かく）③ あたまで すすめる（何分後・何分前）④ どれだけ たった？ を 1まいずつ。Lv1〜3 と にた問題つき。"},
+    {cat:"hariP", f:"hari_kotae.pdf", t:"はりの とけい ワーク　こたえ", d:"こたえと、時間の ものさし（ちょうどの 時で 区切る）・ひとこと解説を 赤で。"},
+    {cat:"hariP", f:"hari_tokei.pdf", t:"はりなし とけい用紙・時間の ものさし用紙・紙の とけい・きろく用紙", d:"はりを かきこむ とけい 12こ、ぴょんを かきこむ ものさし、切って 作る 紙の とけい（割りピンで はりが まわる）、日を あけた きろく用紙。"},
     {cat:"tenbinP", f:"tenbin_mondai.pdf", t:"つりあい てんびん ワーク　問題5まい", d:"Lv1 のせて つりあい（10まで）・Lv2（20まで・3つ）・Lv3 なんグラム？・Lv4 おなじだけ とる・Lv5 2だん てんびん を 1まいずつ。どの てんびんも つりあって います。□や 絵 1こ の おもさを 書こう。にた問題と「どう 考えた？」の らんつき。"},
     {cat:"tenbinP", f:"tenbin_kotae.pdf", t:"つりあい てんびん ワーク　こたえ", d:"こたえと、とちゅうの 式（両がわから とる・おきかえる）を 赤で。"},
     {cat:"tenbinP", f:"tenbin_cards.pdf", t:"おもりカード・紙の てんびん・1円玉で たしかめよう・きろく用紙", d:"切りとって 紙の てんびんに のせる おもりカード（1・2・3・5・10g）と 絵カード。1円玉（1まい 1g）と キッチンスケールで 本当の おもさを くらべる 活動（大人・高齢の 方の グループにも）。1日→3日→7日の 定着きろく用紙つき。"},
@@ -4820,7 +4831,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof hrq!=="undefined" && hrq){ hrClear(); hrq = null; hrDragOn = false; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -10331,6 +10342,307 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="ohisama") renderModes(); };
   }
 
+  /* ---------- 脳くんの はりの とけい（アナログ時計の よみと 時間の 計算） ----------
+     4つの モード × Lv1〜3、1セット 8問・5分 くらい。
+     A みじかい はりだけ（短針だけで だいたい なんじ？）／B なんじ なんぷん？（よむ・はりを まわして 合わせる）
+     C あたまで すすめる（何分後・何分前。頭で こたえてから はりが うごいて たしかめる）／D どれだけ たった？（時間の ものさしで ちょうどの 時まで ぴょん）
+     まちがえたら にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（hr-）。
+     短針を 先に 教える 考え方（英 NCETM など）と、経過時間を 数直線で 考える 授業を 下じきに した オリジナル。
+     下の HR-DATA は プリント（docs_src/gen_hari.js）でも つかう */
+  /*HR-DATA-BEGIN*/
+  var HR_INK = "#4a3a48";
+  var hrFun = m => m + ([1,3,4,6,8,0].indexOf(m%10)>=0 ? "ぷん" : "ふん");
+  var hrHM = t => { t = ((t%720)+720)%720; return [Math.floor(t/60)||12, t%60]; };
+  /* 時こくの ことば（ひらがな）と、読み上げ用（漢字） */
+  function hrFmt(t, han){ const [h,m] = hrHM(t); return m===0 ? h+"じ" : (han && m===30) ? h+"じはん" : h+"じ"+hrFun(m); }
+  function hrSay(t){ const [h,m] = hrHM(t); return m===0 ? h+"時" : h+"時"+m+"分"; }
+  function hrDur(n){ const h = Math.floor(n/60), m = n%60; return h ? h+"じかん"+(m ? hrFun(m) : "") : hrFun(m); }
+  function hrDurSay(n){ const h = Math.floor(n/60), m = n%60; return h ? h+"時間"+(m ? m+"分" : "") : m+"分"; }
+  /* とけい 1こ。t は 0時から 何分（12時間で 1まわり）
+     o.min=false で ながい はり なし、o.nums で 外がわに 分の 数字、o.sect で みじかい はりの いる あいだを 色に、o.ghost で うすい はり、o.blank で はり なし、o.lab で 下に ことば */
+  function hrClock(t, o){
+    o = o || {}; const P = (r, deg) => [(r*Math.sin(deg*Math.PI/180)).toFixed(1), (-r*Math.cos(deg*Math.PI/180)).toFixed(1)];
+    let g = `<circle r="101" fill="#fffdf7" stroke="${HR_INK}" stroke-width="4"/>`;
+    const tt = ((t%720)+720)%720, ha = tt/2, ma = (tt%60)*6;
+    if (o.sect){ const h0 = Math.floor(tt/60), a0 = h0*30, a1 = a0+30, [x0,y0] = P(97,a0), [x1,y1] = P(97,a1);
+      g += `<path d="M0 0 L${x0} ${y0} A97 97 0 0 1 ${x1} ${y1} Z" fill="#bbdefb" opacity=".75"/>`; }
+    for (let i=0;i<60;i++){ const five = i%5===0, [x1,y1] = P(five?85:90, i*6), [x2,y2] = P(96, i*6);
+      g += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HR_INK}" stroke-width="${five?3:1.2}" stroke-linecap="round"/>`; }
+    for (let h=1;h<=12;h++){ const [x,y] = P(70, h*30); g += `<text x="${x}" y="${(+y+8).toFixed(1)}" text-anchor="middle" font-size="23" font-weight="800" fill="${HR_INK}" font-family="sans-serif">${h}</text>`; }
+    if (o.nums) for (let i=0;i<12;i++){ const [x,y] = P(112, i*30); g += `<text x="${x}" y="${(+y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#d81b60" font-family="sans-serif">${i*5}</text>`; }
+    const hand = (deg, len, w, col, op) => { const [x,y] = P(len, deg), [bx,by] = P(-12, deg); return `<line x1="${bx}" y1="${by}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op||1}"/>`; };
+    if (o.ghost!=null){ const gt = ((o.ghost%720)+720)%720; g += hand(gt/2, 50, 9, "#1e88e5", .25) + hand((gt%60)*6, 80, 5, "#e53935", .25); }
+    if (!o.blank){ g += hand(ha, 50, 10, "#1e88e5"); if (o.min!==false) g += hand(ma, 80, 5.5, "#e53935"); }
+    g += `<circle r="8" fill="#ffb3cb" stroke="${HR_INK}" stroke-width="2"/>`;
+    const H = o.lab ? 280 : 250;
+    if (o.lab) g += `<text x="0" y="148" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4c41" font-family="sans-serif">${o.lab}</text>`;
+    return `<svg class="hrclk" viewBox="-125 -125 250 ${H}" width="${o.w||220}" ${o.id?`id="${o.id}"`:""} role="img" aria-label="とけい" style="display:block;margin:0 auto;touch-action:none">${g}</svg>`;
+  }
+  /* 時間の ものさしの 区切り：はじめ → ちょうどの 時 → … → おわり */
+  function hrPoints(a, b){ const p = [a], h1 = Math.ceil(a/60)*60, h2 = Math.floor(b/60)*60;
+    if (h1>a && h1<b) p.push(h1); if (h2>h1 && h2<b) p.push(h2); p.push(b); return p; }
+  /* 時間の ものさし。a<b（0時から 何分）。o.back で 右から 左へ（何分前）、o.ans=false で ぴょんの 長さを □に、o.blank で 目もりだけ */
+  function hrRuler(a, b, o){
+    o = o || {}; const W = o.w || 360, pts = o.blank ? [a, b] : hrPoints(a, b), n = pts.length-1, span = b-a;
+    const ws = pts.slice(1).map((p,i)=>Math.max(span*0.28, p-pts[i])), tot = ws.reduce((s,x)=>s+x,0);
+    const xs = [46]; ws.forEach(w=>xs.push(xs[xs.length-1] + w/tot*(W-92)));
+    let g = `<line x1="8" y1="74" x2="${W-8}" y2="74" stroke="${HR_INK}" stroke-width="3" stroke-linecap="round"/>`;
+    pts.forEach((p,i)=>{ const x = xs[i].toFixed(1), whole = p%60===0, show = !o.blank || (o.back ? i===n : i===0);
+      g += `<line x1="${x}" y1="64" x2="${x}" y2="84" stroke="${whole?"#1e88e5":HR_INK}" stroke-width="${whole?4:3}" stroke-linecap="round"/>`;
+      g += `<text x="${x}" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="${whole?"#1565c0":HR_INK}" font-family="sans-serif">${show ? hrFmt(p) : "？"}</text>`; });
+    if (!o.blank) for (let i=0;i<n;i++){ const x1 = xs[i]+4, x2 = xs[i+1]-4, mx = (x1+x2)/2, d = pts[i+1]-pts[i], from = o.back ? x2 : x1, to = o.back ? x1 : x2;
+      g += `<path d="M${from.toFixed(1)} 62 Q${mx.toFixed(1)} 16 ${to.toFixed(1)} 62" fill="none" stroke="#fb8c00" stroke-width="2.6"/>`;
+      const ax = to, dir = o.back ? 1 : -1; g += `<path d="M${ax.toFixed(1)} 63 l${dir*3} -9 l${dir*-8} 4 z" fill="#fb8c00"/>`;
+      g += `<rect x="${(mx-34).toFixed(1)}" y="14" width="68" height="22" rx="11" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.5"/><text x="${mx.toFixed(1)}" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#e65100" font-family="sans-serif">${o.ans===false ? "□ふん" : (o.back?"−":"＋")+hrDur(d)}</text>`; }
+    return `<svg class="hrrul" viewBox="0 0 ${W} 112" width="100%" style="max-width:${W}px;display:block;margin:0 auto" role="img" aria-label="時間の ものさし">${g}</svg>`;
+  }
+  function hrSteps(a, b, back){ const p = hrPoints(a, b), seq = back ? p.slice().reverse() : p, parts = [hrFmt(seq[0])];
+    for (let i=1;i<seq.length;i++) parts.push(`（${back?"−":"＋"}${hrDur(Math.abs(seq[i]-seq[i-1]))}）`, hrFmt(seq[i])); return parts.join(" → ").replace(/ → （/g," →（").replace(/） → /g,"）→ "); }
+  var HR_SC = {
+    kid: {
+      fwd: [["{t}に さんぽに でかけて、{d} あるいたよ。かえったのは なんじ なんぷん？","さんぽ"],["{t}から 本を {d} よむよ。よみおわるのは なんじ なんぷん？","本"],
+        ["{t}に えを かきはじめて、{d} かいたよ。かきおわったのは なんじ なんぷん？","え"],["{t}に おふろに はいって、{d} あとに でたよ。でたのは なんじ なんぷん？","おふろ"],
+        ["{t}に パンを やきはじめたよ。{d} で やけるよ。やけるのは なんじ なんぷん？","パン"]],
+      back: [["{t}に えきに ついたよ。いえを でたのは その {d} まえ。いえを でたのは なんじ なんぷん？","えき"],["{t}に おばあちゃんの いえに ついたよ。{d} かかったよ。でかけたのは なんじ なんぷん？","おでかけ"],
+        ["パンが やけたのは {t}。{d} まえに やきはじめたよ。やきはじめたのは なんじ なんぷん？","パン"],["{t}に 花に 水を あげたよ。その {d} まえに たねを まいたよ。たねを まいたのは なんじ なんぷん？","花"]],
+      dur: [["さんぽに でかけたのは {a}、かえったのは {b}。なんぷん あるいた？","さんぽ"],["本を よみはじめたのは {a}、よみおわったのは {b}。なんぷん よんだ？","本"],
+        ["えを かきはじめたのは {a}、かきおわったのは {b}。なんぷん かいた？","え"],["つみきで あそびはじめたのは {a}、かたづけたのは {b}。なんぷん あそんだ？","つみき"],
+        ["おひるねを はじめたのは {a}、おきたのは {b}。なんぷん ねた？","おひるね"]]},
+    adult: {
+      fwd: [["{t}に バスに のって、{d} のったよ。おりたのは なんじ なんぷん？","バス"],["テレビの ばんぐみが {t}に はじまって、{d} あるよ。おわるのは なんじ なんぷん？","テレビ"],
+        ["{t}に おちゃを いれて、{d} ひとやすみ したよ。ひとやすみが おわったのは なんじ なんぷん？","おちゃ"],["{t}に こうえんを あるきはじめて、{d} あるいたよ。あるきおわったのは なんじ なんぷん？","さんぽ"]],
+      back: [["でんしゃが でるのは {t}。その {d} まえに えきに つきたいな。なんじ なんぷんに つけば いい？","でんしゃ"],["ともだちと あうのは {t}。いえから {d} かかるよ。なんじ なんぷんに でれば いい？","まちあわせ"],
+        ["にものが できあがるのは {t}。{d} まえに にはじめたよ。にはじめたのは なんじ なんぷん？","りょうり"]],
+      dur: [["バスに のったのは {a}、おりたのは {b}。なんぷん のった？","バス"],["テレビの ばんぐみは {a}から {b}まで。なんぷん ある？","テレビ"],
+        ["こうえんを あるきはじめたのは {a}、あるきおわったのは {b}。なんぷん あるいた？","さんぽ"],["りょうりを はじめたのは {a}、できあがったのは {b}。なんぷん かかった？","りょうり"]]}};
+  /* 問題を つくる。R は 乱数（プリントでは きまった 乱数）。o = {adult, set（B で はりを 合わせる）, back（C で 何分前）, sc（場面の 番号）} */
+  function hrMake(m, lv, R, o){
+    o = o || {}; const ri = (a,b) => a+Math.floor(R()*(b-a+1)), pick = a => a[Math.floor(R()*a.length)], shuf = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(R()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+    const S = HR_SC[o.adult ? "adult" : "kid"], q = {m, lv};
+    const optList = (ans, ds, txt) => { const seen = new Set([((ans%720)+720)%720]), out = [ans];
+      ds.forEach(d=>{ const k = ((d%720)+720)%720; if (!seen.has(k) && out.length<4){ seen.add(k); out.push(d); } });
+      while (out.length<4){ const d = ans + ri(-5,5)*(lv===3?1:5); const k = ((d%720)+720)%720; if (!seen.has(k)){ seen.add(k); out.push(d); } }
+      return shuf(out).map(t=>txt(t)); };
+    if (m==="A"){
+      const H = ri(1,12), mm = lv===1 ? pick([0,30]) : lv===2 ? pick([0,15,30,45]) : pick([10,20,40,50]), t = H*60+mm;
+      const word = x => { const [h,mi] = hrHM(x); return mi===0 ? h+"じ ちょうど" : mi===30 ? h+"じはん" : h+"じ"+hrFun(mi)+"ごろ"; };
+      const ds = mm===0 ? [t+30, t-30, t+60] : [t+60, H*60+(mm===30?0:60-mm), H*60+60+(mm===30?0:60-mm)];
+      q.t = t; q.ask = "pick"; q.opts = optList(t, ds, word); q.ans = word(t); q.key = "A"+t;
+      q.say = "みじかい はりだけの とけいだよ。だいたい なんじ？"; q.sp = "短い 針だけの 時計だよ。だいたい 何時？";
+      const near = mm===0 ? `ちょうど ${H}の 上` : mm===30 ? `${H}と ${H%12+1}の まんなか` : mm<30 ? `${H}と ${H%12+1}の あいだで、${H}に ちかい` : `${H}と ${H%12+1}の あいだで、${H%12+1}に ちかい`;
+      q.tip = `みじかい はりは ${near}。まだ ${mm===0?H%12+1:H%12+1}に なって いないから ${H}じ。` + (mm===0 ? "" : `${mm===30?"まんなかなので はん（30ぷん）":mm<30?"すこし すすんで いるので "+hrFun(mm)+"ごろ":"もうすぐ "+(H%12+1)+"じ（"+hrFun(mm)+"ごろ）"}。`);
+      if (mm===0) q.tip = `みじかい はりが ちょうど ${H}の 上。だから ${H}じ ちょうど。`;
+      return q;
+    }
+    if (m==="B"){
+      const H = ri(1,12), mm = lv===1 ? pick([0,30]) : lv===2 ? 5*ri(1,11) : (()=>{ let x; do x = ri(1,59); while (x%5===0); return x; })(), t = H*60+mm;
+      q.t = t; q.key = "B"+t+(o.set?"s":"");
+      if (o.set){ q.ask = "set"; q.ans = t; q.say = `${hrFmt(t, lv===1)}に はりを 合わせよう`; q.sp = `${hrSay(t)}に 針を 合わせよう`;
+        q.tip = `ながい はりを まわすと、みじかい はりも すこし うごくよ。${mm===0?"ながい はりは 12":"ながい はりは "+(mm%5===0?(mm/5||12)+"（"+hrFun(mm)+"）":hrFun(mm)+"の めもり")}、みじかい はりは ${mm===0?H+"の 上":H+"と "+(H%12+1)+"の あいだ"}。`;
+        return q; }
+      const sw = (mm%5===0 ? (mm/5||12) : Math.round(mm/5)||12)*60 + (H%12)*5;
+      const ds = lv===1 ? [t+60, mm===0 ? t+30 : t-30, mm===0 ? t-30 : t+30] : lv===2 ? [t+60, H*60+mm/5, sw, t-60] : [mm>=30 ? t+60 : t-60, t+2*(mm%5<3?1:-1), sw, t+60];
+      q.ask = "pick"; q.opts = optList(t, ds, x=>hrFmt(x, lv===1)); q.ans = hrFmt(t, lv===1);
+      q.say = "この とけいは なんじ なんぷん？"; q.sp = "この 時計は 何時 何分？";
+      q.tip = `みじかい はりで「なんじ」：${mm===0?H+"の 上なので "+H+"じ":H+"と "+(H%12+1)+"の あいだ、まだ "+(H%12+1)+"に なって いないので "+H+"じ"}。ながい はりで「なんぷん」：${mm===0?"12なので ちょうど":mm%5===0?(mm/5)+"の ところは "+hrFun(mm):"5ふんずつ かぞえて "+(mm-mm%5)+"、そこから めもり "+(mm%5)+"つで "+hrFun(mm)}。`;
+      return q;
+    }
+    if (m==="C"){
+      const back = !!o.back, list = back ? S.back : S.fwd, si = o.sc!=null ? o.sc % list.length : ri(0, list.length-1), sc = list[si];
+      let t, d;
+      for (let k=0;k<40;k++){
+        if (lv===1){ t = ri(1,10)*60 + pick([0,30]); d = pick([30,30,60,120]); break; }
+        if (lv===2){ const m0 = 5*ri(4,11); t = ri(1,10)*60 + m0; d = 5*ri(Math.ceil((65-m0)/5), 11); }
+        else { t = ri(2,10)*60 + 5*ri(1,11); d = 5*ri(5,22); }
+        const lo = back ? t-d : t, hi = back ? t : t+d; if (hrPoints(lo, hi).length>=3 && hi%60!==0 && lo%60!==0) break; }
+      const end = back ? t-d : t+d;
+      q.t = t; q.d = d; q.back = back; q.sc = si; q.ask = "time"; q.ans = ((end%720)+720)%720; q.end = end; q.key = "C"+t+"_"+d+(back?"b":"");
+      q.say = sc[0].replace("{t}", hrFmt(t)).replace("{d}", hrDur(d)); q.sp = sc[0].replace("{t}", hrSay(t)).replace("{d}", hrDurSay(d)).replace(/なんじ なんぷん/g,"何時 何分");
+      q.steps = back ? hrSteps(end, t, true) : hrSteps(t, end, false);
+      q.tip = back ? `まず ちょうどの 時まで もどろう。${hrSteps(end, t, true)}` : `まず ちょうどの 時まで すすもう。${hrSteps(t, end, false)}`;
+      if (lv===1) q.tip = back ? `${hrDur(d)} もどると ${hrFmt(end)}。` : `${hrDur(d)} すすむと ${hrFmt(end)}。` + (d===30 ? "30ぷんは ながい はりが はんぶん まわる ことだよ。" : "1じかんは ながい はりが 1まわり。");
+      return q;
+    }
+    /* D どれだけ たった？ */
+    const list = S.dur, si = o.sc!=null ? o.sc % list.length : ri(0, list.length-1), sc = list[si];
+    let a, d;
+    if (lv===1){ const m0 = 5*ri(0,6); a = ri(1,11)*60 + m0; d = 5*ri(2, (55-m0)/5); }
+    else if (lv===2){ const m0 = 5*ri(6,11); a = ri(1,10)*60 + m0; d = 5*ri(Math.ceil((65-m0)/5), 11); }
+    else { a = ri(1,9)*60 + 5*ri(3,11); d = 5*ri(13,30); }
+    const b = a+d;
+    q.t = a; q.t2 = b; q.d = d; q.sc = si; q.ask = "dur"; q.ans = d; q.key = "D"+a+"_"+d;
+    q.say = sc[0].replace("{a}", hrFmt(a)).replace("{b}", hrFmt(b)); q.sp = sc[0].replace("{a}", hrSay(a)).replace("{b}", hrSay(b)).replace("なんぷん","何分");
+    if (lv===3) q.say = q.say.replace(/なんぷん/, "なんじかん なんぷん"), q.sp = q.sp.replace("何分", "何時間 何分");
+    const p = hrPoints(a, b), parts = p.slice(1).map((x,i)=>hrDur(x-p[i]));
+    q.steps = hrSteps(a, b, false) + (parts.length>1 ? `　${parts.join("＋")}＝${hrDur(d)}` : "");
+    q.tip = lv===1 ? `ながい はりが ${(a%60)/5||12}から ${(b%60)/5||12}まで うごいたよ。5ふんが いくつ ぶん？ → ${hrDur(d)}` : `ちょうどの 時で 区切ろう。${q.steps}`;
+    return q;
+  }
+  /*HR-DATA-END*/
+  var HR_MODES = [
+    ["A","みじかい はりだけ","ながい はりが ない とけい。みじかい はりだけで、だいたい なんじかを 当てる"],
+    ["B","なんじ なんぷん？","とけいを よむ・はりを まわして 合わせる"],
+    ["C","あたまで すすめる","「○ふん たつと？」「○ふん まえは？」を 頭で こたえてから、はりが うごいて たしかめる"],
+    ["D","どれだけ たった？","はじめと おわりの とけいから、時間の ものさしで 何分かを 出す"]];
+  var HR_LVN = {A:["","ちょうど・はん","15ふんごろ","10ぷんごろ"], B:["","ちょうど・はん","5ふんずつ","1ぷんずつ"], C:["","30ぷん・1じかん","ちょうどの 時を こえる","○ふん まえも"], D:["","おなじ 時の 中","ちょうどの 時を こえる","1じかん いじょう"]};
+  var hrq = null;
+  function hrOpt(){ const o = loadEx().hrOpt || {}; return {nums: o.nums!==false, auto: !!o.auto, adult: !!o.adult}; }
+  function hrMenuHTML(){
+    const ex = loadEx(), best = ex.hrBest || {}, o = hrOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-hro="${key}:${v}" class="${o[key]===v?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("hr-")}<div class="qzset"><b>${icon("hari",26)} 脳くんの はりの とけい</b><p class="qznote"><span style="font-weight:800;color:#1e88e5">みじかい はり（青）</span>は「なんじ」、<span style="font-weight:800;color:#e53935">ながい はり（赤）</span>は「なんぷん」。ながい はりが 1まわり すると 1じかん、みじかい はりは つぎの 数字へ すすみます。1セット 8問・5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p></div>
+      ${HR_MODES.map(([m,t,d])=>`<div class="qzset"><b>${m==="A"?"①":m==="B"?"②":m==="C"?"③":"④"} ${t}</b><p class="qznote">${d}</p><div class="qzsteps ohlv">${[1,2,3].map(l=>`<button data-hrl="${m}${l}">Lv${l}<small>${HR_LVN[m][l]}</small>${best[m+l]?`<small>ベスト ${best[m+l]}</small>`:""}${msBadge("hr-"+m+l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>外がわの 分の 数字（5・10・15…）</span>${seg("nums",[[true,"出す"],[false,"出さない"]])}</div>
+      <div class="tnopt"><span>お話の 場面</span>${seg("adult",[[false,"脳くんの 1日"],[true,"くらし（バス・テレビ）"]])}</div>
+      <div class="tnopt"><span>問題を 読み上げる</span>${seg("auto",[[false,"ボタンで"],[true,"じどうで"]])}</div>
+      <p class="qznote">はじめは 分の 数字を 出して、なれたら 消して よみましょう（ヒントを おすと 出ます）。「くらし」は 大人・高齢者むけの 場面（バス・テレビ・おちゃ・まちあわせ）。時こくは 12時間の とけいで あつかいます（午前・午後は 問いません）。</p></div></div>`;
+  }
+  function bindHariMenu(root){
+    root.querySelectorAll("[data-hrl]").forEach(b=>b.onclick=()=>hrStart(b.dataset.hrl[0], +b.dataset.hrl[1]));
+    root.querySelectorAll("[data-hro]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.hro.split(":"); const ex = loadEx();
+      ex.hrOpt = Object.assign({}, ex.hrOpt, {[k]: v==="true"}); saveEx(ex); root.innerHTML = hrMenuHTML(); bindHariMenu(root); });
+  }
+  function hrClear(){ if (!hrq) return; hrq.gen = (hrq.gen||0)+1; if (hrq.raf) cancelAnimationFrame(hrq.raf); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  function hrStart(m, lv){
+    if (hrq) hrClear();
+    hrq = Object.assign({m, lv, round:0, ok:0, base:8, rounds:8, gen:0, keys:[]}, hrOpt());
+    openQuizShell(`🕰️ はりの とけい　${HR_MODES.find(x=>x[0]===m)[1]}　Lv${lv}`);
+    hrRound();
+  }
+  function hrRound(){
+    hrClear(); const prev = hrq.q, rv = hrq.review && prev;
+    const o = {adult: hrq.adult, set: rv ? prev.ask==="set" : hrq.m==="B" && hrq.round%2===1, back: rv ? !!prev.back : hrq.m==="C" && hrq.lv===3 && hrq.round%2===1, sc: rv ? prev.sc : null};
+    let q; for (let i=0;i<40;i++){ q = hrMake(hrq.m, hrq.lv, Math.random, o); if (hrq.keys.indexOf(q.key)<0) break; }
+    hrq.q = q; hrq.keys.push(q.key); hrq.miss = false; hrq.done = false; hrq.hint = false; hrq.inp = ["",""]; hrq.cur = 0; hrq.step = null; hrq.f = q.ask==="time" || (q.ask==="dur" && q.lv===3) ? 0 : 1;
+    hrDraw(); if (hrq.auto) speak(q.sp.replace(/脳くん/g,"のうくん"));
+  }
+  function hrHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay" id="hrSay">${say}</div>
+      <div class="mmprog">${hrq.round+1} / ${hrq.rounds}　｜　せいかい ${hrq.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function hrVis(q, after){
+    const nums = hrq.nums || hrq.hint;
+    if (q.m==="A") return hrClock(q.t, {min: !!after, sect: hrq.hint || after, nums: after && nums, w:230});
+    if (q.m==="B") return q.ask==="set" ? (after ? hrClock(q.ans, {nums, w:240, ghost: ((hrq.cur-q.ans)%720+720)%720 ? hrq.cur : null}) : `<div id="hrSet">${hrClock(hrq.cur, {nums, w:240, id:"hrSetClk"})}</div>`) : hrClock(q.t, {nums, w:230});
+    if (q.m==="C") return `<div id="hrAnim">${hrClock(q.t, {nums, w:210})}</div>`;
+    return `<div class="hrtwo"><div>${hrClock(q.t, {nums, w:170, lab:"はじめ"})}</div><div>${hrClock(q.t2, {nums, w:170, lab:"おわり"})}</div></div>`;
+  }
+  function hrRulerOf(q, ans){ return q.m==="C" ? (q.back ? hrRuler(q.end, q.t, {back:true, ans}) : hrRuler(q.t, q.end, {ans})) : hrRuler(q.t, q.t2, {ans}); }
+  function hrInHTML(q){
+    const f = (i, unit) => `<button class="hrf ${hrq.f===i?"on":""}" data-hrf="${i}">${hrq.inp[i]||"　"}</button><span>${unit}</span>`;
+    const two = q.ask==="time" || (q.ask==="dur" && q.lv===3);
+    const fields = q.ask==="time" ? f(0,"じ")+f(1,"ふん") : two ? f(0,"じかん")+f(1,"ふん") : f(1,"ふん");
+    return `<div class="hrin">${fields}</div>
+      <div class="qzpad">${["7","8","9","4","5","6","1","2","3","⌫","0","OK"].map(k=>`<button data-hrk="${k}" class="${k==="OK"?"primary":""}">${k==="OK"?"こたえる":k}</button>`).join("")}</div>`;
+  }
+  function hrSetCtl(q){
+    const s = q.lv===3 ? 1 : 5;
+    return `<div class="hrctl"><button data-hrs="-60">◀ 1じかん</button><button data-hrs="${-s}">◀ ${s}ふん</button><button data-hrs="${s}">${s}ふん ▶</button><button data-hrs="60">1じかん ▶</button></div>
+      <p class="tntip" style="text-align:center">ながい はり（赤）を ゆびで まわしても いいよ</p>
+      <div class="row" style="justify-content:center"><button class="primary big" id="hrSetOk">これで いい！</button></div>`;
+  }
+  function hrStepHTML(q){
+    if (!hrq.step) return "";
+    const s = hrq.step;
+    return `<div class="hrstep"><div id="hrStepClk">${hrClock(s.t, {nums:true, w:130, ghost: s.t0})}</div><div><b>${s.back?"−":"＋"}${hrDur(s.n)}</b><small>（${hrFmt(s.t)}）</small>
+      <div class="row" style="justify-content:center"><button data-hrst="1">${s.back?"−5ふん ◀":"＋5ふん ▶"}</button><button data-hrst="0" class="mini">はじめに もどす</button></div></div></div>`;
+  }
+  function hrDraw(){
+    const q = hrq.q;
+    const say = hrq.hint ? "💡 "+q.tip.split("。")[0]+"。" : q.m==="A" ? "みじかい はりを よく 見よう" : q.m==="B" ? (q.ask==="set" ? "とけいの はりを まわそう" : "みじかい はりから 先に 見よう") : "頭の中で はりを うごかして みよう";
+    let ans = q.ask==="pick" ? `<div class="ohpick">${q.opts.map(v=>`<button data-hrv="${v}">${v}</button>`).join("")}</div>` : q.ask==="set" ? hrSetCtl(q) : hrInHTML(q);
+    const rul = hrq.hint && (q.m==="C" || q.m==="D") ? `<div class="hrrulw">${hrRulerOf(q, false)}</div>` : "";
+    $("qzBody").innerHTML = hrHead(say) + `<div class="hrvis">${hrVis(q)}</div><div class="ohask">${q.say}</div>${rul}${hrStepHTML(q)}${ans}
+      <div class="tnact"><button id="hrSpeak">🔊 読む</button><button id="hrHint">💡 ヒント</button></div>`;
+    const B = $("qzBody");
+    B.querySelectorAll("[data-hrv]").forEach(b=>b.onclick=()=>hrCheck(b.dataset.hrv));
+    B.querySelectorAll("[data-hrf]").forEach(b=>b.onclick=()=>{ hrq.f = +b.dataset.hrf; hrDraw(); });
+    B.querySelectorAll("[data-hrk]").forEach(b=>b.onclick=()=>hrKey(b.dataset.hrk));
+    B.querySelectorAll("[data-hrs]").forEach(b=>b.onclick=()=>{ hrq.cur += +b.dataset.hrs; hrSetRedraw(); qzTone([[520,0,.04]]); });
+    B.querySelectorAll("[data-hrst]").forEach(b=>b.onclick=()=>{ const s = hrq.step; if (b.dataset.hrst==="0"){ s.n = 0; s.t = s.t0; } else { s.n += 5; s.t = s.t0 + (s.back?-1:1)*s.n; qzTone([[600,0,.05]]); } hrDraw(); });
+    if ($("hrSetOk")) $("hrSetOk").onclick = ()=>hrCheck(hrq.cur);
+    if (q.ask==="set") hrBindDrag();
+    $("hrSpeak").onclick = ()=>speak(q.sp.replace(/脳くん/g,"のうくん"));
+    $("hrHint").onclick = ()=>{ hrq.hint = true;
+      if ((q.m==="C" || q.m==="D") && !hrq.step) hrq.step = {t0:q.t, t:q.t, n:0, back: !!q.back};
+      hrDraw(); };
+  }
+  function hrSetRedraw(){ const el = $("hrSet"); if (el) el.innerHTML = hrClock(hrq.cur, {nums: hrq.nums || hrq.hint, w:240, id:"hrSetClk"}); }
+  /* ながい はりを ゆびで まわす（とけいを さわった ところへ ながい はりが くる）。12を こえると みじかい はりも すすむ */
+  var hrDragOn = false;
+  function hrDragTo(e){
+    const svg = $("hrSetClk"); if (!svg || !hrq || !hrq.q || hrq.done) return; e.preventDefault && e.preventDefault();
+    const r = svg.getBoundingClientRect(), x = e.clientX - (r.left + r.width/2), y = e.clientY - (r.top + r.width/2), step = hrq.q.lv===3 ? 1 : 5;
+    if (x*x + y*y < 64) return;
+    const mi = Math.round(((Math.atan2(x, -y)*180/Math.PI + 360) % 360)/6/step)*step % 60, cm = ((hrq.cur%60)+60)%60; let dm = mi - cm; if (dm>30) dm -= 60; if (dm<-30) dm += 60;
+    if (dm){ hrq.cur += dm; hrSetRedraw(); }
+  }
+  function hrBindDrag(){
+    const el = $("hrSet"); if (!el || el.dataset.b) return; el.dataset.b = "1"; el.style.touchAction = "none";
+    el.addEventListener("pointerdown", e=>{ hrDragOn = true; hrDragTo(e); });
+  }
+  document.addEventListener("pointermove", e=>{ if (hrDragOn) hrDragTo(e); });
+  document.addEventListener("pointerup", ()=>{ hrDragOn = false; }); document.addEventListener("pointercancel", ()=>{ hrDragOn = false; });
+  function hrKey(k){
+    const q = hrq.q, two = q.ask==="time" || (q.ask==="dur" && q.lv===3);
+    if (!two) hrq.f = 1;
+    if (k==="OK"){ const h = hrq.inp[0], mi = hrq.inp[1];
+      if (q.ask==="time"){ if (h==="") { hrq.f = 0; return hrDraw(); } return hrCheck([+h, mi===""?0:+mi]); }
+      if (two && h==="" && mi==="") return; if (!two && mi==="") return; return hrCheck([h===""?0:+h, mi===""?0:+mi]); }
+    const s = hrq.inp[hrq.f];
+    if (k==="⌫"){ if (s==="" && hrq.f===1 && two) hrq.f = 0; else hrq.inp[hrq.f] = s.slice(0,-1); return hrDraw(); }
+    if (hrq.f===0){
+      if (q.ask==="time"){ if (s==="" && k==="0") return; if (s==="") { hrq.inp[0] = k; if (k!=="1" && k!=="0") hrq.f = 1; } else if (s==="1" && +k<=2) { hrq.inp[0] = s+k; hrq.f = 1; } else { hrq.f = 1; hrq.inp[1] = k; } }
+      else { if (s==="") { hrq.inp[0] = k; hrq.f = 1; } else { hrq.f = 1; hrq.inp[1] = k; } }
+    } else if (s.length<2) hrq.inp[1] = (s==="0" ? "" : s) + k;
+    hrDraw();
+  }
+  function hrAnimate(from, to, nums, after){
+    const g = hrq.gen, t0 = performance.now(), dur = Math.min(2200, 500 + Math.abs(to-from)*12);
+    const step = now => { if (!hrq || hrq.gen!==g) return; const p = Math.min(1, (now-t0)/dur), e = p<.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+      const el = $("hrAnim"); if (el) el.innerHTML = hrClock(Math.round(from + (to-from)*e), {nums, w:210, ghost: from});
+      if (p<1) hrq.raf = requestAnimationFrame(step); else after && after(); };
+    hrq.raf = requestAnimationFrame(step);
+  }
+  function hrCheck(v){
+    if (hrq.done) return; hrq.done = true;
+    const q = hrq.q, md = x => ((x%720)+720)%720;
+    let good, your, ansTxt;
+    if (q.ask==="pick"){ good = v===q.ans; your = v; ansTxt = q.ans; }
+    else if (q.ask==="set"){ good = md(v)===md(q.ans); your = hrFmt(v); ansTxt = hrFmt(q.ans, q.lv===1); }
+    else if (q.ask==="time"){ const [h, mi] = v; good = mi<60 && h>=1 && h<=12 && md((h%12)*60 + mi)===md(q.ans); your = `${h}じ${mi?hrFun(mi):""}`; ansTxt = hrFmt(q.ans); }
+    else { const [h, mi] = v, tot = h*60 + mi; good = tot===q.ans; your = h ? `${h}じかん${hrFun(mi)}` : hrFun(mi); ansTxt = hrDur(q.ans); }
+    hrq.miss = !good; if (good && !hrq.review) hrq.ok++;
+    qzTone(good ? [[660,0,.12],[880,.1,.2]] : [[440,0,.15],[392,.15,.2]]);
+    const nums = hrq.nums || hrq.hint;
+    let vis;
+    if (q.m==="C") vis = `<div class="hrvis"><div id="hrAnim">${hrClock(q.t, {nums, w:210})}</div></div><div class="hrrulw">${hrRulerOf(q, true)}</div>`;
+    else if (q.m==="D") vis = hrVis(q) + `<div class="hrrulw">${hrRulerOf(q, true)}</div>`;
+    else vis = `<div class="hrvis">${hrVis(q, true)}</div>`;
+    const conv = q.ask==="dur" && good && v[1]>=60 ? `<p class="tntip">${hrFun(v[1])}は ${hrDur(v[1])} とも いうよ。60ぷんで 1じかん。</p>` : "";
+    $("qzBody").innerHTML = hrHead(good ? `せいかい！ ${ansTxt}。` : `おしい！ こたえは ${ansTxt}${q.ask==="set"?"（うすい はりは 合わせた とけい）":""}`, good?"dance":"happy") + vis
+      + `<div class="ohask">${q.say}</div>${q.ask==="pick" ? `<div class="ohpick">${q.opts.map(o=>`<button disabled class="${o===q.ans?"ok":o===v?"ng":""}">${o}</button>`).join("")}</div>` : ""}
+      ${q.steps ? `<p class="tbeq">${q.steps}</p>` : ""}${conv}${good || (q.steps && q.lv>1) ? "" : `<p class="tntip">💡 ${q.tip}</p>`}
+      <div class="row" style="justify-content:center"><button class="primary big" id="hrNext">${rvLabel(hrq)}</button></div>`;
+    if (q.m==="C") hrAnimate(q.t, q.end, nums, ()=>{ if (good) confetti(); });
+    else if (good) confetti();
+    $("hrNext").onclick = ()=>{ if (rvAdvance(hrq)) return hrEnd(); hrRound(); };
+  }
+  function hrEnd(){
+    hrClear(); const ex = loadEx(); ex.hrBest = ex.hrBest || {}; const k = hrq.m+hrq.lv, sc = `${hrq.ok}/${hrq.base}`;
+    if (!ex.hrBest[k] || hrq.ok > +ex.hrBest[k].split("/")[0]) ex.hrBest[k] = sc; saveEx(ex);
+    const perfect = hrq.ok===hrq.base, m = hrq.m, lv = hrq.lv;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${hrq.base}問中 <b>${hrq.ok}</b>問 一度でせいかい</p>${msEndHTML("hr-"+k, hrq.ok>=hrq.base-1, hrq.rounds, hrq.fixes)}
+      <p class="qznote">おうちでも：へやの とけいを 見て「いま なんじ なんぷん？」「30ぷん たつと？」と 聞きあって みよう。テレビや バスの 時こく表でも できるよ。</p>
+      <div class="row" style="justify-content:center"><button class="primary" id="hrAgain">🔁 にた問題で もう1セット</button>${lv<3?`<button id="hrUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("hrAgain").onclick = ()=>hrStart(m, lv); if ($("hrUp")) $("hrUp").onclick = ()=>hrStart(m, lv+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="hari") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -11778,6 +12090,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"origami", f:"keisan", g:"かけ算・わり算・分数・割合", name:"折り紙で分数", tag:"3〜4年", sub:"折って ひらいて 色を ぬる", t:"k", print:"origamiP", app:"origami", ms:["og-"]},
     {id:"wari",    f:"keisan", g:"かけ算・わり算・分数・割合", name:"おみせの わりびきシール", tag:"5〜6年・大人", sub:"○円引・割引・％・分数", t:"ko", print:"wariP", app:"wari", ms:["wr-"]},
     {id:"tenbin",  f:"keisan", g:"つりあい・式", name:"脳くんの つりあい てんびん", tag:"1〜6年・大人", sub:"□の おもりや 絵 1こ の おもさを 当てる・両がわから おなじだけ とる・2だん てんびん", t:"eko", print:"tenbinP", app:"tenbin", ms:["tb-"]},
+    {id:"hari",    f:"keisan", g:"とけい・時間", name:"脳くんの はりの とけい", tag:"1〜3年・大人", sub:"みじかい はりで だいたい なんじ・とけいを よむ／合わせる・何分後／何分前・どれだけ たった？", t:"eko", print:"hariP", app:"hari", ms:["hr-"]},
     {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
     {id:"kanjikyu", f:"kokugo", g:"漢字・ことば", name:"脳くんの 漢字 級チャレンジ", tag:"10級〜5級", sub:"級を えらんで、漢字検定の 級別の 出題分野（読み・書取・筆順画数／8級から 部首・送りがな・対義語 など）を 練習。まとめテストも", t:"ko", print:"kanjikyuP", app:"kanjikyu", ms:["kk-"]},
     {id:"onoma",   f:"kokugo", g:"漢字・ことば", name:"脳くんの ようす ことば", tag:"年長〜大人", sub:"きらきら・ころころ… 絵や 音から えらぶ・てんてんで へんしん・つよさの ものさし", t:"eko", print:"onomaP", app:"onoma", ms:["on-"]},
@@ -11839,6 +12152,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     kurai:"くらい 位 くらいのはこ 筆算 ひっさん くりあがり くり上がり くりさがり くり下がり 小数 しょうすう わりざん わり算 割り算 お金 九九",
     area:"くく 九九 かけざん かけ算 掛け算 面積 めんせき 長方形 ちょうほうけい ならべる わけ算",
     origami:"おりがみ 折り紙 分数 ぶんすう 2分の1 半分 はんぶん",
+    hari:"とけい 時計 はり 針 はりのとけい じこく 時刻 じかん 時間 なんじ 何時 なんぷん 何分 たんしん 短針 ちょうしん 長針 みじかいはり ながいはり なんぷんご 何分後 なんぷんまえ 何分前 けいかじかん 経過時間 じかんのものさし アナログ ちょうど はん",
     tenbin:"てんびん 天びん 天秤 つりあい 釣り合い おもさ 重さ おもり グラム g いこーる イコール ＝ しき 式 ほうていしき 方程式 □ しかく みちのかず 未知数 だいにゅう 代入 おきかえ れんりつ 連立 1えんだま 1円玉 はかり パンバランス",
     wari:"わりびき 割引 わりあい 割合 ％ パーセント 何割 半額 はんがく 買い物 かいもの お店 おみせ シール 分数 ぶんすう ねだん",
     natamoda:"なたもだ なぜ なぜなら たとえば もし だから さくぶん 作文 いけんぶん 意見文 かんそうぶん 感想文 しょうろんぶん 小論文 かた 型 けつろん 結論 りゆう 理由 ぐたいれい 具体例 はんたい 反対 まとめ ろんり 論理 かきかた 書き方",
@@ -12001,6 +12315,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="onoma"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = onMenuHTML(); bindOnMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
+    if (c.quiz==="hari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = hrMenuHTML(); bindHariMenu($("docList")); } else
     if (c.quiz==="tenbin"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = tbMenuHTML(); bindTenbinMenu($("docList")); } else
     if (c.quiz==="oekaki"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = oeMenuHTML(); bindOekakiMenu($("docList")); } else
     if (c.quiz==="machigai"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mcMenuHTML(); bindMcMenu($("docList")); } else
