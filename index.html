@@ -537,6 +537,15 @@
   .hrin .hrf{min-width:64px;font-size:28px;font-weight:900;padding:6px 8px;border-radius:12px;background:#fff;border:2.5px solid #f1c4d4;color:#1565c0}.hrin .hrf.on{border-color:#ff8fb1;background:#fff0f5;box-shadow:0 0 0 3px #ffd0e0}
   .hrctl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto}.hrctl button{font-size:16px;font-weight:800;padding:9px 12px;border-radius:12px;background:#fff;border:2px solid #f1c4d4}
   .hrstep{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff8e1;border-radius:14px;padding:6px;max-width:400px;margin:4px auto}.hrstep b{display:block;font-size:22px;color:#e65100;text-align:center}.hrstep small{display:block;text-align:center;color:#6d4c41}
+  .ncsent{text-align:center;font-size:21px;font-weight:800;color:#4a3a48;margin:6px 8px;line-height:1.9}.ncsent .mini{margin-left:6px;vertical-align:middle}
+  .ncpics{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px auto}.ncpic{position:relative;padding:4px;border:3px solid #f1c4d4;border-radius:16px;background:#fff;width:min(46%,210px)}.ncpic i{position:absolute;left:8px;top:6px;font-style:normal;font-weight:900;background:#fff;border-radius:8px;padding:0 6px;color:#c2185b}.ncpic.ng{opacity:.35}.ncpic .ncsc{width:100%}.ncpics.one .ncsc{margin:0 auto}
+  .nctoks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px auto;max-width:560px}.nctok{font-size:21px;font-weight:800;padding:10px 10px;border-radius:12px;border:2.5px solid #f1c4d4;background:#fff;color:#4a3a48;line-height:1.5}
+  .nctok.ng{opacity:.4;background:#f4f4f4}.nctok.mod{background:#f3e5f5;border-color:#8e24aa;color:#6a1b9a}.nctok.tgt{background:#fff3e0;border-color:#fb8c00;color:#e65100}.nctok.who{background:#e3f2fd;border-color:#1e88e5;color:#1565c0}.nctok.act{background:#ffebee;border-color:#e53935;color:#c62828}.nctok.dim{opacity:.55}
+  .ncmod{color:#8e24aa}.nctgt{color:#e65100}.ncwho{color:#1565c0}.ncact{color:#c62828}.ncarrow{text-align:center;font-size:22px;margin:4px}
+  .ncslots{display:flex;justify-content:center;gap:10px;margin:6px auto}.ncslot{min-width:130px;border:2.5px dashed #ccc;border-radius:14px;padding:4px 10px;text-align:center;background:#fff}.ncslot small{display:block;font-size:12px;color:#777}.ncslot b{font-size:21px}.ncslot.who{border-color:#90caf9}.ncslot.act{border-color:#ef9a9a}
+  .ncvis{display:flex;justify-content:center;margin:2px auto}.ncline{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;min-height:62px;margin:6px auto;padding:6px;border-bottom:3px solid #f1c4d4;max-width:560px}.ncph{color:#bbb;font-size:15px;align-self:center}
+  .nccards{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px auto;max-width:560px}.ncc{font-size:20px;font-weight:800;padding:6px 12px 8px;border-radius:12px;border:2.5px solid #bbb;background:#fff;color:#4a3a48;line-height:1.4}.ncc small{display:block;font-size:11px;font-weight:700;opacity:.85}.ncc.on{background:#fffdf5}
+  .nc-l .ncsent,.nc-l .nctok,.nc-l .ncc{font-size:25px}.nc-xl .ncsent,.nc-xl .nctok,.nc-xl .ncc{font-size:30px}.nc-xl .ncsay{font-size:21px}
   .tbwrap{max-width:400px;margin:2px auto}.tbsc{margin:0 auto}.tbask{text-align:center;font-size:19px;font-weight:800;color:#4a3a48;margin:4px 0}
   .tbin{text-align:center;margin:4px auto 8px;font-size:30px;font-weight:900;color:#1565c0}.tbin span{display:inline-block;min-width:80px;border-bottom:3px solid #90caf9;padding:0 8px}.tbin small{font-size:16px;margin-left:4px;color:#8d6e63}
   .tbtake{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0}.tbtake button{border-radius:12px;background:#fff8e1;border:2px solid #ffcc80;font-weight:700;padding:6px 10px}
@@ -978,7 +987,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.61.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.62.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1251,6 +1260,7 @@ const ICONS = {
   iki: bg("#e3f2fd")+`<path d="M11 31 C15 31 16 15 20 15 C24 15 25 31 29 31 C33 31 34 15 38 15" fill="none" stroke="#64b5f6" stroke-width="3" stroke-linecap="round"/><path d="M8 36 H40" stroke="#66bb6a" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="20" cy="14" r="7.5" fill="#ffb3cb" ${L} stroke-width="1.8"/>${face(20,14.5,.45)}`,
   oekaki: bg("#fff8e1")+`<rect x="17" y="17" width="24" height="24" rx="3" fill="#e8f5e9" ${L} stroke-width="1.6"/><path d="M25 17 V41 M33 17 V41 M17 25 H41 M17 33 H41" stroke="#81c784" stroke-width="1.3"/><path d="M29 26.5 l1.3 2.7 2.9.4 -2.1 2 .5 2.9 -2.6-1.4 -2.6 1.4 .5-2.9 -2.1-2 2.9-.4z" fill="#ffd54f" ${L} stroke-width="1"/><path d="M10 22 q-5 -3 -5 -9 a8 8 0 0 1 16 0 q0 4 -3.5 6.5 q-2 1.5 -2 4 a3 3 0 0 1 -5.5 1.5" fill="#ffd9c2" ${L} stroke-width="1.6"/><path d="M9.5 13 a3.5 3.5 0 0 1 7 0 q0 2 -2 3" fill="none" ${L} stroke-width="1.4"/>`,
   hari: bg("#e3f2fd")+`<circle cx="24" cy="25" r="17" fill="#fffdf7" ${L} stroke-width="2.2"/>${[0,90,180,270].map(a=>`<path d="M${(24+14*Math.sin(a*Math.PI/180)).toFixed(1)} ${(25-14*Math.cos(a*Math.PI/180)).toFixed(1)} L${(24+16*Math.sin(a*Math.PI/180)).toFixed(1)} ${(25-16*Math.cos(a*Math.PI/180)).toFixed(1)}" ${L} stroke-width="2"/>`).join("")}<path d="M24 25 L31 20" stroke="#1e88e5" stroke-width="3.4" stroke-linecap="round"/><path d="M24 25 V12" stroke="#e53935" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="25" r="2.6" fill="#ffb3cb" ${L} stroke-width="1.2"/>`,
+  nobichijimi: bg("#f3e5f5")+`<rect x="5" y="17" width="12" height="14" rx="3" fill="#bbdefb" ${L} stroke-width="1.5"/><rect x="19" y="17" width="10" height="14" rx="3" fill="#e1bee7" ${L} stroke-width="1.5"/><rect x="31" y="17" width="12" height="14" rx="3" fill="#ffcdd2" ${L} stroke-width="1.5"/><path d="M6 38 H42 M6 38 l4 -3 M6 38 l4 3 M42 38 l-4 -3 M42 38 l-4 3" fill="none" stroke="#8e24aa" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="10" r="5" fill="#ffb3cb" ${L} stroke-width="1.4"/>`,
   tenbin: bg("#fff4e0")+`<path d="M24 13 V38" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><path d="M16 41 h16" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/><path d="M8 15 H40" stroke="#6d4c41" stroke-width="2.6" stroke-linecap="round"/><path d="M8 15 l-4 11 h8z M40 15 l-4 11 h8z" fill="none" stroke="#a1887f" stroke-width="1.3"/><path d="M3 26 h10 q-5 4 -10 0z M35 26 h10 q-5 4 -10 0z" fill="#b0bec5" ${L} stroke-width="1.4"/><rect x="4.5" y="19" width="7" height="7" rx="1.5" fill="#ffe082" ${L} stroke-width="1.2"/><circle cx="40" cy="22.5" r="3.6" fill="#ef5350" ${L} stroke-width="1.2"/><circle cx="24" cy="12" r="4.5" fill="#ffb3cb" ${L} stroke-width="1.5"/>`,
   ohisama: bg("#e3f2fd")+`<ellipse cx="24" cy="36" rx="19" ry="7" fill="#c5e1a5" ${L} stroke-width="1.6"/><path d="M22 35 L7 31 L8 37 Z" fill="#78909c" opacity=".6"/><path d="M24 36 V24" stroke="#8d6e63" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="21" r="5" fill="#81c784" ${L} stroke-width="1.5"/><g stroke="#f9a825" stroke-width="2" stroke-linecap="round"><path d="M38 4 v3 M38 21 v3 M29 14 h3 M44 14 h3 M32 8 l2 2 M42 18 l2 2 M44 8 l-2 2 M34 18 l-2 2"/></g><circle cx="38" cy="14" r="5.5" fill="#ffd54f" ${L} stroke-width="1.6"/>`,
   tantei: bg("#fff3e0")+`<rect x="6" y="12" width="12" height="16" rx="2" fill="#fff" ${L} stroke-width="1.6"/><rect x="11" y="17" width="12" height="16" rx="2" fill="#ffe0b2" ${L} stroke-width="1.6"/><circle cx="31" cy="22" r="8" fill="#e3f2fd" ${L} stroke-width="2"/><path d="M37 28 L42 34" ${L} stroke-width="3"/><text x="31" y="26" text-anchor="middle" font-size="11" font-weight="800" fill="#5a4a42">?</text>`,
@@ -4157,6 +4167,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"oekakiP", kind:"print",  icon:"oekaki",  name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true},
     {id:"mimiP",   kind:"print",  icon:"mimi",    name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true},
     {id:"onomaP",  kind:"print",  icon:"onoma", name:"ようす ことば（オノマトペ）ワーク・カード", doc:true},
+    {id:"nobiP",   kind:"print",  icon:"nobichijimi", name:"文の のびちぢみ（くわしく する ことば・だれが／どうした）ワーク・カード", doc:true},
     {id:"teniohaP",kind:"print",  icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true},
     {id:"paradeP", kind:"print",  icon:"parade", name:"パレード メモ（さいごの いくつ・なかまごとの さいご）", doc:true},
     {id:"seiretsuP",kind:"print", icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true},
@@ -4214,6 +4225,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"oekaki",  kind:"app",    icon:"oekaki", name:"脳くんの きいて おえかき（聞いて ますめに おく）", doc:true, quiz:"oekaki"},
     {id:"mimiQ",   kind:"app",    icon:"mimi",   name:"脳くんの 耳で かぞえる（ことばの あみ）", doc:true, quiz:"mimi"},
     {id:"onoma",   kind:"app",    icon:"onoma",  name:"脳くんの ようす ことば（オノマトペ）", doc:true, quiz:"onoma"},
+    {id:"nobichijimi", kind:"app", icon:"nobichijimi", name:"脳くんの 文の のびちぢみ（くわしく する ことば・だれが／どうした）", doc:true, quiz:"nobichijimi"},
     {id:"tenioha", kind:"app",    icon:"tenioha", name:"脳くんの 一文字で 大へんしん（てにをは）", doc:true, quiz:"tenioha"},
     {id:"parade",  kind:"app",    icon:"parade", name:"脳くんの パレード メモ（入れかえながら おぼえる）", doc:true, quiz:"parade"},
     {id:"seiretsu",kind:"app",    icon:"seiretsu", name:"脳くんの あたまの中で せいれつ（おぼえて ならべかえる）", doc:true, quiz:"seiretsu"},
@@ -4247,6 +4259,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"onomaP", f:"onoma_mondai.pdf", t:"ようす ことば ワーク　問題6まい", d:"① どの ようす？（絵に あう ことばに ○）×2まい → ② てんてんで へんしん（ころころ／ごろごろ）→ ③ ようすの ものさし（よわい→つよい に 1・2・3）→ ④ 文に いれよう（ことばの はこ）→ ⑤ じぶんで つくろう・おとさがし。"},
     {cat:"onomaP", f:"onoma_kotae.pdf", t:"ようす ことば ワーク　こたえ", d:"こたえを 赤字で。まちがえた ときに 出す「にた問題」の 出し方と、からだで あらわす 声かけ。"},
     {cat:"onomaP", f:"onoma_cards.pdf", t:"ようす ことば カード（絵と ことば）と 進め方・きろく用紙", d:"切って つかう 絵カード 32まい・ことばカード 44まい（かるた・てんてん ペアさがし・ものさし ならべ）。おとさがし カードと きろく用紙つき。"},
+    {cat:"nobiP", f:"nobi_mondai.pdf", t:"文の のびちぢみ ワーク　問題4まい", d:"① 絵と あう 文は？（あう 絵に ○）② どれを くわしく してる？（矢印を かく）③ ちぢめよう（だれが・どうした に 線）④ のばそう（カードの ことばで 文を 書く）を 1まいずつ。Lv1〜3 と にた問題つき。"},
+    {cat:"nobiP", f:"nobi_kotae.pdf", t:"文の のびちぢみ ワーク　こたえ", d:"こたえと ひとこと解説を 赤で。④は ならべ方の れいを 2つ。"},
+    {cat:"nobiP", f:"nobi_cards.pdf", t:"のばそう カード（いつ・どこで・だれが・どんな・どうする）と きろく用紙", d:"色わけした ことばカードを 切って ならべ、文を のばしたり ちぢめたり して あそぶ。2人で「のばしっこ」も。1日→3日→7日の 定着きろく用紙つき。"},
     {cat:"teniohaP", f:"tenioha_mondai.pdf", t:"一文字で 大へんしん ワーク　問題6まい", d:"① 絵あわせ（が／を）→ ② わたす・もらう（に）→ ③ 場所の 一文字（で／へ／から）→ ④ 意味の 一文字（と／か・が／も・の／と）→ ⑤ めいろ読み → ⑥ じぶんで へんしん。助詞は 色つきの わくで 大きく。"},
     {cat:"teniohaP", f:"tenioha_kotae.pdf", t:"一文字で 大へんしん ワーク　こたえ", d:"こたえと ひとこと解説。まちがえた ときに 出す「にた問題」の れいつき。"},
     {cat:"teniohaP", f:"tenioha_note.pdf", t:"じぶんで へんしんノート・きろく用紙", d:"もとの 文の 一文字を かえて、意味の ちがう 文を 作る ノート（書くわく つき）と、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙。"},
@@ -4831,7 +4846,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof hrq!=="undefined" && hrq){ hrClear(); hrq = null; hrDragOn = false; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof hrq!=="undefined" && hrq){ hrClear(); hrq = null; hrDragOn = false; } if (typeof ncq!=="undefined" && ncq){ ncClear(); ncq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -10643,6 +10658,341 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="hari") renderModes(); };
   }
 
+  /* ---------- 脳くんの 文の のびちぢみ（くわしく する ことば・だれが／どうした） ----------
+     5つの モード × Lv1〜3。
+     A 絵と あう 文は？（かかり受けで 絵が かわる）／B どれを くわしく してる？（かかる ことばを タップ）
+     C ちぢめよう（だれが・どうした の 2つだけ えらぶ）／D のばそう（カードを ならべて 文を つくる。どうする は さいご、どんな は すぐ うしろの ことばの まえ）
+     M 5分コース（A〜D を まぜて 8問）
+     まちがえたら にた問題（rvLabel / rvAdvance）。合格は 日を あけて（1日→3日→7日）4回で 定着（nc-）。
+     英語の Sentence Expansion・Sentence–Picture Match を 下じきに、日本語の かかり受けに しぼった オリジナル。
+     下の NC-DATA は プリント（docs_src/gen_nobi.js）でも つかう */
+  /*NC-DATA-BEGIN*/
+  var NC_INK = "#4a3a48";
+  var NC_COL = {aka:["あかい","#e53935"], ao:["あおい","#1e88e5"], ki:["きいろい","#fdd835"], mido:["みどりの","#43a047"]};
+  var NC_ANI = {neko:["ねこ","#ffb74d","#ef6c00"], inu:["いぬ","#e0b07a","#8d6e63"], usagi:["うさぎ","#fafafa","#f48fb1"], kuma:["くま","#a1887f","#6d4c41"]};
+  var NC_ITEM = {fusen:"ふうせん", kasa:"かさ", hana:"はな"};
+  var NC_SZ = {big:["おおきな",1.28], small:["ちいさな",.7]};
+  /* 「花(はな)」→ ふりがな／漢字だけ／読み */
+  function ncRb(s, furi){ return String(s).replace(/([一-龥々]+)\(([ぁ-んー]+)\)/g, (m,k,r)=> furi ? `<ruby>${k}<rt>${r}</rt></ruby>` : k); }
+  function ncYomi(s){ return String(s).replace(/([一-龥々]+)\(([ぁ-んー]+)\)/g, "$2"); }
+  /* どうぶつ 1ぴき。x は 足もとの まん中。o = {a, sz, hat, hold:{k,c}, ball, sleep} */
+  function ncAnimal(o, x, y){
+    const A = NC_ANI[o.a], sc = o.sz ? NC_SZ[o.sz][1] : 1, L = `stroke="${NC_INK}" stroke-width="${(2.2/sc).toFixed(2)}"`;
+    let g = "";
+    if (o.a==="neko") g += `<path d="M-22 -76 L-17 -101 L-4 -90 Z M22 -76 L17 -101 L4 -90 Z" fill="${A[1]}" ${L} stroke-linejoin="round"/>`;
+    if (o.a==="kuma") g += `<circle cx="-17" cy="-88" r="8.5" fill="${A[1]}" ${L}/><circle cx="17" cy="-88" r="8.5" fill="${A[1]}" ${L}/>`;
+    if (o.a==="usagi") g += `<ellipse cx="-9" cy="-106" rx="7" ry="21" fill="${A[1]}" ${L}/><ellipse cx="9" cy="-106" rx="7" ry="21" fill="${A[1]}" ${L}/><ellipse cx="-9" cy="-104" rx="3" ry="14" fill="${A[2]}"/><ellipse cx="9" cy="-104" rx="3" ry="14" fill="${A[2]}"/>`;
+    g += `<ellipse cx="0" cy="-27" rx="23" ry="26" fill="${A[1]}" ${L}/><ellipse cx="0" cy="-22" rx="13" ry="15" fill="#fff" opacity=".55"/>`;
+    g += `<circle cx="0" cy="-68" r="24" fill="${A[1]}" ${L}/>`;
+    if (o.a==="inu") g += `<ellipse cx="-22" cy="-66" rx="8" ry="16" fill="${A[2]}" ${L}/><ellipse cx="22" cy="-66" rx="8" ry="16" fill="${A[2]}" ${L}/>`;
+    if (o.sleep) g += `<path d="M-13 -70 q4 3 8 0 M5 -70 q4 3 8 0" fill="none" ${L} stroke-linecap="round"/>`;
+    else g += `<circle cx="-9" cy="-70" r="3" fill="${NC_INK}"/><circle cx="9" cy="-70" r="3" fill="${NC_INK}"/>`;
+    g += `<path d="M-6 -59 q6 6 12 0" fill="none" ${L} stroke-linecap="round"/><circle cx="-16" cy="-61" r="3.6" fill="#ff8fb1" opacity=".6"/><circle cx="16" cy="-61" r="3.6" fill="#ff8fb1" opacity=".6"/>`;
+    if (o.hat) g += `<path d="M-14 -88 L-11 -110 H11 L14 -88 Z" fill="${NC_COL[o.hat][1]}" ${L} stroke-linejoin="round"/><ellipse cx="0" cy="-88" rx="25" ry="5.5" fill="${NC_COL[o.hat][1]}" ${L}/>`;
+    if (o.hold){ const c = NC_COL[o.hold.c][1];
+      if (o.hold.k==="fusen") g += `<path d="M22 -32 Q34 -60 38 -98" fill="none" stroke="${NC_INK}" stroke-width="1.6"/><ellipse cx="40" cy="-114" rx="14" ry="17" fill="${c}" ${L}/><path d="M37 -97 l3 4 l3 -4z" fill="${c}" ${L}/>`;
+      if (o.hold.k==="kasa") g += `<path d="M30 -30 V-104" stroke="${NC_INK}" stroke-width="3" stroke-linecap="round"/><path d="M30 -30 q0 7 -6 6" fill="none" stroke="${NC_INK}" stroke-width="3" stroke-linecap="round"/><path d="M2 -104 Q30 -140 58 -104 Q51 -110 44 -104 Q37 -110 30 -104 Q23 -110 16 -104 Q9 -110 2 -104 Z" fill="${c}" ${L} stroke-linejoin="round"/>`;
+      if (o.hold.k==="hana") g += `<path d="M24 -30 Q28 -48 32 -62" fill="none" stroke="#2e7d32" stroke-width="2.6"/><path d="M27 -44 q8 -6 12 0 q-6 4 -12 0z" fill="#66bb6a"/>${[0,72,144,216,288].map(d=>`<circle cx="${(32+7*Math.sin(d*Math.PI/180)).toFixed(1)}" cy="${(-68-7*Math.cos(d*Math.PI/180)).toFixed(1)}" r="5.6" fill="${c}" ${L}/>`).join("")}<circle cx="32" cy="-68" r="4" fill="#fff59d" ${L}/>`;
+    }
+    g += `<ellipse cx="-12" cy="-2" rx="9" ry="5" fill="${A[1]}" ${L}/><ellipse cx="12" cy="-2" rx="9" ry="5" fill="${A[1]}" ${L}/>`;
+    let out = `<g transform="translate(${x} ${y}) scale(${sc})">${g}</g>`;
+    if (o.ball){ const r = o.ball==="big" ? 21 : o.ball==="small" ? 8 : 13, bx = x + 30*sc + r + 4, c = NC_COL[o.bc||"ao"][1];
+      out += `<circle cx="${bx}" cy="${y-r}" r="${r}" fill="${c}" stroke="${NC_INK}" stroke-width="2"/><path d="M${bx-r} ${y-r} Q${bx} ${y-r-r*.6} ${bx+r} ${y-r}" fill="none" stroke="#fff" stroke-width="2"/>`; }
+    return out;
+  }
+  /* 場面 1まい。list は どうぶつ（1〜2）、o = {sky:"asa|yugata|yoru", place:"koen|umi|niwa|heya", act:"uta|odori|zz|hon|cake|ball", oc, osz, label} */
+  function ncScene(list, o){
+    o = o || {}; const W = 320, H = 200, gy = 182;
+    const skyc = o.sky==="yoru" ? "#3949ab" : o.sky==="yugata" ? "#ffcc80" : o.place==="heya" ? "#fff8e1" : "#e3f2fd";
+    let g = `<rect x="0" y="0" width="${W}" height="${H}" rx="14" fill="${skyc}"/>`;
+    if (o.place==="heya") g += `<rect x="14" y="16" width="70" height="56" rx="4" fill="#bbdefb" stroke="#8d6e63" stroke-width="4"/><path d="M49 16 V72 M14 44 H84" stroke="#8d6e63" stroke-width="3"/>`;
+    if (o.sky==="asa") g += `<circle cx="276" cy="34" r="17" fill="#ffd54f" stroke="#f9a825" stroke-width="2"/>${[0,45,90,135,180,225,270,315].map(d=>`<path d="M${(276+22*Math.cos(d*Math.PI/180)).toFixed(1)} ${(34+22*Math.sin(d*Math.PI/180)).toFixed(1)} L${(276+29*Math.cos(d*Math.PI/180)).toFixed(1)} ${(34+29*Math.sin(d*Math.PI/180)).toFixed(1)}" stroke="#f9a825" stroke-width="3" stroke-linecap="round"/>`).join("")}`;
+    if (o.sky==="yugata") g += `<circle cx="276" cy="70" r="20" fill="#ff7043" opacity=".9"/>`;
+    if (o.sky==="yoru") g += `<path d="M282 22 a18 18 0 1 0 12 30 a14 14 0 1 1 -12 -30z" fill="#fff59d"/>${[[40,24],[110,40],[200,18],[240,56],[150,22]].map(([a,b])=>`<path d="M${a} ${b-5} L${a+1.5} ${b-1.5} L${a+5} ${b} L${a+1.5} ${b+1.5} L${a} ${b+5} L${a-1.5} ${b+1.5} L${a-5} ${b} L${a-1.5} ${b-1.5}Z" fill="#fff59d"/>`).join("")}`;
+    const ground = o.place==="umi" ? "#ffe0a3" : o.place==="heya" ? "#d7b899" : "#aed581";
+    g += `<rect x="0" y="${gy-8}" width="${W}" height="${H-gy+8}" fill="${ground}"/>`;
+    if (o.place==="umi") g += `<path d="M0 ${gy-26} q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V${gy-8} H0Z" fill="#4fc3f7"/>`;
+    if (o.place==="koen") g += `<rect x="22" y="${gy-70}" width="12" height="64" fill="#8d6e63"/><circle cx="28" cy="${gy-84}" r="30" fill="#66bb6a" stroke="#2e7d32" stroke-width="2"/><circle cx="12" cy="${gy-70}" r="16" fill="#81c784"/><circle cx="44" cy="${gy-70}" r="16" fill="#81c784"/>`;
+    if (o.place==="niwa") g += [20,48,276,300].map((a,i)=>`<path d="M${a} ${gy-6} V${gy-26}" stroke="#2e7d32" stroke-width="2.4"/><circle cx="${a}" cy="${gy-30}" r="7" fill="${["#f06292","#ffd54f","#ba68c8","#ff8a65"][i]}"/><circle cx="${a}" cy="${gy-30}" r="2.6" fill="#fff59d"/>`).join("");
+    const xs = list.length===1 ? [W/2 - 10] : [W*0.3, W*0.72];
+    list.forEach((a,i)=>{ g += ncAnimal(a, xs[i], gy); });
+    if (!list.length) o = Object.assign({}, o, {act:null});
+    const ax = xs[0], sc = list[0] && list[0].sz ? NC_SZ[list[0].sz][1] : 1, top = gy - 112*sc;
+    if (o.act==="uta") g += `<text x="${ax+34*sc}" y="${top+16}" font-size="26" fill="#d81b60" font-family="sans-serif">♪</text><text x="${ax+52*sc}" y="${top+36}" font-size="20" fill="#d81b60" font-family="sans-serif">♫</text>`;
+    if (o.act==="odori") g += `<path d="M${ax-44*sc} ${gy-60*sc} q-10 -14 0 -28 M${ax+44*sc} ${gy-60*sc} q10 -14 0 -28" fill="none" stroke="#d81b60" stroke-width="3" stroke-linecap="round"/><path d="M${ax-52*sc} ${gy-30*sc} q-8 -10 0 -20 M${ax+52*sc} ${gy-30*sc} q8 -10 0 -20" fill="none" stroke="#ff8fb1" stroke-width="2.5" stroke-linecap="round"/>`;
+    if (o.act==="zz") g += `<text x="${ax+28*sc}" y="${top+20}" font-size="${16+6*sc}" font-weight="800" fill="#5c6bc0" font-family="sans-serif">Zz</text>`;
+    const oc = NC_COL[o.oc||"ao"][1], os = o.osz==="big" ? 1.4 : o.osz==="small" ? .65 : 1;
+    if (o.act==="hon") g += `<g transform="translate(${ax} ${gy-40*sc}) scale(${(os*sc).toFixed(2)})"><path d="M-26 -2 L0 4 L26 -2 V-28 L0 -22 L-26 -28Z" fill="${oc}" stroke="${NC_INK}" stroke-width="2" stroke-linejoin="round"/><path d="M0 4 V-22" stroke="#fff" stroke-width="2"/></g>`;
+    if (o.act==="cake"){ const cx = ax + 34*sc + 26*os; g += `<g transform="translate(${cx} ${gy}) scale(${os.toFixed(2)})"><rect x="-22" y="-30" width="44" height="30" rx="4" fill="#fff3e0" stroke="${NC_INK}" stroke-width="2"/><rect x="-22" y="-30" width="44" height="9" fill="#f8bbd0"/><circle cx="0" cy="-36" r="6" fill="#e53935" stroke="${NC_INK}" stroke-width="1.6"/></g>`; }
+    if (o.act==="ball"){ const r = 13*os, bx = ax + 30*sc + r + 6; g += `<circle cx="${bx}" cy="${gy-r}" r="${r}" fill="${oc}" stroke="${NC_INK}" stroke-width="2"/><path d="M${bx-r} ${gy-r} Q${bx} ${gy-r-r*.6} ${bx+r} ${gy-r}" fill="none" stroke="#fff" stroke-width="2"/>`; }
+    if (o.label) g += `<text x="12" y="${H-8}" font-size="14" font-weight="800" fill="${NC_INK}" font-family="sans-serif">${o.label}</text>`;
+    return `<svg class="ncsc" viewBox="0 0 ${W} ${H}" width="${o.w||260}" role="img" aria-label="え" style="display:block;max-width:100%;height:auto">${g}</svg>`;
+  }
+  /* B どれを くわしく してる？ [文（ことばの 区切りは 空白）, くわしく する ことばの 番号, くわしく される ことばの 番号, ひとこと] */
+  var NC_B = [[],
+    [["あかい りんごを たべる",0,1],["ちいさな ねこが ねむる",0,1],["いぬが ゆっくり あるく",1,2],["きれいな 花(はな)が さく",0,1],["ねこが げんきに はしる",1,2],["おおきな ケーキを つくる",0,1],
+     ["とりが たのしそうに うたう",1,2],["あたたかい おちゃを のむ",0,1],["うさぎが ぴょんと とぶ",1,2],["しろい くもが うかぶ",0,1],["おばあちゃんが にっこり わらう",1,2],["あおい そらが ひろがる",0,1]],
+    [["あかい おおきな ぼうしを かぶる",0,2,"「あかい おおきな」は どちらも「ぼうし」の ようす。「あかい おおきな」では 意味が 通らないね"],["ゆっくり おちゃを のむ",0,2,"「ゆっくり おちゃ」では なく「ゆっくり のむ」。うごきの ようすは うごきの ことばに かかるよ"],
+     ["ちいさな しろい 花(はな)が さく",0,2],["げんきに ボールを なげる",0,2],["まるい おおきな つきが でる",0,2],["しずかに 本(ほん)を よむ",0,2],
+     ["ていねいに 字(じ)を かく",0,2],["あたたかい ふかふかの ふとん",0,2],["たのしそうに みんなで うたう",0,2],["あまい あかい いちごを たべる",0,2],["そっと 花(はな)に 水(みず)を あげる",0,3],["にこにこ ともだちに 手(て)を ふる",0,3]],
+    [["きのう こうえんで 見(み)た 花(はな)が きれいだ",0,2,"「きのう 見た」。「きのう きれいだ」では ないよ。見たのが きのう"],["ねこが ねている ふかふかの ざぶとん",0,1,"ざぶとんで ねているのは ねこ。「ねこが ねている」"],
+     ["おとうとが つくった 大(おお)きな すなの おしろ",2,4,"「大きな すな」では なく「大きな おしろ」"],["あさ いもうとが おきて 花(はな)に 水(みず)を あげる",0,2,"「あさ おきて」。まず あさ おきた ことを いって いるよ"],
+     ["みんなで ゆっくり 歩(ある)いた 川(かわ)ぞいの みち",0,2,"みんなで したのは「歩いた」"],["おばあちゃんが きのう くれた てぶくろは あたたかい",0,2,"「おばあちゃんが くれた」。だれが くれたか を いって いるよ"],
+     ["ていねいに 先生(せんせい)が 書(か)いた 字(じ)は 読(よ)みやすい",0,2,"「ていねいに 書いた」"],["ねこと いぬが ひなたで なかよく ねむる",2,4,"「ひなたで ねむる」。どこで ねむるか だね"],
+     ["とても あまい いちごを みんなで たべた",0,1,"「とても」は「あまい」を つよく して いるよ"],["ゆうがた こうえんで ともだちと あそんだ",0,3,"「ゆうがた あそんだ」。いつ あそんだか だね"],
+     ["おじいさんが 大切(たいせつ)に そだてた トマトが あかく なった",0,2,"そだてたのは おじいさん。「おじいさんが そだてた」"],["そよそよ かぜに ゆれる きいろい 花(はな)",0,2,"「そよそよ ゆれる」"]]];
+  /* C ちぢめよう [文, だれが（なにが）の 番号, どうした（どんなだ）の 番号, ひとこと] */
+  var NC_C = [[],
+    [["ねこが ゆっくり あるく",0,2],["とりが そらを とぶ",0,2],["いもうとが 花(はな)を そだてる",0,2],["いぬが げんきに はしる",0,2],["おじいさんが にっこり わらう",0,2],
+     ["うさぎが にんじんを たべる",0,2],["くまが はちみつを なめる",0,2],["おかあさんが パンを やく",0,2],["花(はな)が きれいに さく",0,2],["ねこが ひなたで ねむる",0,2]],
+    [["あさ ねこが まどで ねむる",1,3],["こうえんで 子(こ)どもたちが たのしく あそぶ",1,3],["きのう おとうとが えを かいた",1,3],["にわで ちいさな 花(はな)が さいた",2,3,"「ちいさな」は 花の ようす。だれが（なにが）は「花が」"],
+     ["ゆっくり おばあちゃんが おちゃを のむ",1,3],["よる しずかに つきが のぼる",2,3],["あさ はやく おとうさんが パンを やく",2,4],["にわで しろい うさぎが にんじんを たべる",2,4],
+     ["あかい ふうせんを いもうとが もつ",2,3,"「ふうせんを」は なにを。もつのは いもうと"],["はるに さくらが さく",1,2]],
+    [["日(にち)よう日(び)に こうえんで いもうとが たのしそうに 花(はな)を そだてる",2,5],["ぼくの ねこは とても かわいい",1,3,"「〜は」も だれが（なにが）に なるよ。どんなだ は「かわいい」"],
+     ["きょうの そらは とても あおい",1,3,"なにが（なには）→「そらは」、どんなだ →「あおい」"],["おとうとも いっしょに うたを うたった",0,3,"「〜も」も だれが に なるよ"],["となりの おばあちゃんは やさしい",1,2],
+     ["わたしの すきな 花(はな)は ひまわりです",2,3,"「すきな」は 花の ようす。なにが（なには）→「花は」、なんだ →「ひまわりです」"],["おじいさんが そだてた トマトが あかく なった",2,4,"「おじいさんが」は「そだてた」の だれが。文 ぜんたいの なにが は「トマトが」"],
+     ["あにが つくった カレーは とても おいしい",2,4,"つくったのは あに。でも おいしいのは「カレーは」"],["まどから 見(み)える 山(やま)が まっしろだ",2,3],["みんなで うたった うたが そらに ひびく",2,4,"ひびくのは「うたが」"]]];
+  /* D のばそう の ことば */
+  var NC_D = {
+    sky: [["あさ","asa"],["ゆうがた","yugata"],["よる","yoru"]],
+    place: [["こうえんで","koen"],["うみで","umi"],["にわで","niwa"],["へやで","heya"]],
+    v1: [["うたう","uta",["たのしそうに","げんきに"]],["おどる","odori",["たのしそうに","げんきに"]],["ねむる","zz",["すやすや","ぐっすり"]]],
+    v3: [["よむ","hon","本(ほん)を",["しずかに","ゆっくり"],"col"],["たべる","cake","ケーキを",["ゆっくり","たのしそうに"],"sz"],["あそぶ","ball","ボールで",["たのしそうに","げんきに"],"col"]]};
+  var NC_KIND = {who:["だれが","#1e88e5"], act:["どうする","#e53935"], when:["いつ","#43a047"], where:["どこで","#fb8c00"], adj:["どんな","#8e24aa"], how:["どんなふうに","#00897b"], what:["なにを","#6d4c41"]};
+  function ncMake(m, lv, R, o){
+    o = o || {}; const ri = (a,b) => a+Math.floor(R()*(b-a+1)), pick = a => a[Math.floor(R()*a.length)], shuf = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(R()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+    const two = (a) => { const x = shuf(a); return [x[0], x[1]]; };
+    const q = {m, lv};
+    if (m==="A"){
+      const [A, B] = two(Object.keys(NC_ANI)), [C1, C2] = two(Object.keys(NC_COL)), an = k => NC_ANI[k][0], cw = k => NC_COL[k][0];
+      let t, ok, ds, tip;
+      const typ = o.typ || ri(1,2);
+      if (lv===1 && typ===1){ const I = pick(Object.keys(NC_ITEM));
+        t = `${cw(C1)} ${NC_ITEM[I]}を もった ${an(A)}`; ok = [{a:A, hold:{k:I, c:C1}}]; ds = [[{a:A, hold:{k:I, c:C2}}], [{a:B, hold:{k:I, c:C1}}]];
+        tip = `「${cw(C1)}」は「${NC_ITEM[I]}」を くわしく して いるよ。${cw(C1)} ${NC_ITEM[I]}を もっているのは ${an(A)}。`; }
+      else if (lv===1){ const S = pick(["big","small"]), S2 = S==="big" ? "small" : "big";
+        t = `${NC_SZ[S][0]} ${an(A)}の となりに ${an(B)}が いる`; ok = [{a:A, sz:S}, {a:B}]; ds = [[{a:A}, {a:B, sz:S}], [{a:A, sz:S2}, {a:B}]];
+        tip = `「${NC_SZ[S][0]}」は「${an(A)}」を くわしく して いるよ。${S==="big"?"おおきい":"ちいさい"}のは ${an(A)}。${an(B)}は ふつうの 大きさ。`; }
+      else if (lv===2 && typ===1){ const S = pick(["big","small"]), S2 = S==="big" ? "small" : "big";
+        t = `${NC_SZ[S][0]} ${an(A)}が ${NC_SZ[S2][0]} ボールで あそぶ`; ok = [{a:A, sz:S, ball:S2, bc:C1}]; ds = [[{a:A, sz:S2, ball:S, bc:C1}], [{a:A, sz:S, ball:S, bc:C1}]];
+        tip = `「${NC_SZ[S][0]}」→「${an(A)}」、「${NC_SZ[S2][0]}」→「ボール」。くわしく する ことばは すぐ うしろの ことばに かかるよ。`; }
+      else if (lv===2){
+        t = `${cw(C1)} ぼうしの ${an(A)}と ${cw(C2)} ぼうしの ${an(B)}`; ok = [{a:A, hat:C1}, {a:B, hat:C2}]; ds = [[{a:A, hat:C2}, {a:B, hat:C1}], [{a:A, hat:C1}, {a:B, hat:C1}]];
+        tip = `「${cw(C1)} ぼうしの」は「${an(A)}」、「${cw(C2)} ぼうしの」は「${an(B)}」を くわしく して いるよ。`; }
+      else if (typ===1){ const I = pick(Object.keys(NC_ITEM)), S = pick(["big","small"]);
+        t = `${cw(C1)} ${NC_ITEM[I]}を もった ${an(A)}の となりに、${NC_SZ[S][0]} ${an(B)}が いる`; ok = [{a:A, hold:{k:I, c:C1}}, {a:B, sz:S}];
+        ds = [[{a:A, sz:S}, {a:B, hold:{k:I, c:C1}}], [{a:A, sz:S, hold:{k:I, c:C1}}, {a:B}], [{a:A, hold:{k:I, c:C2}}, {a:B, sz:S}]];
+        tip = `「${cw(C1)} ${NC_ITEM[I]}を もった」は「${an(A)}」、「${NC_SZ[S][0]}」は「${an(B)}」を くわしく して いるよ。`; }
+      else {
+        t = `${cw(C1)} ふうせんを もった ${an(A)}が、${cw(C2)} ぼうしの ${an(B)}を ほめる`; ok = [{a:A, hold:{k:"fusen", c:C1}}, {a:B, hat:C2}];
+        ds = [[{a:A, hat:C2}, {a:B, hold:{k:"fusen", c:C1}}], [{a:A, hold:{k:"fusen", c:C2}}, {a:B, hat:C1}]];
+        tip = `ふうせんを もって いるのは ${an(A)}（${cw(C1)}）。「${cw(C2)} ぼうしの」は「${an(B)}」の ようす。`; }
+      const n = o.two ? 2 : 3, opts = shuf([{sc:ok, ok:true}].concat(shuf(ds).slice(0, n-1).map(s=>({sc:s}))));
+      Object.assign(q, {t, opts, tip, key:"A"+lv+typ+A+B+C1+C2, sp:t, typ});
+      return q;
+    }
+    if (m==="B" || m==="C"){
+      const list = (m==="B" ? NC_B : NC_C)[lv], idx = o.idx!=null ? o.idx % list.length : ri(0, list.length-1), d = list[idx];
+      Object.assign(q, {idx, toks:d[0].split(" "), a:d[1], b:d[2], note:d[3]||"", key:m+lv+"_"+idx}); q.sp = ncYomi(q.toks.join(""));
+      return q;
+    }
+    /* D のばそう */
+    const A = pick(Object.keys(NC_ANI)), D = NC_D;
+    let toks = [{w:NC_ANI[A][0]+"が", k:"who", id:"s"}], at = {a:A};
+    if (lv<3){ const v = pick(D.v1); toks.push({w:v[0], k:"act", id:"v"}); at.act = v[1]; at.sleep = v[1]==="zz";
+      const isSky = R()<.5, x = pick(isSky ? D.sky : D.place); toks.push({w:x[0], k:isSky?"when":"where", id:"x"}); at[isSky?"sky":"place"] = x[1];
+      if (lv===2){ const S = pick(["big","small"]); toks.push({w:NC_SZ[S][0], k:"adj", id:"as", to:"s"}); at.sz = S; } }
+    else { const v = pick(D.v3); toks.push({w:v[0], k:"act", id:"v"}, {w:v[2], k:"what", id:"o"}); at.act = v[1];
+      if (v[4]==="col"){ const c = pick(["aka","ao","ki"]); toks.push({w:NC_COL[c][0], k:"adj", id:"ao", to:"o"}); at.oc = c; }
+      else { const S = pick(["big","small"]); toks.push({w:NC_SZ[S][0], k:"adj", id:"ao", to:"o"}); at.osz = S; }
+      toks.push({w:pick(v[3]), k:"how", id:"h"});
+      const isSky = R()<.5, x = pick(isSky ? D.sky : D.place); toks.push({w:x[0], k:isSky?"when":"where", id:"x"}); at[isSky?"sky":"place"] = x[1]; }
+    const order = ["x","as","s","h","ao","o","v"], canon = order.map(id=>toks.find(t=>t.id===id)).filter(Boolean);
+    const alt = ["as","s","x","h","ao","o","v"].map(id=>toks.find(t=>t.id===id)).filter(Boolean);
+    Object.assign(q, {toks: shuf(toks), at, canon, alt, key:"D"+lv+toks.map(t=>t.w).join("")});
+    q.kernel = toks.filter(t=>t.k==="who"||t.k==="act").map(t=>t.w).join(" ");
+    return q;
+  }
+  /* D の 文が 正しいか。ならべた じゅんの ことば（toks の 一部か ぜんぶ）。 */
+  function ncCheckD(seq){
+    if (!seq.length) return {ok:false};
+    if (seq[seq.length-1].k!=="act") { const v = seq.find(t=>t.k==="act"); return {ok:false, why:`「${v.w}」（どうする）は 文の さいごに おこう`}; }
+    for (let i=0;i<seq.length;i++){ const t = seq[i]; if (t.k!=="adj") continue; const nx = seq[i+1];
+      if (!nx || nx.id!==t.to){ const tg = seq.find(x=>x.id===t.to); return {ok:false, why:`「${t.w}」（どんな）は「${tg.w}」の すぐ まえに おこう。はなれると、ちがう ものの ようすに なって しまうよ`}; } }
+    return {ok:true};
+  }
+  /* D の 絵：ならべた ことばだけ 絵に 出す */
+  function ncSceneD(q, ids, w){
+    const at = q.at, has = id => ids.indexOf(id)>=0, a = {a:at.a, sleep: has("v") && at.sleep};
+    if (has("as")) a.sz = at.sz;
+    const obj = ["hon","cake","ball"].indexOf(at.act)>=0;
+    const o = {w, sky: has("x") ? at.sky : null, place: has("x") ? at.place : null, act: (obj ? has("o") : has("v")) ? at.act : null};
+    if (has("ao")){ o.oc = at.oc; o.osz = at.osz; }
+    return ncScene(has("s") ? [a] : [], o);
+  }
+  /*NC-DATA-END*/
+  var NC_MODES = [
+    ["A","絵と あう 文は？","文を 読んで、あう 絵を えらぶ。くわしく する ことばが どれに かかるかで 絵が かわる"],
+    ["B","どれを くわしく してる？","色の ついた ことばが くわしく して いる ことばを タップ"],
+    ["C","ちぢめよう","長い 文から「だれが（なにが）」と「どうした（どんなだ）」の 2つだけを えらぶ"],
+    ["D","のばそう","カードを ならべて 文を つくる。カードを おくたびに 絵が ふえる"],
+    ["M","5分コース","①〜④を まぜて 8問"]];
+  var NC_LVN = {A:["","1つ くわしく","2つ くわしく","長い くわしく"], B:["","となりの ことば","1つ とばす","とおくの ことば"], C:["","みじかい 文","まえに ことばが ある","は・も・2つの だれが"], D:["","3まい","4まい（どんな）","6まい（なにを・どんなふうに）"], M:["","やさしい","ふつう","むずかしい"]};
+  var ncq = null;
+  function ncOpt(){ const o = loadEx().ncOpt || {}; return {two: !!o.two, furi: o.furi!==false, voice: !!o.voice, col: o.col!==false, size: o.size || "m"}; }
+  function ncMenuHTML(){
+    const ex = loadEx(), best = ex.ncBest || {}, o = ncOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-nco="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    return `<div class="qzlist">${msDueBanner("nc-")}<div class="qzset"><b>${icon("nobichijimi",26)} 脳くんの 文の のびちぢみ</b><p class="qznote">「あかい」「ゆっくり」の ような「くわしく する ことば」は、どの ことばに かかるかで 意味が かわります。絵で たしかめながら、文を ちぢめて（だれが・どうした）、のばして（いつ・どこで・どんな）みよう。1セット 5分 くらい。<br>まちがえたら、すぐに にた問題。日を あけて（あした→3日後→7日後）4回 合格すると「定着」です。</p></div>
+      ${NC_MODES.map(([m,t,d],i)=>`<div class="qzset"><b>${m==="M"?"⭐":"①②③④"[i]} ${t}</b><p class="qznote">${d}</p><div class="qzsteps ohlv">${[1,2,3].map(l=>`<button data-ncl="${m}${l}">Lv${l}<small>${NC_LVN[m][l]}</small>${best[m+l]?`<small>ベスト ${best[m+l]}</small>`:""}${msBadge("nc-"+m+l)}</button>`).join("")}</div></div>`).join("")}
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>① の 絵の 数</span>${seg("two",[[false,"3まい"],[true,"2まい"]])}</div>
+      <div class="tnopt"><span>ふりがな</span>${seg("furi",[[true,"つける"],[false,"つけない"]])}</div>
+      <div class="tnopt"><span>ことばの 色</span>${seg("col",[[true,"色わけ"],[false,"色なし"]])}</div>
+      <div class="tnopt"><span>文字の 大きさ</span>${seg("size",[["m","ふつう"],["l","大きい"],["xl","とても 大きい"]])}</div>
+      <div class="tnopt"><span>文を 読み上げる</span>${seg("voice",[[false,"ボタンで"],[true,"じどうで"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。「色わけ」は ④の カードと こたえの 画面で、だれが＝青・どうする＝赤・いつ＝緑・どこで＝オレンジ・どんな＝むらさき に します。はじめは ① と ④ の Lv1 から。こたえの あとは、文を 声に 出して 読みましょう。</p></div></div>`;
+  }
+  function bindNcMenu(root){
+    root.querySelectorAll("[data-ncl]").forEach(b=>b.onclick=()=>ncStart(b.dataset.ncl[0], +b.dataset.ncl[1]));
+    root.querySelectorAll("[data-nco]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.nco.split(":"); const ex = loadEx();
+      ex.ncOpt = Object.assign({}, ex.ncOpt, {[k]: v==="true" ? true : v==="false" ? false : v}); saveEx(ex); root.innerHTML = ncMenuHTML(); bindNcMenu(root); });
+  }
+  function ncClear(){ if (!ncq) return; try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("nc-m","nc-l","nc-xl"); }
+  const NC_MIX = ["A","B","C","D","A","B","C","D"];
+  function ncStart(m, lv){
+    if (ncq) ncClear();
+    const rounds = m==="D" ? 6 : 8;
+    ncq = Object.assign({m, lv, round:0, ok:0, base:rounds, rounds, keys:[], used:{}}, ncOpt());
+    openQuizShell(`📏 文の のびちぢみ　${NC_MODES.find(x=>x[0]===m)[1]}　Lv${lv}`);
+    ncRound();
+  }
+  function ncSpeak(t){ speak(ncYomi(String(t)).replace(/<[^>]+>/g,"").replace(/脳くん/g,"のうくん"), 0.85); }
+  function ncRound(){
+    const prev = ncq.q, rv = ncq.review && prev;
+    const type = rv ? prev.m : ncq.m==="M" ? NC_MIX[ncq.round % NC_MIX.length] : ncq.m;
+    const used = ncq.used[type] = ncq.used[type] || [];
+    let q;
+    for (let i=0;i<40;i++){
+      let idx = null;
+      if (type==="B" || type==="C"){ const n = (type==="B" ? NC_B : NC_C)[ncq.lv].length; const free = []; for (let k=0;k<n;k++) if (used.indexOf(k)<0) free.push(k); if (!free.length){ used.length = 0; for (let k=0;k<n;k++) free.push(k); } idx = free[Math.floor(Math.random()*free.length)]; }
+      q = ncMake(type, ncq.lv, Math.random, {two: ncq.two, idx, typ: rv && prev.typ ? prev.typ : null});
+      if (ncq.keys.indexOf(q.key)<0) break; }
+    if (q.idx!=null) used.push(q.idx);
+    ncq.q = q; ncq.keys.push(q.key); ncq.miss = false; ncq.done = false; ncq.pick = []; ncq.seq = []; ncq.tried = [];
+    $("qzBody").classList.remove("nc-m","nc-l","nc-xl"); $("qzBody").classList.add("nc-" + ncq.size);
+    ncDraw();
+    if (ncq.voice && q.m!=="D") ncSpeak(q.m==="A" ? q.t : q.sp);
+  }
+  function ncHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay ncsay">${say}</div>
+      <div class="mmprog">${ncq.round+1} / ${ncq.rounds}　｜　せいかい ${ncq.ok}${rv?"　｜　🔁 にた問題":""}</div>`;
+  }
+  function ncKindStyle(k){ if (!ncq.col) return ""; const c = NC_KIND[k][1]; return `style="border-color:${c};color:${c}"`; }
+  function ncDraw(say, mood){
+    const q = ncq.q, B = $("qzBody"); let body = "", ask = "";
+    if (q.m==="A"){
+      ask = say || "この 文に あう 絵は どれ？";
+      body = `<div class="ncsent">${ncRb(q.t, ncq.furi)}<button class="mini" id="ncHear" title="読み上げ">🔊</button></div>
+        <div class="ncpics">${q.opts.map((o,i)=>`<button class="ncpic ${ncq.tried.indexOf(i)>=0?"ng":""}" data-ncp="${i}" ${ncq.tried.indexOf(i)>=0?"disabled":""}><i>${"アイウ"[i]}</i>${ncScene(o.sc, {w:200})}</button>`).join("")}</div>`;
+    } else if (q.m==="B"){
+      ask = say || `<b class="ncmod">${ncRb(q.toks[q.a], ncq.furi)}</b> は どの ことばを くわしく してる？`;
+      body = `<div class="nctoks">${q.toks.map((t,i)=>i===q.a ? `<span class="nctok mod">${ncRb(t, ncq.furi)}</span>` : `<button class="nctok ${ncq.tried.indexOf(i)>=0?"ng":""}" data-nct="${i}" ${ncq.tried.indexOf(i)>=0?"disabled":""}>${ncRb(t, ncq.furi)}</button>`).join("")}</div>
+        <div class="row" style="justify-content:center"><button class="mini" id="ncHear">🔊 文を 読む</button></div>`;
+    } else if (q.m==="C"){
+      const role = ncq.pick.length===0 ? "だれが（なにが）" : "どうした（どんなだ）";
+      ask = say || `ちぢめよう！ まず <b>${role}</b> は どれ？`;
+      body = `<div class="nctoks">${q.toks.map((t,i)=>{ const p = ncq.pick.indexOf(i); return `<button class="nctok ${p===0?"who":p===1?"act":""}" data-nct="${i}" ${p>=0?"disabled":""}>${ncRb(t, ncq.furi)}</button>`; }).join("")}</div>
+        <div class="ncslots"><div class="ncslot who"><small>だれが（なにが）</small><b>${ncq.pick[0]!=null ? ncRb(q.toks[ncq.pick[0]], ncq.furi) : "？"}</b></div><div class="ncslot act"><small>どうした（どんなだ）</small><b>${ncq.pick[1]!=null ? ncRb(q.toks[ncq.pick[1]], ncq.furi) : "？"}</b></div></div>
+        <div class="row" style="justify-content:center"><button class="mini" id="ncHear">🔊 文を 読む</button>${ncq.pick.length?`<button class="mini" id="ncUndo">↩ もどす</button>`:""}</div>`;
+    } else {
+      const ids = ncq.seq.map(t=>t.id);
+      ask = say || (ncq.seq.length ? "つぎの カードは？ ぜんぶ ならべたら 文の できあがり" : `のばそう！ 「${q.kernel}」に カードを 足して 文を つくろう`);
+      body = `<div class="ncvis">${ncSceneD(q, ids, 240)}</div>
+        <div class="ncline">${ncq.seq.length ? ncq.seq.map((t,i)=>`<button class="ncc on" data-ncu="${i}" ${ncKindStyle(t.k)}><small>${NC_KIND[t.k][0]}</small>${ncRb(t.w, ncq.furi)}</button>`).join("") : `<span class="ncph">ここに ならぶよ</span>`}</div>
+        <div class="nccards">${q.toks.map((t,i)=>ids.indexOf(t.id)>=0 ? "" : `<button class="ncc" data-ncc="${i}" ${ncKindStyle(t.k)}><small>${NC_KIND[t.k][0]}</small>${ncRb(t.w, ncq.furi)}</button>`).join("")}</div>
+        <p class="tntip" style="text-align:center">ならべた カードを おすと もどせるよ</p>`;
+    }
+    B.innerHTML = ncHead(ask, mood) + body;
+    if ($("ncHear")) $("ncHear").onclick = ()=>ncSpeak(q.m==="A" ? q.t : q.sp);
+    if ($("ncUndo")) $("ncUndo").onclick = ()=>{ ncq.pick.pop(); ncDraw(); };
+    B.querySelectorAll("[data-ncp]").forEach(b=>b.onclick=()=>ncPickA(+b.dataset.ncp));
+    B.querySelectorAll("[data-nct]").forEach(b=>b.onclick=()=>q.m==="B" ? ncPickB(+b.dataset.nct) : ncPickC(+b.dataset.nct));
+    B.querySelectorAll("[data-ncc]").forEach(b=>b.onclick=()=>{ ncq.seq.push(q.toks[+b.dataset.ncc]); qzTone([[520+ncq.seq.length*40,0,.05]]); if (ncq.seq.length===q.toks.length) return ncCheckSeq(); ncDraw(); });
+    B.querySelectorAll("[data-ncu]").forEach(b=>b.onclick=()=>{ ncq.seq.splice(+b.dataset.ncu, 1); ncDraw(); });
+  }
+  const ncNg = () => { ncq.miss = true; qzTone([[440,0,.12],[392,.12,.18]]); };
+  function ncPickA(i){
+    const q = ncq.q;
+    if (q.opts[i].ok) return ncDone(i);
+    ncNg(); ncq.tried.push(i); ncDraw("❌ おしい！ もう一度 文を ゆっくり 読んで みよう。「どんな ○○」の ○○ は どれ？", "oops");
+  }
+  function ncPickB(i){
+    const q = ncq.q;
+    if (i===q.b) return ncDone(i);
+    ncNg(); ncq.tried.push(i);
+    ncDraw(`❌「${ncRb(q.toks[q.a], ncq.furi)} ${ncRb(q.toks[i], ncq.furi)}」と つなげて 読むと、意味が 通るかな？ ほかの ことばと つなげて みよう`, "oops");
+  }
+  function ncPickC(i){
+    ncq.pick.push(i); qzTone([[600,0,.05]]);
+    if (ncq.pick.length<2) return ncDraw();
+    const q = ncq.q, good = ncq.pick[0]===q.a && ncq.pick[1]===q.b;
+    if (!good) ncNg();
+    ncDone(null, good);
+  }
+  function ncCheckSeq(){
+    const r = ncCheckD(ncq.seq);
+    if (r.ok) return ncDone();
+    ncNg(); const why = r.why; ncq.seq = [];
+    ncDraw(`❌ ${why}　もう一度 ならべて みよう`, "oops");
+  }
+  /* こたえの 画面（色わけした 文） */
+  function ncColored(q){
+    if (q.m==="B") return `<div class="nctoks">${q.toks.map((t,i)=>`<span class="nctok ${i===q.a?"mod":i===q.b?"tgt":"dim"}">${ncRb(t, ncq.furi)}</span>`).join("")}</div><p class="ncarrow"><b class="ncmod">${ncRb(q.toks[q.a], ncq.furi)}</b> ➜ <b class="nctgt">${ncRb(q.toks[q.b], ncq.furi)}</b></p>`;
+    if (q.m==="C") return `<div class="nctoks">${q.toks.map((t,i)=>`<span class="nctok ${i===q.a?"who":i===q.b?"act":"dim"}">${ncRb(t, ncq.furi)}</span>`).join("")}</div><p class="ncarrow">ちぢめると → <b class="ncwho">${ncRb(q.toks[q.a], ncq.furi)}</b> <b class="ncact">${ncRb(q.toks[q.b], ncq.furi)}</b></p>`;
+    return "";
+  }
+  function ncDone(i, good){
+    if (ncq.done) return; ncq.done = true;
+    const q = ncq.q; if (good===undefined) good = true;
+    if (good && !ncq.miss && !ncq.review) ncq.ok++;
+    if (good) qzTone([[660,0,.12],[880,.1,.2]]);
+    let msg, body = "", tip = "";
+    if (q.m==="A"){ const k = q.opts.findIndex(o=>o.ok);
+      msg = ncq.miss ? "⭕ そう！ 文の とおりの 絵が 見つかったね" : "⭕ せいかい！ 一度で 見つけたね";
+      body = `<div class="ncsent">${ncRb(q.t, ncq.furi)}</div><div class="ncpics one">${ncScene(q.opts[k].sc, {w:260})}</div>`; tip = q.tip; }
+    else if (q.m==="B"){ msg = ncq.miss ? "⭕ そう！ つなげて 読むと 意味が 通るね" : "⭕ せいかい！"; body = ncColored(q);
+      tip = q.note || `「${ncRb(q.toks[q.a], ncq.furi)} ${ncRb(q.toks[q.b], ncq.furi)}」と つなげて 読むと、意味が 通るね。`; }
+    else if (q.m==="C"){ msg = good ? "⭕ せいかい！ 文の ほねぐみが 見つかったね" : "おしい！ 色の ついた 2つが こたえだよ"; body = ncColored(q);
+      tip = q.note || "「どうした」は たいてい 文の さいご。それを する のは だれ（なに）かな？"; }
+    else { const s = ncq.seq.map(t=>t.w), alt = (s.join(" ")===q.canon.map(t=>t.w).join(" ") ? q.alt : q.canon).map(t=>t.w).join(" ");
+      msg = ncq.miss ? "⭕ できた！ なおして 文が のびたね" : "⭕ できた！ 文が のびたね";
+      body = `<div class="ncvis">${ncSceneD(q, q.toks.map(t=>t.id), 260)}</div><div class="ncline done">${ncq.seq.map(t=>`<span class="ncc on" ${ncKindStyle(t.k)}><small>${NC_KIND[t.k][0]}</small>${ncRb(t.w, ncq.furi)}</span>`).join("")}</div>`;
+      tip = `ほかの ならべ方も できるよ：「${ncRb(alt, ncq.furi)}」。どうする は さいご、どんな は すぐ うしろの ことばの まえ、が きまり。<br>もとの 文は「${q.kernel}」。ちぢめると いつでも ここに もどるよ。`; }
+    const readTxt = q.m==="D" ? ncq.seq.map(t=>t.w).join(" ") : q.m==="A" ? q.t : q.toks.join(" ");
+    $("qzBody").innerHTML = ncHead(msg, good ? (ncq.miss ? "happy" : "dance") : "happy") + body
+      + `<p class="tntip">💡 ${tip}</p>`
+      + `<div class="row" style="justify-content:center"><button class="mini" id="ncHear">🔊 声に 出して 読もう</button></div>`
+      + `<div class="row" style="justify-content:center"><button class="primary big" id="ncNext">${rvLabel(ncq)}</button></div>`;
+    if (good && !ncq.miss) confetti();
+    $("ncHear").onclick = ()=>ncSpeak(readTxt);
+    if (ncq.voice) ncSpeak(readTxt);
+    $("ncNext").onclick = ()=>{ if (rvAdvance(ncq)) return ncEnd(); ncRound(); };
+  }
+  function ncEnd(){
+    ncClear(); const ex = loadEx(); ex.ncBest = ex.ncBest || {}; const k = ncq.m+ncq.lv, sc = `${ncq.ok}/${ncq.base}`;
+    if (!ex.ncBest[k] || ncq.ok > +ex.ncBest[k].split("/")[0]) ex.ncBest[k] = sc; saveEx(ex);
+    const perfect = ncq.ok===ncq.base, m = ncq.m, lv = ncq.lv;
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${ncq.base}問中 <b>${ncq.ok}</b>問 一度でせいかい</p>${msEndHTML("nc-"+k, ncq.ok>=ncq.base-1, ncq.rounds, ncq.fixes)}
+      <div class="onmake"><b>✏️ じぶんで のばそう</b><p>「ねこが ねる」に、いつ・どこで・どんな を 足して、いちばん 長い 文を つくって みよう。<br><small>れい：よる へやで ちいさな ねこが すやすや ねる</small></p><p>本や 新聞の 文から「だれが」「どうした」だけを 見つけるのも 練習に なるよ。</p></div>
+      <div class="row" style="justify-content:center"><button class="primary" id="ncAgain">🔁 にた問題で もう1セット</button>${lv<3?`<button id="ncUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("ncAgain").onclick = ()=>ncStart(m, lv); if ($("ncUp")) $("ncUp").onclick = ()=>ncStart(m, lv+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="nobichijimi") renderModes(); };
+  }
+
   /* ---------- 脳くんの どれが なかまはずれ？（ぜんぶ 正解に できる） ----------
      4まいの どれを えらんでも「〇〇だけ △△」と 理由が 言える 問題。4まい ぜんぶの 理由を 見つけたら クリア。
      理由カードは「正しい」「ほかにも あてはまる（わな）」「まちがい」の 3しゅるい。わな・まちがいを えらんだら、にた問題（rvLabel / rvAdvance）。
@@ -12094,6 +12444,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"kanji",   f:"kokugo", g:"漢字・ことば", name:"漢字れんしゅう", tag:"1〜6年", sub:"1026字　なぞり書き・ミニテスト", t:"k", print:"kanjiP", app:"kanji", ms:["kj-"]},
     {id:"kanjikyu", f:"kokugo", g:"漢字・ことば", name:"脳くんの 漢字 級チャレンジ", tag:"10級〜5級", sub:"級を えらんで、漢字検定の 級別の 出題分野（読み・書取・筆順画数／8級から 部首・送りがな・対義語 など）を 練習。まとめテストも", t:"ko", print:"kanjikyuP", app:"kanjikyu", ms:["kk-"]},
     {id:"onoma",   f:"kokugo", g:"漢字・ことば", name:"脳くんの ようす ことば", tag:"年長〜大人", sub:"きらきら・ころころ… 絵や 音から えらぶ・てんてんで へんしん・つよさの ものさし", t:"eko", print:"onomaP", app:"onoma", ms:["on-"]},
+    {id:"nobichijimi", f:"kokugo", g:"漢字・ことば", name:"脳くんの 文の のびちぢみ", tag:"年長〜大人", sub:"くわしく する ことばで 絵が かわる・どれに かかる？・だれが／どうした に ちぢめる・いつ／どこで／どんな で のばす", t:"eko", print:"nobiP", app:"nobichijimi", ms:["nc-"]},
     {id:"tenioha", f:"kokugo", g:"漢字・ことば", name:"脳くんの 一文字で 大へんしん", tag:"1〜4年・大人", sub:"が・を・に・で… 一文字で 絵が かわる・めいろ読み", t:"eko", print:"teniohaP", app:"tenioha", ms:["te-"]},
     {id:"kokugoq", f:"kokugo", g:"漢字・ことば", name:"国語クイズ・プリント", sub:"ことば・文の きまり・読みとり", t:"ko", print:"kokugo", app:"kokugoQ", ms:["qz-"]},
     {id:"write",   f:"kokugo", g:"書く", name:"文を つくる・書く", sub:"詩・作文・じぶんを 見つめる 文", t:"ko", listen:"write", print:"writeP"},
@@ -12177,6 +12528,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     oekaki:"おえかき お絵かき え 絵 きいて 聞いて ますめ マス目 ばしょ 場所 いち 位置 みぎ 右 ひだり 左 うえ 上 した 下 まんなか 真ん中 となり あいだ 間 ななめ 斜め じゅんばん 順番 まえに あとで しじ 指示 ききとり 聞き取り ちゅうい 注意 わーきんぐめもり ワーキングメモリ ピクチャーディクテーション バリアゲーム ふたりで 2人",
     mimi:"みみ 耳 みみでかぞえる かぞえる 数える なかま 仲間 きく 聞く ききとり 聞き取り ちゅうい 注意 しゅうちゅう 集中 ききわけ 聞き分け きりかえ 切り替え ことばのあみ あみ ピッ 選択的注意 持続 高齢者 特別支援",
     onoma:"おのまとぺ オノマトペ ぎおんご 擬音語 ぎたいご 擬態語 ようすことば ようす言葉 てんてん 濁音 だくおん 音 おと きらきら ころころ 気もち きもち ことば 言葉",
+    nobichijimi:"のびちぢみ ぶんののびちぢみ 文 ぶん しゅうしょくご 修飾語 しゅうしょく 修飾 ひしゅうしょくご 被修飾語 かかりうけ かかり受け しゅご 主語 じゅつご 述語 だれが どうした なにが どんなだ くわしく くわしくする のばす ちぢめる ぶんのくみたて 文の組み立て よみとり 読みとり ぶんをつくる 文をつくる いつ どこで どんな",
     tenioha:"てにをは 助詞 じょし が を に で へ と か も の から 一文字 ひともじ 文のきまり ぶんのきまり ぶんぽう 文法 えあわせ 絵あわせ 絵合わせ ばしょ 場所 いみ 意味 へんしん 変身 だいへんしん 大変身 めいろ読み めいろよみ 迷路 読みとり よみとり 読解 どっかい 主語 しゅご わたす もらう 失語 しつご リハビリ",
     tantei:"たんてい 探偵 しつもん 質問 はいいいえ はい いいえ しぼる 絞る しぼりこみ ろんり 論理 ろんりてきしこう 論理的思考 すいり 推理 あてる 当てる カード 20のとびら にじゅうのとびら かたち 形 いろ 色",
     monosashi:"ものさし かんがえのものさし じじつ 事実 おもい 思い いけん 意見 りゆう 理由 はんたい 反対 たちば 立場 てつがく 哲学 たいわ 対話 てつがくたいわ 哲学対話 くりてぃかるしんきんぐ クリティカルシンキング しらべればわかる すき きらい どっち",
@@ -12313,6 +12665,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="monosashi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = msMenuHTML(); bindMonosashiMenu($("docList")); } else
     if (c.quiz==="mimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = miMenuHTML(); bindMimiMenu($("docList")); } else
     if (c.quiz==="onoma"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = onMenuHTML(); bindOnMenu($("docList")); } else
+    if (c.quiz==="nobichijimi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ncMenuHTML(); bindNcMenu($("docList")); } else
     if (c.quiz==="tenioha"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = teMenuHTML(); bindTeMenu($("docList")); } else
     if (c.quiz==="naka"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = nakaMenuHTML(); bindNakaMenu($("docList")); } else
     if (c.quiz==="hari"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = hrMenuHTML(); bindHariMenu($("docList")); } else
