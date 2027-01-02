@@ -693,6 +693,23 @@
   .ukexp{max-width:460px;margin:6px auto;background:#fffde7;border:2px dashed #ffd54f;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.6;color:#5a4a42}.ukexp small{font-size:14px}
   .uk-l .ukname,.uk-l .ukbefore,.uk-l .ukres{font-size:22px}.uk-l .ukwhy button,.uk-l .ukexp{font-size:20px}.uk-l .ukbtn{font-size:26px}.uk-l .ukcard span{font-size:19px}
   .uk-xl .ukname,.uk-xl .ukbefore,.uk-xl .ukres{font-size:25px}.uk-xl .ukwhy button,.uk-xl .ukexp{font-size:23px}.uk-xl .ukbtn{font-size:30px;min-width:150px}.uk-xl .ukcard{width:170px}.uk-xl .ukcard span{font-size:22px}
+  .gyfig{display:block;width:100%;max-width:420px;height:auto;margin:4px auto;background:#fff;border-radius:12px}.gyfig.big{max-width:480px;cursor:pointer;touch-action:manipulation}
+  .gyfig .gywrongc{opacity:.9}
+  .gyscene{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px auto;max-width:460px;background:#fffdf5;border:2px solid #f1e3c4;border-radius:14px;padding:8px}
+  .gyopts{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:8px auto}
+  .gyopt{font-size:19px;font-weight:800;text-align:left;padding:10px 14px;border-radius:14px;border:3px solid #f1c4d4;background:#fff;color:#5a4a42;line-height:1.45}
+  .gyopt:disabled{opacity:1;color:#5a4a42}.gyopt.right{border-color:#43a047;background:#e8f5e9}.gyopt.wrong{opacity:.5}
+  .gyres{text-align:center;font-size:19px;font-weight:800;margin:6px auto;max-width:460px}.gyres.ok{color:#2e7d32}.gyres.ng{color:#e65100}
+  .gyexp{max-width:460px;margin:6px auto;background:#fffde7;border:2px dashed #ffd54f;border-radius:12px;padding:8px 12px;font-size:16px;line-height:1.65;color:#5a4a42}.gyexp small{font-size:14px}.gyexp .gyfig{max-width:360px}
+  .gysent{max-width:460px;margin:6px auto;text-align:center}.gys1,.gys2{font-size:22px;font-weight:800;border-radius:14px;padding:8px 10px;color:#5a4a42}
+  .gys1{background:#ffeef4;border:3px solid #e2668f}.gys2{background:#e3f2fd;border:3px solid #1e88e5}.gyarrow{font-size:15px;font-weight:700;color:#888;margin:3px 0}
+  .gyprem{max-width:460px;margin:6px auto;display:flex;flex-direction:column;gap:5px}.gyprem div{font-size:19px;font-weight:700;background:#fff;border:2px solid #d7ccc8;border-radius:12px;padding:6px 12px;color:#5a4a42}
+  .gyconc{max-width:460px;margin:6px auto;text-align:center;font-size:19px;color:#5a4a42}.gyconc b{color:#c2185b}
+  .gycards{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px auto;max-width:480px;min-height:20px}
+  .gycard{width:96px;background:#fff;border:3px solid #d7ccc8;border-radius:14px;padding:4px;text-align:center;color:#5a4a42}.gycard span{display:block;font-size:13px;font-weight:700;line-height:1.3}.gycard.on{border-color:#ffb300;outline:3px solid #ffb300;outline-offset:2px;background:#fff8e1}
+  .gyrg{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:480px;margin:6px auto}.gyrg button{font-size:15px;font-weight:700;padding:8px;border-radius:12px;border:2px solid #ccc;background:#fff;color:#5a4a42}.gyrg i{font-style:normal}
+  .gy-l .gyopt,.gy-l .gyprem div,.gy-l .gyconc,.gy-l .gyres{font-size:22px}.gy-l .gys1,.gy-l .gys2{font-size:26px}.gy-l .gyexp{font-size:19px}.gy-l .gycard span,.gy-l .gyrg button{font-size:17px}
+  .gy-xl .gyopt,.gy-xl .gyprem div,.gy-xl .gyconc,.gy-xl .gyres{font-size:25px}.gy-xl .gys1,.gy-xl .gys2{font-size:30px}.gy-xl .gyexp{font-size:22px}.gy-xl .gycard{width:112px}.gy-xl .gycard span,.gy-xl .gyrg button{font-size:19px}
   .teopt{position:relative;display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #f1c4d4;border-radius:14px;padding:4px 8px;color:#5a4a42;text-align:left}
   .teopt i{font-style:normal;font-weight:800;color:#c2185b;font-size:18px;min-width:22px}.teopt.ng{opacity:.4;border-color:#ddd;background:#f6f6f6}
   .teopt .tescn{width:100%;max-width:330px;height:auto}.teopt span{font-size:17px;line-height:1.45;font-weight:600}
@@ -1023,7 +1040,7 @@
 <body>
 <header>
   <h1>脳力開発アプリ</h1>
-  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.64.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
+  <p>聞いて書く・考える・計算する・見てうつす　脳のトレーニング集（インターネット接続なしで動きます）<span style="float:right;opacity:.6">ver 3.65.0　<button id="senseiBtn" class="sensei">🔒 指導者</button></span></p>
 </header>
 
 <main>
@@ -1289,6 +1306,7 @@ const ICONS = {
   memori: bg("#e9f7ef")+`<path d="M8 32 H40" ${L}/><path d="M8 27 V37 M40 27 V37" ${L}/><path d="M16 30 V34 M24 30 V34 M32 30 V34" ${L} stroke-width="1.6"/><path d="M28 32 V11" ${L} stroke-width="2"/><path d="M28 11 L38 14.5 L28 18Z" fill="#ff8fb1" ${L} stroke-width="1.8"/>`,
   mimi: bg("#e8f0ff")+`<path d="M17 30 q-6 -4 -6 -11 a11 11 0 0 1 22 0 q0 6 -5 9 q-3 2 -3 6 a4 4 0 0 1 -8 0" fill="#ffd9c2" ${L}/><path d="M17 19 a5 5 0 0 1 10 0 q0 3 -3 4" fill="none" ${L} stroke-width="1.8"/><path d="M35 14 q4 5 0 10 M39 11 q7 8 0 16" fill="none" stroke="#7986cb" stroke-width="2.2" stroke-linecap="round"/><circle cx="37" cy="36" r="7" fill="#ffb3cb" ${L} stroke-width="1.6"/><text x="37" y="39.5" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3a48" font-family="sans-serif">3</text>`,
   parade: bg("#e8f5e9")+`<path d="M5 34 H43" stroke="#a5d6a7" stroke-width="3" stroke-linecap="round"/><rect x="5" y="20" width="10" height="10" rx="3" fill="#ef9a9a" ${L} stroke-width="1.6"/><rect x="18" y="20" width="10" height="10" rx="3" fill="#bcaaa4" ${L} stroke-width="1.6"/><rect x="31" y="17" width="12" height="13" rx="3" fill="#90caf9" ${L} stroke-width="1.8"/><path d="M37 17 V7 L44 9.5 L37 12" fill="#ffd54f" ${L} stroke-width="1.6"/><text x="37" y="27.5" text-anchor="middle" font-size="8" font-weight="800" fill="#4a3a48" font-family="sans-serif">?</text>`,
+  gyaku: bg("#fff0f5")+`<circle cx="19" cy="25" r="12" fill="#e2668f" fill-opacity=".25" ${L} stroke-width="1.8"/><circle cx="29" cy="25" r="12" fill="#64b5f6" fill-opacity=".25" ${L} stroke-width="1.8"/><path d="M12 9 q12 -7 24 0" stroke="#e2668f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M33 5.5 L36.5 9.2 L31.6 10.4" stroke="#e2668f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="26" r="2.6" fill="#ffca28" ${L} stroke-width="1.2"/>`,
   uku: bg("#e1f5fe")+`<rect x="11" y="13" width="12" height="11" rx="1.5" fill="#f2cc8f" ${L} stroke-width="1.6"/><circle cx="33" cy="37" r="3.8" fill="#c7793f" ${L} stroke-width="1.4"/><path d="M6 20 H42 V40 Q42 42 40 42 H8 Q6 42 6 40Z" fill="#4fc3f7" fill-opacity=".55" ${L} stroke-width="1.6"/><path d="M6 20 q4 -2.5 8 0 t8 0 t8 0 t8 0 t4 0" stroke="#0288d1" stroke-width="1.6" fill="none"/><path d="M33 16 V7 M29.5 10.5 L33 7 L36.5 10.5" stroke="#1e88e5" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M33 24 V31 M30 28 L33 31 L36 28" stroke="#8d6e63" stroke-width="2" fill="none" stroke-linecap="round"/>`,
   otodoke: bg("#fff0f5")+`<rect x="9" y="21" width="30" height="18" rx="3" fill="#ffcc80" ${L}/><path d="M9 27 H39" ${L} stroke-width="1.8"/><path d="M24 21 V39" stroke="#e53935" stroke-width="3.2"/><path d="M24 21 q-9 -9 -11 -3 q0 4 11 3 q9 -9 11 -3 q0 4 -11 3" fill="#ef5350" ${L} stroke-width="1.6"/><path d="M34 10 l2 -3.5 M39 15 l3.5 -1 M30 8 l-.5 -3.5" stroke="#e2668f" stroke-width="2.2" stroke-linecap="round"/>`,
   onoma: bg("#fff3e0")+`<path d="M8 14 h28 a5 5 0 0 1 5 5 v12 a5 5 0 0 1 -5 5 h-16 l-7 6 v-6 h-5 a5 5 0 0 1 -5 -5 v-12 a5 5 0 0 1 5 -5z" fill="#fff" ${L} stroke-width="1.8"/><text x="22" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#e2668f" font-family="sans-serif">きら</text><path d="M40 8 q1 3 4 4 q-3 1 -4 4 q-1 -3 -4 -4 q3 -1 4 -4z" fill="#ffc107"/>`,
@@ -4215,6 +4233,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"monosashiP",kind:"print", icon:"monosashi", name:"脳くんと かんがえの ものさし（じじつ・おもい・理由）", doc:true},
     {id:"koyomiP", kind:"print",  icon:"koyomi",  name:"脳くんの こよみ車（季節の わっか）", doc:true},
     {id:"motoP",   kind:"print",  icon:"moto",    name:"脳くんと もとを たどろう（どこから きたの？）", doc:true},
+    {id:"gyakuP",  kind:"print",  icon:"gyaku", name:"ぎゃくも いえる？（ぜんぶ・いくつか・まるの 図）ワーク・カード・問いカード", doc:true},
     {id:"ukuP",    kind:"print",  icon:"uku", name:"うく？ しずむ？（よそう・たしかめ・わけ）ワーク・カード・実験きろく", doc:true},
     {id:"ohisamaP", kind:"print", icon:"ohisama", name:"脳くんの おひさま とけい（太陽と かげ・方位）", doc:true},
     {id:"kanjiP",  kind:"print",  icon:"kanji",   name:"漢字れんしゅう（1〜6年）", doc:true},
@@ -4257,6 +4276,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"tana",    kind:"app",    icon:"tana",   name:"脳くんの たなおき（どこに おいた？）", doc:true, quiz:"tana"},
     {id:"koyomiQ", kind:"app",    icon:"koyomi", name:"脳くんの こよみ車（季節の わっか）", doc:true, quiz:"koyomi"},
     {id:"moto",    kind:"app",    icon:"moto",   name:"脳くんと もとを たどろう（どこから きたの？）", doc:true, quiz:"moto"},
+    {id:"gyaku",   kind:"app",    icon:"gyaku", name:"脳くんの ぎゃくも いえる？（ぜんぶ・いくつか・まるの 図）", doc:true, quiz:"gyaku"},
     {id:"uku",     kind:"app",    icon:"uku", name:"脳くんの うく？ しずむ？（よそう → 見る → わけ）", doc:true, quiz:"uku"},
     {id:"ohisama", kind:"app",    icon:"ohisama", name:"脳くんの おひさま とけい（太陽と かげ・方位）", doc:true, quiz:"ohisama"},
     {id:"ikiQ",    kind:"app",    icon:"iki",    name:"脳くんの いきの しかく（ゆっくり いき＋おぼえる）", doc:true, quiz:"iki"},
@@ -4335,6 +4355,9 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {cat:"ohisamaP", f:"ohisama_mondai.pdf", t:"おひさまと かげ ワーク　問題4まい", d:"① かげは どっち？ ② なんじごろ？ ③ くるっと 方位（前・うしろ・右・左）④ あたまで 1日（時間を 進めると かげは？）を 1まいずつ。地図は 北が 上。まちがえた ときの にた問題つき。"},
     {cat:"ohisamaP", f:"ohisama_kotae.pdf", t:"おひさまと かげ ワーク　こたえ", d:"こたえと、ひとこと解説（おひさまの はんたいがわに かげ・朝は 東、昼は 南、夕方は 西）。"},
     {cat:"ohisamaP", f:"ohisama_hidokei.pdf", t:"かげぼう 記録用紙・紙の 日時計・方位カード・きろく用紙", d:"ぼうを 立てて 1時間ごとに かげの 先に しるしを つける 記録用紙、切って 組み立てる 紙の 日時計（北緯 35度 用）、からだで 向きを たしかめる 方位カード、1日→3日→7日の 定着きろく用紙。"},
+    {cat:"gyakuP", f:"gyaku_mondai.pdf", t:"ぎゃくも いえる？ ワーク　問題4まい", d:"① ぜんぶ？ いくつか？（絵を 見て いちばん ぴったりな 文）② ぎゃくも いえる？ ③ まるに いれよう（2つの まるに 名前を 書く）④ だから いえる？（いえる・これだけでは わからない・いえない）。Lv1〜3 の じゅんに むずかしく なります。"},
+    {cat:"gyakuP", f:"gyaku_kotae.pdf", t:"ぎゃくも いえる？ ワーク　こたえ", d:"こたえと まるの 図、ひとこと解説。まちがえた ときに 出す「にた問題」の れいつき。"},
+    {cat:"gyakuP", f:"gyaku_card.pdf", t:"ぎゃくも いえる？ まるの 図 用紙・カード・「ほんとに ぜんぶ？」問いカード・きろく用紙", d:"床や 机に おいて つかう 大きな 2つの まるの 用紙、切って つかう 絵カード 24まい、哲学対話で つかう 問いカード（ほんとに ぜんぶ？・ぎゃくも いえる？・これだけで わかる？ など）、ひもや フラフープで まるを つくる 進め方、1日→3日→7日の 定着きろく用紙。"},
     {cat:"ukuP", f:"uku_mondai.pdf", t:"うく？ しずむ？ ワーク　問題4まい", d:"① よそう して たしかめ（うく・しずむに ○）② おもさの わな（うくのは どっち？）③ かたちで へんしん ④ なか みて みよう。どの 問題も「なぜ？」を 2つから えらびます。"},
     {cat:"ukuP", f:"uku_kotae.pdf", t:"うく？ しずむ？ ワーク　こたえ", d:"こたえと わけ（ざいりょう・なかの 空気・かたち）を 赤で。まちがえた ときに 出す「にた問題」の れいつき。"},
     {cat:"ukuP", f:"uku_kiroku.pdf", t:"うく？ しずむ？ 実験きろく用紙・もの カード・なかま分け シート", d:"洗面器で 本物の 実験を する ときの 進め方と 安全の 注意、よそう・けっか・わけを 書く きろく用紙、切って つかう もの カード 24まいと「うく／しずむ」の なかま分け シート、日を あけて（1日→3日→7日）4回 合格で「定着」を 書きこむ きろく用紙つき。"},
@@ -4894,7 +4917,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     const ren = root.querySelector("#qzPlRen"); if (ren) ren.onclick = ()=>{ const pl = loadPlayers(), p = pl.find(x=>x.id===curPid()); const n = (prompt("新しい名前", p.name)||"").trim().slice(0,12); if (!n) return; p.name = n; savePlayers(pl); renderModes(); };
   }
   function openQuizShell(title){ $("qzBody").dataset.rv = ""; $("qzTitle").textContent = title; $("quiz").style.display = "flex"; document.documentElement.classList.add("pv-open"); }
-  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof hrq!=="undefined" && hrq){ hrClear(); hrq = null; hrDragOn = false; } if (typeof ncq!=="undefined" && ncq){ ncClear(); ncq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } if (typeof td!=="undefined" && td){ tdClear(); td = null; } if (typeof uk!=="undefined" && uk){ ukClear(); uk = null; } $("qzBody").classList.remove("uk-m","uk-l","uk-xl"); $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
+  function closeQuiz(){ if (typeof mi!=="undefined" && mi){ mi.gen++; mi = null; } if (typeof mt!=="undefined" && mt){ mtClear(); mt = null; } if (typeof msq!=="undefined") msq = null; if (typeof tq!=="undefined") tq = null; if (typeof ik!=="undefined" && ik){ ikClear(); ik = null; } if (typeof hz!=="undefined" && hz){ hzClear(); hz = null; } if (typeof mc!=="undefined" && mc){ mcClear(); mc = null; } if (typeof oe!=="undefined" && oe){ oeClear(); oe = null; } if (typeof tbq!=="undefined" && tbq){ tbClear(); tbq = null; } if (typeof hrq!=="undefined" && hrq){ hrClear(); hrq = null; hrDragOn = false; } if (typeof ncq!=="undefined" && ncq){ ncClear(); ncq = null; } if (typeof oh!=="undefined" && oh){ ohClear(); oh = null; } if (typeof kk!=="undefined" && kk){ kkClear(); kk = null; } if (tn){ tnClear(); tn = null; } if (typeof sr!=="undefined" && sr){ srClear(); sr = null; } if (typeof pd!=="undefined" && pd){ pdClear(); pd = null; } if (typeof td!=="undefined" && td){ tdClear(); td = null; } if (typeof uk!=="undefined" && uk){ ukClear(); uk = null; } $("qzBody").classList.remove("uk-m","uk-l","uk-xl"); if (typeof gy!=="undefined" && gy){ gyClear(); gy = null; } $("qzBody").classList.remove("gy-m","gy-l","gy-xl"); $("qzBody").classList.remove("pd-m","pd-l","pd-xl"); $("qzBody").classList.remove("nr-m","nr-l","nr-xl"); if (typeof st!=="undefined" && st){ stClear(); st = null; } if (kj && kj.step) kjsStop(); try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} $("qzBody").classList.remove("kjslow","te-m","te-l","te-xl","on-m","on-l","on-xl"); te = null; if (typeof onq!=="undefined") onq = null; wr = null; kj = null; if (kg && kg.t) clearInterval(kg.t); kg = null; const kf = document.querySelector("#qzBody iframe.kbhframe"); if (kf) kf.remove(); kb = null; ar = null; og = null; if (typeof mm!=="undefined" && mm){ mmClear(); mm = null; } if (ij){ clearInterval(ij.tm); clearTimeout(ij.bz); } qz = null; bt = null; duo = null; ag = null; ij = null; $("quiz").style.display = "none"; document.documentElement.classList.remove("pv-open"); if (catOf(S.cat) && catOf(S.cat).quiz) renderModes(); }
   function startQuiz(si, ti){
     const S_ = QSETS[si], T = S_.steps[ti];
     const pool = T.qs.map(q=>q.c && !T.order ? Object.assign({}, q, {c:q.c.slice().sort(()=>Math.random()-.5)}) : q); for (let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
@@ -12761,6 +12784,328 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="uku") renderModes(); };
   }
 
+  /* ---------- 脳くんの ぎゃくも いえる？（ぜんぶ・いくつか・まるの 図） ----------
+     「〜は ぜんぶ〜」「いくつかは〜」を 読みとり、文を ひっくりかえしても ほんとうか、2つの 文から なにが いえるかを まるの 図（オイラー図）で たしかめる。
+     モード：ぜんぶ？ いくつか？（絵を 見て いちばん ぴったりな 文）・ぎゃくも いえる？・まるに いれよう（2つの まるに カードを おく）・
+     だから いえる？（いえる／これだけでは わからない／いえない。お話の 中の きまり も まぜる）・5分コース。
+     まちがえたら その場で 同じ つくりの にた問題（rvLabel / rvAdvance。図は はじめから 見せる）。日を あけて（1日→3日→7日）4回 合格で 定着（gy-）。
+     子どもの哲学（ぎゃくに すると うそに なる 文）・オイラー図の 学習・三段論法と 思いこみを おさえる 研究を 下じきに した オリジナル。
+     文・絵は すべて この アプリの ための オリジナル。下の GY-DATA は プリント（docs_src/gen_gyaku.js）でも つかう */
+  /*GY-DATA-BEGIN*/
+  const GY_COL = {aka:["あかい","#ef5350","あかく"], ao:["あおい","#42a5f5","あおく"], ki:["きいろい","#ffd54f","きいろく"], mi:["みどりの","#66bb6a","みどりで"]};
+  const GY_A = "#e2668f", GY_B = "#1e88e5";
+  /* 絵（40×40）。PD_ITEMS の ほか、ふうせん・花・ほし・ポスト・かずの カード */
+  function gyStar(c){ const p = Array.from({length:10}, (_,i)=>{ const a = Math.PI/5*i - Math.PI/2, r = i%2 ? 6.8 : 15; return `${(20+r*Math.cos(a)).toFixed(1)},${(21+r*Math.sin(a)).toFixed(1)}`; }).join(" ");
+    return `<polygon points="${p}" fill="${c}" ${pS}/>`; }
+  const GY_PICS = {
+    fusen: c => `<path d="M20 30 Q16.5 34 20 38.5" stroke="${PD_INK}" stroke-width="1.2" fill="none"/><path d="M18.3 27.4 L20 30.4 L21.7 27.4Z" fill="${c}" ${pS} stroke-width="1.2"/><ellipse cx="20" cy="16" rx="10.5" ry="12" fill="${c}" ${pS}/><ellipse cx="15.8" cy="11" rx="2.3" ry="3.6" fill="#fff" opacity=".75"/>`,
+    hana: c => `<path d="M20 24 V38.5" stroke="#43a047" stroke-width="2.4" stroke-linecap="round"/><path d="M20 33 q6 -6 10.5 -2.5 q-5 4.5 -10.5 2.5z" fill="#81c784" ${pS} stroke-width="1.1"/>${[0,72,144,216,288].map(a=>{ const r = a*Math.PI/180; return `<circle cx="${(20+7.2*Math.sin(r)).toFixed(1)}" cy="${(15-7.2*Math.cos(r)).toFixed(1)}" r="5.8" fill="${c}" ${pS} stroke-width="1.3"/>`; }).join("")}<circle cx="20" cy="15" r="4.2" fill="${c==="#ffd54f"?"#fb8c00":"#fff3c4"}" ${pS} stroke-width="1.2"/>`,
+    hoshi: c => gyStar(c),
+    post: () => `<rect x="18" y="32" width="4" height="6.5" fill="#8d6e63" ${pS} stroke-width="1.2"/><rect x="11" y="10" width="18" height="23" rx="1.5" fill="#ef5350" ${pS}/><path d="M10 10.5 Q10 5 15 5 H25 Q30 5 30 10.5Z" fill="#ef5350" ${pS}/><rect x="14.5" y="14" width="11" height="2.8" rx="1.2" fill="${PD_INK}"/><path d="M16.5 22 H23.5 M20 22 V27.5 M16.5 24.5 H23.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>`,
+    num: n => `<rect x="4.5" y="5" width="31" height="31" rx="6" fill="#fffdf5" ${pS}/><text x="20" y="27.6" text-anchor="middle" font-size="${String(n).length>1?16:18}" font-weight="800" fill="${PD_INK}" font-family="sans-serif">${n}</text>`,
+  };
+  const GY_KIND = {fusen:"ふうせん", hana:"花", hoshi:"ほし"};
+  function gyName(id){
+    if (PD_ITEMS[id]) return pdName(id);
+    const [k, v] = id.split(":");
+    if (k==="post") return "ポスト";
+    if (k==="num") return v;
+    return GY_COL[v][0] + " " + GY_KIND[k];
+  }
+  function gyInner(id){
+    if (PD_ITEMS[id]) return PD_ITEMS[id][2]();
+    const [k, v] = id.split(":");
+    if (k==="num") return GY_PICS.num(v);
+    if (k==="post") return GY_PICS.post();
+    return GY_PICS[k](GY_COL[v][1]);
+  }
+  const gyPic = (id, s) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" role="img" aria-label="${gyName(id)}">${gyInner(id)}</svg>`;
+
+  /* ① ぜんぶ？ いくつか？：しゅるい × いろ × ようす（all／some／none） */
+  const GY_ZKIND = ["fusen","hana","hoshi"], GY_ZCOL = ["aka","ao","ki"];
+  const gyZSent = (kind, col) => ({
+    all:`${GY_KIND[kind]}は ぜんぶ ${GY_COL[col][0]}。`,
+    some:`${GY_KIND[kind]}の いくつかは ${GY_COL[col][0]}。`,
+    none:`${GY_COL[col][0]} ${GY_KIND[kind]}は ひとつも ない。`});
+  /* 問題を つくる（rnd：乱数の 関数） */
+  function gyZMake(kind, col, form, rnd){
+    const n = 4 + Math.floor(rnd()*3), others = GY_ZCOL.filter(c=>c!==col);
+    const k = form==="all" ? n : form==="none" ? 0 : 1 + Math.floor(rnd()*(n-1));
+    const list = Array.from({length:n}, (_,i)=> i<k ? col : others[Math.floor(rnd()*others.length)]);
+    for (let i=list.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [list[i],list[j]] = [list[j],list[i]]; }
+    return {t:"zen", kind, col, form, list, k, n};
+  }
+  function gyZWhy(q){
+    const K = GY_KIND[q.kind], C = GY_COL[q.col][0];
+    if (q.form==="all") return `${K}は ${q.n}こ。${q.n}こ とも ${C}。だから「ぜんぶ」が いちばん ぴったり。`;
+    if (q.form==="some") return `${C} ${K}は ${q.k}こ。ほかの いろも ある。だから「いくつか」。`;
+    return `${C} ${K}は 0こ。だから「ひとつも ない」。`;
+  }
+
+  /* ② ぎゃくも いえる？：[文, ぎゃくの 文, いえる（1）／いえない ときも ある（0）, A, B, れい, れいの 絵] */
+  const GY_GY = [
+    ["いちごは くだもの。","くだものは いちご。",0,"いちご","くだもの","バナナ","banana"],
+    ["いぬは どうぶつ。","どうぶつは いぬ。",0,"いぬ","どうぶつ","ぞう","zou"],
+    ["でんしゃは のりもの。","のりものは でんしゃ。",0,"でんしゃ","のりもの","バス","bus"],
+    ["ペンギンは とり。","とりは ペンギン。",0,"ペンギン","とり","すずめ",null],
+    ["バラは 花。","花は バラ。",0,"バラ","花","チューリップ",null],
+    ["10円玉は おかね。","おかねは 10円玉。",0,"10円玉","おかね","100円玉",null],
+    ["みかんは まるい。","まるい ものは みかん。",0,"みかん","まるい もの","ボール",null],
+    ["さくらは 春に さく。","春に さく 花は さくら。",0,"さくら","春に さく 花","たんぽぽ",null],
+    ["4は ぐうすう（2で わりきれる かず）。","ぐうすうは 4。",0,"4","ぐうすう","6","num:6"],
+    ["さんかくは かどが 3つの かたち。","かどが 3つの かたちは さんかく。",1,"さんかく","かどが 3つの かたち"],
+    ["1時間は 60分。","60分は 1時間。",1,"1時間","60分"],
+    ["元日は 1月1日。","1月1日は 元日。",1,"元日","1月1日"],
+    ["日曜日の つぎの 日は 月曜日。","月曜日は 日曜日の つぎの 日。",1,"日曜日の つぎの 日","月曜日"],
+    ["日本の 首都は 東京。","東京は 日本の 首都。",1,"日本の 首都","東京"],
+    ["ぐうすうは 2で わりきれる かず。","2で わりきれる かずは ぐうすう。",1,"ぐうすう","2で わりきれる かず"],
+  ];
+  function gyGWhy(g){
+    return g[2] ? `「${g[3]}」と「${g[4]}」は、同じ ものの ことを いって いる。だから ぎゃくに しても いつも いえる。`
+      : `${g[4]}の なかには ${g[5]}も ある。だから「${g[1].replace(/。$/,"")}」とは かぎらない。`;
+  }
+  const gyGFig = g => g[2] ? {t:"same", A:g[3], B:g[4]} : {t:"in", A:g[3], B:g[4], dots:[{r:"B", l:g[5], pic:g[6]}]};
+
+  /* ③ まるに いれよう：A と B の 2つの まる。AB＝りょうほう・A＝A だけ・B＝B だけ・O＝どちらでも ない */
+  const GY_MARU = [
+    {A:"あかい もの", B:"くだもの", AB:["ringo","ichigo"], a:["fusen:aka","post"], b:["banana","budou","mikan"], o:["inu","zou","densha","fusen:ao"]},
+    {A:"きいろい もの", B:"のりもの", AB:["bus"], a:["banana","fusen:ki","hana:ki"], b:["densha","hikouki","fune"], o:["ringo","zou","hana:aka"]},
+    {A:"みどりの もの", B:"のりもの", AB:["densha"], a:["fusen:mi","hoshi:mi"], b:["bus","hikouki","fune"], o:["inu","zou","neko"]},
+    {A:"あおい もの", B:"花", AB:["hana:ao"], a:["fusen:ao","hoshi:ao"], b:["hana:aka","hana:ki"], o:["banana","kuma","ichigo"]},
+    {A:"2で わりきれる かず", B:"10より 大きい かず", AB:["num:12","num:14","num:20"], a:["num:4","num:6","num:8"], b:["num:13","num:15","num:17"], o:["num:3","num:7","num:9"]},
+    {A:"どうぶつ", B:"あかい もの", AB:[], a:["inu","neko","usagi","kuma"], b:["ringo","post","fusen:aka"], o:["banana","bus","hana:ao"]},
+  ];
+  const GY_RG = {AB:"りょうほう", a:"だけ", b:"だけ", o:"どちらでも ない"};
+  const gyRgName = (set, r) => r==="AB" ? `りょうほう（${set.A}で ${set.B}）` : r==="a" ? `「${set.A}」だけ` : r==="b" ? `「${set.B}」だけ` : "どちらでも ない";
+
+  /* ④ だから いえる？：p 2つの 文、c いえる？の 文、a（i いえる／w これだけでは わからない／n いえない）、fig 図、why わけ、f お話の きまり */
+  const GY_DK = [
+    {p:["はこの ボールは ぜんぶ あおい。","この ボールは はこの ボール。"], c:"この ボールは あおい。", a:"i", fig:{t:"in", A:"はこの ボール", B:"あおい もの", dots:[{r:"A", l:"この ボール"}]}, why:"はこの ボールの まるは、あおい ものの まるの 中。だから この ボールも あおい。"},
+    {p:["はこの ボールは ぜんぶ あおい。","この ボールは あおい。"], c:"この ボールは はこの ボール。", a:"w", fig:{t:"in", A:"はこの ボール", B:"あおい もの", dots:[{r:"A", l:"？", q:1}, {r:"B", l:"？", q:1}]}, why:"あおい ものは、はこの 外にも あるかも しれない。2つの 文 だけでは きめられない。"},
+    {p:["はこの ボールは ぜんぶ あおい。","この ボールは あかい。"], c:"この ボールは はこの ボール。", a:"n", fig:{t:"in", A:"はこの ボール", B:"あおい もの", dots:[{r:"O", l:"この ボール"}]}, why:"はこの ボールなら あおい はず。あかい ボールは はこの ボールでは ない。"},
+    {p:["ひまわり組の みんなは うたが すき。","ゆいさんは ひまわり組。"], c:"ゆいさんは うたが すき。", a:"i", fig:{t:"in", A:"ひまわり組", B:"うたが すきな 人", dots:[{r:"A", l:"ゆいさん"}]}, why:"ひまわり組の まるは、うたが すきな 人の まるの 中。だから ゆいさんも うたが すき。"},
+    {p:["ひまわり組の みんなは うたが すき。","けんさんは うたが すき。"], c:"けんさんは ひまわり組。", a:"w", fig:{t:"in", A:"ひまわり組", B:"うたが すきな 人", dots:[{r:"A", l:"？", q:1}, {r:"B", l:"？", q:1}]}, why:"うたが すきな 人は、ほかの 組にも いる かも しれない。2つの 文 だけでは きめられない。"},
+    {p:["にわの 花は ぜんぶ きいろい。","この 花は にわの 花。"], c:"この 花は きいろい。", a:"i", fig:{t:"in", A:"にわの 花", B:"きいろい 花", dots:[{r:"A", l:"この 花"}]}, why:"にわの 花は ぜんぶ きいろい。この 花は にわの 花だから きいろい。"},
+    {p:["くだものは ぜんぶ たべもの。","みかんは たべもの。"], c:"みかんは くだもの。", a:"w", fig:{t:"in", A:"くだもの", B:"たべもの", dots:[{r:"A", l:"？", q:1}, {r:"B", l:"？", q:1}]}, why:"みかんは ほんとうに くだもの。でも、この 2つの 文 だけでは いえない。たべものには パンも あるからね。"},
+    {p:["この 町の ねこは ぜんぶ 空を とぶ。（お話の きまり）","タマは この 町の ねこ。"], c:"タマは 空を とぶ。", a:"i", f:1, fig:{t:"in", A:"この 町の ねこ", B:"空を とぶ もの", dots:[{r:"A", l:"タマ"}]}, why:"ほんとうの ねこは とばないけれど、この お話の きまりでは いえる。きまりどおりに 考えよう。"},
+    {p:["ほしの くにの りんごは ぜんぶ あおい。（お話の きまり）","これは ほしの くにの りんご。"], c:"これは あおい。", a:"i", f:1, fig:{t:"in", A:"ほしの くにの りんご", B:"あおい もの", dots:[{r:"A", l:"これ"}]}, why:"ふつうの りんごは あかいけれど、お話の きまりでは ほしの くにの りんごは ぜんぶ あおい。だから いえる。"},
+    {p:["この クイズの きまり：くだものは ぜんぶ あまい。","レモンは くだもの。"], c:"レモンは あまい。", a:"i", f:1, fig:{t:"in", A:"くだもの", B:"あまい もの", dots:[{r:"A", l:"レモン"}]}, why:"ほんとうの レモンは すっぱいけれど、この クイズの きまりでは いえる。知って いる ことより、きまりで 考えるのが コツ。"},
+    {p:["はこの クッキーは ひとつも チョコ では ない。","これは はこの クッキー。"], c:"これは チョコ。", a:"n", fig:{t:"apart", A:"はこの クッキー", B:"チョコ", dots:[{r:"A", l:"これ"}]}, why:"はこの クッキーの まると、チョコの まるは はなれて いる。だから これは チョコ では ない。"},
+    {p:["はこの クッキーの いくつかは チョコ。","これは はこの クッキー。"], c:"これは チョコ。", a:"w", fig:{t:"cross", A:"はこの クッキー", B:"チョコ", dots:[{r:"a", l:"？", q:1}, {r:"AB", l:"？", q:1}]}, why:"チョコなのは「いくつか」だけ。これが チョコかどうかは、この 文 だけでは わからない。"},
+    {p:["脳くんの 本は ぜんぶ えほん。","この 本は えほん では ない。"], c:"この 本は 脳くんの 本。", a:"n", fig:{t:"in", A:"脳くんの 本", B:"えほん", dots:[{r:"O", l:"この 本"}]}, why:"脳くんの 本なら えほんの はず。えほん では ない 本は 脳くんの 本では ない。"},
+    {p:["とりは ぜんぶ たまごを うむ。","ペンギンは とり。"], c:"ペンギンは たまごを うむ。", a:"i", fig:{t:"in", A:"とり", B:"たまごを うむ もの", dots:[{r:"A", l:"ペンギン"}]}, why:"とりは ぜんぶ たまごを うむ。ペンギンは とりだから たまごを うむ。"},
+    {p:["とりは ぜんぶ たまごを うむ。","かめは たまごを うむ。"], c:"かめは とり。", a:"w", fig:{t:"in", A:"とり", B:"たまごを うむ もの", dots:[{r:"A", l:"？", q:1}, {r:"B", l:"？", q:1}]}, why:"たまごを うむのは とりだけ では ない。この 2つの 文 だけでは きめられない（ほんとうは かめは とり では ないね）。"},
+    {p:["この へやの いすは ぜんぶ きいろい。","この いすは みどり。"], c:"この いすは この へやの いす。", a:"n", fig:{t:"in", A:"この へやの いす", B:"きいろい もの", dots:[{r:"O", l:"この いす"}]}, why:"この へやの いすなら きいろい はず。みどりの いすは この へやの いす では ない。"},
+  ];
+  const GY_ANS = {i:"⭕ いえる", w:"❓ これだけでは わからない", n:"❌ いえない（ちがう）"};
+
+  /* まるの 図（300×200）。f = {t:"in"|"same"|"apart"|"cross", A, B, dots:[{r, l, q, pic}]}、cards = [{id, r, k}]（まるに いれよう 用） */
+  const GY_GEO = {
+    in:{B:{e:[150,114,140,78]}, A:{c:[96,124,50]}, pt:{A:[96,136], B:[222,126], O:[276,16], AB:[96,136], a:[96,136], b:[222,126]}},
+    apart:{A:{c:[80,118,62]}, B:{c:[220,118,62]}, pt:{A:[80,130], a:[80,130], B:[220,130], b:[220,130], O:[150,186]}},
+    cross:{A:{c:[112,116,76]}, B:{c:[188,116,76]}, pt:{a:[74,120], AB:[150,120], b:[226,120], O:[18,18]}},
+    same:{A:{c:[150,112,80]}, pt:{}},
+  };
+  function gyFig(f, cards, big){
+    const G = GY_GEO[f.t], sh = s => s.e ? `<ellipse cx="${s.e[0]}" cy="${s.e[1]}" rx="${s.e[2]}" ry="${s.e[3]}"` : `<circle cx="${s.c[0]}" cy="${s.c[1]}" r="${s.c[2]}"`;
+    const fs = n => Math.max(10, Math.min(15, Math.floor(136 / Math.max(4, n))));
+    let s = `<svg class="gyfig${big?" big":""}" viewBox="0 0 300 200" role="img" aria-label="まるの 図">`;
+    if (f.t==="same"){
+      s += `${sh(G.A)} fill="${GY_B}" fill-opacity=".12" stroke="${GY_B}" stroke-width="3"/>${sh(G.A).replace(/r="80"/,'r="72"')} fill="none" stroke="${GY_A}" stroke-width="3" stroke-dasharray="7 5"/>`
+        + `<text x="150" y="98" text-anchor="middle" font-size="${fs(f.A.length)}" font-weight="800" fill="${GY_A}">${f.A}</text><text x="150" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="${PD_INK}">＝</text><text x="150" y="142" text-anchor="middle" font-size="${fs(f.B.length)}" font-weight="800" fill="${GY_B}">${f.B}</text>`
+        + `<text x="150" y="16" text-anchor="middle" font-size="12" fill="#777">2つの まるが ぴったり かさなる（同じ もの）</text>`;
+      return s + `</svg>`;
+    }
+    const lbl = (t, x, y, c, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor||"middle"}" font-size="${fs(t.length)}" font-weight="800" fill="${c}">${t}</text>`;
+    s += `${sh(G.B)} fill="${GY_B}" fill-opacity=".10" stroke="${GY_B}" stroke-width="3"/>`;
+    s += `${sh(G.A)} fill="${GY_A}" fill-opacity=".12" stroke="${GY_A}" stroke-width="3"/>`;
+    if (f.t==="in") s += lbl(f.B, 218, 92, GY_B) + lbl(f.A, 96, 69, GY_A);
+    else if (f.t==="apart") s += lbl(f.A, 80, 46, GY_A) + lbl(f.B, 220, 46, GY_B);
+    else s += `<text x="6" y="28" font-size="${Math.min(12, fs(f.A.length))}" font-weight="800" fill="${GY_A}">${f.A}</text><text x="294" y="28" text-anchor="end" font-size="${Math.min(12, fs(f.B.length))}" font-weight="800" fill="${GY_B}">${f.B}</text>`;
+    (f.dots||[]).forEach(d=>{ const [x,y] = G.pt[d.r];
+      if (d.pic) s += `<g transform="translate(${x-15},${y-24}) scale(.75)">${gyInner(d.pic)}</g><text x="${x}" y="${y+20}" text-anchor="middle" font-size="12" font-weight="700" fill="${PD_INK}">${d.l}</text>`;
+      else if (d.q) s += `<circle cx="${x}" cy="${y-6}" r="11" fill="#fff" stroke="#ff9800" stroke-width="2.2" stroke-dasharray="4 3"/><text x="${x}" y="${y-1}" text-anchor="middle" font-size="14" font-weight="800" fill="#ef6c00">？</text>`;
+      else s += `<circle cx="${x}" cy="${y-6}" r="8" fill="#ffca28" stroke="${PD_INK}" stroke-width="1.6"/><text x="${x + (d.r==="O"?-12:0)}" y="${y+16}" text-anchor="${d.r==="O"?"end":"middle"}" font-size="12" font-weight="700" fill="${PD_INK}">${d.l}</text>`;
+    });
+    if (cards){
+      const slot = {a:[[52,96],[52,134],[84,160],[86,76]], AB:[[133,94],[133,136],[166,94]], b:[[212,96],[212,134],[244,76],[180,160]], O:[[2,166],[266,166],[2,128],[266,128]]}, used = {a:0, AB:0, b:0, O:0};
+      cards.forEach(c=>{ const p = slot[c.r][used[c.r]++ % slot[c.r].length];
+        s += `<g transform="translate(${p[0]},${p[1]}) scale(.8)" class="${c.k?"gywrongc":""}">${gyInner(c.id)}</g>`; });
+    }
+    return s + `</svg>`;
+  }
+  /*GY-DATA-END*/
+  /* [名前, しゅるい, 記録名, 短い 名前] */
+  const GY_LV = [
+    ["ぜんぶ？ いくつか？（絵を 見て）","zen","gy-zen","ぜんぶ"],
+    ["ぎゃくも いえる？","gyaku","gy-gyaku","ぎゃく"],
+    ["まるに いれよう（2つの まる）","maru","gy-maru","まる"],
+    ["だから いえる？（2つの 文から）","dakara","gy-dakara","だから"],
+    ["5分コース（いろいろ まぜて）","mix","gy-mix","5分コース"],
+  ];
+  const GY_MIX = ["zen","gyaku","maru","dakara","gyaku","dakara","zen","maru"];
+  var gy = null;
+  function gyOpt(){ const o = loadEx().gyOpt || {}; return {ch: o.ch || "3", fig: o.fig || "after", voice: o.voice || "on", size: o.size || "m"}; }
+  function gyClear(){ if (gy && gy.tms){ gy.tms.forEach(clearTimeout); gy.tms = []; } try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch(e){} }
+  const gyT = (f, ms) => { const me = gy, t = setTimeout(()=>{ if (gy===me) f(); }, ms); gy.tms.push(t); };
+  const gySay = t => { if (!gy || gy.voice!=="on" || !window.speechSynthesis) return; try { speechSynthesis.cancel(); } catch(e){} speak(String(t).replace(/<[^>]+>/g,"").replace(/[「」⭕❌❓💡🔊＝？（）]/g," "), .92); };
+  function gyMenuHTML(){
+    const ex = loadEx(), best = ex.gyBest || {}, o = gyOpt();
+    const seg = (key, vals) => vals.map(([v,t])=>`<button data-gyo="${key}:${v}" class="${String(o[key])===String(v)?"on":""}">${t}</button>`).join("");
+    const due = GY_LV.filter(l=>msState(l[2]).due).map(l=>l[3]);
+    return `<div class="qzlist">${msDueBanner("gy-")}${due.length?`<p class="tntip">🔁 きょうの ふくしゅう：<b>${due.join("・")}</b></p>`:""}<div class="qzset"><b>${icon("gyaku",26)} 脳くんの ぎゃくも いえる？</b><p class="qznote">「ぜんぶ」と「いくつか」は どう ちがう？「いちごは くだもの」を ひっくりかえして「くだものは いちご」。これって ほんとう？ まるの 図で たしかめよう。<span style="color:${GY_A};font-weight:800">ピンクの まる</span>と <span style="color:${GY_B};font-weight:800">あおの まる</span>の かさなりかたが ヒントです。まちがえたら 同じ つくりの にた問題（図つき）。日を あけて（1日→3日→7日）4回 合格で 定着です。</p>
+      <div class="qzsteps">${GY_LV.map((l,i)=>`<button data-gyl="${i}">${i===GY_LV.length-1?"⭐":"Lv"+(i+1)}　${l[0]}${best[i]?`<small>ベスト ${best[i]}</small>`:""}${msBadge(l[2])}</button>`).join("")}</div></div>
+      <div class="qzset"><b>せってい</b>
+      <div class="tnopt"><span>こたえの かず</span>${seg("ch",[["2","2つから（かんたん）"],["3","3つから"]])}</div>
+      <div class="tnopt"><span>まるの 図</span>${seg("fig",[["after","こたえの あとで"],["first","はじめから 見せる"]])}</div>
+      <div class="tnopt"><span>読み上げ</span>${seg("voice",[["on","あり"],["off","なし"]])}</div>
+      <div class="tnopt"><span>文字の 大きさ</span>${seg("size",[["m","ふつう"],["l","大きい"],["xl","とても 大きい"]])}</div>
+      <p class="qznote">時間の せいげんは ありません。はじめは Lv1「ぜんぶ？ いくつか？」から。「お話の きまり」の 問題は、知って いる ことより 文の きまりで 考える 練習です。哲学対話や 話しあいで「みんな そう 言ってる」と きいたら「ほんとに ぜんぶ？」と たずねて みよう。</p></div></div>`;
+  }
+  function bindGyMenu(root){
+    root.querySelectorAll("[data-gyl]").forEach(b=>b.onclick=()=>gyStart(+b.dataset.gyl));
+    root.querySelectorAll("[data-gyo]").forEach(b=>b.onclick=()=>{ const [k,v] = b.dataset.gyo.split(":"); const ex = loadEx();
+      ex.gyOpt = Object.assign({}, ex.gyOpt, {[k]: v}); saveEx(ex); root.innerHTML = gyMenuHTML(); bindGyMenu(root); });
+  }
+  function gyStart(lv){
+    if (gy) gyClear();
+    const type = GY_LV[lv][1];
+    gy = Object.assign({lv, type, round:0, ok:0, rounds: type==="mix" ? 8 : 6, tms:[], bag:{}, last:null}, gyOpt());
+    openQuizShell(`ぎゃくも いえる？　${GY_LV[lv][0]}`); gyRound();
+  }
+  /* 問題の 一覧 */
+  function gyPool(type){
+    if (type==="zen"){ const out = []; GY_ZKIND.forEach(k=>GY_ZCOL.forEach(c=>["all","some","none"].forEach(f=>out.push({t:"zen", kind:k, col:c, form:f, key:f})))); return out; }
+    if (type==="gyaku") return GY_GY.map((g,i)=>({t:"gyaku", i, key:g[2]}));
+    if (type==="maru") return GY_MARU.map((m,i)=>({t:"maru", i, key:"m"})).filter(q=>gy.ch==="3" || !/わりきれる/.test(GY_MARU[q.i].A));
+    return GY_DK.map((d,i)=>({t:"dakara", i, key:d.a})).filter(q=>gy.ch==="3" || GY_DK[q.i].a!=="n");
+  }
+  const gySame = (a, b) => a.t===b.t && (a.i===b.i && a.i!==undefined || a.t==="zen" && a.kind===b.kind && a.col===b.col);
+  function gyNext(type, like){
+    if (like){
+      const c = teShuf(gyPool(type)).filter(q=>q.key===like.key && !gySame(q, like));
+      if (c.length) return c[0];
+    }
+    if (!gy.bag[type] || !gy.bag[type].length) gy.bag[type] = teShuf(gyPool(type));
+    return gy.bag[type].shift();
+  }
+  function gyHead(say, mood){
+    const rv = $("qzBody").dataset.rv==="1";
+    return `<div class="qzmascot ${mood==="dance"?"dance":""}">${mascotSVG(mood||"normal")}</div><div class="qzsay pdsay">${say}</div>
+      <div class="mmprog">${gy.round+1} / ${gy.rounds}　｜　せいかい ${gy.ok}${rv?"　｜　🔁 にた問題（図つき）":""}</div>`;
+  }
+  function gyRound(){
+    const type = gy.type==="mix" ? GY_MIX[gy.round % GY_MIX.length] : gy.type;
+    const rv = gy.review && gy.last;
+    const q = rv ? gyNext(gy.last.type, gy.last.q) : gyNext(type);
+    gy.q = q; gy.qtype = rv ? gy.last.type : type; gy.miss = false; gy.showFig = gy.fig==="first" || !!rv;
+    $("qzBody").classList.remove("gy-m","gy-l","gy-xl"); $("qzBody").classList.add("gy-" + gy.size);
+    if (q.t==="zen") gyShowZen(); else if (q.t==="gyaku") gyShowGyaku(); else if (q.t==="maru") gyShowMaru(); else gyShowDakara();
+  }
+  const gyBtns = opts => `<div class="gyopts">${opts.map(([v,t])=>`<button class="gyopt" data-gya="${v}">${t}</button>`).join("")}</div>`;
+  function gyBind(right, after){
+    $("qzBody").querySelectorAll("[data-gya]").forEach(b=>b.onclick=()=>{
+      const ok = b.dataset.gya===String(right); if (!ok) gy.miss = true;
+      $("qzBody").querySelectorAll("[data-gya]").forEach(x=>{ x.disabled = true; if (x.dataset.gya===String(right)) x.classList.add("right"); else if (x===b) x.classList.add("wrong"); });
+      qzTone(ok ? [[660,0,.1],[880,.08,.15]] : [[440,0,.12],[392,.12,.18]]);
+      after(ok);
+    });
+  }
+  function gyExplain(ok, html, sayText){
+    if (!gy.miss) gy.ok++;
+    gy.last = {type:gy.qtype, q:gy.q};
+    $("gyAfter").innerHTML = `<p class="gyres ${ok?"ok":"ng"}">${ok ? "⭕ せいかい！" : "おしい！ いっしょに たしかめよう"}</p><div class="gyexp">${html}</div>
+      <div class="row" style="justify-content:center"><button class="primary big" id="gyNext">${rvLabel(gy)}</button></div>`;
+    gySay((ok ? "せいかい。" : "おしい。") + (sayText || ""));
+    $("gyNext").scrollIntoView && $("gyNext").scrollIntoView({block:"nearest", behavior:"smooth"});
+    $("gyNext").onclick = ()=>{ gyClear(); if (rvAdvance(gy)) return gyEnd(); gyRound(); };
+  }
+  /* ① ぜんぶ？ いくつか？ */
+  function gyShowZen(){
+    const p = gy.q, q = gyZMake(p.kind, p.col, p.form, Math.random); gy.zq = q;
+    const S = gyZSent(q.kind, q.col), keys = ["all","some","none"];
+    let opts = keys.map(k=>[k, S[k]]);
+    if (gy.ch==="2") opts = teShuf(opts.filter(o=>o[0]!==q.form)).slice(0,1).concat([[q.form, S[q.form]]]);
+    opts = teShuf(opts);
+    const say = "いちばん ぴったりな 文は どれ？";
+    $("qzBody").innerHTML = gyHead(say) + `<div class="gyscene">${q.list.map(c=>gyPic(q.kind+":"+c, 58)).join("")}</div>` + gyBtns(opts) + `<div id="gyAfter"></div>`;
+    gySay(say + " " + opts.map(o=>o[1]).join("。 "));
+    gyBind(q.form, ok=>gyExplain(ok, `<b>${S[q.form]}</b><br>${gyZWhy(q)}<br><small>💡「ぜんぶ」は のこらず みんな。「いくつか」は みんな では ないけれど ある。「ひとつも ない」は 0こ。</small>`, gyZWhy(q)));
+  }
+  /* ② ぎゃくも いえる？ */
+  function gyShowGyaku(){
+    const g = GY_GY[gy.q.i];
+    const say = `「${g[0]}」　ぎゃくに すると 「${g[1]}」。これは いつも いえる？`;
+    $("qzBody").innerHTML = gyHead("ぎゃくに しても いえるかな？")
+      + `<div class="gysent"><div class="gys1">${g[0]}</div><div class="gyarrow">↓ ひっくりかえす</div><div class="gys2">${g[1]}</div></div>`
+      + (gy.showFig ? gyFig(g[2] ? {t:"same", A:g[3], B:g[4]} : {t:"in", A:g[3], B:g[4], dots:[{r:"A", l:g[3]}]}) : `<div id="gyHint"></div>`)
+      + gyBtns([["1","いつも いえる"],["0","いえない ときも ある"]]) + `<div id="gyAfter"></div>`;
+    gySay(say);
+    gyBind(g[2], ok=>gyExplain(ok, gyFig(gyGFig(g)) + `<br>${gyGWhy(g)}`, gyGWhy(g)));
+  }
+  /* ③ まるに いれよう */
+  function gyShowMaru(){
+    const m = GY_MARU[gy.q.i], rs = ["AB","a","b","o"].filter(r=>m[r].length);
+    const pick = teShuf(rs).slice(0, 4).map(r=>({id:teShuf(m[r])[0], r: r==="o" ? "O" : r}));
+    while (pick.length < 4){ const r = teShuf(rs)[0], id = teShuf(m[r]).find(x=>!pick.some(p=>p.id===x)); if (id) pick.push({id, r: r==="o" ? "O" : r}); }
+    gy.mq = {m, cards:teShuf(pick), placed:[], sel:null};
+    const say = `カードを えらんで、まるの 中の あう ところを タップ。ピンクは「${m.A}」、あおは「${m.B}」。`;
+    $("qzBody").innerHTML = gyHead(say) + `<div id="gyBoard"></div><div class="gycards" id="gyCards"></div>
+      <div class="gyrg">${["a","AB","b","O"].map(r=>`<button data-gyr="${r}">${r==="a"?`<i style="color:${GY_A}">●</i> ${m.A} だけ`:r==="b"?`<i style="color:${GY_B}">●</i> ${m.B} だけ`:r==="AB"?"りょうほう":"どちらでも ない"}</button>`).join("")}</div><div id="gyAfter"></div>`;
+    gySay(say);
+    gyMaruDraw();
+    $("qzBody").querySelectorAll("[data-gyr]").forEach(b=>b.onclick=()=>gyMaruPut(b.dataset.gyr));
+  }
+  function gyMaruDraw(){
+    const M = gy.mq;
+    $("gyBoard").innerHTML = gyFig({t:"cross", A:M.m.A, B:M.m.B}, M.placed, true);
+    const svg = $("gyBoard").querySelector("svg");
+    svg.onclick = e=>{ const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 300 / r.width, y = (e.clientY - r.top) * 200 / r.height;
+      const inA = Math.hypot(x-112, y-116) < 76, inB = Math.hypot(x-188, y-116) < 76;
+      gyMaruPut(inA && inB ? "AB" : inA ? "a" : inB ? "b" : "O"); };
+    $("gyCards").innerHTML = M.cards.map((c,i)=>M.placed.includes(c) ? "" : `<button class="gycard${M.sel===i?" on":""}" data-gyc="${i}">${gyPic(c.id, 52)}<span>${gyName(c.id)}</span></button>`).join("");
+    $("gyCards").querySelectorAll("[data-gyc]").forEach(b=>b.onclick=()=>{ M.sel = +b.dataset.gyc; gyMaruDraw(); gySay(gyName(M.cards[M.sel].id)); });
+    if (M.sel===null){ const i = M.cards.findIndex(c=>!M.placed.includes(c)); if (i>=0){ M.sel = i; $("gyCards").querySelector(`[data-gyc="${i}"]`).classList.add("on"); } }
+  }
+  function gyMaruPut(r){
+    const M = gy.mq; if (M.sel===null || M.placed.length>=M.cards.length) return;
+    const c = M.cards[M.sel], ok = c.r===r;
+    if (!ok){ gy.miss = true; c.k = 1; }
+    qzTone(ok ? [[660,0,.1],[880,.08,.15]] : [[440,0,.12],[392,.12,.18]]);
+    M.placed.push(c); M.sel = null;
+    const msg = ok ? `⭕ ${gyName(c.id)}は ${gyRgName(M.m, c.r==="O"?"o":c.r)}` : `${gyName(c.id)}は ${gyRgName(M.m, c.r==="O"?"o":c.r)}。ここに おいたよ`;
+    gyMaruDraw();
+    $("gyAfter").innerHTML = `<p class="gyres ${ok?"ok":"ng"}">${msg}</p>`; gySay(msg.replace("⭕",""));
+    if (M.placed.length===M.cards.length){
+      const rows = ["AB","a","b","O"].map(rr=>{ const cs = M.cards.filter(x=>x.r===rr); return cs.length ? `<div><b>${gyRgName(M.m, rr==="O"?"o":rr)}</b>：${cs.map(x=>gyName(x.id)).join("・")}</div>` : ""; }).join("");
+      gyT(()=>gyExplain(!gy.miss, `${rows}<small>💡 2つの まるが かさなった ところは「りょうほう」。まるの 外は「どちらでも ない」。</small>`, ""), 900);
+    }
+  }
+  /* ④ だから いえる？ */
+  function gyShowDakara(){
+    const d = GY_DK[gy.q.i];
+    const opts = (gy.ch==="2" ? ["i","w"] : ["i","w","n"]).map(a=>[a, GY_ANS[a]]);
+    const say = `${d.p[0]} ${d.p[1]} だから、「${d.c}」と いえる？`;
+    $("qzBody").innerHTML = gyHead(d.f ? "お話の きまりで 考えよう" : "2つの 文から なにが いえる？")
+      + `<div class="gyprem"><div>① ${d.p[0]}</div><div>② ${d.p[1]}</div></div><div class="gyconc">だから「<b>${d.c}</b>」と いえる？</div>`
+      + (gy.showFig ? gyFig(d.fig) : "") + gyBtns(opts) + `<div id="gyAfter"></div>`;
+    gySay(say);
+    gyBind(d.a, ok=>gyExplain(ok, `<b>${GY_ANS[d.a]}</b><br>${gy.showFig ? "" : gyFig(d.fig)}${d.why}`, d.why));
+  }
+  function gyEnd(){
+    const ex = loadEx(); ex.gyBest = ex.gyBest || {}; const l = gy.lv, sc = `${gy.ok}/${gy.rounds}`;
+    if (!ex.gyBest[l] || gy.ok > +ex.gyBest[l].split("/")[0]) ex.gyBest[l] = sc; saveEx(ex);
+    const perfect = gy.ok===gy.rounds;
+    $("qzBody").classList.remove("gy-m","gy-l","gy-xl");
+    $("qzBody").innerHTML = `<div class="qzclear"><div class="qzmascot ${perfect?"dance":""}">${mascotSVG(perfect?"dance":"happy")}</div><h3>${perfect?"パーフェクト！":"よくがんばりました！"}</h3>
+      <p>${gy.rounds}問中 <b>${gy.ok}</b>問 一度で せいかい</p>${msEndHTML(GY_LV[l][2], gy.ok>=gy.rounds-1, gy.rounds, gy.fixes)}
+      <div class="onmake"><b>🏠 くらしの 中で</b><p>「○○は ぜんぶ △△」という 文を 見つけたら、ひっくりかえして「△△は ぜんぶ ○○？」と 考えて みよう。<br>話しあいで「みんな そう 言ってる」と きいたら、「ほんとに ぜんぶ？ いくつか？」と やさしく たずねて みよう。</p></div>
+      <div class="row" style="justify-content:center"><button class="primary" id="gyAgain">🔁 にた問題で もう1セット</button>${l<GY_LV.length-1?`<button id="gyUp">次のレベル</button>`:""}<button id="qzMenu">とじる</button></div></div>`;
+    if (perfect) confetti();
+    $("gyAgain").onclick = ()=>gyStart(l); if ($("gyUp")) $("gyUp").onclick = ()=>gyStart(l+1);
+    $("qzMenu").onclick = ()=>{ closeQuiz(); if (catOf(S.cat) && catOf(S.cat).quiz==="gyaku") renderModes(); };
+  }
+
   /* ---------- 脳くんの あたまの中で せいれつ（覚えて → 頭の中で ならべかえる） ----------
      カードを 見て おぼえる → うらがえる → まぜた カード（見た もの＋はじめて 見る もの）から、見た ものだけを ルールの 順に タップ。
      ルール：大きさ（小さい／大きい じゅん）・いちにち（朝→夜）・かずと もじ（数字→ひらがな）・きいて せいれつ（音だけ）・5分コース。
@@ -13029,6 +13374,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     {id:"battle",  f:"kangae", name:"2人で 対戦", sub:"同じ 問題で 早く 正しく", t:"eko", app:"battle"},
     {id:"tantei",  f:"kangae", name:"脳くんの はい・いいえ たんてい", sub:"はい・いいえで こたえる しつもんで、ひみつの カードを しぼりこむ", t:"eko", print:"tanteiP", app:"tantei", ms:["tt-"]},
     {id:"monosashi",f:"kangae", name:"脳くんと かんがえの ものさし", sub:"じじつ？ おもい？ 理由は どっち？ はんたいの せきにも すわる", t:"eko", print:"monosashiP", app:"monosashi", ms:["ms-"]},
+    {id:"gyaku",   f:"kangae", name:"脳くんの ぎゃくも いえる？", tag:"1〜6年・大人", sub:"「ぜんぶ」「いくつか」を まるの 図で たしかめる。ひっくりかえしても ほんとう？ 2つの 文から なにが いえる？", t:"ko", print:"gyakuP", app:"gyaku", ms:["gy-"]},
     {id:"body",    f:"karada", name:"からだで 答える", sub:"聞いて うごく・ルール交代・足ぶみ", t:"eko", listen:"body"},
     {id:"step",    f:"karada", name:"脳くんの ますめさんぽ", sub:"道順を おぼえて 歩いて 思い出す（すわっても できる）", t:"eko", print:"stepP", app:"stepQ", ms:["st-"]},
     {id:"hiza",    f:"karada", name:"脳くんの ひざぽん リズム", sub:"ひざ・て・かたの リズムを おぼえて まねする（すわって できる）", t:"eko", print:"hizaP", app:"hizaQ", ms:["hz-"]},
@@ -13085,6 +13431,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     seiza:"せいざ 星座 星 ほし 理科",
     moto:"もと たどる たどろう もとをたどろう どこから どこからきたの げんりょう 原料 ざいりょう 材料 こうてい 工程 できるまで しょくいく 食育 だいず 大豆 こむぎ 小麦 おこめ お米 いね 稲 ぎゅうにゅう 牛乳 とうふ 豆腐 みそ 味噌 パン うどん バター チーズ セーター かみ 紙 さかのぼり さかのぼる ぎゃくじゅん 逆順 かいそう 回想 むかしばなし むかし話 くらし 生活",
     ohisama:"おひさま たいよう 太陽 おひさまとけい かげ 影 ひかげ 日かげ ひなた 日なた ほうい 方位 ほういじしん 方位磁針 ひどけい 日時計 ひがし 東 にし 西 みなみ 南 きた 北 はっぽう 八方位 みぎ 右 ひだり 左 まえ うしろ じこく 時こく 時刻 あさ 朝 ひる 昼 ゆうがた 夕方 きせつ 季節 なつ 夏 ふゆ 冬 りか 理科 ちず 地図 くうかん 空間 めんたるろーてーしょん メンタルローテーション 高齢者 特別支援",
+    gyaku:"ぎゃく 逆 ぎゃくもいえる 逆も言える ぜんぶ 全部 いくつか みんな ひとつもない まる 円 ずかい 図解 べんず ベン図 おいらーず オイラー図 しゅうごう 集合 なかま 仲間 ろんり 論理 ろんりてき 論理的 すいろん 推論 さんだんろんぽう 三段論法 だから いえる くりてぃかるしんきんぐ クリティカルシンキング てつがくたいわ 哲学対話 こどものてつがく 子どもの哲学 おもいこみ 思い込み きまり 高齢者 特別支援",
     uku:"うく 浮く しずむ 沈む うくしずむ 浮き沈み うきしずみ みず 水 すいそう 水そう せんめんき 洗面器 ふね 船 じっけん 実験 よそう 予想 かんさつ 観察 りか 理科 ざいりょう 材料 くうき 空気 かたち 形 ねんど 粘土 あるみはく アルミはく ふりょく 浮力 おもさ 重さ みかん ぺっとぼとる ペットボトル こおり 氷 高齢者 特別支援",
     koyomi:"こよみ 暦 カレンダー きせつ 季節 しゅん 旬 ぎょうじ 行事 はる 春 なつ 夏 あき 秋 ふゆ 冬 にじゅうしせっき 二十四節気 せっき 節気 たべもの 食べ物 いきもの 生き物 てんき 天気 くらし 生活 せいかつ かいそう 回想 けんとうしき 見当識 おもいで 思い出 たのしみ 楽しみ 年中行事",
     genso:"げんそ 元素 周期表 しゅうきひょう 元素記号 化学 かがく 理科 こうぞうしき 構造式 ぶんし 分子 ぶんししき 分子式 ぞく 族 げんしか 原子価 いおん イオン たげんしいおん 多原子イオン げんそずかん 元素ずかん げんそかーど 元素カード けつごう 結合 げんし 原子 みず 水 にさんかたんそ 二酸化炭素 めたん メタン あんもにあ アンモニア",
@@ -13223,6 +13570,7 @@ const icon = (k, size=28) => `<svg class="ico" width="${size}" height="${size}" 
     if (c.quiz==="kanji"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = kanjiMenuHTML(); bindKanjiMenu($("docList")); } else
     if (c.quiz==="koyomi"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = koyomiMenuHTML(); bindKoyomiMenu($("docList")); } else
     if (c.quiz==="moto"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = mtMenuHTML(); bindMotoMenu($("docList")); } else
+    if (c.quiz==="gyaku"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = gyMenuHTML(); bindGyMenu($("docList")); } else
     if (c.quiz==="uku"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ukMenuHTML(); bindUkMenu($("docList")); } else
     if (c.quiz==="ohisama"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ohMenuHTML(); bindOhMenu($("docList")); } else
     if (c.quiz==="tantei"){ $("modesAll").innerHTML = ""; $("docList").innerHTML = ttMenuHTML(); bindTanteiMenu($("docList")); } else
